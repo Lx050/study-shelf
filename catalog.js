@@ -7,13 +7,14 @@ window.studyShelf = [
     category: "电子信息",
     path: "courses/dsp/",
     keywords: "Digital Signal Processing 信号 系统 采样 周期 线性 卷积 DTFT DFT FFT Z变换 蝶形图 IIR FIR 数字滤波器 窗函数 差分方程 收敛域",
-    summary: "零基础可从序列与采样开始。每学两节讲义，做对应的两组练习，最后用限时卷查漏补缺。",
+    summary: "第一次学，先跟着读一张温度表。每次只做一步，做完再回到讲义和原题。",
     plan: "6 小时冲刺 · 10 小时加练",
     books: [
       {file:"guide.html", label:"零基础讲义", info:"8 个单元 · 21 张背诵卡"},
       {file:"practice.html", label:"闭卷练习与答案", info:"43 道原题 · 32 道自测"}
     ],
     shortcuts: [
+      ["从零跟做 · 第一题","guide.html#learn"],
       ["公式速查","guide.html#sheet"],
       ["背诵卡","guide.html#memory"],
       ["原题索引","practice.html#bank"],
