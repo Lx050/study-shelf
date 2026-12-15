@@ -6,11 +6,12 @@ window.studyShelf = [
     title: "数字信号处理",
     category: "电子信息",
     path: "courses/dsp/",
-    keywords: "Digital Signal Processing 从零跟做 零基础讲义 考前复习 真题冲刺 历年真题 2024 2025 2026 试卷 冲刺 信号 系统 采样 周期 线性 卷积 DTFT DFT FFT Z变换 蝶形图 IIR FIR 数字滤波器 窗函数 差分方程 收敛域",
+    keywords: "Digital Signal Processing 半小时 30分钟冲刺 速记 考前急救 从零跟做 零基础讲义 考前复习 真题冲刺 历年真题 2024 2025 2026 试卷 冲刺 信号 系统 采样 周期 线性 卷积 DTFT DFT FFT Z变换 蝶形图 IIR FIR 数字滤波器 窗函数 差分方程 收敛域",
     summary: "零基础先跟着做，再按题型练习。",
-    plan: "6 小时冲刺 · 10 小时加练",
+    plan: "30 分钟冲刺 · 6 小时 · 10 小时加练",
+    sprint: "guide.html?v=rush30-1#rush",
     books: [
-      {file:"guide.html?v=three-entry-1", label:"两年真题与零基础讲义", info:"35 道真题 · 8 个单元", entries:[
+      {file:"guide.html?v=rush30-1", label:"两年真题与零基础讲义", info:"35 道真题 · 8 个单元", entries:[
         {"id": "learn", "label": "零基础入门", "info": "先用 3 分钟读懂一排数", "icon": "steps"},
         {"id": "home", "label": "完整讲义", "info": "8 个单元 · 21 张背诵卡", "icon": "book"},
         {"id": "exam", "label": "两年真题", "info": "35 道原题 · 逐步讲解", "icon": "test"}
@@ -18,11 +19,11 @@ window.studyShelf = [
       {file:"practice.html", label:"闭卷练习与答案", info:"43 道原题 · 32 道自测"}
     ],
     shortcuts: [
-      ["6 / 10 小时计划","guide.html?v=three-entry-1#ep-plan"],
-      ["新卷 · 18 题","guide.html?v=three-entry-1#paper25"],
-      ["旧卷 · 17 题","guide.html?v=three-entry-1#paper24"],
-      ["公式速查","guide.html?v=three-entry-1#sheet"],
-      ["背诵卡","guide.html?v=three-entry-1#memory"],
+      ["6 / 10 小时计划","guide.html?v=rush30-1#ep-plan"],
+      ["新卷 · 18 题","guide.html?v=rush30-1#paper25"],
+      ["旧卷 · 17 题","guide.html?v=rush30-1#paper24"],
+      ["公式速查","guide.html?v=rush30-1#sheet"],
+      ["背诵卡","guide.html?v=rush30-1#memory"],
       ["课件与教材原题","practice.html#bank"],
       ["蝶形图","practice.html#quickfft"],
       ["25 分钟模拟卷","practice.html#mock"]
