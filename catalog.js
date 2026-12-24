@@ -30,5 +30,31 @@ window.studyShelf = [
       ["蝶形图","practice.html?v=understand-2#quickfft"],
       ["25 分钟模拟卷","practice.html?v=understand-2#mock"]
     ]
+  },
+  {
+    code: "XG",
+    title: "习概期末复习",
+    category: "思想政治理论",
+    path: "courses/xigai/",
+    cover: "cover.webp",
+    keywords: "习概 xigai 思政 习近平新时代中国特色社会主义思想概论 30分钟冲刺 考前背诵 判断 填空 单选 多选 简答 论述 模拟题 两个结合 两个确立 两个维护 六个必须坚持 社会主要矛盾 中国式现代化 全面领导 人民至上 以人民为中心 改革开放 高质量发展 新发展理念 教育 科技 人才 全过程人民民主 依法治国 文化自信 民生 生态文明 美丽中国 两山 国家安全 外交 人类命运共同体 从严治党 自我革命",
+    summary: "习近平新时代中国特色社会主义思想概论",
+    plan: "30 分钟冲刺 · 16 个单元 · 76 张考点卡 · 102 道模拟题",
+    overview: "guide.html#overview",
+    sprint: "guide.html#rush",
+    books: [
+      {file:"guide.html", label:"习概重点与六类题型自测", info:"76 个考点 · 102 道模拟题", entries:[
+        {id:"learn", label:"零基础入门", info:"看懂题干，跟着例题学作答", icon:"steps"},
+        {id:"guide", tone:"home", label:"完整讲义", info:"16 个单元 · 76 张考点卡", icon:"book"},
+        {id:"exam", label:"考前自测", info:"6 种题型 · 102 道模拟题", icon:"test"}
+      ]}
+    ],
+    shortcuts: [
+      ["习概课程首页","guide.html#overview"], ["易混概念","guide.html#compare"],
+      ["背诵卡","guide.html#memory"], ["大题专项","guide.html#test/hot"],
+      ["以人民为中心","guide.html#unit/4"], ["生态文明","guide.html#unit/12"],
+      ["全面从严治党","guide.html#unit/17"], ["错题本","guide.html#wrong"],
+      ["25 分钟小卷","guide.html#test/mock"]
+    ]
   }
 ];
