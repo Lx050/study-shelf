@@ -97,7 +97,13 @@ main{padding:24px 0 40px}
  const byId=id=>document.getElementById(id)
  const box=byId('courses'),button=byId('sprint'),menu=byId('pick'),query=byId('query'),lookup=byId('lookup'),search=byId('searchToggle')
  const norm=s=>s.toLowerCase().normalize('NFKC').replace(/[\s·_-]/g,'')
- const entries=window.studyShelf.map(c=>{
+ // 目录脚本加载失败时保留课程与冲刺入口。
+ const catalog=Array.isArray(window.studyShelf)?window.studyShelf:[
+  {code:'DSP',title:'数字信号处理',path:'courses/dsp/',overview:'guide.html?v=understand-2#overview',sprint:'guide.html?v=understand-2#rush'},
+  {code:'XG',title:'习概',path:'courses/xigai/',cover:'cover.webp',overview:'guide.html#overview',sprint:'guide.html#rush'},
+  {code:'SENSORS',shortTitle:'传感器',title:'现代传感器原理及应用',path:'courses/sensors/',cover:'cover.svg',overview:'guide.html#home',sprint:'guide.html#plan/0/0'}
+ ]
+ const entries=catalog.map(c=>{
   const name=c.shortTitle||c.title.replace(/\s*(?:[·｜-]\s*)?(?:期末复习|考前复习|复习手册)$/u,'')||c.title
   const row=document.createElement('a'),title=document.createElement('span')
   row.className='course'
