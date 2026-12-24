@@ -55,7 +55,7 @@ python scripts/verify_materials.py --study-only
 
 [课程首页](https://maniforld.com/study-shelf/courses/xigai/) · [课堂重点](courses/xigai/guide.html#class) · [简答重点](courses/xigai/guide.html#short) · [论述示范](courses/xigai/guide.html#essays) · [易混概念](courses/xigai/guide.html#compare)
 
-导论和第 1 至 17 章共 18 个单元。`courses/xigai/guide.html` 包含 101 张考点卡与 144 道练习，含 3 篇完整论述示范。页码对应教材印刷页及 PDF 页。公开内容仅含整理后的讲义和练习，教材文件与课堂记录不随站点发布。课程页底部可下载离线版。进度、错题、收藏保存在当前浏览器，离线文件和在线页面各自记录。
+导论和第 1 至 17 章共 18 个单元。`courses/xigai/guide.html` 包含 101 张考点卡与 144 道练习，含 3 篇完整论述示范。每个考点可展开教材原文，按印刷页码查找、遮住关键词自测。练习在查看答案或交卷后显示对应的节选。可直接进入[原文目录](courses/xigai/guide.html#book)或[易混词截图对照](courses/xigai/guide.html#book/6/624)。仅选用复习所需的短摘录和局部截图，教材文件与课堂记录不随站点发布。课程首页的资料说明中可选保存离线网页。进度、错题、收藏保存在当前浏览器，离线文件和在线页面各自记录。
 
 ## 现代传感器原理及应用
 
