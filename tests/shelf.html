@@ -39,8 +39,10 @@ async function search(value) {
   while(el('live').textContent==='正在搜索' && Date.now()<deadline) await new Promise(r=>setTimeout(r,60));
   verify(el('notice').hidden && el('live').textContent!=='正在搜索','完成检索「'+value+'」');
 }
+// Use a fresh HTML request per run. An iframe can keep a previous deployment's script URLs.
+const previewUrl='../?shelf-check='+Date.now();
 function openShelf() {
-  return new Promise(resolve=>{frame.onload=resolve;frame.src='../';});
+  return new Promise(resolve=>{frame.onload=resolve;frame.src=previewUrl;});
 }
 async function run(){
   await openShelf();
@@ -84,6 +86,7 @@ async function run(){
   el('documents').click();
   verify(all('.doc').some(n=>n.dataset.course==='calculus' && n.hash==='#resources' && n.search.includes('resource=')),'多关键词匹配并定位资料');
   verify(all('.doc b').every(n=>!n.textContent.includes('期末')),'混合文件夹不把期末卷当作期中卷');
+  verify(all('.doc b')[0].textContent.includes('期中'),'文件名优先于文件夹');
   el('reset').click();
   await search('OS');
   verify(all('.enter')[0]?.dataset.course==='operating-systems','短英文简称不会误中长单词');
