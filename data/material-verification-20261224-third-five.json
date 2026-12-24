@@ -1,0 +1,41 @@
+{
+  "scope": "selected-courses",
+  "courses": 5,
+  "files": 91,
+  "bytes": 233884927,
+  "text_chars": 3498519,
+  "sha256_verified": true,
+  "errors": [],
+  "course_summaries": [
+    {
+      "slug": "electrical-electronic-engineering",
+      "files": 31,
+      "bytes": 95958278,
+      "text_chars": 2445951
+    },
+    {
+      "slug": "cpp",
+      "files": 20,
+      "bytes": 46341033,
+      "text_chars": 534600
+    },
+    {
+      "slug": "information-theory",
+      "files": 13,
+      "bytes": 5590752,
+      "text_chars": 46315
+    },
+    {
+      "slug": "database-systems",
+      "files": 13,
+      "bytes": 40998343,
+      "text_chars": 139102
+    },
+    {
+      "slug": "mao-gai",
+      "files": 14,
+      "bytes": 44996521,
+      "text_chars": 332551
+    }
+  ]
+}

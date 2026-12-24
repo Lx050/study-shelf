@@ -1,0 +1,1459 @@
+{
+  "slug": "database-systems",
+  "overview": "为什么书室明明有三位读者，一次查询却数出五行？用三张小表从零学：先认行列，给每个符号找工作，再亲手切换连接、筛选、计数并验证事务。8 个模块、40 道原创题含步骤，不需要原卷或数据库软件。",
+  "modules": [
+    {
+      "id": "m01",
+      "title": "一条借阅记录，谁在管理？",
+      "summary": "以后所有例子都发生在虚构的三人书室。先把一笔借阅、一张表、管表的软件和使用它的人分开，再决定各自应该看到哪些内容。",
+      "points": [
+        {
+          "title": "数据要有语境",
+          "detail": "只写一个 4，可能是天数也可能是编号。配上属性 days（已归还时实际借阅天数）才知道它在说什么；未归还时记为 NULL，不等于 0 天。",
+          "source_ids": [
+            "b6253aca61d12d0b",
+            "d5866061bdc8faad"
+          ]
+        },
+        {
+          "title": "库和管库软件",
+          "detail": "数据库 DB 是组织好的数据；管理系统 DBMS 是接收查询、维护约束并读写数据的软件。替换网页皮肤并不等于把 DB 换了。",
+          "source_ids": [
+            "b6253aca61d12d0b",
+            "d5866061bdc8faad"
+          ]
+        },
+        {
+          "title": "把用户视图当窗口",
+          "detail": "外模式是某类使用者看到的局部数据结构；值班员可见借书清单，读者只看自己的记录。它不要求把数据再复制一遍。",
+          "source_ids": [
+            "b6253aca61d12d0b",
+            "d5866061bdc8faad"
+          ]
+        },
+        {
+          "title": "一套逻辑，多种存法",
+          "detail": "模式描述数据整体的逻辑结构，例如有哪些表及其联系；内模式关心文件与索引如何组织。换索引不应迫使读者改写提问。",
+          "source_ids": [
+            "b6253aca61d12d0b",
+            "d5866061bdc8faad"
+          ]
+        },
+        {
+          "title": "独立性看变化的两端",
+          "detail": "物理独立性说的是内部存法改变而逻辑模式不必改变；逻辑独立性说的是全局逻辑调整后，经合适映射，原有外部视图仍可用。不是任何修改都会自动兼容。",
+          "source_ids": [
+            "b6253aca61d12d0b",
+            "d5866061bdc8faad"
+          ]
+        }
+      ],
+      "pitfalls": [
+        "软件、数据、管理员不在同一层：软件管数据，系统还包括使用和管理它的人。",
+        "把三层模式误作三份实体文件。它们是三种描述；看用户依赖了什么而非数磁盘。"
+      ],
+      "worked_example": {
+        "prompt": "馆员给借阅表新增索引，又为访客制作只显示书名的窗口。两件事分别在哪一层？",
+        "solution": "先问改变的是存取方式还是用户能看见的属性。索引改变查找路径，不改变借阅的意义；访客视图是定制的局部呈现。",
+        "answer": "前者是内部存取结构；后者是外部视图。",
+        "source_ids": [
+          "b6253aca61d12d0b",
+          "d5866061bdc8faad"
+        ]
+      }
+    },
+    {
+      "id": "m02",
+      "title": "借书不是读者的一个属性",
+      "summary": "把谁借了哪本书这件事单独记一行，才能让同一个读者借多本书，也让一本书在示例里被多人借阅。先写业务规则，再选码。",
+      "points": [
+        {
+          "title": "先定每一行的含义",
+          "detail": "Reader(rid,nick) 的每行是一位读者；Book(bid,title) 每行是一本书；Loan(rid,bid,days) 每行是一个读者与一本书的一次配对。rid 和 bid 是人为分配的编号。",
+          "source_ids": [
+            "b6253aca61d12d0b",
+            "0a5d2418bacb56fb",
+            "3d212291908d1841"
+          ]
+        },
+        {
+          "title": "先写小模型的边界",
+          "detail": "为了手算，这一期每个人对同一本书最多登记一次，因此 Loan 能用 (rid,bid) 共同标识。真实系统若可重复借同一本书，要增加借阅流水等标识。",
+          "source_ids": [
+            "b6253aca61d12d0b",
+            "0a5d2418bacb56fb",
+            "3d212291908d1841"
+          ]
+        },
+        {
+          "title": "主码不是昵称",
+          "detail": "候选码必须既唯一，又不能删掉任何属性而仍唯一。昵称可以重复，不能因为今天只见三个不同名字就断定它是候选码。",
+          "source_ids": [
+            "b6253aca61d12d0b",
+            "0a5d2418bacb56fb",
+            "3d212291908d1841"
+          ]
+        },
+        {
+          "title": "外码是向另一表求证",
+          "detail": "借阅中的 rid 必须对应 Reader 已存在的 rid；bid 同理。外码本身可以在许多行中重复。这里两列同时是主码成员，特意设为非空。",
+          "source_ids": [
+            "b6253aca61d12d0b",
+            "0a5d2418bacb56fb",
+            "3d212291908d1841"
+          ]
+        },
+        {
+          "title": "完整性分三问",
+          "detail": "先查一行能否唯一标识，再查引用是否确有其人其书，最后查业务规则 days 是否非负或未知。通过前两关不表示负天数就可以入库。",
+          "source_ids": [
+            "b6253aca61d12d0b",
+            "0a5d2418bacb56fb",
+            "3d212291908d1841"
+          ]
+        }
+      ],
+      "pitfalls": [
+        "一个外码不是一段随便填的文字，要列出“本表哪一列→目标表哪一列”。",
+        "两列共同唯一不等于每列分别唯一。否则同一位读者将无法同时借两本书。"
+      ],
+      "worked_example": {
+        "prompt": "已登记 (1,10,4) 和 (1,20,NULL)。再加 (1,10,7) 或 (8,20,5) 会怎样？已知读者只有 1、2、3。",
+        "solution": "前者和首行的 (rid,bid) 相同，虽天数不同仍撞主码。后者的组合很新，但 Reader 找不到 8，引用不成立。",
+        "answer": "分别违反联合主码约束和外码约束。",
+        "source_ids": [
+          "b6253aca61d12d0b",
+          "0a5d2418bacb56fb",
+          "3d212291908d1841"
+        ]
+      }
+    },
+    {
+      "id": "m03",
+      "title": "用关系代数先画出答案的形状",
+      "summary": "先不敲 SQL。把纸条想成行，把竖栏想成列。每做一步就写剩下什么列、多少行，符号不再像一排互不相干的暗号。",
+      "points": [
+        {
+          "title": "σ 只挑行",
+          "detail": "σ 是希腊字母 sigma，表示选择；σ(days>2)(Loan) 保留天数确实大于 2 的借阅。列名不变，原来的一行不会裂成两行。",
+          "source_ids": [
+            "b6253aca61d12d0b",
+            "8c7e41174a2bdb9d"
+          ]
+        },
+        {
+          "title": "π 只挑列",
+          "detail": "π 是 pi，表示投影，π(rid)(Loan) 只留下读者号。经典关系代数结果是集合，会合并相同元组；普通 SQL 的 SELECT 默认不去重。",
+          "source_ids": [
+            "b6253aca61d12d0b",
+            "8c7e41174a2bdb9d"
+          ]
+        },
+        {
+          "title": "× 先做所有配对",
+          "detail": "左侧三行、右侧四行，笛卡尔积给 12 对，尚未判断哪个人对应哪笔借阅。按两边的 rid 相等筛选，才是需要的配对。",
+          "source_ids": [
+            "b6253aca61d12d0b",
+            "8c7e41174a2bdb9d"
+          ]
+        },
+        {
+          "title": "∪ 和 − 看同类对象",
+          "detail": "并集拼合两个集合，差集保留在前者却不在后者的行；要比较同样数目的列并有相容的域。读者号集合不能直接与整张借阅表求差。",
+          "source_ids": [
+            "b6253aca61d12d0b",
+            "8c7e41174a2bdb9d"
+          ]
+        },
+        {
+          "title": "“所有”试着找缺口",
+          "detail": "要找借齐规定书目的人，先针对一个人列要求，再看是否存在一本要求的书他没借过。没有缺口才入选；不是“借过其中一本”。",
+          "source_ids": [
+            "b6253aca61d12d0b",
+            "8c7e41174a2bdb9d"
+          ]
+        }
+      ],
+      "pitfalls": [
+        "投影之后才发现同名，不能再靠昵称找回删掉的编号。",
+        "两个集合行数相同也可能元素不同；“借了两本”未必是所要求的那两本。"
+      ],
+      "worked_example": {
+        "prompt": "已知借阅配对 (1,10)、(1,20)、(2,10)、(2,30)，要求书目 {10,20}。谁全借？",
+        "solution": "逐人排除缺口：1 有 10 也有 20；2 有 10 而无 20，借了 30 不能替代；3 两本都没有。",
+        "answer": "只有读者 1 满足要求。",
+        "source_ids": [
+          "b6253aca61d12d0b",
+          "8c7e41174a2bdb9d"
+        ]
+      }
+    },
+    {
+      "id": "m04",
+      "title": "逐词读出第一条 SELECT",
+      "summary": "把数据库当作一个只按字面办事的助手：告诉它从哪里找、对哪些行设门槛、留下哪几列；如果顺序重要，还要指定怎样排。",
+      "points": [
+        {
+          "title": "两个名字不要念混",
+          "detail": "SELECT bid, days FROM Loan; 中 SELECT 指要显示的列，bid 是书号，逗号分隔两个列名，days 是天数，FROM 指来源表，Loan 是表名，分号结束这一条语句。",
+          "source_ids": [
+            "e2262257fc61f464",
+            "d5866061bdc8faad"
+          ]
+        },
+        {
+          "title": "筛选先读整行",
+          "detail": "WHERE days >= 2 中 WHERE 表示“只留满足条件的行”；>= 的两个符号合起来表示大于或等于，2 是数字，不带引号。空格让关键字和名字分开。",
+          "source_ids": [
+            "e2262257fc61f464",
+            "d5866061bdc8faad"
+          ]
+        },
+        {
+          "title": "文字和空值不同",
+          "detail": "'青' 两侧单引号包着文字，rid = 1 用等号比号码；NULL 是未知值，不写成 'NULL'。判断未知用 IS NULL，因为与 NULL 比较不会得到真。",
+          "source_ids": [
+            "e2262257fc61f464",
+            "d5866061bdc8faad"
+          ]
+        },
+        {
+          "title": "顺序是明确要求",
+          "detail": "ORDER BY days DESC, bid ASC 指先按天数从大到小，同天数时再按书号升序；若两项仍相同，可加唯一键消除并列。没有 ORDER BY 就不能承诺行的先后。",
+          "source_ids": [
+            "e2262257fc61f464",
+            "d5866061bdc8faad"
+          ]
+        },
+        {
+          "title": "按需去重",
+          "detail": "SELECT DISTINCT rid FROM Loan; 只列出现过的读者，每个编号列一次。DISTINCT 作用于整行输出，不是“每列各自去重”再随意配对。",
+          "source_ids": [
+            "e2262257fc61f464",
+            "d5866061bdc8faad"
+          ]
+        }
+      ],
+      "pitfalls": [
+        "条件要写在 WHERE，不是把它跟在列名后仅仅算出一列真假值。",
+        "NULL 不等于 0，也不是空字符串；WHERE 只保留判断为真的行，未知不进入结果。"
+      ],
+      "worked_example": {
+        "prompt": "四行 (rid,bid,days) 是 (1,10,4)、(1,20,NULL)、(2,10,2)、(2,30,0)。按天数降序列出至少两天的书号和天数。",
+        "solution": "写 SELECT bid, days FROM Loan WHERE days >= 2 ORDER BY days DESC;。先从四行筛出 4 和 2；只保留 bid、days 两列。两行天数不同，降序时 4 在前。",
+        "answer": "两行依次是 (10,4)、(10,2)，同书号不应吞掉一条。",
+        "source_ids": [
+          "e2262257fc61f464",
+          "d5866061bdc8faad"
+        ]
+      }
+    },
+    {
+      "id": "m05",
+      "title": "连接与分组：没借过书的人也要出现",
+      "summary": "同一份借阅数据可以回答三道不同的问题：有几条匹配、每位读者借过几本、没有借的人算不算。先圈定结果中必须保留的对象。",
+      "points": [
+        {
+          "title": "对上钥匙再抄两侧",
+          "detail": "Reader AS r JOIN Loan AS l ON r.rid = l.rid：AS 给表起短名，点号表示“这个表的这列”。JOIN 对行，ON 后比较两个编号。rid=1 有两笔，匹配成功就返回两行。",
+          "source_ids": [
+            "e2262257fc61f464",
+            "d5866061bdc8faad",
+            "8c7e41174a2bdb9d"
+          ]
+        },
+        {
+          "title": "内外差别只在失配行",
+          "detail": "INNER JOIN 丢弃没有配对的行。LEFT JOIN 保留写在左边的每位读者；如果他没有借阅，右边一整排补 NULL。这是结果的一行，不是一笔真实借阅。",
+          "source_ids": [
+            "e2262257fc61f464",
+            "d5866061bdc8faad",
+            "8c7e41174a2bdb9d"
+          ]
+        },
+        {
+          "title": "COUNT 括号里是什么",
+          "detail": "COUNT(*) 数所有结果行，星号在此表示行；COUNT(l.bid) 只数非空书号。左连接中第三位读者占一行，前者为 1 而后者为 0。",
+          "source_ids": [
+            "e2262257fc61f464",
+            "d5866061bdc8faad",
+            "8c7e41174a2bdb9d"
+          ]
+        },
+        {
+          "title": "筛行与筛组别混",
+          "detail": "WHERE 在分组前决定哪些行参加；GROUP BY r.rid 按每位读者分组；HAVING COUNT(l.bid) >= 2 在每组数完后再筛。SQL 的书写次序不等于理解数据的次序。",
+          "source_ids": [
+            "e2262257fc61f464",
+            "d5866061bdc8faad",
+            "8c7e41174a2bdb9d"
+          ]
+        },
+        {
+          "title": "聚合不会给未知补零",
+          "detail": "AVG(days) 忽略 NULL 但包含已知的 0。只对 4、NULL、2、0 求均值是 (4+2+0)/3=2；这并不是“每次借阅”的实际天数都已知。",
+          "source_ids": [
+            "e2262257fc61f464",
+            "d5866061bdc8faad",
+            "8c7e41174a2bdb9d"
+          ]
+        }
+      ],
+      "pitfalls": [
+        "LEFT JOIN 后写 WHERE l.days >= 2 会把没有右行的人筛掉，要保留人就把右表限制放在 ON 中。",
+        "分组后输出的每个非聚合字段要有明确含义；不要借某个数据库宽松的裸列规则猜一行。"
+      ],
+      "worked_example": {
+        "prompt": "问每人借阅笔数，不遗漏从未借书的人。读者 1 两笔、2 两笔、3 无。",
+        "solution": "写 SELECT r.rid, COUNT(l.bid) FROM Reader AS r LEFT JOIN Loan AS l ON r.rid = l.rid GROUP BY r.rid ORDER BY r.rid;。先保全三人，再合并相同读者的行，只点名非空书号；输出顺序按编号。",
+        "answer": "依次 (1,2)、(2,2)、(3,0)。",
+        "source_ids": [
+          "e2262257fc61f464",
+          "d5866061bdc8faad",
+          "8c7e41174a2bdb9d"
+        ]
+      }
+    },
+    {
+      "id": "m06",
+      "title": "规则、修改与可重复的操作",
+      "summary": "一次归还是把哪张表的哪一行从什么状态改到什么状态？在动笔写语句前，把范围和记录副作用说清楚，再比较视图、过程与触发器。",
+      "points": [
+        {
+          "title": "INSERT 写新行",
+          "detail": "INSERT INTO Loan(rid,bid,days) VALUES (3,10,NULL); 中 INTO 指目标，第一对括号声明列清单，第二对括号逐项对应新值。NULL 不加引号；逗号隔开同层各项。",
+          "source_ids": [
+            "e2262257fc61f464",
+            "f13932f6921bcfd0",
+            "f7f5ab92d2fee751",
+            "3d212291908d1841"
+          ]
+        },
+        {
+          "title": "UPDATE 改旧行",
+          "detail": "UPDATE Loan SET days = 5 WHERE rid = 1 AND bid = 20;：SET 指赋新值，WHERE 限范围，AND 要求两条件同时为真。先用同条件的 SELECT 查看将被改哪一行。",
+          "source_ids": [
+            "e2262257fc61f464",
+            "f13932f6921bcfd0",
+            "f7f5ab92d2fee751",
+            "3d212291908d1841"
+          ]
+        },
+        {
+          "title": "删除行不等于删表",
+          "detail": "DELETE FROM Loan WHERE rid = 2 AND bid = 30; 只删符合条件的记录。表与约束还在；DROP TABLE 是删除表定义，不能当作归还一本书的记法。",
+          "source_ids": [
+            "e2262257fc61f464",
+            "f13932f6921bcfd0",
+            "f7f5ab92d2fee751",
+            "3d212291908d1841"
+          ]
+        },
+        {
+          "title": "一次调用还是被动触发",
+          "detail": "存储过程是服务器端可被应用显式调用的操作；触发器由预定事件触发。某些实现按语句触发，另一些按行；别把只适合单行的样例当作所有数据库通用写法。",
+          "source_ids": [
+            "e2262257fc61f464",
+            "f13932f6921bcfd0",
+            "f7f5ab92d2fee751",
+            "3d212291908d1841"
+          ]
+        },
+        {
+          "title": "记录业务事件",
+          "detail": "把未知天数改为已知才是完成归还；将 5 更正为 4 是订正，不应再计一次归还。用于业务审计的表和数据库维护恢复用的事务日志不是同一个东西。",
+          "source_ids": [
+            "e2262257fc61f464",
+            "f13932f6921bcfd0",
+            "f7f5ab92d2fee751",
+            "3d212291908d1841"
+          ]
+        }
+      ],
+      "pitfalls": [
+        "不要在真实库上练 UPDATE 或 DELETE，且省略 WHERE 不等于“改最新一行”。本课仅有合成示例。",
+        "T-SQL 是 SQL Server 的方言。示意过程、触发条件不能原封不动交给 SQLite 执行。"
+      ],
+      "worked_example": {
+        "prompt": "已记录 (1,20,NULL)，想在归还时记 5 天并观察操作范围，怎么做？",
+        "solution": "先执行 SELECT days FROM Loan WHERE rid=1 AND bid=20; 确认只查到一行 NULL。然后仅在示例副本执行 UPDATE Loan SET days=5 WHERE rid=1 AND bid=20 AND days IS NULL; 最后重跑 SELECT，得到 5。",
+        "answer": "只改变这笔尚未归还的借阅；重复执行第二句不再匹配。",
+        "source_ids": [
+          "e2262257fc61f464",
+          "f13932f6921bcfd0",
+          "f7f5ab92d2fee751",
+          "3d212291908d1841"
+        ]
+      }
+    },
+    {
+      "id": "m07",
+      "title": "从函数依赖推到一张不容易填错的表",
+      "summary": "把“同名”“只出现一次”和“业务保证唯一”分开。判断范式不靠样本外观，靠依赖；拆完还要证明能拼回原来的记录。",
+      "points": [
+        {
+          "title": "箭头是约束，不是因果",
+          "detail": "X→Y 表示同一合法关系中，任两行只要在属性组 X 上相同，就必须在 Y 上相同。它不是时间先后，也不能仅凭几行样本都不同就证成业务规则。",
+          "source_ids": [
+            "0a5d2418bacb56fb",
+            "d5866061bdc8faad",
+            "8c7e41174a2bdb9d"
+          ]
+        },
+        {
+          "title": "闭包像补全卡片",
+          "detail": "已知 R→N（读者号决定昵称）、B→T（书号决定书名）、RB→D（配对决定天数），从 {R,B} 先添 N,T，再添 D；直到一个也添不进为止，所得称属性闭包。",
+          "source_ids": [
+            "0a5d2418bacb56fb",
+            "d5866061bdc8faad",
+            "8c7e41174a2bdb9d"
+          ]
+        },
+        {
+          "title": "主码够不够小",
+          "detail": "能推出全部属性的属性组是超码；去掉任一成员后都失去覆盖全部属性的能力，才是候选码。在给定依赖下 R 不能推出 B，B 不能推出 R，二者合起来不可再缩。",
+          "source_ids": [
+            "0a5d2418bacb56fb",
+            "d5866061bdc8faad",
+            "8c7e41174a2bdb9d"
+          ]
+        },
+        {
+          "title": "二范式与三范式",
+          "detail": "在 1NF 下，非主属性若只依赖某个候选码的一部分，就是 2NF 的障碍。3NF 检查每个非平凡 X→A：X 是超码，或者 A 是主属性（属于某一候选码）。不要只背“没有传递依赖”。",
+          "source_ids": [
+            "0a5d2418bacb56fb",
+            "d5866061bdc8faad",
+            "8c7e41174a2bdb9d"
+          ]
+        },
+        {
+          "title": "拆开也要接得回",
+          "detail": "把借阅大表拆成 Reader(R,N)、Book(B,T)、Loan(R,B,D)。每张小表只保存一类事实；以已有借阅为起点，分别按 R、B 连接，可重建原借阅视图，不凭空配出借阅。",
+          "source_ids": [
+            "0a5d2418bacb56fb",
+            "d5866061bdc8faad",
+            "8c7e41174a2bdb9d"
+          ]
+        }
+      ],
+      "pitfalls": [
+        "候选码可能不止一个；“主属性”不是只指被挑作主码的那一组属性。",
+        "分解后字段齐全不代表无损：如果把读者和书分居两表却不保留配对，重连就会造假行。"
+      ],
+      "worked_example": {
+        "prompt": "预约(R,B,T,D) 只有已给非平凡依赖 B→T、RB→D。找候选码、指出 2NF 问题并拆表。",
+        "solution": "闭包 RB 能添 T、D，单独 R 或 B 都不能添全；R、B 又均不在依赖右端，不能省。非主属性 T 只依赖联合码中的 B。拆 Book(B,T) 与 Loan(R,B,D)，公共 B 决定 Book，二表连接无损。",
+        "answer": "候选码 RB；拆后书名只在一处修改，借阅配对仍在。",
+        "source_ids": [
+          "0a5d2418bacb56fb",
+          "d5866061bdc8faad",
+          "8c7e41174a2bdb9d"
+        ]
+      }
+    },
+    {
+      "id": "m08",
+      "title": "两位馆员同时办事：事务与恢复",
+      "summary": "任何提交与出错案例都先画时间线，用清晰的读、写、提交和回滚顺序说话。把必要条件写出来，不把一次演示夸成所有数据库的隔离行为。",
+      "points": [
+        {
+          "title": "原子性识别半件事",
+          "detail": "把旧书架库存减一再在新书架加一，是一个整体动作。BEGIN 开始事务，COMMIT 提交，ROLLBACK 撤销尚未提交的这组操作；已经提交的事务不能靠随后的 ROLLBACK 反悔。",
+          "source_ids": [
+            "b6253aca61d12d0b",
+            "d5866061bdc8faad",
+            "8b253c7f8b5c20b3"
+          ]
+        },
+        {
+          "title": "一致性要知道规则",
+          "detail": "总量守恒之类的业务不变量，需要正确程序和约束共同维护。数据库不会替你发现所有业务公式：两条语句把 1 件写成 10 件，作为一组提交仍可能业务错误。",
+          "source_ids": [
+            "b6253aca61d12d0b",
+            "d5866061bdc8faad",
+            "8b253c7f8b5c20b3"
+          ]
+        },
+        {
+          "title": "隔离性看别人能见什么",
+          "detail": "一次读到了别人的未提交改动称脏读；在同一事务内两次读同一行，之间别人提交更改而结果不同叫不可重复读。题目需写明读者和提交点。",
+          "source_ids": [
+            "b6253aca61d12d0b",
+            "d5866061bdc8faad",
+            "8b253c7f8b5c20b3"
+          ]
+        },
+        {
+          "title": "丢失更新是最后写覆盖",
+          "detail": "初值 8，两人都先读 8，各自算减一再写 7，最终只减了一次。保护读算写全过程，或在适当并发机制下用原子条件更新并检查影响行数；不只靠网页按钮置灰。",
+          "source_ids": [
+            "b6253aca61d12d0b",
+            "d5866061bdc8faad",
+            "8b253c7f8b5c20b3"
+          ]
+        },
+        {
+          "title": "恢复不是重新输入",
+          "detail": "先写日志再让相应数据页落盘是 WAL 的基本要求。故障后应保留已提交的效果，排除未提交影响；哪些需重做或撤销取决于日志、页状态和恢复算法。",
+          "source_ids": [
+            "b6253aca61d12d0b",
+            "d5866061bdc8faad",
+            "8b253c7f8b5c20b3"
+          ]
+        }
+      ],
+      "pitfalls": [
+        "同一事务做两次查询不保证任何隔离级别下都读到同一值；先看中间是谁提交了什么。",
+        "SQL 写 ROLLBACK 不能倒退已经提交的事情，更不能代替介质损坏后的备份恢复。"
+      ],
+      "worked_example": {
+        "prompt": "初始架 A 有 3 本、架 B 有 1 本。一次转移已更新 A=2，但在更新 B 前主动回滚。以及若两步均完成并提交呢？",
+        "solution": "先画事务边界，减一与加一在同一边界内。主动回滚必须撤销 A 的未提交变化；两步均提交后，总量不变，B 增为 2。",
+        "answer": "回滚后 (3,1)；成功提交后 (2,2)。",
+        "source_ids": [
+          "b6253aca61d12d0b",
+          "d5866061bdc8faad",
+          "8b253c7f8b5c20b3"
+        ]
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "db01",
+      "type": "辨析",
+      "difficulty": "基础",
+      "module_id": "m01",
+      "prompt": "本地有一份借阅文件，另一套软件统一检查归还日期。哪个更接近 DBMS？",
+      "answer": "检查和管理数据的软件。",
+      "explanation": "文件保存事实，软件执行规则并向应用提供接口；两者都是系统的一部分但不是同一概念。",
+      "origin": "self-authored",
+      "source_ids": [
+        "b6253aca61d12d0b",
+        "d5866061bdc8faad"
+      ]
+    },
+    {
+      "id": "db02",
+      "type": "解释",
+      "difficulty": "基础",
+      "module_id": "m01",
+      "prompt": "已归还的当天借阅和未归还的借阅，都能把 days 记成 0 吗？",
+      "answer": "不能。当天归还可记 0；未知的天数记 NULL。",
+      "explanation": "前者是一个已知的数，后者尚无可确定的数。如果混写，之后算平均天数会多算一次零。",
+      "origin": "self-authored",
+      "source_ids": [
+        "b6253aca61d12d0b",
+        "d5866061bdc8faad"
+      ]
+    },
+    {
+      "id": "db03",
+      "type": "判断",
+      "difficulty": "基础",
+      "module_id": "m01",
+      "prompt": "给同一表添加索引，原来按借书号查询的应用无需改动，体现哪种独立性？",
+      "answer": "物理数据独立性。",
+      "explanation": "变化的是内部访问路径，查询引用的表和列仍在原处。不能据此推断逻辑模式被更换。",
+      "origin": "self-authored",
+      "source_ids": [
+        "b6253aca61d12d0b",
+        "d5866061bdc8faad"
+      ]
+    },
+    {
+      "id": "db04",
+      "type": "应用",
+      "difficulty": "进阶",
+      "module_id": "m01",
+      "prompt": "全局把姓名拆成两列，旧界面仍需一个完整姓名，怎样让它不直接依赖新结构？",
+      "answer": "建立能还原旧姓名字段的视图，并维持旧接口。",
+      "explanation": "在全局逻辑结构和外部应用之间做映射。这需要转换规则能表达旧语义，不能凭空复原丢失的信息。",
+      "origin": "self-authored",
+      "source_ids": [
+        "b6253aca61d12d0b",
+        "d5866061bdc8faad"
+      ]
+    },
+    {
+      "id": "db05",
+      "type": "设计",
+      "difficulty": "进阶",
+      "module_id": "m01",
+      "prompt": "网页换了颜色，数据库三层模式中必须变哪一层？",
+      "answer": "可以一层都不变。",
+      "explanation": "呈现样式不等于数据视图。只要读取字段、整体逻辑和实际存储都没变，就不必调整这三种描述。",
+      "origin": "self-authored",
+      "source_ids": [
+        "b6253aca61d12d0b",
+        "d5866061bdc8faad"
+      ]
+    },
+    {
+      "id": "db06",
+      "type": "读表",
+      "difficulty": "基础",
+      "module_id": "m02",
+      "prompt": "同一天两位读者的昵称都叫“青”，为啥还要 rid？",
+      "answer": "用稳定编号区分同名读者。",
+      "explanation": "昵称不是业务保证的唯一标识，改单个显示名也不应该迫使历史借阅变成另一个人的。",
+      "origin": "self-authored",
+      "source_ids": [
+        "b6253aca61d12d0b",
+        "0a5d2418bacb56fb",
+        "3d212291908d1841"
+      ]
+    },
+    {
+      "id": "db07",
+      "type": "判键",
+      "difficulty": "基础",
+      "module_id": "m02",
+      "prompt": "本期一人可以借多本书，一书可以被多人借，为什么单独的 bid 不是 Loan 的码？",
+      "answer": "一本书在不同读者的行中会重复。",
+      "explanation": "唯一性要对所有合法实例成立。给出两名读者都借过同一本书的合法实例即可反驳。",
+      "origin": "self-authored",
+      "source_ids": [
+        "b6253aca61d12d0b",
+        "0a5d2418bacb56fb",
+        "3d212291908d1841"
+      ]
+    },
+    {
+      "id": "db08",
+      "type": "判断",
+      "difficulty": "基础",
+      "module_id": "m02",
+      "prompt": "同一个 rid 在 Loan 出现两次，就一定违反参照完整性吗？",
+      "answer": "不一定。只需该读者存在。",
+      "explanation": "外码检查目标行是否存在，不要求本表的引用次数为一。还要另外检查本表联合主码。",
+      "origin": "self-authored",
+      "source_ids": [
+        "b6253aca61d12d0b",
+        "0a5d2418bacb56fb",
+        "3d212291908d1841"
+      ]
+    },
+    {
+      "id": "db09",
+      "type": "建模",
+      "difficulty": "进阶",
+      "module_id": "m02",
+      "prompt": "若允许反复借同一本书，怎样区分两次借阅？",
+      "answer": "给每次借阅分配唯一流水号，并保留读者和书的外码。",
+      "explanation": "原来的一对编号可能对应多次事件，无法唯一确定天数。新标识说的是一次事件而非一对对象。",
+      "origin": "self-authored",
+      "source_ids": [
+        "b6253aca61d12d0b",
+        "0a5d2418bacb56fb",
+        "3d212291908d1841"
+      ]
+    },
+    {
+      "id": "db10",
+      "type": "设计",
+      "difficulty": "应用",
+      "module_id": "m02",
+      "prompt": "把多本书编号用逗号塞进一格，查“谁借过 10”会遇到什么问题？",
+      "answer": "要拆字符串且容易把 110 错认成 10；改成一条借阅一行。",
+      "explanation": "属性若作为编号集合整体塞入便难以逐项引用书表，拆为关系记录后每个编号可精确连接。",
+      "origin": "self-authored",
+      "source_ids": [
+        "b6253aca61d12d0b",
+        "0a5d2418bacb56fb",
+        "3d212291908d1841"
+      ]
+    },
+    {
+      "id": "db11",
+      "type": "辨析",
+      "difficulty": "基础",
+      "module_id": "m03",
+      "prompt": "只看 days 大于 3 的借阅，要用 σ 还是 π？",
+      "answer": "σ，选择行。",
+      "explanation": "目标是让不合条件的借阅消失，保留下来的借阅仍有原来的全部列；这不是裁掉一列。",
+      "origin": "self-authored",
+      "source_ids": [
+        "b6253aca61d12d0b",
+        "8c7e41174a2bdb9d"
+      ]
+    },
+    {
+      "id": "db12",
+      "type": "推演",
+      "difficulty": "基础",
+      "module_id": "m03",
+      "prompt": "Loan 的 rid 顺次是 1、1、2、2。经典关系代数 π(rid) 有几行？",
+      "answer": "2 行：1 和 2。",
+      "explanation": "投影把每个三元组换成只有编号的元组，集合语义去掉相同项；SQL 默认可能给四行。",
+      "origin": "self-authored",
+      "source_ids": [
+        "b6253aca61d12d0b",
+        "8c7e41174a2bdb9d"
+      ]
+    },
+    {
+      "id": "db13",
+      "type": "计算",
+      "difficulty": "基础",
+      "module_id": "m03",
+      "prompt": "两个没有任何配对限制的关系，分别有 3 和 5 行，笛卡尔积多少行？",
+      "answer": "15 行。",
+      "explanation": "左表每一行都有五个右表候选；三组各五行。不是把两张表上下拼起来得到八行。",
+      "origin": "self-authored",
+      "source_ids": [
+        "b6253aca61d12d0b",
+        "8c7e41174a2bdb9d"
+      ]
+    },
+    {
+      "id": "db14",
+      "type": "求差",
+      "difficulty": "应用",
+      "module_id": "m03",
+      "prompt": "全体读者 {1,2,3}，借过书者 {1,2}，没有借书者用哪边减哪边？",
+      "answer": "全体减借过，结果 {3}。",
+      "explanation": "差集有方向；反过来每个借过者都在全体里，因此会得到空集，不是想找的人。",
+      "origin": "self-authored",
+      "source_ids": [
+        "b6253aca61d12d0b",
+        "8c7e41174a2bdb9d"
+      ]
+    },
+    {
+      "id": "db15",
+      "type": "反例",
+      "difficulty": "进阶",
+      "module_id": "m03",
+      "prompt": "“借了至少两种不同书”能证明“借齐 10 和 20”吗？",
+      "answer": "不能，例如读者借 10 和 30。",
+      "explanation": "数量条件只控制集合的大小；借齐要求控制集合成员，所需编号必须逐个出现。",
+      "origin": "self-authored",
+      "source_ids": [
+        "b6253aca61d12d0b",
+        "8c7e41174a2bdb9d"
+      ]
+    },
+    {
+      "id": "db16",
+      "type": "读句",
+      "difficulty": "基础",
+      "module_id": "m04",
+      "prompt": "SELECT rid, bid FROM Loan; 中逗号和分号各做什么？",
+      "answer": "逗号分隔输出列；分号结束语句。",
+      "explanation": "rid 和 bid 都属于输出清单，分号在整条查询末尾；把它放到 FROM 前会过早结束查询。",
+      "origin": "self-authored",
+      "source_ids": [
+        "e2262257fc61f464",
+        "d5866061bdc8faad"
+      ]
+    },
+    {
+      "id": "db17",
+      "type": "操作",
+      "difficulty": "基础",
+      "module_id": "m04",
+      "prompt": "找昵称为“青”的读者号，怎样写？",
+      "answer": "SELECT rid FROM Reader WHERE nick = '青';",
+      "explanation": "先读 Reader，再按 nick 的文字值筛行，最后输出编号；青是字符串，所以使用单引号。",
+      "origin": "self-authored",
+      "source_ids": [
+        "e2262257fc61f464",
+        "d5866061bdc8faad"
+      ]
+    },
+    {
+      "id": "db18",
+      "type": "推演",
+      "difficulty": "基础",
+      "module_id": "m04",
+      "prompt": "天数依次为 4、NULL、2、0。WHERE days <> 0 留几行？",
+      "answer": "2 行，只留 4 和 2。",
+      "explanation": "<> 表示不等于，未知与零比较仍未知，WHERE 不保留未知；零本身比较结果是假。",
+      "origin": "self-authored",
+      "source_ids": [
+        "e2262257fc61f464",
+        "d5866061bdc8faad"
+      ]
+    },
+    {
+      "id": "db19",
+      "type": "查错",
+      "difficulty": "应用",
+      "module_id": "m04",
+      "prompt": "WHERE days = NULL 为何找不到未归还记录？",
+      "answer": "改为 WHERE days IS NULL。",
+      "explanation": "等号遇到未知不会产生真；IS NULL 检查“这个值是否未知”，才会把对应行挑出来。",
+      "origin": "self-authored",
+      "source_ids": [
+        "e2262257fc61f464",
+        "d5866061bdc8faad"
+      ]
+    },
+    {
+      "id": "db20",
+      "type": "排序",
+      "difficulty": "进阶",
+      "module_id": "m04",
+      "prompt": "两本书都叫“潮汐”，想让按书名排序的分页稳定，加什么条件？",
+      "answer": "ORDER BY title ASC, bid ASC。",
+      "explanation": "书名并列时唯一书号提供确定的先后；只写第一个键，数据库没有义务每次以同一顺序返回并列行。",
+      "origin": "self-authored",
+      "source_ids": [
+        "e2262257fc61f464",
+        "d5866061bdc8faad"
+      ]
+    },
+    {
+      "id": "db21",
+      "type": "推演",
+      "difficulty": "基础",
+      "module_id": "m05",
+      "prompt": "三位读者，前两位各借两本，第三位没借。内连接输出几行，左连接呢？",
+      "answer": "内连接 4 行；以读者为左表的左连接 5 行。",
+      "explanation": "四对真实匹配两种连接都保留。左连接额外为没有匹配的第三位造一行右侧为空的结果。",
+      "origin": "self-authored",
+      "source_ids": [
+        "e2262257fc61f464",
+        "d5866061bdc8faad",
+        "8c7e41174a2bdb9d"
+      ]
+    },
+    {
+      "id": "db22",
+      "type": "查错",
+      "difficulty": "基础",
+      "module_id": "m05",
+      "prompt": "按读者左连接后统计，第三人的借阅数显示 1，第一眼查哪个表达式？",
+      "answer": "查是否用 COUNT(*)，改为 COUNT(l.bid)。",
+      "explanation": "补 NULL 的占位行仍是一行，因此星号会数到它。实际借阅的非空书号只在真有借阅的记录上出现。",
+      "origin": "self-authored",
+      "source_ids": [
+        "e2262257fc61f464",
+        "d5866061bdc8faad",
+        "8c7e41174a2bdb9d"
+      ]
+    },
+    {
+      "id": "db23",
+      "type": "计算",
+      "difficulty": "基础",
+      "module_id": "m05",
+      "prompt": "天数 4、NULL、2、0 的 COUNT(*)、COUNT(days)、AVG(days) 分别是多少？",
+      "answer": "4、3、2。",
+      "explanation": "四笔记录中只有三笔天数已知。平均以三作分母；当天归还的零天是已知数，不应剔除。",
+      "origin": "self-authored",
+      "source_ids": [
+        "e2262257fc61f464",
+        "d5866061bdc8faad",
+        "8c7e41174a2bdb9d"
+      ]
+    },
+    {
+      "id": "db24",
+      "type": "查错",
+      "difficulty": "进阶",
+      "module_id": "m05",
+      "prompt": "保留所有人、只统计至少 2 天的借阅，为什么 WHERE l.days >= 2 会漏掉人？",
+      "answer": "它在连接后筛掉空值行，应将该限制并入 ON。",
+      "explanation": "连接阶段限制右侧的合格匹配，没匹配的人仍有占位行；在 WHERE 后筛则只有真值能通过。",
+      "origin": "self-authored",
+      "source_ids": [
+        "e2262257fc61f464",
+        "d5866061bdc8faad",
+        "8c7e41174a2bdb9d"
+      ]
+    },
+    {
+      "id": "db25",
+      "type": "选句",
+      "difficulty": "应用",
+      "module_id": "m05",
+      "prompt": "要筛出借阅数至少为 2 的组，写 WHERE COUNT(*) >= 2 还是 HAVING COUNT(l.bid) >= 2？",
+      "answer": "用 HAVING COUNT(l.bid) >= 2。",
+      "explanation": "行尚未分组就没有“本组借阅数”。先按读者分组，数真实匹配，再判断整组。",
+      "origin": "self-authored",
+      "source_ids": [
+        "e2262257fc61f464",
+        "d5866061bdc8faad",
+        "8c7e41174a2bdb9d"
+      ]
+    },
+    {
+      "id": "db26",
+      "type": "读句",
+      "difficulty": "基础",
+      "module_id": "m06",
+      "prompt": "VALUES (3,10,NULL) 对列清单 (rid,bid,days) 意味着什么？",
+      "answer": "读者 3、书 10、新登记且天数尚未知。",
+      "explanation": "值和显式列清单逐项对应，最后一项没有引号表示未知，不是四个字符组成的单词。",
+      "origin": "self-authored",
+      "source_ids": [
+        "e2262257fc61f464",
+        "f13932f6921bcfd0",
+        "f7f5ab92d2fee751",
+        "3d212291908d1841"
+      ]
+    },
+    {
+      "id": "db27",
+      "type": "辨析",
+      "difficulty": "基础",
+      "module_id": "m06",
+      "prompt": "归还登记中，“把未归还变成 5 天”和“增加另一笔借阅”分别用什么？",
+      "answer": "前者 UPDATE，后者 INSERT。",
+      "explanation": "先问事实是原来那笔的状态变化，还是新的一次事件；状态变化不应凭空增加一行。",
+      "origin": "self-authored",
+      "source_ids": [
+        "e2262257fc61f464",
+        "f13932f6921bcfd0",
+        "f7f5ab92d2fee751",
+        "3d212291908d1841"
+      ]
+    },
+    {
+      "id": "db28",
+      "type": "修改",
+      "difficulty": "应用",
+      "module_id": "m06",
+      "prompt": "想只更新 (1,20)，若只写 WHERE rid=1 会触及多少笔初始借阅？",
+      "answer": "两笔，书 10 和书 20 都匹配。",
+      "explanation": "同一个读者可以多次借书；WHERE 应当用联合标识两个条件，必要时再限制旧状态。",
+      "origin": "self-authored",
+      "source_ids": [
+        "e2262257fc61f464",
+        "f13932f6921bcfd0",
+        "f7f5ab92d2fee751",
+        "3d212291908d1841"
+      ]
+    },
+    {
+      "id": "db29",
+      "type": "设计",
+      "difficulty": "进阶",
+      "module_id": "m06",
+      "prompt": "一次把十笔归还改成已知天数，按语句触发的机制下，只取一笔写日志可靠吗？",
+      "answer": "不可靠，要处理本次变化的所有适用行。",
+      "explanation": "触发一次不等于只改一行。应逐条辨认从未知到已知的借阅，并保留每笔相应的键。",
+      "origin": "self-authored",
+      "source_ids": [
+        "e2262257fc61f464",
+        "f13932f6921bcfd0",
+        "f7f5ab92d2fee751",
+        "3d212291908d1841"
+      ]
+    },
+    {
+      "id": "db30",
+      "type": "辨析",
+      "difficulty": "进阶",
+      "module_id": "m06",
+      "prompt": "已经有“还书事件”表，是不是就省得数据库做故障恢复？",
+      "answer": "不能。业务记录不替代恢复日志与备份。",
+      "explanation": "业务只需记录特定语义，数据库恢复还需处理已提交与未提交修改以及数据页状态，目标不同。",
+      "origin": "self-authored",
+      "source_ids": [
+        "e2262257fc61f464",
+        "f13932f6921bcfd0",
+        "f7f5ab92d2fee751",
+        "3d212291908d1841"
+      ]
+    },
+    {
+      "id": "db31",
+      "type": "解释",
+      "difficulty": "基础",
+      "module_id": "m07",
+      "prompt": "在样本中每位读者都碰巧不同名，能由此认定 N→R 吗？",
+      "answer": "不能，需要业务规则保证。",
+      "explanation": "函数依赖要求在所有合法实例中成立；只要未来允许同名，就存在破坏该依赖的合法实例。",
+      "origin": "self-authored",
+      "source_ids": [
+        "0a5d2418bacb56fb",
+        "d5866061bdc8faad",
+        "8c7e41174a2bdb9d"
+      ]
+    },
+    {
+      "id": "db32",
+      "type": "计算",
+      "difficulty": "基础",
+      "module_id": "m07",
+      "prompt": "给 R→N、B→T、RB→D，从 B 开始的闭包是什么？",
+      "answer": "{B,T}。",
+      "explanation": "先把 B 写下，由 B→T 补 T；缺少 R，无法启用其余两条依赖，继续扫描也不会增添属性。",
+      "origin": "self-authored",
+      "source_ids": [
+        "0a5d2418bacb56fb",
+        "d5866061bdc8faad",
+        "8c7e41174a2bdb9d"
+      ]
+    },
+    {
+      "id": "db33",
+      "type": "判键",
+      "difficulty": "应用",
+      "module_id": "m07",
+      "prompt": "若 X 已是候选码，那么再添一个不在 X 中的普通字段，能否仍叫候选码？",
+      "answer": "是超码，但不是候选码。",
+      "explanation": "添列后原来的 X 仍能唯一标识，删掉新列也不损失唯一性，因此新组合不满足最小性。",
+      "origin": "self-authored",
+      "source_ids": [
+        "0a5d2418bacb56fb",
+        "d5866061bdc8faad",
+        "8c7e41174a2bdb9d"
+      ]
+    },
+    {
+      "id": "db34",
+      "type": "范式",
+      "difficulty": "进阶",
+      "module_id": "m07",
+      "prompt": "借阅大表码是 RB，T 是非主属性且 B→T，为什么不满足第二范式？",
+      "answer": "T 依赖联合码的真子集 B。",
+      "explanation": "这里既要证明 RB 是候选码，又要确认 T 不属于任一候选码；仅指出“书名重复”不足以作范式判定。",
+      "origin": "self-authored",
+      "source_ids": [
+        "0a5d2418bacb56fb",
+        "d5866061bdc8faad",
+        "8c7e41174a2bdb9d"
+      ]
+    },
+    {
+      "id": "db35",
+      "type": "反例",
+      "difficulty": "进阶",
+      "module_id": "m07",
+      "prompt": "原配对只有 (1,10)、(2,20)。只留读者集合与书集合，再自由连接会多出什么？",
+      "answer": "会多出 (1,20) 和 (2,10)。",
+      "explanation": "丢掉的是谁与谁对应的事实。虽然读者号和书号都还在，任意配对产生四行，而原表只有两行。",
+      "origin": "self-authored",
+      "source_ids": [
+        "0a5d2418bacb56fb",
+        "d5866061bdc8faad",
+        "8c7e41174a2bdb9d"
+      ]
+    },
+    {
+      "id": "db36",
+      "type": "顺序",
+      "difficulty": "基础",
+      "module_id": "m08",
+      "prompt": "T1 改成 6，T2 读取 6，随后 T1 回滚。这叫哪类现象？",
+      "answer": "脏读。",
+      "explanation": "T2 看到的是 T1 尚未提交且后来被撤销的数据。如果 T1 在 T2 读取前已提交，就不是这个反例。",
+      "origin": "self-authored",
+      "source_ids": [
+        "b6253aca61d12d0b",
+        "d5866061bdc8faad",
+        "8b253c7f8b5c20b3"
+      ]
+    },
+    {
+      "id": "db37",
+      "type": "判断",
+      "difficulty": "基础",
+      "module_id": "m08",
+      "prompt": "一个事务把一条错误价格完整提交了，说明一定没有原子性吗？",
+      "answer": "不说明，可能违反业务一致性。",
+      "explanation": "原子性只说一组操作全部生效或全部撤销，不保证写入的每个数值都符合实际定价规则。",
+      "origin": "self-authored",
+      "source_ids": [
+        "b6253aca61d12d0b",
+        "d5866061bdc8faad",
+        "8b253c7f8b5c20b3"
+      ]
+    },
+    {
+      "id": "db38",
+      "type": "推演",
+      "difficulty": "应用",
+      "module_id": "m08",
+      "prompt": "初始 8，甲乙都先读 8，再各写 7。串行两次减一应剩几件，实际几件？",
+      "answer": "串行应为 6；该交错结果为 7。",
+      "explanation": "每次都依据相同旧值计算，后写没有纳入前一次减一，因此一次更新被覆盖。",
+      "origin": "self-authored",
+      "source_ids": [
+        "b6253aca61d12d0b",
+        "d5866061bdc8faad",
+        "8b253c7f8b5c20b3"
+      ]
+    },
+    {
+      "id": "db39",
+      "type": "恢复",
+      "difficulty": "进阶",
+      "module_id": "m08",
+      "prompt": "断电时甲事务已提交但其页未落盘，乙未提交但部分页已落盘，恢复目标是什么？",
+      "answer": "保留甲的提交效果，清除乙的未提交影响。",
+      "explanation": "在允许未提交页落盘且提交不强制刷所有页的日志系统，可按日志重做和撤销；不是把所有事务都回滚。",
+      "origin": "self-authored",
+      "source_ids": [
+        "b6253aca61d12d0b",
+        "d5866061bdc8faad",
+        "8b253c7f8b5c20b3"
+      ]
+    },
+    {
+      "id": "db40",
+      "type": "设计",
+      "difficulty": "进阶",
+      "module_id": "m08",
+      "prompt": "用两个连接测试不可重复读，一个人先后读同一行。两次读之间必须安排什么关键事件？",
+      "answer": "让另一事务成功更新并提交这行，同时固定被测隔离设置。",
+      "explanation": "否则两次值相同可能是根本没出现竞争，并不能证明隔离保证；不同引擎和隔离级别也可能阻止观察到变化。",
+      "origin": "self-authored",
+      "source_ids": [
+        "b6253aca61d12d0b",
+        "d5866061bdc8faad",
+        "8b253c7f8b5c20b3"
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "关系",
+      "definition": "经典关系模型中的一组同结构元组；教学例用二维表表示。"
+    },
+    {
+      "term": "元组",
+      "definition": "关系中的一条记录；取出整行才能知道读者、书和天数的配对。"
+    },
+    {
+      "term": "属性/域",
+      "definition": "属性是某列承载的含义，域是允许出现的原子取值范围。"
+    },
+    {
+      "term": "候选码",
+      "definition": "能唯一标识元组且不含多余属性的最小属性组。"
+    },
+    {
+      "term": "外码",
+      "definition": "本表某列或一组列对另一张或本张表的已声明唯一标识的引用。"
+    },
+    {
+      "term": "空值 NULL",
+      "definition": "数据未知或缺失的标记，不等于数值零或一段名为 NULL 的文字。"
+    },
+    {
+      "term": "投影",
+      "definition": "保留指定列；经典关系代数会把重复的结果合并为一个元组。"
+    },
+    {
+      "term": "连接",
+      "definition": "将两侧满足匹配条件的行配成新行，重复键可能产生多对匹配。"
+    },
+    {
+      "term": "左外连接",
+      "definition": "保留左表没有匹配的行；这些行的右表输出位置补成 NULL。"
+    },
+    {
+      "term": "分组",
+      "definition": "按分组键把行划分为若干组，每组能单独算计数或平均。"
+    },
+    {
+      "term": "视图",
+      "definition": "由查询定义的逻辑表，可以保留接口或限制向读者暴露的字段。"
+    },
+    {
+      "term": "函数依赖",
+      "definition": "给定业务规则下，决定属性值相同的两行必须有相同的被决定属性值。"
+    },
+    {
+      "term": "属性闭包",
+      "definition": "从一组属性出发，通过已给依赖反复补充，最终能推知的全部属性。"
+    },
+    {
+      "term": "无损连接分解",
+      "definition": "合法原关系分解后再按相应条件连接，不丢原元组也不产生伪元组。"
+    },
+    {
+      "term": "事务",
+      "definition": "一组作为整体提交或撤销的操作，用来划出不可拆开的业务边界。"
+    },
+    {
+      "term": "回滚",
+      "definition": "撤销当前事务中未提交的修改；不能用来直接撤回旧的提交。"
+    },
+    {
+      "term": "触发器",
+      "definition": "与事件关联、由数据库触发的动作；每行或每条语句的语义取决于产品。"
+    }
+  ],
+  "formulas": [
+    {
+      "name": "笛卡尔积行数",
+      "expression": "|R × S| = |R| × |S|",
+      "meaning": "每个左元组与每个右元组恰成一对。",
+      "conditions": "是所有组合而不是条件连接；0 行与任何表组合仍为 0 行。"
+    },
+    {
+      "name": "非空均值",
+      "expression": "AVG(days) = SUM(days) / COUNT(days)",
+      "meaning": "只计已知天数，数值零是已知值。",
+      "conditions": "分母非零并作数值除法；全部未知时 AVG 返回 NULL，不把点数当成零。"
+    },
+    {
+      "name": "超码判据",
+      "expression": "X⁺ = 全部属性",
+      "meaning": "X⁺ 是在约定的函数依赖集下由 X 可推出的属性。",
+      "conditions": "成立只说明超码；候选码还需检验所有真子集不能覆盖全部。"
+    },
+    {
+      "name": "两表无损判据",
+      "expression": "公共属性 → R₁ 或 公共属性 → R₂",
+      "meaning": "公共属性在依赖闭包中能确定至少一侧的所有属性。",
+      "conditions": "适用于二元分解及函数依赖模型；不是看两个样本表偶然拼出的结果。"
+    }
+  ],
+  "plans": {
+    "rush": [
+      {
+        "minutes": 5,
+        "title": "认三张小表",
+        "action": "在模块 2 写出读者、书、借阅各一行的含义；圈出联合主码。",
+        "module_ids": [
+          "m01",
+          "m02"
+        ]
+      },
+      {
+        "minutes": 7,
+        "title": "读一条语句",
+        "action": "在模块 4 逐个指出列名、逗号、条件、分号，做第 16～20 题中的两题。",
+        "module_ids": [
+          "m03",
+          "m04"
+        ]
+      },
+      {
+        "minutes": 8,
+        "title": "数一下空行",
+        "action": "打开站内实验，先做内连接，再做左连接；预测第三人 COUNT 两列的差异。",
+        "module_ids": [
+          "m05"
+        ]
+      },
+      {
+        "minutes": 5,
+        "title": "拆表",
+        "action": "手写 RB 的闭包，遮住模块 7 的答案解释为何书名要独立保存。",
+        "module_ids": [
+          "m07"
+        ]
+      },
+      {
+        "minutes": 5,
+        "title": "检查边界",
+        "action": "完成第 37 和 39 题，对着状态图复述提交与回滚的区别。",
+        "module_ids": [
+          "m06",
+          "m08"
+        ]
+      }
+    ],
+    "six_hour": [
+      {
+        "minutes": 50,
+        "title": "先画模型",
+        "action": "读模块 1、2，画三表连线；闭卷完成 01 至 10 题并说出联合码适用的业务条件。",
+        "module_ids": [
+          "m01",
+          "m02"
+        ]
+      },
+      {
+        "minutes": 55,
+        "title": "筛行与选列",
+        "action": "画关系代数纸条、手写第一个 SELECT，再做 11 至 20 题，逐句圈出 NULL 的处理。",
+        "module_ids": [
+          "m03",
+          "m04"
+        ]
+      },
+      {
+        "minutes": 75,
+        "title": "读中间表",
+        "action": "在实验台切换连接、筛选位置和计数方式；先预测再显示结果；闭卷做 21 至 25 题。",
+        "module_ids": [
+          "m05"
+        ]
+      },
+      {
+        "minutes": 45,
+        "title": "安全改一行",
+        "action": "在纸上给更新加条件，比较触发与主动调用，再做 26 至 30 题，写出哪些数据没有改变。",
+        "module_ids": [
+          "m06"
+        ]
+      },
+      {
+        "minutes": 65,
+        "title": "拆有冗余的表",
+        "action": "独立算两次闭包，给出无损连接反例，完成 31 至 35 题并回访该模块例题。",
+        "module_ids": [
+          "m07"
+        ]
+      },
+      {
+        "minutes": 70,
+        "title": "恢复与复盘",
+        "action": "走完转移事务的回滚与提交；完成 36 至 40 题，再闭卷重做错题各一次。",
+        "module_ids": [
+          "m08"
+        ]
+      }
+    ],
+    "ten_hour": [
+      {
+        "minutes": 75,
+        "title": "建立词汇",
+        "action": "画三层模式和实体联系，做 01 至 10 题，对每个错误写一个反例。",
+        "module_ids": [
+          "m01",
+          "m02"
+        ]
+      },
+      {
+        "minutes": 65,
+        "title": "关系推演",
+        "action": "列出两张小表的全部配对，在纸上投影、去重与求差，完成 11 至 15 题。",
+        "module_ids": [
+          "m03"
+        ]
+      },
+      {
+        "minutes": 80,
+        "title": "SQL 拆句",
+        "action": "给第 16 至 20 题逐词配上中文作用，用实验台的固定数据手算并验证结果。",
+        "module_ids": [
+          "m04"
+        ]
+      },
+      {
+        "minutes": 95,
+        "title": "连接和聚合",
+        "action": "切换 ON、WHERE 的条件位置，逐行追踪第三位读者何时消失；完成 21 至 25 题。",
+        "module_ids": [
+          "m05"
+        ]
+      },
+      {
+        "minutes": 65,
+        "title": "写操作与规则",
+        "action": "实验台比较原始与更新后状态，另画一张触发器事件表；完成 26 至 30 题。",
+        "module_ids": [
+          "m06"
+        ]
+      },
+      {
+        "minutes": 90,
+        "title": "拆表再拼回",
+        "action": "对例题给出闭包、范式、无损性三个证明，各造一个相反案例；做 31 至 35 题。",
+        "module_ids": [
+          "m07"
+        ]
+      },
+      {
+        "minutes": 75,
+        "title": "并发与故障",
+        "action": "给第 36 至 40 题分别画两条时间线，标出写入和提交；对照所有解析订正。",
+        "module_ids": [
+          "m08"
+        ]
+      },
+      {
+        "minutes": 55,
+        "title": "自拟小卷",
+        "action": "从八个模块各挑一道没有做稳的题遮住重做，并用实验台解释一项预测错误。",
+        "module_ids": [
+          "m01",
+          "m02",
+          "m03",
+          "m04",
+          "m05",
+          "m06",
+          "m07",
+          "m08"
+        ]
+      }
+    ]
+  },
+  "source_review": [
+    {
+      "id": "8bf3ee111d66a703",
+      "note": "ZIP 的 6 张照片做方向校正与中文 OCR。能辨认关系代数、事务并发、恢复与设计题型；不据难读符号还原题干和答案，不发布图像。"
+    },
+    {
+      "id": "e2262257fc61f464",
+      "note": "核读 T-SQL 的查询、分组和行更新结构，作模块 4 至 6 的语言参照；原资料是产品方言，本课不将其全部语法移植到 SQLite。"
+    },
+    {
+      "id": "b6253aca61d12d0b",
+      "note": "转换 DOC 文本，核对三级模式、E-R、关系运算与函数依赖；同名复习 PDF 有相似内容，不据此声称独立证实考点。"
+    },
+    {
+      "id": "d5866061bdc8faad",
+      "note": "读取 PDF 字层，抽核三级模式、键与完整性、查询、函数依赖和恢复栏目。模块 7 至 8 换成小书室例子，不搬用原题。"
+    },
+    {
+      "id": "f21c04d59310cde9",
+      "note": "转换 DOC 并抽读 DB/DBMS 区分、数据模型要素与完整性辨析，用来核对术语难点。没有把题名中的数量当成本站题量。"
+    },
+    {
+      "id": "97bf6b89ffd60289",
+      "note": "两张卷面照片分别尝试四个方向，依可识别文本校向；能辨认关系、SQL、事务等题型。字迹不用于还原原卷或评分。"
+    },
+    {
+      "id": "3d212291908d1841",
+      "note": "核读讲课文档的应用项目、关系模型、查询、视图与 SQL Server 背景，设计模块 2 与模块 6 的产品边界；不收录师生信息。"
+    },
+    {
+      "id": "0a5d2418bacb56fb",
+      "note": "规范化设计文档以农业电商需求串联 E-R 图、函数依赖与范式。模块 7 借鉴先写约束再分解的解题能力，不复制原业务或题解。"
+    },
+    {
+      "id": "8c7e41174a2bdb9d",
+      "note": "文档中的视图问答、供应关系与多关系查询用于核对“所有/部分”的区别，并检视范式和事务类练习；本站数据重新构造。"
+    },
+    {
+      "id": "8b253c7f8b5c20b3",
+      "note": "原理整理中的四大基本概念、模式、视图与并发恢复用于检查讲义的术语次序；没有把复习整理当本学期的考试要求。"
+    },
+    {
+      "id": "f13932f6921bcfd0",
+      "note": "存储过程实验的定义、创建和调用示例用于区分主动调用与触发执行，模块 6 只讲可移植的语义，不运行原代码。"
+    },
+    {
+      "id": "291ce2e584488cc6",
+      "note": "抽取 DOCX 的填空与选择正文，核对管理系统构成、键与关系代数等定义；题目未直接引录，原答案不是本站答案的依据。"
+    },
+    {
+      "id": "f7f5ab92d2fee751",
+      "note": "读取文本的业务审计表字段与触发更新示意，区分业务审计记录与事务恢复日志；未在数据库中运行原资料的脚本。"
+    }
+  ],
+  "source_notice": "13 个公开目录条目均已取回并按字节校验，为 13 个不同文件；2 个压缩包内共 8 张扫描图分别校向识别，仅核题型。其余从 DOC、DOCX、PDF、TXT 提取文字，逐份抽核而非逐字校订。本站只用原创合成数据和 40 道自编题，不发布原件、个人作答或识别全文；不代表当期考试范围。 两份旧卷扫描和课堂笔记只列本站核读说明，不提供原件直链。",
+  "local_tools": [
+    {
+      "href": "lab.html",
+      "title": "三人书室：连接、NULL 与事务实验台",
+      "description": "点选真实查询的参数，逐步看匹配行、补空行及每组计数；再走一遍转移事务的提交或回滚。按钮和键盘均可操作。"
+    }
+  ],
+  "legacy_anchors": {
+    "sprint": "rush",
+    "note-1": "m01",
+    "note-2": "m03",
+    "note-3": "m04",
+    "note-4": "m07",
+    "note-5": "m08"
+  },
+  "practice_revision": "curated-v1",
+  "withheld_source_ids": [
+    "8bf3ee111d66a703",
+    "97bf6b89ffd60289",
+    "3d212291908d1841"
+  ]
+}

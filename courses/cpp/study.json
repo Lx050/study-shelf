@@ -1,0 +1,1540 @@
+{
+  "slug": "cpp",
+  "overview": "从两数求平均到用同一个接口算两种票价：九个完整 C++17 程序把符号、数值格与对象生存期串在一起。读完一节就遮住输出、改一组输入，再对照45 道原创题的解析；不需要翻回课件或安装编译器。",
+  "source_notice": "20 份目录原件已下载并逐件记录并复核 SHA-256；PDF、旧 PPT、Word 与压缩包的实际文字或代码已抽核。扫描卷只能辨出部分代码；上机包仅静读源码，不执行其中的程序。全站内的例程与 45 道题均为重新编写，历史资料不等于本次考纲。 实验提交、历史解答工程和无法排除有作答标识的扫描件，仅保留站内核验记录。",
+  "modules": [
+    {
+      "id": "m01",
+      "title": "从读入两个数到输出平均值",
+      "summary": "第一步不是背关键字，而是把屏幕、变量、一次计算和输出连成一条线。用一份能运行的短程序找出整数除法在哪里丢掉小数。",
+      "points": [
+        {
+          "title": "先找入口",
+          "detail": "int main() 的 main 是入口，() 是形参列表且这里为空，{ } 圈出函数体。int 是返回给运行环境的状态类型，不是输入数据的类型。",
+          "source_ids": [
+            "2a84085b545666f1",
+            "e6c22a159eb8cc75"
+          ]
+        },
+        {
+          "title": "从键盘到名字",
+          "detail": "int a{}, b{}; 建立两个整数并初始化为零。std::cin >> a >> b 依次读取两项，空格与换行都可作为数值间的分隔。",
+          "source_ids": [
+            "2a84085b545666f1",
+            "e6c22a159eb8cc75",
+            "19d88f0e9b3536b1"
+          ]
+        },
+        {
+          "title": "读懂双冒号",
+          "detail": "#include <iostream> 使流的声明可见；std::cout 的 :: 表示从标准库命名空间 std 找名字。不是将两个冒号分别运算。",
+          "source_ids": [
+            "2a84085b545666f1",
+            "e6c22a159eb8cc75"
+          ]
+        },
+        {
+          "title": "先定运算类型",
+          "detail": "(a+b)/2 的两边都是整数，小数部分直接舍去；改成 /2.0 会先以浮点数计算。把已经算完的整数商赋给 double 不会补回小数。",
+          "source_ids": [
+            "2a84085b545666f1",
+            "e6c22a159eb8cc75"
+          ]
+        },
+        {
+          "title": "检查读入结果",
+          "detail": "if (!(std::cin >> a >> b)) return 1; 中 ! 将流成功与否取反，失败就提前退出；输出端 << 将后面的值送给屏幕，'\\n' 表示换行字符。",
+          "source_ids": [
+            "2a84085b545666f1",
+            "e6c22a159eb8cc75"
+          ]
+        }
+      ],
+      "pitfalls": [
+        "把 = 当成判断相等；== 才比较两边的值。",
+        "不要依赖未检查的输入。示例只测试可相加的小整数，并不保证任意两个 int 相加都不会溢出。"
+      ],
+      "worked_example": {
+        "prompt": "键盘输入 3 和 4，若把除数从 2.0 换成 2，两种写法分别打印什么？",
+        "solution": "先把两个词读为整数 a=3、b=4，再计算括号里的 7。以 2.0 作除数是在浮点域求商；以 2 作除数则先算整数商，再送入输出流。",
+        "answer": "两个版本分别输出 3.5 和 3。",
+        "source_ids": [
+          "2a84085b545666f1",
+          "e6c22a159eb8cc75"
+        ]
+      }
+    },
+    {
+      "id": "m02",
+      "title": "传值是另开一格，引用是另一张名牌",
+      "summary": "从实参到形参画两格内存：同一条 x += 2 语句为什么有时影响调用者、有时只改到副本？再沿着调用签名判断重载。",
+      "points": [
+        {
+          "title": "先区分实参与形参",
+          "detail": "调用 raise(n) 的 n 是实参；定义 void raise(int& x) 的 x 是形参。void 表示没有返回值，不等于不能改实参。",
+          "source_ids": [
+            "82464cc5c09624b3",
+            "e2c2f5a61a0f4e69"
+          ]
+        },
+        {
+          "title": "传值只改副本",
+          "detail": "void try_add(int x) 调用时把 n 的值复制到单独的 x。x += 2 修改副本；函数结束销毁 x，而调用者的 n 未变。",
+          "source_ids": [
+            "82464cc5c09624b3",
+            "e2c2f5a61a0f4e69"
+          ]
+        },
+        {
+          "title": "引用绑定已有对象",
+          "detail": "int& 在声明位置表示引用；int& x 绑定 n 后，表达式 x 就是 n 的另一个名字。x += 2 等同于把 n 当前值加二写回。",
+          "source_ids": [
+            "82464cc5c09624b3",
+            "e2c2f5a61a0f4e69"
+          ]
+        },
+        {
+          "title": "表达式中的地址",
+          "detail": "在 int* p = &n 中，声明中的 * 表示指针类型，表达式 &n 表示取地址；表达式 *p 访问所指的整数。不要把声明符都读成算术。",
+          "source_ids": [
+            "82464cc5c09624b3",
+            "e2c2f5a61a0f4e69"
+          ]
+        },
+        {
+          "title": "重载与只读引用",
+          "detail": "同名函数可有不同形参列表，编译器按实参选择；只改返回类型不能构成重载。const T& 传入对象可避免复制，并禁止通过此引用改它。",
+          "source_ids": [
+            "82464cc5c09624b3",
+            "e2c2f5a61a0f4e69"
+          ]
+        }
+      ],
+      "pitfalls": [
+        "void f(int) 与 void f(int&) 并不是通用的“自动按意图选择”组合，传入 int 左值可能两者都同样匹配。",
+        "引用不能重绑；r=b 是把 b 的值写进 r 所代表的对象。"
+      ],
+      "worked_example": {
+        "prompt": "n=5 时先执行 try_add(n)，再执行 raise(n)。两次后立即打印 n，为什么数字不同？",
+        "solution": "第一次给形参一份 5 的复制品，变成 7 的是副本，打印 n 仍是 5。第二次 x 直接指称 n，给 x 加二就写入 n，第二次打印 7。",
+        "answer": "依次输出 5 和 7。",
+        "source_ids": [
+          "82464cc5c09624b3",
+          "e2c2f5a61a0f4e69"
+        ]
+      }
+    },
+    {
+      "id": "m03",
+      "title": "把数据与操作包进一个类",
+      "summary": "用计步器把数值和允许的操作锁在一起：先构造，再累加，再只读查询。沿着点号去找方法，用 private 边界判断谁有权写入。",
+      "points": [
+        {
+          "title": "类不是一个实例",
+          "detail": "class Counter { ... }; 描述一种类型，结尾的分号不能丢。Counter a{3}; 才创建名为 a 的计数器对象。",
+          "source_ids": [
+            "7295dbfb328e642b",
+            "d5fded3c91b61754"
+          ]
+        },
+        {
+          "title": "接口与内部约束",
+          "detail": "class 的成员默认私有。把 value 放在内部，把 add 暴露为 public，就能集中规定无效输入不应改变计数，而不必到各处检查。",
+          "source_ids": [
+            "7295dbfb328e642b",
+            "d5fded3c91b61754"
+          ]
+        },
+        {
+          "title": "初始化列表",
+          "detail": "Counter(int start) : value(start) {} 中冒号后初始化成员。它比函数进入后再赋值更早，构造函数和类同名且没有返回类型。",
+          "source_ids": [
+            "7295dbfb328e642b",
+            "d5fded3c91b61754"
+          ]
+        },
+        {
+          "title": "对象选择成员",
+          "detail": "a.add(2) 先用点号选中 a 的成员函数，再用 () 传入实参；另一个对象 b 调用相同函数，改的却是 b 自己存的数。",
+          "source_ids": [
+            "7295dbfb328e642b",
+            "d5fded3c91b61754"
+          ]
+        },
+        {
+          "title": "只读查询",
+          "detail": "int read() const 的尾部 const 修饰当前对象，承诺查询不改普通成员。写在开头的 const int 并不能代替这个尾部限定。",
+          "source_ids": [
+            "7295dbfb328e642b",
+            "d5fded3c91b61754"
+          ]
+        }
+      ],
+      "pitfalls": [
+        "构造函数不要写 void；与类同名且没有返回类型才是构造函数。",
+        "private 限制的是类外直接访问，不妨碍本类成员函数访问同类对象的私有成员。"
+      ],
+      "worked_example": {
+        "prompt": "计数器初值为 2，依次 add(-1) 和 add(3)；约定只计正数，最终读数多少？",
+        "solution": "初始化列表存 2。第一次实参 -1 使条件 d>0 为假，没有赋值；第二次条件为真，把 3 加到成员上再查询。",
+        "answer": "read() 返回 5。",
+        "source_ids": [
+          "7295dbfb328e642b",
+          "d5fded3c91b61754"
+        ]
+      }
+    },
+    {
+      "id": "m04",
+      "title": "复制、赋值与离开作用域",
+      "summary": "同样写一个等号，可能正在建立新对象，也可能正在改一个老对象。用可见的进入、复制、离开顺序，把对象的生存期和数值分开。",
+      "points": [
+        {
+          "title": "两个出生时刻",
+          "detail": "T a{3}; 创建 a。T b=a; 在 b 的声明里用 a 初始化，是拷贝构造；不是先创建一个空 b 再执行赋值。",
+          "source_ids": [
+            "9c83f1269909dd0d",
+            "7f170496f8092134"
+          ]
+        },
+        {
+          "title": "已存在时才赋值",
+          "detail": "T b{0}; b=a; 第二句才是拷贝赋值。除非代码明确另行创建对象，这一次不会令 b 重新出生，也不会延长它的生存期。",
+          "source_ids": [
+            "9c83f1269909dd0d",
+            "7f170496f8092134"
+          ]
+        },
+        {
+          "title": "值成员的独立性",
+          "detail": "只含整数成员的普通值类型按成员复制后，改 b 的整数不会改 a。若成员是裸指针，复制指针本身不等于复制所指对象。",
+          "source_ids": [
+            "9c83f1269909dd0d",
+            "7f170496f8092134"
+          ]
+        },
+        {
+          "title": "析构与块边界",
+          "detail": "对于已成功构造的自动局部对象，正常离开其所在块时逆构造顺序析构。~T() 中的 ~ 是析构标记，不是取反运算。",
+          "source_ids": [
+            "9c83f1269909dd0d",
+            "7f170496f8092134"
+          ]
+        },
+        {
+          "title": "共享与实例计数",
+          "detail": "普通成员随对象各有一份。static 数据成员由整类共享；若用它数活对象，构造（含拷贝构造）与析构都要对应增减。",
+          "source_ids": [
+            "9c83f1269909dd0d",
+            "7f170496f8092134"
+          ]
+        }
+      ],
+      "pitfalls": [
+        "把 T b=a 与已有 b 后的 b=a 混为一谈，会误判构造次数。",
+        "本例从已有左值构造副本；不要拿可能发生复制消除的返回临时对象路径来猜构造次数。"
+      ],
+      "worked_example": {
+        "prompt": "标签初值 4，内层块从 a 拷贝 b，给 b 的值加一，先看 b 再看 a，应看到谁在何时析构？",
+        "solution": "外层构造 a=4，内层显式从 a 拷贝出 b=4。只给 b 加一。内层右花括号销毁 b=5，再观察仍为 4 的 a；退出 main 时才销毁 a。",
+        "answer": "析构顺序是先 5、后 4，不是两次 5。",
+        "source_ids": [
+          "9c83f1269909dd0d",
+          "7f170496f8092134"
+        ]
+      }
+    },
+    {
+      "id": "m05",
+      "title": "用 vector 收一串数：读值还是改格子",
+      "summary": "一个容器可以装多格相同类型的数。先认清“第几项”和“下标”的差别，再用一次遍历观察引用如何把新值留在容器中。",
+      "points": [
+        {
+          "title": "声明元素类型",
+          "detail": "std::vector<int> scores{2,4,6}; 的尖括号给出元素类型，花括号给出三个初值。它是对象，能记录自己的元素数。",
+          "source_ids": [
+            "fed59702b14a1713",
+            "46acdd0b2c187465"
+          ]
+        },
+        {
+          "title": "下标从零数",
+          "detail": "scores[0] 读第一个，scores[2] 读第三个。若 size() 为 3，则下标 3 越界；不能把一号格误当作第一格。",
+          "source_ids": [
+            "fed59702b14a1713",
+            "46acdd0b2c187465"
+          ]
+        },
+        {
+          "title": "给末尾加元素",
+          "detail": "push_back(n) 在末尾增加一个元素并改变 size()；它可能重新分配存储。不要边遍历边追加，也不要默认旧引用总有效。",
+          "source_ids": [
+            "fed59702b14a1713",
+            "46acdd0b2c187465"
+          ]
+        },
+        {
+          "title": "两种范围循环",
+          "detail": "for (auto x : scores) 使 x 成为元素副本；for (auto& x : scores) 逐个绑定真正的元素。只有后者执行 ++x 会改动原表。",
+          "source_ids": [
+            "fed59702b14a1713",
+            "46acdd0b2c187465"
+          ]
+        },
+        {
+          "title": "分开输入和计算",
+          "detail": "先测试输入是否成功并完成 push_back，再遍历求和。累加器从零起步；空表的循环体运行零次，结果仍为零。",
+          "source_ids": [
+            "fed59702b14a1713",
+            "46acdd0b2c187465"
+          ]
+        }
+      ],
+      "pitfalls": [
+        "size() 是元素个数，不是最后一个有效下标；空表没有最后一个元素。",
+        "reserve(n) 提供容量但不产生 n 个元素，不能把预留空间当已有元素索引。"
+      ],
+      "worked_example": {
+        "prompt": "原表中是 2、4，末尾再放一个 6，给每个元素加一后求和。若删除循环变量中的 & 会怎样？",
+        "solution": "加引用时三个真实格变成 3、5、7，加总为 15；删掉 & 后只在每次迭代的副本上加一，原表仍为 2、4、6。",
+        "answer": "引用版本是 15，副本版本是 12。",
+        "source_ids": [
+          "fed59702b14a1713",
+          "46acdd0b2c187465"
+        ]
+      }
+    },
+    {
+      "id": "m06",
+      "title": "让自定义值支持 +，但保留原来的两个值",
+      "summary": "从计算总时长出发，区分“两个值相加生成新值”和“直接改变左边的对象”。把 a+b 翻译成函数调用，再检查每个操作数是否变化。",
+      "points": [
+        {
+          "title": "先写清语义",
+          "detail": "对时长 Span 来说，a+b 可以理解成新时长，其秒数等于两者之和；约定不改两个输入。与会改左侧的 += 不同，这是接口设计而非编译器自动保证。",
+          "source_ids": [
+            "e1188c2551fe49ca",
+            "56296e9b3e4ca246"
+          ]
+        },
+        {
+          "title": "看到 operator",
+          "detail": "Span operator+(const Span& rhs) const 是一个名叫 operator+ 的成员函数。左侧是调用它的对象，右侧是参数 rhs。",
+          "source_ids": [
+            "e1188c2551fe49ca",
+            "56296e9b3e4ca246"
+          ]
+        },
+        {
+          "title": "先还原函数形式",
+          "detail": "写 a+b，若选中的正是这个成员运算符，即相当于 a.operator+(b)。在函数体里 seconds 来自 a，rhs.seconds 来自 b。",
+          "source_ids": [
+            "e1188c2551fe49ca",
+            "56296e9b3e4ca246"
+          ]
+        },
+        {
+          "title": "结果按值返回",
+          "detail": "return Span{seconds+rhs.seconds}; 新建结果并按值返回。不返回指向临时对象或局部变量的引用，因为函数结束后它们通常不再有效。",
+          "source_ids": [
+            "e1188c2551fe49ca",
+            "56296e9b3e4ca246"
+          ]
+        },
+        {
+          "title": "运算符有语法边界",
+          "detail": "重载只能赋予已有运算符另一套类型语义，不能新增符号、改变优先级或结合方向；二元 + 的两个操作数仍必须存在。",
+          "source_ids": [
+            "e1188c2551fe49ca",
+            "56296e9b3e4ca246"
+          ]
+        }
+      ],
+      "pitfalls": [
+        "a+b 的结果若没有保存或使用，不能指望 a 自动变大。",
+        "至少一个操作数涉及类或枚举；不能把内置 int 与 int 的 + 改成另一套运算。"
+      ],
+      "worked_example": {
+        "prompt": "a 含 4 秒、b 含 6 秒。c=a+b 后依次读 a、b、c，为什么没有一个旧值被覆盖？",
+        "solution": "成员函数的左对象是 a，右参数以只读引用绑定 b。两个整数相加得到 10，创建一个新 Span 交给 c；没有给 a 或 b 写入。",
+        "answer": "打印 4、6、10。",
+        "source_ids": [
+          "e1188c2551fe49ca",
+          "56296e9b3e4ca246"
+        ]
+      }
+    },
+    {
+      "id": "m07",
+      "title": "先辨“有一个”，再辨“是一种”",
+      "summary": "温度计有探头，数码温度计是一种温度计。这两句话都能复用代码，却对应不同的类型关系，也决定所有子对象以什么顺序构造。",
+      "points": [
+        {
+          "title": "组合写成成员",
+          "detail": "class Meter { Probe probe; }; 表示一个表中包含一支探头。二者不因此具有基类与派生类的替代关系。",
+          "source_ids": [
+            "9ae32711d9eb325e",
+            "d5fded3c91b61754"
+          ]
+        },
+        {
+          "title": "继承写在冒号后",
+          "detail": "struct Digital : public Meter 声明 Digital 公有继承 Meter。调用只要求 Meter 引用的接口时，可用一个 Digital 对象的基类部分。",
+          "source_ids": [
+            "9ae32711d9eb325e",
+            "d5fded3c91b61754"
+          ]
+        },
+        {
+          "title": "先基类，再成员",
+          "detail": "普通单继承下构造一个派生对象时，先构造基类子对象，再按成员在类中的声明顺序构造各成员，最后执行派生类构造函数体。",
+          "source_ids": [
+            "9ae32711d9eb325e",
+            "d5fded3c91b61754"
+          ]
+        },
+        {
+          "title": "反向拆除",
+          "detail": "正常销毁上述派生对象时，先执行派生类析构函数体，随后成员按反序销毁，最后是基类。销毁不是把构造日志再原样打印一遍。",
+          "source_ids": [
+            "9ae32711d9eb325e",
+            "d5fded3c91b61754"
+          ]
+        },
+        {
+          "title": "不要切片",
+          "detail": "用 Base b=derived; 会创建新的 Base 对象，只复制基类部分。若要保留原有派生对象的运行期行为，应按设计使用基类引用或指针。",
+          "source_ids": [
+            "9ae32711d9eb325e",
+            "d5fded3c91b61754"
+          ]
+        }
+      ],
+      "pitfalls": [
+        "在初始化列表中把第二个成员写在前面，不能改变成员的真实构造顺序。",
+        "“能共享几行代码”并不足以证明适合公有继承；派生对象应能承担基类接口所表达的角色。"
+      ],
+      "worked_example": {
+        "prompt": "普通单继承：Digital 有基类 Meter 和成员 Probe。程序各构造体分别打印 B、P、D，退出时打印小写，顺序如何？",
+        "solution": "基类先打 B，成员打 P，然后进入派生类构造体打 D；退出时 D 的析构体先打 d，然后成员打 p，最后基类打 b。",
+        "answer": "完整顺序为 BPDdpb。",
+        "source_ids": [
+          "9ae32711d9eb325e",
+          "d5fded3c91b61754"
+        ]
+      }
+    },
+    {
+      "id": "m08",
+      "title": "同一句调用，由谁回答？",
+      "summary": "把“变量写成什么类型”和“实际绑着谁”画成两栏。只有在理解这个差别后，override、纯虚函数和切片才不再是三个孤立的名词。",
+      "points": [
+        {
+          "title": "静态与动态",
+          "detail": "表达式 f 按声明只提供 Fare 的只读接口；若形参 const Fare& f 绑定 Half 对象，实际对象的动态类型是 Half。先看可调用什么，再看最终调用谁。",
+          "source_ids": [
+            "f9705d0ec119bb12",
+            "46acdd0b2c187465"
+          ]
+        },
+        {
+          "title": "调用虚函数",
+          "detail": "基类里用 virtual 声明成员，调用 f.cost() 若走虚分派，运行时根据所绑定对象的实际类型选最终覆盖的实现；不是看变量名字。",
+          "source_ids": [
+            "f9705d0ec119bb12",
+            "46acdd0b2c187465"
+          ]
+        },
+        {
+          "title": "用 override 自检",
+          "detail": "派生类的 int cost() const override 要在参数与限定符等方面与基类虚函数匹配。漏掉 const 不是成功覆盖，override 会让编译器指出错误。",
+          "source_ids": [
+            "f9705d0ec119bb12",
+            "46acdd0b2c187465"
+          ]
+        },
+        {
+          "title": "抽象不等于空壳",
+          "detail": "虚函数后 =0 声明纯虚函数。有尚未实现的纯虚最终覆盖者的类不能直接实例化，却仍能作为引用或指针的类型。",
+          "source_ids": [
+            "f9705d0ec119bb12",
+            "46acdd0b2c187465"
+          ]
+        },
+        {
+          "title": "基类析构的设计",
+          "detail": "如果打算通过基类指针 delete 一个动态创建的派生对象，通常要让基类析构函数 virtual。下面示例依靠自动对象，无须 new、delete 或手动释放。",
+          "source_ids": [
+            "f9705d0ec119bb12",
+            "46acdd0b2c187465"
+          ]
+        }
+      ],
+      "pitfalls": [
+        "不要把同名函数一概叫重载：同一作用域按参数区分是重载，派生类覆盖匹配的虚函数是另一件事。",
+        "点号同样可以触发动态分派；关键是虚函数和调用所依据的对象，不是必须看见箭头。"
+      ],
+      "worked_example": {
+        "prompt": "Full 与 Half 均派生自 Fare，票价分别返回 8 与 4。quote(const Fare& f) 内只有 f.cost()，传 Half 时传回几？",
+        "solution": "首先签名允许 f 绑定 Half 的基类部分，并没有造一个新的 Fare。cost 是虚函数，所以通过引用调用时选择 Half::cost，返回 4。",
+        "answer": "得到 4；改传 Full 就得到 8。",
+        "source_ids": [
+          "f9705d0ec119bb12",
+          "46acdd0b2c187465"
+        ]
+      }
+    },
+    {
+      "id": "m09",
+      "title": "模板选类型，异常换路径",
+      "summary": "最后把两个常混的“选择”放在同一份程序里：哪种类型的函数通常在编译阶段确定，错误有没有发生则由本次运行的输入决定。",
+      "points": [
+        {
+          "title": "给类型起个临时名",
+          "detail": "template<class T> 中 T 是类型形参，不是一个运行时整数。定义可用 T 说明参数和返回结果的类型，不必为每个具体类型抄一份函数体。",
+          "source_ids": [
+            "e2cdf21fbd1bac04",
+            "6266dea6fa0e40eb"
+          ]
+        },
+        {
+          "title": "依据实参推导",
+          "detail": "给 choose(T a,T b) 传两个 int，可推导 T 为 int。给出 int 和 double 通常不能自动为同一个 T 推导出两个不同答案，需要统一输入类型或明确指定类型。",
+          "source_ids": [
+            "e2cdf21fbd1bac04",
+            "6266dea6fa0e40eb"
+          ]
+        },
+        {
+          "title": "类型也要会运算",
+          "detail": "若模板体用 a<b，实例化并使用的具体类型必须支持相应比较。写了模板并不保证所有可能的类型都能运行同一段代码。",
+          "source_ids": [
+            "e2cdf21fbd1bac04",
+            "6266dea6fa0e40eb"
+          ]
+        },
+        {
+          "title": "区分真值分支",
+          "detail": "cond ? right : left 检查 cond 后只求一个分支。求较大者可写 a<b ? b : a；两个数相等时返回 a，仍是最大值。",
+          "source_ids": [
+            "e2cdf21fbd1bac04",
+            "6266dea6fa0e40eb"
+          ]
+        },
+        {
+          "title": "把异常路径读到底",
+          "detail": "throw 抛出异常对象，中断当前普通执行路径；匹配的 catch 接手处理。catch(const std::invalid_argument&) 用只读引用接收对应异常，不是返回一个错误数值。",
+          "source_ids": [
+            "e2cdf21fbd1bac04",
+            "6266dea6fa0e40eb"
+          ]
+        }
+      ],
+      "pitfalls": [
+        "普通函数模板通常必须让实例化处能看到定义；仅把模板体悄悄放进另一个实现文件并不总能链接成功。",
+        "遇到非法输入抛出异常后，本次 try 剩余语句不会继续执行；处理后从整个处理结构之后继续。"
+      ],
+      "worked_example": {
+        "prompt": "从输入读入两个数，若发现负值就抛出异常，否则选出较大值。输入 2、5 与 -2、5，各走哪一条路？",
+        "solution": "第一组类型推导都得 int，条件均非负，执行比较得到 5。第二组在调用 choose 前抛出 invalid_argument，直接转到 catch 并输出 invalid。",
+        "answer": "两组分别输出 5 和 invalid。",
+        "source_ids": [
+          "e2cdf21fbd1bac04",
+          "6266dea6fa0e40eb"
+        ]
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "cpp01",
+      "type": "走读",
+      "difficulty": "基础",
+      "module_id": "m01",
+      "prompt": "int a=5,b=2; 打印 a/b 和 a%b，各是多少？",
+      "answer": "2 和 1。",
+      "explanation": "整数商去掉小数部分，余数使 5 等于 2 乘商再加余数。",
+      "origin": "self-authored",
+      "source_ids": [
+        "2a84085b545666f1",
+        "e6c22a159eb8cc75"
+      ]
+    },
+    {
+      "id": "cpp02",
+      "type": "判断",
+      "difficulty": "基础",
+      "module_id": "m01",
+      "prompt": "double y=5/2; y 的值是 2.5 吗？",
+      "answer": "不是，是 2.0。",
+      "explanation": "赋值发生在除法完成之后；右侧两个整数决定了这一步用整数除法。",
+      "origin": "self-authored",
+      "source_ids": [
+        "2a84085b545666f1",
+        "e6c22a159eb8cc75"
+      ]
+    },
+    {
+      "id": "cpp03",
+      "type": "读符号",
+      "difficulty": "基础",
+      "module_id": "m01",
+      "prompt": "std::cin >> n 中的 >> 是否意味着把 n 打印出来？",
+      "answer": "不是，它请求从输入流提取到 n。",
+      "explanation": "左边是输入流，右边是接收数值的变量；输出整数应使用输出流与插入运算符。",
+      "origin": "self-authored",
+      "source_ids": [
+        "2a84085b545666f1",
+        "e6c22a159eb8cc75"
+      ]
+    },
+    {
+      "id": "cpp04",
+      "type": "诊断",
+      "difficulty": "进阶",
+      "module_id": "m01",
+      "prompt": "键入 7 q 运行双整数平均值示例，为什么不打印数值？",
+      "answer": "第二次提取失败，程序提前返回。",
+      "explanation": "输入 q 不能被解析成 int，整个测试转为失败。返回发生在输出语句之前，而不是把 q 自动当零。",
+      "origin": "self-authored",
+      "source_ids": [
+        "2a84085b545666f1",
+        "e6c22a159eb8cc75"
+      ]
+    },
+    {
+      "id": "cpp05",
+      "type": "迁移",
+      "difficulty": "进阶",
+      "module_id": "m01",
+      "prompt": "要得到 3、4、4 三个小整数的浮点平均，怎样防止整数截断？",
+      "answer": "用 (3+4+4)/3.0。",
+      "explanation": "分母带小数让加法结果在除法前转成浮点值，而不是把已经截断的 3 转成浮点数。",
+      "origin": "self-authored",
+      "source_ids": [
+        "2a84085b545666f1",
+        "e6c22a159eb8cc75"
+      ]
+    },
+    {
+      "id": "cpp06",
+      "type": "走读",
+      "difficulty": "基础",
+      "module_id": "m02",
+      "prompt": "int a=2,b=7; int& r=a; r=b; 此时 a 和 b 是多少？",
+      "answer": "两者均为 7。",
+      "explanation": "定义时 r 绑定到 a；以后赋值不会改绑定，只会把右侧的数写回 a。",
+      "origin": "self-authored",
+      "source_ids": [
+        "82464cc5c09624b3",
+        "e2c2f5a61a0f4e69"
+      ]
+    },
+    {
+      "id": "cpp07",
+      "type": "诊断",
+      "difficulty": "进阶",
+      "module_id": "m02",
+      "prompt": "void change(int x){x=8;} 调用 change(n) 后 n 仍是 1，为什么？",
+      "answer": "赋值改了按值传入的副本。",
+      "explanation": "进入函数时复制 n 的值给形参，修改的是函数内的局部整数，返回时没有写回。",
+      "origin": "self-authored",
+      "source_ids": [
+        "82464cc5c09624b3",
+        "e2c2f5a61a0f4e69"
+      ]
+    },
+    {
+      "id": "cpp08",
+      "type": "辨析",
+      "difficulty": "基础",
+      "module_id": "m02",
+      "prompt": "void f(int); double f(int); 能否仅靠返回值区分这两个普通函数？",
+      "answer": "不能。",
+      "explanation": "两者同名且形参列表一样，调用处无法仅由实参分辨版本；返回类型不同不能如此重载。",
+      "origin": "self-authored",
+      "source_ids": [
+        "82464cc5c09624b3",
+        "e2c2f5a61a0f4e69"
+      ]
+    },
+    {
+      "id": "cpp09",
+      "type": "设计",
+      "difficulty": "进阶",
+      "module_id": "m02",
+      "prompt": "函数只读一个较大的对象 Book，又不希望复制，形参可以怎么写？",
+      "answer": "const Book& b。",
+      "explanation": "引用直接绑定原对象；加 const 禁止经 b 调用非 const 成员函数或改写普通成员。",
+      "origin": "self-authored",
+      "source_ids": [
+        "82464cc5c09624b3",
+        "e2c2f5a61a0f4e69"
+      ]
+    },
+    {
+      "id": "cpp10",
+      "type": "读符号",
+      "difficulty": "基础",
+      "module_id": "m02",
+      "prompt": "int n=4; int* p=&n; *p+=2; n 变成多少？",
+      "answer": "变成 6。",
+      "explanation": "&n 取得 n 的地址；在赋值表达式中 *p 指称同一个整数，因而更新 n。",
+      "origin": "self-authored",
+      "source_ids": [
+        "82464cc5c09624b3",
+        "e2c2f5a61a0f4e69"
+      ]
+    },
+    {
+      "id": "cpp11",
+      "type": "走读",
+      "difficulty": "基础",
+      "module_id": "m03",
+      "prompt": "Counter a{1},b{6}; 仅调用 a.add(2)，两者读数是什么？",
+      "answer": "分别为 3 和 6。",
+      "explanation": "非静态成员属于各自的对象，同名方法依赖调用它的具体对象，不会给另一实例广播变化。",
+      "origin": "self-authored",
+      "source_ids": [
+        "7295dbfb328e642b",
+        "d5fded3c91b61754"
+      ]
+    },
+    {
+      "id": "cpp12",
+      "type": "辨析",
+      "difficulty": "基础",
+      "module_id": "m03",
+      "prompt": "class C { int n; }; 的 n 默认能由 main 直接改吗？",
+      "answer": "不能，默认是私有成员。",
+      "explanation": "在 class 定义里，访问说明符出现之前的成员按 private 处理；类外应经过公开接口。",
+      "origin": "self-authored",
+      "source_ids": [
+        "7295dbfb328e642b",
+        "d5fded3c91b61754"
+      ]
+    },
+    {
+      "id": "cpp13",
+      "type": "填空",
+      "difficulty": "基础",
+      "module_id": "m03",
+      "prompt": "构造函数 C(int k) 后写哪段能在进入函数体前把成员 n 初始化为 k？",
+      "answer": "写 : n(k)。",
+      "explanation": "冒号开启成员初始化列表，括号内是构造成员用的实参；函数体中的赋值发生得更晚。",
+      "origin": "self-authored",
+      "source_ids": [
+        "7295dbfb328e642b",
+        "d5fded3c91b61754"
+      ]
+    },
+    {
+      "id": "cpp14",
+      "type": "诊断",
+      "difficulty": "进阶",
+      "module_id": "m03",
+      "prompt": "const Counter c{0}; 为什么 c.read() 需要 read 后面的 const？",
+      "answer": "它是对只读对象的查询。",
+      "explanation": "没有尾部 const 的普通成员函数可能修改对象，编译器不会允许经 const 对象调用它。",
+      "origin": "self-authored",
+      "source_ids": [
+        "7295dbfb328e642b",
+        "d5fded3c91b61754"
+      ]
+    },
+    {
+      "id": "cpp15",
+      "type": "迁移",
+      "difficulty": "进阶",
+      "module_id": "m03",
+      "prompt": "非负步数不许倒退，条件 d>=0 和 d>0 对数值累加在 d=0 时有何不同？",
+      "answer": "一个执行加零，一个跳过；数值不变。",
+      "explanation": "两个条件在零这个边界选择不同分支，但在当前函数中加零没有额外副作用，因此读数相同。",
+      "origin": "self-authored",
+      "source_ids": [
+        "7295dbfb328e642b",
+        "d5fded3c91b61754"
+      ]
+    },
+    {
+      "id": "cpp16",
+      "type": "辨析",
+      "difficulty": "基础",
+      "module_id": "m04",
+      "prompt": "T v=u; 和 v=u; 都必然调用同一个操作吗？",
+      "answer": "不是，前者初始化新对象，后者赋值。",
+      "explanation": "两句语法的关键不在等号，而在左边的对象是否已经由声明创建并开始其生存期。",
+      "origin": "self-authored",
+      "source_ids": [
+        "9c83f1269909dd0d",
+        "7f170496f8092134"
+      ]
+    },
+    {
+      "id": "cpp17",
+      "type": "走读",
+      "difficulty": "基础",
+      "module_id": "m04",
+      "prompt": "先构造 a，再在同一块构造 b，正常离开块时谁先析构？",
+      "answer": "b 先，随后是 a。",
+      "explanation": "两个自动局部对象都已成功完成构造，退出同一个块时按照构造完成顺序的逆序销毁。",
+      "origin": "self-authored",
+      "source_ids": [
+        "9c83f1269909dd0d",
+        "7f170496f8092134"
+      ]
+    },
+    {
+      "id": "cpp18",
+      "type": "判断",
+      "difficulty": "基础",
+      "module_id": "m04",
+      "prompt": "含 int* 成员的对象用默认拷贝后，两个指针会指向两份新整数吗？",
+      "answer": "不一定；默认复制的是指针数值。",
+      "explanation": "按成员复制会把同一地址保存到两个指针，若要独立资源还须选择合适的所有权和值类型。",
+      "origin": "self-authored",
+      "source_ids": [
+        "9c83f1269909dd0d",
+        "7f170496f8092134"
+      ]
+    },
+    {
+      "id": "cpp19",
+      "type": "设计",
+      "difficulty": "进阶",
+      "module_id": "m04",
+      "prompt": "只想表示一包可自动复制的计数值，优先用 vector<int> 还是自己管理 new[]？",
+      "answer": "通常优先 vector<int>。",
+      "explanation": "vector 负责存储与销毁，按值复制得到独立的元素序列，可以避免自己编写资源释放逻辑。",
+      "origin": "self-authored",
+      "source_ids": [
+        "9c83f1269909dd0d",
+        "7f170496f8092134"
+      ]
+    },
+    {
+      "id": "cpp20",
+      "type": "诊断",
+      "difficulty": "进阶",
+      "module_id": "m04",
+      "prompt": "给类的 static 计数成员加一为什么所有实例都见到变化？",
+      "answer": "那份数据属于类，共享同一对象。",
+      "explanation": "static 数据成员不内嵌于每一个实例中；类的各方法访问到的是同一个共享计数。",
+      "origin": "self-authored",
+      "source_ids": [
+        "9c83f1269909dd0d",
+        "7f170496f8092134"
+      ]
+    },
+    {
+      "id": "cpp21",
+      "type": "读符号",
+      "difficulty": "基础",
+      "module_id": "m05",
+      "prompt": "std::vector<int> a{5,7,11}; a[1] 取几？",
+      "answer": "7，即第二个。",
+      "explanation": "下标由零开始，0 对应 5，1 对应 7，2 对应 11，不能按自然序号直接取下标。",
+      "origin": "self-authored",
+      "source_ids": [
+        "fed59702b14a1713",
+        "46acdd0b2c187465"
+      ]
+    },
+    {
+      "id": "cpp22",
+      "type": "走读",
+      "difficulty": "基础",
+      "module_id": "m05",
+      "prompt": "向空 vector 先 push_back(4) 再 push_back(9)，size() 和 back() 各是多少？",
+      "answer": "分别是 2 和 9。",
+      "explanation": "两次追加各产生一个元素，最后追加的元素在容器末端，所以 back 返回 9。",
+      "origin": "self-authored",
+      "source_ids": [
+        "fed59702b14a1713",
+        "46acdd0b2c187465"
+      ]
+    },
+    {
+      "id": "cpp23",
+      "type": "诊断",
+      "difficulty": "进阶",
+      "module_id": "m05",
+      "prompt": "for(auto x:v) x=0; 运行后原表为何没清零？",
+      "answer": "每一步只给局部副本赋值。",
+      "explanation": "要修改原有元素，需要让循环变量绑定各格，如 auto& x，不是让 x 保存元素值的另一份拷贝。",
+      "origin": "self-authored",
+      "source_ids": [
+        "fed59702b14a1713",
+        "46acdd0b2c187465"
+      ]
+    },
+    {
+      "id": "cpp24",
+      "type": "判断",
+      "difficulty": "基础",
+      "module_id": "m05",
+      "prompt": "当 v.size()==0，能否用 v[0] 读取一个默认值？",
+      "answer": "不能，表内根本没有元素。",
+      "explanation": "方括号不提供越界时返回零的保障；空容器访问下标零没有合法目标。",
+      "origin": "self-authored",
+      "source_ids": [
+        "fed59702b14a1713",
+        "46acdd0b2c187465"
+      ]
+    },
+    {
+      "id": "cpp25",
+      "type": "设计",
+      "difficulty": "进阶",
+      "module_id": "m05",
+      "prompt": "若只需查看一组较大的对象又不想复制，范围循环变量怎样写？",
+      "answer": "for (const auto& item : items)。",
+      "explanation": "引用消除每次取元素时的值复制，const 将循环体限制为经此引用只读该对象。",
+      "origin": "self-authored",
+      "source_ids": [
+        "fed59702b14a1713",
+        "46acdd0b2c187465"
+      ]
+    },
+    {
+      "id": "cpp26",
+      "type": "走读",
+      "difficulty": "基础",
+      "module_id": "m06",
+      "prompt": "a=3 秒、b=7 秒，用本课 Span 连续计算 (a+b)+b，结果是多少？",
+      "answer": "17 秒。",
+      "explanation": "第一次生成 10 秒的新值；第二次以这个新值为左侧再加 7，两次均不改变 a 或 b。",
+      "origin": "self-authored",
+      "source_ids": [
+        "e1188c2551fe49ca",
+        "56296e9b3e4ca246"
+      ]
+    },
+    {
+      "id": "cpp27",
+      "type": "辨析",
+      "difficulty": "基础",
+      "module_id": "m06",
+      "prompt": "实现了自定义 +，是否一定自动得到 +=？",
+      "answer": "并不会。",
+      "explanation": "它们是不同的运算符函数。表达式 a+=b 需要能匹配对应操作，而不是把已写的加号自动扩成赋值。",
+      "origin": "self-authored",
+      "source_ids": [
+        "e1188c2551fe49ca",
+        "56296e9b3e4ca246"
+      ]
+    },
+    {
+      "id": "cpp28",
+      "type": "读符号",
+      "difficulty": "基础",
+      "module_id": "m06",
+      "prompt": "成员运算符 Span::operator+(const Span& rhs) 的 rhs 对应 a+b 中哪一边？",
+      "answer": "右边的 b。",
+      "explanation": "调用语法 a.operator+(b) 中，左边 a 是隐含对象，括号内 b 才传给普通形参 rhs。",
+      "origin": "self-authored",
+      "source_ids": [
+        "e1188c2551fe49ca",
+        "56296e9b3e4ca246"
+      ]
+    },
+    {
+      "id": "cpp29",
+      "type": "判断",
+      "difficulty": "基础",
+      "module_id": "m06",
+      "prompt": "能让新的 + 比 * 绑定得更紧吗？",
+      "answer": "不能改变优先级。",
+      "explanation": "编译器先依照语言固定的文法分析表达式，然后才针对所得操作执行重载选择。",
+      "origin": "self-authored",
+      "source_ids": [
+        "e1188c2551fe49ca",
+        "56296e9b3e4ca246"
+      ]
+    },
+    {
+      "id": "cpp30",
+      "type": "诊断",
+      "difficulty": "进阶",
+      "module_id": "m06",
+      "prompt": "为何不要 return 局部 Span 变量的引用来“省复制”？",
+      "answer": "函数退出后该局部对象的生存期结束。",
+      "explanation": "调用方得到的引用不再有有效对象可供访问；返回普通值能表达一个独立有效的结果。",
+      "origin": "self-authored",
+      "source_ids": [
+        "e1188c2551fe49ca",
+        "56296e9b3e4ca246"
+      ]
+    },
+    {
+      "id": "cpp31",
+      "type": "辨析",
+      "difficulty": "基础",
+      "module_id": "m07",
+      "prompt": "图书馆有很多书：Library 与 Book 更符合组合还是继承？",
+      "answer": "更自然的是组合。",
+      "explanation": "“拥有若干书”描述组成部分，不表示图书馆本身可以替代一本书执行其接口。",
+      "origin": "self-authored",
+      "source_ids": [
+        "9ae32711d9eb325e",
+        "d5fded3c91b61754"
+      ]
+    },
+    {
+      "id": "cpp32",
+      "type": "走读",
+      "difficulty": "基础",
+      "module_id": "m07",
+      "prompt": "struct D:B{ X a; Y b; }; 建立 D 时，B、a、b 谁先？",
+      "answer": "B、a、b 依次构造。",
+      "explanation": "先构造直接基类子对象；非静态成员按类体中的声明顺序而非按初始化列表的书写顺序构造。",
+      "origin": "self-authored",
+      "source_ids": [
+        "9ae32711d9eb325e",
+        "d5fded3c91b61754"
+      ]
+    },
+    {
+      "id": "cpp33",
+      "type": "走读",
+      "difficulty": "基础",
+      "module_id": "m07",
+      "prompt": "上题正常销毁时，派生析构函数体之后按什么顺序销毁？",
+      "answer": "先 b，再 a，最后 B。",
+      "explanation": "派生析构函数体执行完才轮到其成员；成员按构造的反序，基类子对象留到最后。",
+      "origin": "self-authored",
+      "source_ids": [
+        "9ae32711d9eb325e",
+        "d5fded3c91b61754"
+      ]
+    },
+    {
+      "id": "cpp34",
+      "type": "判断",
+      "difficulty": "基础",
+      "module_id": "m07",
+      "prompt": "用 public 继承就能在派生类里直接改基类 private 数据吗？",
+      "answer": "不能。",
+      "explanation": "private 仍限制派生类直接使用该名字。派生类可以调用基类提供的可访问接口完成修改。",
+      "origin": "self-authored",
+      "source_ids": [
+        "9ae32711d9eb325e",
+        "d5fded3c91b61754"
+      ]
+    },
+    {
+      "id": "cpp35",
+      "type": "诊断",
+      "difficulty": "进阶",
+      "module_id": "m07",
+      "prompt": "函数形参按值写作 Base b，却传 Derived 对象，为何只剩基类行为？",
+      "answer": "该形参是一个新建的 Base 对象。",
+      "explanation": "将派生对象用于构造基类值会发生切片，形参中不含额外的派生部分；它不是原对象的别名。",
+      "origin": "self-authored",
+      "source_ids": [
+        "9ae32711d9eb325e",
+        "d5fded3c91b61754"
+      ]
+    },
+    {
+      "id": "cpp36",
+      "type": "走读",
+      "difficulty": "基础",
+      "module_id": "m08",
+      "prompt": "基类引用先后绑定 Full 与 Half，各调用 cost()，依本课实现得到什么？",
+      "answer": "先 8，后 4。",
+      "explanation": "两次调用的静态接口相同，但实际对象的最终覆盖实现不同，故返回值不同。",
+      "origin": "self-authored",
+      "source_ids": [
+        "f9705d0ec119bb12",
+        "46acdd0b2c187465"
+      ]
+    },
+    {
+      "id": "cpp37",
+      "type": "诊断",
+      "difficulty": "进阶",
+      "module_id": "m08",
+      "prompt": "基类声明 int cost() const；若它是 virtual，派生类写 int cost() override，为何报错？",
+      "answer": "派生声明少了尾部 const。",
+      "explanation": "成员函数的对象限定符影响覆盖关系；加 override 后编译器会拒绝一个没有覆盖成功的声明。",
+      "origin": "self-authored",
+      "source_ids": [
+        "f9705d0ec119bb12",
+        "46acdd0b2c187465"
+      ]
+    },
+    {
+      "id": "cpp38",
+      "type": "判断",
+      "difficulty": "基础",
+      "module_id": "m08",
+      "prompt": "class Base{public: virtual void draw()=0;}; 能直接定义 Base b 吗？",
+      "answer": "不能直接实例化。",
+      "explanation": "仍有纯虚最终实现的类是抽象类，可以声明指向它的指针或引用，用具体派生类提供实现。",
+      "origin": "self-authored",
+      "source_ids": [
+        "f9705d0ec119bb12",
+        "46acdd0b2c187465"
+      ]
+    },
+    {
+      "id": "cpp39",
+      "type": "辨析",
+      "difficulty": "基础",
+      "module_id": "m08",
+      "prompt": "上例基类引用的“多态”是让形参本身变成派生类声明吗？",
+      "answer": "不是，形参的静态接口仍为基类接口。",
+      "explanation": "虚分派选择的是某个已声明虚函数的最终实现，并不会使基类引用自动具有派生类特有的所有成员名字。",
+      "origin": "self-authored",
+      "source_ids": [
+        "f9705d0ec119bb12",
+        "46acdd0b2c187465"
+      ]
+    },
+    {
+      "id": "cpp40",
+      "type": "设计",
+      "difficulty": "进阶",
+      "module_id": "m08",
+      "prompt": "需要处理多种票价，又不复制票对象，函数参数宜写 const Fare& 还是 Fare？",
+      "answer": "宜用 const Fare&。",
+      "explanation": "引用可绑定具体派生实例，不切片；若 Fare 是抽象类，更不能用其值对象来做按值参数调用。",
+      "origin": "self-authored",
+      "source_ids": [
+        "f9705d0ec119bb12",
+        "46acdd0b2c187465"
+      ]
+    },
+    {
+      "id": "cpp41",
+      "type": "读符号",
+      "difficulty": "基础",
+      "module_id": "m09",
+      "prompt": "template<class T> 中的 T 在 choose(2,9) 被推导为何？",
+      "answer": "为 int。",
+      "explanation": "两个无后缀的整数字面量在此范围内都是 int，同一模板形参两次推导一致。",
+      "origin": "self-authored",
+      "source_ids": [
+        "e2cdf21fbd1bac04",
+        "6266dea6fa0e40eb"
+      ]
+    },
+    {
+      "id": "cpp42",
+      "type": "诊断",
+      "difficulty": "进阶",
+      "module_id": "m09",
+      "prompt": "template<class T> T f(T,T); 为什么 f(2,2.5) 不能直接完成推导？",
+      "answer": "两个实参推到不同的 T。",
+      "explanation": "推导时一个位置提供 int，另一个给出 double，不是由编译器自动选择更宽类型来消除这类冲突。",
+      "origin": "self-authored",
+      "source_ids": [
+        "e2cdf21fbd1bac04",
+        "6266dea6fa0e40eb"
+      ]
+    },
+    {
+      "id": "cpp43",
+      "type": "走读",
+      "difficulty": "基础",
+      "module_id": "m09",
+      "prompt": "choose 中 return a<b?b:a; 遇到 a=6、b=6，返回哪个形参的值？",
+      "answer": "返回 a 的值 6。",
+      "explanation": "比较 6<6 为假，因此执行冒号后面一支。两个值相同不代表程序没有走分支。",
+      "origin": "self-authored",
+      "source_ids": [
+        "e2cdf21fbd1bac04",
+        "6266dea6fa0e40eb"
+      ]
+    },
+    {
+      "id": "cpp44",
+      "type": "判断",
+      "difficulty": "基础",
+      "module_id": "m09",
+      "prompt": "try 中 throw 之后，同一个 try 块的下一条普通语句还会立即执行吗？",
+      "answer": "不会。",
+      "explanation": "控制转向匹配的异常处理器，在转移过程中退出相应作用域，而非顺着原来的抛出点向下走。",
+      "origin": "self-authored",
+      "source_ids": [
+        "e2cdf21fbd1bac04",
+        "6266dea6fa0e40eb"
+      ]
+    },
+    {
+      "id": "cpp45",
+      "type": "迁移",
+      "difficulty": "进阶",
+      "module_id": "m09",
+      "prompt": "若模板输入是自定义对象但没有 <，调用含 a<b 的 choose 会怎样？",
+      "answer": "该实例化通常无法通过编译。",
+      "explanation": "模板源码能保存不代表每种类型都支持它使用的操作；实例化需要实际类型提供可用的比较。",
+      "origin": "self-authored",
+      "source_ids": [
+        "e2cdf21fbd1bac04",
+        "6266dea6fa0e40eb"
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "对象",
+      "definition": "以某类型建成并具有生存期的具体实体。"
+    },
+    {
+      "term": "类",
+      "definition": "描述对象所拥有的数据和可对它执行的操作的用户自定义类型。"
+    },
+    {
+      "term": "流",
+      "definition": "把数据从一个方向顺次送入或送出的抽象接口。"
+    },
+    {
+      "term": "作用域",
+      "definition": "在代码的哪一部分可以通过一个名字找到它所声明的实体。"
+    },
+    {
+      "term": "生存期",
+      "definition": "某个对象已经构造完成并可合法使用，到其被销毁的这段时间。"
+    },
+    {
+      "term": "引用",
+      "definition": "建立后持续指称已绑定对象的另一个名字，而不是该对象的新副本。"
+    },
+    {
+      "term": "指针",
+      "definition": "能保存某个对象地址或空指针值的对象；使用前须确认有效。"
+    },
+    {
+      "term": "构造函数",
+      "definition": "在对象初始化过程中建立该对象初始状态的特殊成员函数。"
+    },
+    {
+      "term": "拷贝构造",
+      "definition": "使用一个已有的同类型对象初始化另一个新对象。"
+    },
+    {
+      "term": "拷贝赋值",
+      "definition": "把源对象的状态赋给一个已经存在的目标对象。"
+    },
+    {
+      "term": "析构函数",
+      "definition": "对象销毁时自动执行、可用来完成资源清理的特殊成员函数。"
+    },
+    {
+      "term": "封装",
+      "definition": "把表示和操作集中到一个类型，以公开接口限制外部对内部状态的依赖。"
+    },
+    {
+      "term": "组合",
+      "definition": "以一个对象作为另一个对象的成员，表达整体与部分的关系。"
+    },
+    {
+      "term": "公有继承",
+      "definition": "允许在需要基类接口的位置使用派生类对象的继承方式。"
+    },
+    {
+      "term": "重载",
+      "definition": "同名但形参等不同的函数，由调用时的实参选择适当版本。"
+    },
+    {
+      "term": "覆盖",
+      "definition": "派生类以匹配的声明给基类虚函数提供新的最终实现。"
+    },
+    {
+      "term": "静态类型",
+      "definition": "编译时从表达式、声明与语言规则确定的类型。"
+    },
+    {
+      "term": "动态类型",
+      "definition": "多态对象在运行过程中实际所属的最派生类型。"
+    },
+    {
+      "term": "切片",
+      "definition": "按值复制基类部分时，派生类额外的状态不会进入新基类对象。"
+    },
+    {
+      "term": "模板",
+      "definition": "以类型或值作参数描述一族函数或类的机制。"
+    }
+  ],
+  "plans": {
+    "rush": [
+      {
+        "title": "认输入与等号",
+        "minutes": 5,
+        "action": "手写输入 3 4 的平均值，并判断引用版本的加二能否写回调用者。",
+        "module_ids": [
+          "m01",
+          "m02"
+        ]
+      },
+      {
+        "title": "画两格",
+        "minutes": 7,
+        "action": "在对象实验台分别运行引用与值副本，把调用结束后 n 的值写下来。",
+        "module_ids": [
+          "m02",
+          "m03",
+          "m04"
+        ]
+      },
+      {
+        "title": "画箭头",
+        "minutes": 6,
+        "action": "圈出引用遍历与复制遍历，把 a+b 翻译成 a.operator+(b)。",
+        "module_ids": [
+          "m05",
+          "m06"
+        ]
+      },
+      {
+        "title": "对准实际对象",
+        "minutes": 8,
+        "action": "先背出 BPDdpb 的六个事件，再把票种 H 和 F 各走一次，遮住结果。",
+        "module_ids": [
+          "m07",
+          "m08"
+        ]
+      },
+      {
+        "title": "收尾小测",
+        "minutes": 4,
+        "action": "在自测按模板、异常各做一道，解释推导发生在何时，throw 后哪句被跳过。",
+        "module_ids": [
+          "m09"
+        ]
+      }
+    ],
+    "six_hour": [
+      {
+        "title": "输入与调用",
+        "minutes": 55,
+        "action": "运行前三组输入，记录 %、/、& 在不同上下文中的含义，并闭卷重做 M01、M02 各三题。",
+        "module_ids": [
+          "m01",
+          "m02"
+        ]
+      },
+      {
+        "title": "建立与复制",
+        "minutes": 75,
+        "action": "画两个对象框，跟着 Counter、Mark 标出构造、拷贝和析构，再做对应十道题。",
+        "module_ids": [
+          "m03",
+          "m04"
+        ]
+      },
+      {
+        "title": "容器与运算符",
+        "minutes": 70,
+        "action": "逐下标算出三格累加；对两组 Span 输入预测 a、b、c，错处写出第一次偏差。",
+        "module_ids": [
+          "m05",
+          "m06"
+        ]
+      },
+      {
+        "title": "继承与多态",
+        "minutes": 75,
+        "action": "按 B、P、D 读构造，按 d、p、b 读销毁；对照 Full 与 Half 的虚调用，做十题。",
+        "module_ids": [
+          "m07",
+          "m08"
+        ]
+      },
+      {
+        "title": "模板异常",
+        "minutes": 45,
+        "action": "对两种输入画正常和抛出路径，完成 M09 五题，再把其中一题改成混合类型解释。",
+        "module_ids": [
+          "m09"
+        ]
+      },
+      {
+        "title": "闭卷回看",
+        "minutes": 40,
+        "action": "合上讲义，重做所有未掌握题；对仍错的两题各写一组能区分错误理解的新输入。",
+        "module_ids": [
+          "m01",
+          "m04",
+          "m08",
+          "m09"
+        ]
+      }
+    ],
+    "ten_hour": [
+      {
+        "title": "基本程序",
+        "minutes": 65,
+        "action": "手写平均值的完整程序并逐句解释，两组数据各预测一次，完成 M01 五题。",
+        "module_ids": [
+          "m01"
+        ]
+      },
+      {
+        "title": "传参、封装",
+        "minutes": 95,
+        "action": "画实参与形参副本，再编排计步器的有效/无效操作，重做 M02、M03 十题。",
+        "module_ids": [
+          "m02",
+          "m03"
+        ]
+      },
+      {
+        "title": "对象追踪",
+        "minutes": 80,
+        "action": "在实验台切换两个数值，描出每次构造和析构的时刻；区分赋值与拷贝构造。",
+        "module_ids": [
+          "m04"
+        ]
+      },
+      {
+        "title": "容器与运算",
+        "minutes": 90,
+        "action": "模拟两组容器输入；用连续加法检验返回新值的设计，完成 M05、M06 并订正。",
+        "module_ids": [
+          "m05",
+          "m06"
+        ]
+      },
+      {
+        "title": "包含与继承",
+        "minutes": 65,
+        "action": "为 BPDdpb 画六个节点，在每个节点解释为何另一个节点不能先走，再答五题。",
+        "module_ids": [
+          "m07"
+        ]
+      },
+      {
+        "title": "动态分派",
+        "minutes": 70,
+        "action": "用基类接口追踪 H 与 F，改写为错误签名并解释 override 检查目的，完成 M08。",
+        "module_ids": [
+          "m08"
+        ]
+      },
+      {
+        "title": "泛型与异常",
+        "minutes": 65,
+        "action": "独立设计两个不同类型的 choose 调用和一个异常输入，给出路径，完成 M09。",
+        "module_ids": [
+          "m09"
+        ]
+      },
+      {
+        "title": "闭卷复盘",
+        "minutes": 70,
+        "action": "重做所有错误项：每道写正确结果、理由与一个反例；最后口述复制、赋值、覆盖的区别。",
+        "module_ids": [
+          "m02",
+          "m04",
+          "m06",
+          "m08",
+          "m09"
+        ]
+      }
+    ]
+  },
+  "source_review": [
+    {
+      "id": "6266dea6fa0e40eb",
+      "note": "抽读作业说明中的异常流程、模板、组合与继承、虚函数段；用来安排 M07–M09 的学习顺序，不视为本学期官方考纲。"
+    },
+    {
+      "id": "e2c2f5a61a0f4e69",
+      "note": "核对复习材料中指针、引用、形参及函数重载的对照，转化为 M02 的“副本与别名”图；不照搬选项或答案。"
+    },
+    {
+      "id": "46acdd0b2c187465",
+      "note": "压缩包内七份实验报告的实验目的与内容已抽核，有 string/vector、类构造、运算符及纯虚函数；只取主题，不展示个人提交内容。 不公开直接入口。"
+    },
+    {
+      "id": "bf395a8e0c317020",
+      "note": "上机包有 393 个非目录条目，其中 153 个可读源码/头文件或文档条目已提取；抽核类接口与成员调用。旧工程、目标文件和可执行文件均不运行。 不公开直接入口。"
+    },
+    {
+      "id": "e6c22a159eb8cc75",
+      "note": "复习摘要可见标识符、数值类型、按值传参、递归等段；M01 重新说明整数除法，不照搬其固定类型大小表或有疑点的阶乘片段。"
+    },
+    {
+      "id": "56296e9b3e4ca246",
+      "note": "压缩包有149个非目录条目，143个可读条目已提取；抽核类接口、vector 成员、运算符与虚函数代码，仅据此选择题型，不公布答案工程。 不公开直接入口。"
+    },
+    {
+      "id": "52cc3cb7d7712b88",
+      "note": "六页扫描卷无可直接检索文字；英文/代码 OCR 能辨 class、Point、operator 等片段，中文题干不可靠，不采认题干、分值或标准答案。 不公开直接入口。"
+    },
+    {
+      "id": "6d078521e63e99d2",
+      "note": "包中六张 JPG 均作代码 OCR，能辨 virtual、operator、cout 等字样；未把噪声识别成中文原题，也未断言它与另一份扫描卷相同。 不公开直接入口。"
+    },
+    {
+      "id": "7f170496f8092134",
+      "note": "四页期中卷有可选文本，可识别 const、this、引用与指针辨析、Date 构造等考查形式；用于核对题型，不把原创题标为历史题。"
+    },
+    {
+      "id": "e2cdf21fbd1bac04",
+      "note": "第十一至十三章合卷文本有函数模板推导、类模板与异常部分。用其确定 M09 主线；少数页依赖英文 OCR，不据此逐字校订。"
+    },
+    {
+      "id": "f9705d0ec119bb12",
+      "note": "第十章在基类指针、虚函数、纯虚函数和析构之间作区分；M08 改以票价的基类引用讲动态分派，不用原案例。"
+    },
+    {
+      "id": "2a84085b545666f1",
+      "note": "旧 PPT 转为可读页后核对基本程序、输入输出与程序结构；用于 M01 流操作。转版不保证原课件的动画、页布局一致。"
+    },
+    {
+      "id": "d5fded3c91b61754",
+      "note": "旧 PPT 的可读部分列出类、对象、封装、消息传递、继承和多态；M03 与 M07 取关系线索，不重复原课件示例。"
+    },
+    {
+      "id": "19d88f0e9b3536b1",
+      "note": "语言基础课件含内置类型、const 和变量初始化；用于 M01 的类型辨析。在现行 C++17 语境解释，不将特定机器的类型宽度普遍化。"
+    },
+    {
+      "id": "fed59702b14a1713",
+      "note": "复合类型课件出现 string、vector、动态数组及文件流；M05 选取容器的下标、追加和遍历，未将整个文件流章节列入急救路线。"
+    },
+    {
+      "id": "82464cc5c09624b3",
+      "note": "函数课件分别介绍值、指针、引用传参、重载与默认实参；M02 用固定输入对照调用前后，区分“复制”和“绑定”。"
+    },
+    {
+      "id": "7295dbfb328e642b",
+      "note": "类与对象课件列出数据成员、成员函数、封装和访问控制；M03 据此用计步器说明谁可以修改字段。"
+    },
+    {
+      "id": "9c83f1269909dd0d",
+      "note": "类的进一步讨论包含构造、析构、对象引用与静态成员；M04 取可辨认的文本页编写生命周期实验，不采用低置信 OCR 作答案。"
+    },
+    {
+      "id": "e1188c2551fe49ca",
+      "note": "第八章可辨运算符函数、可重载运算符与限制；M06 用时长代替原类，明确返回值与修改左操作数的区别。"
+    },
+    {
+      "id": "9ae32711d9eb325e",
+      "note": "第九章区分包含与继承，并讲构造次序与多重继承；M07 只以普通单继承、一个成员说明次序，未把虚基类规则混入。"
+    }
+  ],
+  "local_tools": [
+    {
+      "href": "lab.html",
+      "title": "对象实验台：给形参换一张名牌",
+      "description": "改变初值，预测形参操作会不会写回；还可查看九个完整 C++17 程序，在各组固定输入之间切换并逐步追踪。无须下载或在线运行任意代码。"
+    }
+  ],
+  "legacy_anchors": {
+    "sprint": "rush"
+  },
+  "withheld_source_ids": [
+    "46acdd0b2c187465",
+    "bf395a8e0c317020",
+    "56296e9b3e4ca246",
+    "52cc3cb7d7712b88",
+    "6d078521e63e99d2"
+  ],
+  "practice_revision": "curated-v1"
+}

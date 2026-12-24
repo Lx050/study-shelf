@@ -1,0 +1,122 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>C++ 对象实验台 · 复习书架</title><link rel="stylesheet" href="../../assets/library.css"><style>*{box-sizing:border-box}body{background:#faf8f1;color:#282e2b}main{width:min(52rem,100%);margin:auto;padding:1rem clamp(1rem,4vw,2rem) 5rem}nav{display:flex;gap:.9rem;flex-wrap:wrap}h1{font-size:clamp(1.85rem,6vw,3.1rem);line-height:1.15}h2{font-size:1.4rem;line-height:1.4}.lesson,.bench{border-top:1px solid #bbbcb1;margin-top:2.1rem;padding-top:1.2rem}pre{max-width:100%;overflow-x:auto;padding:1rem;background:#1c302a;color:#eff3df;border-radius:.55rem;font-size:.94rem;line-height:1.65;tab-size:4}.kicker{letter-spacing:.12em;color:#375548}.case{padding:.55rem 0;border-bottom:1px solid #d7dbce}.case summary{cursor:pointer;line-height:1.55}button{font:inherit;min-height:44px;padding:.4rem .8rem;border:1px solid #68786c;background:#fff;color:#153b32;border-radius:.4rem;cursor:pointer}button[aria-pressed=true]{background:#1c4d40;color:white}button:disabled{opacity:.55}button:focus-visible,summary:focus-visible,a:focus-visible,pre:focus-visible{outline:3px solid #1c7181;outline-offset:2px}.row{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin:.65rem 0}.cells{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;max-width:32rem;margin:1rem 0}.cells div{border:1px solid #becaba;border-radius:.6rem;padding:.8rem}.cells strong{display:block;font:700 1.5rem monospace}#event{min-height:3rem}.case samp{font-weight:bold}.toclinks a{margin:.2rem}.notice{line-height:1.6}p,li{line-height:1.65}fieldset{min-width:0;border:0;padding:0;margin:.8rem 0}legend{font-weight:bold}</style><main><nav aria-label="课程导航"><a href="guide.html">C++ 讲义</a><a href="practice.html">闭卷自测</a><a href="../../">全部学科</a></nav><p class="kicker">C++ / OBJECT DESK</p><h1>改的是副本，还是原来的那一格？</h1><p>当代码只差一个 &amp;，调用结束后留下的结果却不同。下面先做一次预测，再看内存中的两张名牌。</p><section class="bench"><h2>同一条 x += 2，两种调用</h2><p>① 选择初始 n 和形参。② 心算函数返回时 n 是多少。③ 点“下一步”，分别查看绑定、写入、返回。随时切换选项会重新开始。</p><div id="controls" hidden><fieldset><legend>初始 n</legend><div class="row" id="numbers"><button type="button" data-n="-2" aria-pressed="false">−2</button><button type="button" data-n="3" aria-pressed="true">3</button><button type="button" data-n="8" aria-pressed="false">8</button></div></fieldset><fieldset><legend>形参声明</legend><div class="row" id="modes"><button type="button" data-ref="0" aria-pressed="true">int x（副本）</button><button type="button" data-ref="1" aria-pressed="false">int&amp; x（别名）</button></div></fieldset><div class="cells"><div>调用者 n<strong id="orig">3</strong></div><div>形参 x<strong id="param">—</strong></div></div><p id="event" role="status" aria-live="polite"></p><div class="row"><button type="button" id="prev">上一步</button><button type="button" id="next">下一步</button><button type="button" id="reset">回到起点</button></div></div><noscript><p>静态对照：n=3。传值时改前后 n 分别是 3、3；传引用时是 3、5。下面全部程序与解析仍可展开。</p></noscript></section><h2>九个例程，九次验证</h2><p>下面的输出用 C++17 编译器实测；网页演示使用预先验证的输入，不是在线编译器。可以直接展开例程核对，无须打开原始课件。数值示例限于所给小范围整数。</p><nav class="toclinks" aria-label="代码例程索引"><a href="#code-1">01 从读入两个数到输出平均值</a><a href="#code-2">02 传值是另开一格</a><a href="#code-3">03 把数据与操作包进一个类</a><a href="#code-4">04 复制、赋值与离开作用域</a><a href="#code-5">05 用 vector 收一串数：读值还是改格子</a><a href="#code-6">06 让自定义值支持 +</a><a href="#code-7">07 先辨“有一个”</a><a href="#code-8">08 同一句调用</a><a href="#code-9">09 模板选类型</a></nav><article class="lesson" id="code-1"><p class="kicker">C++17 · 完整程序 01</p><h2>从读入两个数到输出平均值</h2><p><a href="guide.html#m01">回到本节逐符号讲解</a></p><pre tabindex="0" aria-label="完整原创程序"><code>#include &lt;iostream&gt;
+int main() {
+    int a{}, b{};
+    if (!(std::cin &gt;&gt; a &gt;&gt; b)) return 1;
+    std::cout &lt;&lt; (a + b) / 2.0 &lt;&lt; &#x27;\n&#x27;;
+}
+</code></pre><details class="case"><summary>输入：3 4 · 先预测，再展开</summary><ol><li>把第一个整数 3 放入 a，第二个 4 放入 b。</li><li>先算括号 3+4=7。</li><li>7/2.0 用浮点除法，商为 3.5。</li></ol><p>实际程序输出：<samp>3.5</samp></p></details><details class="case"><summary>输入：4 8 · 先预测，再展开</summary><ol><li>a=4，b=8。</li><li>括号内的和是 12。</li><li>12/2.0 为 6；默认输出格式不强制显示小数点。</li></ol><p>实际程序输出：<samp>6</samp></p></details></article><article class="lesson" id="code-2"><p class="kicker">C++17 · 完整程序 02</p><h2>传值是另开一格，引用是另一张名牌</h2><p><a href="guide.html#m02">回到本节逐符号讲解</a></p><pre tabindex="0" aria-label="完整原创程序"><code>#include &lt;iostream&gt;
+void try_add(int x) { x += 2; (void)x; }
+void raise(int&amp; x) { x += 2; }
+int main() {
+    int n{};
+    if (!(std::cin &gt;&gt; n)) return 1;
+    try_add(n);
+    std::cout &lt;&lt; n &lt;&lt; &#x27; &#x27;;
+    raise(n);
+    std::cout &lt;&lt; n &lt;&lt; &#x27;\n&#x27;;
+}
+</code></pre><details class="case"><summary>输入：5 · 先预测，再展开</summary><ol><li>n=5；try_add 得到独立副本 x=5。</li><li>副本加二后函数退出，原 n 仍为 5。</li><li>raise 的 x 绑定 n；加二写回 n，得到 7。</li></ol><p>实际程序输出：<samp>5 7</samp></p></details><details class="case"><summary>输入：-2 · 先预测，再展开</summary><ol><li>n=-2；副本即使变成 0 也不改变 n。</li><li>第一次读 n 得到 -2。</li><li>第二次经引用写回，n 从 -2 变成 0。</li></ol><p>实际程序输出：<samp>-2 0</samp></p></details></article><article class="lesson" id="code-3"><p class="kicker">C++17 · 完整程序 03</p><h2>把数据与操作包进一个类</h2><p><a href="guide.html#m03">回到本节逐符号讲解</a></p><pre tabindex="0" aria-label="完整原创程序"><code>#include &lt;iostream&gt;
+class Counter {
+    int value;
+public:
+    explicit Counter(int n) : value(n) {}
+    void add(int d) { if (d &gt; 0) value += d; }
+    int read() const { return value; }
+};
+int main() {
+    int d{};
+    if (!(std::cin &gt;&gt; d)) return 1;
+    Counter a{2};
+    a.add(-1); a.add(d);
+    std::cout &lt;&lt; a.read() &lt;&lt; &#x27;\n&#x27;;
+}
+</code></pre><details class="case"><summary>输入：3 · 先预测，再展开</summary><ol><li>构造 a，value=2。</li><li>先给 -1，条件不满足，仍为 2。</li><li>再给 3，value=2+3=5。</li></ol><p>实际程序输出：<samp>5</samp></p></details><details class="case"><summary>输入：0 · 先预测，再展开</summary><ol><li>初值为 2；第一次负数被忽略。</li><li>0 &gt; 0 为假，不执行 +=。</li><li>read 只读出 2，不改变它。</li></ol><p>实际程序输出：<samp>2</samp></p></details></article><article class="lesson" id="code-4"><p class="kicker">C++17 · 完整程序 04</p><h2>复制、赋值与离开作用域</h2><p><a href="guide.html#m04">回到本节逐符号讲解</a></p><pre tabindex="0" aria-label="完整原创程序"><code>#include &lt;iostream&gt;
+struct Mark {
+    int v;
+    explicit Mark(int n) : v(n) {}
+    Mark(const Mark&amp; other) : v(other.v) { std::cout &lt;&lt; &quot;copy &quot;; }
+    ~Mark() { std::cout &lt;&lt; &quot;end&quot; &lt;&lt; v &lt;&lt; &#x27; &#x27;; }
+};
+int main() {
+    int n{};
+    if (!(std::cin &gt;&gt; n)) return 1;
+    Mark a{n};
+    { Mark b=a; ++b.v; }
+    std::cout &lt;&lt; &quot;a&quot; &lt;&lt; a.v &lt;&lt; &#x27; &#x27;;
+}
+</code></pre><details class="case"><summary>输入：4 · 先预测，再展开</summary><ol><li>a.v=4；构造 b 时打印 copy。</li><li>只给 b.v 加一。离开内层块，打印 end5。</li><li>读 a 得 a4；随后销毁 a，打印 end4。</li></ol><p>实际程序输出：<samp>copy end5 a4 end4</samp></p></details><details class="case"><summary>输入：0 · 先预测，再展开</summary><ol><li>a.v 从 0 开始，构造 b 时复制 0。</li><li>b 改为 1 后离开块，打印 end1。</li><li>外层仍输出 a0、end0。</li></ol><p>实际程序输出：<samp>copy end1 a0 end0</samp></p></details></article><article class="lesson" id="code-5"><p class="kicker">C++17 · 完整程序 05</p><h2>用 vector 收一串数：读值还是改格子</h2><p><a href="guide.html#m05">回到本节逐符号讲解</a></p><pre tabindex="0" aria-label="完整原创程序"><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+int main() {
+    int n{};
+    if (!(std::cin &gt;&gt; n)) return 1;
+    std::vector&lt;int&gt; v{2,4};
+    v.push_back(n);
+    for (auto&amp; x : v) ++x;
+    int total{};
+    for (int x : v) total += x;
+    std::cout &lt;&lt; total &lt;&lt; &#x27;\n&#x27;;
+}
+</code></pre><details class="case"><summary>输入：6 · 先预测，再展开</summary><ol><li>追加后为 [2,4,6]。</li><li>引用循环逐项改成 [3,5,7]。</li><li>累计 3，再到 8，最后 15。</li></ol><p>实际程序输出：<samp>15</samp></p></details><details class="case"><summary>输入：0 · 先预测，再展开</summary><ol><li>追加后为 [2,4,0]。</li><li>逐项增加为 [3,5,1]。</li><li>3+5+1 得 9。</li></ol><p>实际程序输出：<samp>9</samp></p></details></article><article class="lesson" id="code-6"><p class="kicker">C++17 · 完整程序 06</p><h2>让自定义值支持 +，但保留原来的两个值</h2><p><a href="guide.html#m06">回到本节逐符号讲解</a></p><pre tabindex="0" aria-label="完整原创程序"><code>#include &lt;iostream&gt;
+struct Span {
+    int seconds;
+    Span operator+(const Span&amp; rhs) const {
+        return Span{seconds + rhs.seconds};
+    }
+};
+int main() {
+    int n{};
+    if (!(std::cin &gt;&gt; n)) return 1;
+    Span a{4}, b{n};
+    Span c = a+b;
+    std::cout &lt;&lt; a.seconds &lt;&lt; &#x27; &#x27; &lt;&lt; b.seconds &lt;&lt; &#x27; &#x27; &lt;&lt; c.seconds &lt;&lt; &#x27;\n&#x27;;
+}
+</code></pre><details class="case"><summary>输入：6 · 先预测，再展开</summary><ol><li>a 保存 4，b 保存 6。</li><li>在 a.operator+(b) 中计算 4+6，返回新值。</li><li>读回 a=4、b=6、c=10。</li></ol><p>实际程序输出：<samp>4 6 10</samp></p></details><details class="case"><summary>输入：2 · 先预测，再展开</summary><ol><li>a 为 4、b 为 2。</li><li>新 Span 的秒数字段初始化为 6。</li><li>两个输入未被赋值，输出 4 2 6。</li></ol><p>实际程序输出：<samp>4 2 6</samp></p></details></article><article class="lesson" id="code-7"><p class="kicker">C++17 · 完整程序 07</p><h2>先辨“有一个”，再辨“是一种”</h2><p><a href="guide.html#m07">回到本节逐符号讲解</a></p><pre tabindex="0" aria-label="完整原创程序"><code>#include &lt;iostream&gt;
+struct Meter {
+    Meter() { std::cout &lt;&lt; &#x27;B&#x27;; }
+    ~Meter() { std::cout &lt;&lt; &#x27;b&#x27;; }
+};
+struct Probe {
+    Probe() { std::cout &lt;&lt; &#x27;P&#x27;; }
+    ~Probe() { std::cout &lt;&lt; &#x27;p&#x27;; }
+};
+struct Digital : public Meter {
+    Probe probe;
+    Digital() { std::cout &lt;&lt; &#x27;D&#x27;; }
+    ~Digital() { std::cout &lt;&lt; &#x27;d&#x27;; }
+};
+int main() {
+    Digital device;
+}
+</code></pre><details class="case"><summary>输入：无输入 · 先预测，再展开</summary><ol><li>先基类 Meter：打印 B。再成员 Probe：打印 P。</li><li>进入 Digital 构造函数体，打印 D。</li><li>离开作用域，派生析构体 d，成员 p，最后基类 b。</li></ol><p>实际程序输出：<samp>BPDdpb</samp></p></details></article><article class="lesson" id="code-8"><p class="kicker">C++17 · 完整程序 08</p><h2>同一句调用，由谁回答？</h2><p><a href="guide.html#m08">回到本节逐符号讲解</a></p><pre tabindex="0" aria-label="完整原创程序"><code>#include &lt;iostream&gt;
+struct Fare {
+    virtual int cost() const = 0;
+    virtual ~Fare() = default;
+};
+struct Full : Fare { int cost() const override { return 8; } };
+struct Half : Fare { int cost() const override { return 4; } };
+int quote(const Fare&amp; f) { return f.cost(); }
+int main() {
+    char kind{};
+    if (!(std::cin &gt;&gt; kind)) return 1;
+    Full full; Half half;
+    if (kind==&#x27;H&#x27;) std::cout &lt;&lt; quote(half);
+    else std::cout &lt;&lt; quote(full);
+    std::cout &lt;&lt; &#x27;\n&#x27;;
+}
+</code></pre><details class="case"><summary>输入：H · 先预测，再展开</summary><ol><li>条件 H==H 成立，quote 绑定 half。</li><li>f 的静态接口是 Fare，实际对象是 Half。</li><li>虚调用进入 Half::cost，返回 4。</li></ol><p>实际程序输出：<samp>4</samp></p></details><details class="case"><summary>输入：F · 先预测，再展开</summary><ol><li>条件 F==H 不成立，因此传 full。</li><li>引用仍是 Fare 接口，实际对象为 Full。</li><li>调用 Full::cost，结果为 8。</li></ol><p>实际程序输出：<samp>8</samp></p></details></article><article class="lesson" id="code-9"><p class="kicker">C++17 · 完整程序 09</p><h2>模板选类型，异常换路径</h2><p><a href="guide.html#m09">回到本节逐符号讲解</a></p><pre tabindex="0" aria-label="完整原创程序"><code>#include &lt;iostream&gt;
+#include &lt;stdexcept&gt;
+template&lt;class T&gt;
+T choose(T a, T b) { return a &lt; b ? b : a; }
+int main() {
+    int a{}, b{};
+    if (!(std::cin &gt;&gt; a &gt;&gt; b)) return 1;
+    try {
+        if (a &lt; 0 || b &lt; 0) throw std::invalid_argument(&quot;negative&quot;);
+        std::cout &lt;&lt; choose(a,b) &lt;&lt; &#x27;\n&#x27;;
+    } catch (const std::invalid_argument&amp;) {
+        std::cout &lt;&lt; &quot;invalid\n&quot;;
+    }
+}
+</code></pre><details class="case"><summary>输入：2 5 · 先预测，再展开</summary><ol><li>读入两个 int，非负条件通过。</li><li>两个实参都让 T 推导为 int。</li><li>2&lt;5 为真，choose 返回 5。</li></ol><p>实际程序输出：<samp>5</samp></p></details><details class="case"><summary>输入：-2 5 · 先预测，再展开</summary><ol><li>第一个数小于零，进入 throw。</li><li>跳过输出 choose(...) 的语句。</li><li>匹配 catch，打印 invalid。</li></ol><p>实际程序输出：<samp>invalid</samp></p></details></article><p><a href="practice.html">做 45 道闭卷自测 →</a></p></main><script>
+(()=>{let n=3,ref=false,step=0;const $=id=>document.getElementById(id); function paint(){let after=step>=2; $('orig').textContent=String(n+(ref&&after?2:0));$('param').textContent=(step===0||step===3)?'—':String(n+(after?2:0));const words=['第 0/3 步：尚未进入函数。请先预测 n 最终是 '+n+' 还是 '+(n+2)+'。',ref?'第 1/3 步：x 是 n 的别名；两个名字共用同一格。':'第 1/3 步：把 n 的值复制给 x。两个数字一样，但各占一格。',ref?'第 2/3 步：x += 2 通过别名修改了 n，两个读数一起变化。':'第 2/3 步：x += 2 只改副本，左侧 n 不动。','第 3/3 步：函数已返回，形参不再可用。调用者 n 最终为 '+(n+(ref?2:0))+'。'];$('event').textContent=words[step];$('prev').disabled=step===0;$('next').disabled=step===3;document.querySelectorAll('[data-n]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===n));document.querySelectorAll('[data-ref]').forEach(b=>b.setAttribute('aria-pressed',Boolean(+b.dataset.ref)===ref));} document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{n=+b.dataset.n;step=0;paint()});document.querySelectorAll('[data-ref]').forEach(b=>b.onclick=()=>{ref=Boolean(+b.dataset.ref);step=0;paint()});$('next').onclick=()=>{step=Math.min(3,step+1);paint()};$('prev').onclick=()=>{step=Math.max(0,step-1);paint()};$('reset').onclick=()=>{step=0;paint()};$('controls').hidden=false;paint();})();
+</script></html>

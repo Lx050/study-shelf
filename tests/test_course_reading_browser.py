@@ -14,7 +14,39 @@ def exercise_lab(page,slug):
     """Check the teaching result, not just whether an HTML page opened."""
     hit=lambda css: page.locator(css).click()
     read=lambda css: page.locator(css).inner_text()
-    if slug=='circuit-analysis':
+    if slug=='cpp':
+        hit('#next'); hit('#next')
+        assert read('#orig')=='3' and read('#param')=='5'
+        hit('[data-ref="1"]'); hit('#next'); hit('#next')
+        assert read('#orig')=='5' and read('#param')=='5'
+        hit('#next'); assert read('#orig')=='5' and read('#param')=='—'
+    elif slug=='electrical-electronic-engineering':
+        hit('[data-turns="60"]'); hit('[data-load="16"]')
+        assert all(x in read('#xf-read') for x in ('6.00 V', '0.375 A', '2.25 W'))
+        hit('[data-pulse="48"]')
+        assert '720 r/min' in read('#tach-read') and '52.0%' in read('#tach-read') and '仍为 1440' in read('#tach-why')
+        for a,expect in [('start',1),('release',1),('stop',0)]:
+            hit(f'[data-action="{a}"]'); assert f'Q={expect}' in read('#relay-read')
+    elif slug=='information-theory':
+        hit('#ps [data-v=".125"]'); assert '3 bit' in read('#er') and '0.5436' in read('#er')
+        for v,n in [('1',1),('.5',0)]:
+            hit(f'#es [data-v="{v}"]'); assert f'C = {n} bit' in read('#cr')
+        hit('#enc [data-code="110"]')
+        for _ in range(3): hit('#read')
+        assert '已译：雨' in read('#tree')
+    elif slug=='database-systems':
+        page.select_option('#join','LEFT'); assert '5 行' in read('#stats')
+        page.select_option('#stage','group')
+        for v,n in [('bid',0),('star',1)]:
+            page.select_option('#count',v); assert f'舟的计数 = {n}' in read('#stats')
+        page.select_option('#filter','WHERE'); assert '2 行' in read('#stats')
+        hit('#start'); hit('#credit'); hit('#rollback'); assert (read('#a'),read('#b'))==('3','1')
+        hit('#start'); hit('#credit'); hit('#commit'); assert (read('#a'),read('#b'))==('2','2')
+    elif slug=='mao-gai':
+        hit('[data-pair="2007,2012"]'); assert '写入党章' in read('#output')
+        hit('#boundary'); assert '行动指南' in read('#output')
+        hit('[data-pair="1978,1992"]'); assert '市场经济体制' in read('#output')
+    elif slug=='circuit-analysis':
         hit('[data-load="6"]'); assert read('#meter')=='6 V'
         hit('#pol'); assert read('#meter')=='-6 V'
         hit('[data-t="1"]'); assert '7.06 V' in read('#rcv')

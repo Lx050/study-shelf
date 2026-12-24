@@ -210,11 +210,15 @@ def e(value) -> str:
     return html.escape(str(value), quote=True)
 
 
-def resource_row(course: dict, path: str, featured: bool = False) -> str:
+def resource_row(course: dict, path: str, featured: bool = False, withheld_id: str | None = None) -> str:
     name = resource_name(path)
     ext = PurePosixPath(path).suffix.lstrip('.').upper() or '文件'
     folder = relative_folder(course, path)
     attribute = 'data-featured-resource' if featured else 'data-resource'
+    if withheld_id:
+        return (f'<div class="resource-item" {attribute}="{e(name + " " + folder)}"><span class="file-type">归档</span>'
+                f'<div class="resource-name">{e(name)}<small>仅保留核验记录，不提供原件链接</small></div>'
+                f'<a class="resource-link" href="#src-{e(withheld_id)}">本站说明</a></div>')
     return f'''<div class="resource-item" {attribute}="{e(name + ' ' + folder)}">
       <span class="file-type">{e(ext)}</span>
       <div class="resource-name"><a href="{e(resource_url(path))}" target="_blank" rel="noopener noreferrer">{e(name)}</a><small>{e(folder or '课程根目录')} · NWU.icu 原文件</small></div>

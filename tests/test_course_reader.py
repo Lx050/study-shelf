@@ -5,7 +5,7 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
-from study_render import citations, external_supplement, insert_legacy_anchors, legacy_anchors, plan_section, render_local_tools
+from study_render import withheld_paths, review_label, citations, external_supplement, insert_legacy_anchors, legacy_anchors, plan_section, render_local_tools
 
 
 class CourseReader(unittest.TestCase):
@@ -42,6 +42,20 @@ class CourseReader(unittest.TestCase):
             legacy_anchors(dict(course, legacy_anchors={'sprint':'missing'}))
         with self.assertRaises(ValueError):
             insert_legacy_anchors('<section id="rush">', aliases)
+
+    def test_withheld_sources_have_no_public_link(self):
+        records = {'abc': {'id':'abc','name':'资料','source_path':'/course/a'}}
+        hidden = withheld_paths({'withheld_source_ids':['abc']}, records)
+        self.assertEqual(hidden, {'/course/a':'abc'})
+        self.assertNotIn('href', review_label(records['abc'], hidden))
+        self.assertEqual(citations(['abc'], records), '')
+        self.assertIn('#src-abc', citations(['abc'], records, 'guide.html'))
+        for invalid in (['bad'], ['abc','abc'], 'abc'):
+            with self.assertRaises(ValueError):
+                withheld_paths({'withheld_source_ids':invalid}, records)
+        for key in ('source_page', 'download_url'):
+            with self.assertRaises(ValueError):
+                withheld_paths({'withheld_source_ids':['abc']}, {'abc':dict(records['abc'], **{key:'https://example.test/private'})})
 
     def test_on_site_reading_without_originals(self):
         record={'a12345':dict(name='原件',source_page='https://source.example/doc')}

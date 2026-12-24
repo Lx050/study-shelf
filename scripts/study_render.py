@@ -84,6 +84,27 @@ def ledger_for(slug):
     return json.loads((ROOT / 'data' / 'course-materials' / f'{slug}.json').read_text())
 
 
+def withheld_paths(study, records):
+    """Keep an audit entry, not a link to a private report or misfiled image."""
+    ids = study.get('withheld_source_ids', [])
+    if not isinstance(ids, list) or any(not isinstance(k, str) or k not in records for k in ids) or len(ids) != len(set(ids)):
+        raise ValueError('withheld_source_ids must contain unique, known source IDs')
+    result = {}
+    for key in ids:
+        item = records[key]
+        if item.get('source_page') or item.get('download_url'):
+            raise ValueError('Withheld source must have no public URL in its ledger: ' + key)
+        result[item['source_path']] = key
+    return result
+
+
+def review_label(record, withheld):
+    name = e(record['name'])
+    if record['source_path'] in withheld:
+        return name + '（不提供原件链接）'
+    return f'<a href="{e(record["source_page"])}" target="_blank" rel="noopener noreferrer">{name}</a>'
+
+
 def citations(ids, records, local=None):
     links = []
     for ident in ids:
@@ -91,7 +112,7 @@ def citations(ids, records, local=None):
         if record and local is not None:
             links.append(f'<a class="source-cite" href="{local}#src-{e(ident)}" '
                          f'title="站内来源说明：{e(record["name"])}">[{e(ident[:5])}]</a>')
-        elif record:
+        elif record and record.get("source_page"):
             links.append(f'<a class="source-cite" href="{e(record["source_page"])}" target="_blank" rel="noopener noreferrer" title="{e(record["name"])}">[{e(ident[:5])}]</a>')
     return ' '.join(links)
 
@@ -115,7 +136,8 @@ def render_guide(course, shell, resource_row, score_resource):
     ledger = ledger_for(slug)
     records = {r['id']: r for r in ledger['records']}
     files = course['files']
-    featured = sorted(files, key=score_resource)[:8]
+    withheld = withheld_paths(study, records)
+    featured = sorted((p for p in files if p not in withheld), key=score_resource)[:8]
     aliases = legacy_anchors(study)
     jump_modules = {m["id"]: m["title"] for m in study["modules"]} if aliases else None
     local = "" if aliases else None
@@ -132,10 +154,10 @@ def render_guide(course, shell, resource_row, score_resource):
         formulas = f'<section class="section" id="formulas"><div class="step-label">02 · 公式与关系</div><h2>先写条件，再代公式</h2><div class="table-wrap"><table class="sources-table"><thead><tr><th>名称</th><th>表达</th><th>含义</th><th>适用条件</th></tr></thead><tbody>{rows}</tbody></table></div></section>'
     glossary = ''.join(f'<article class="topic-card"><h3>{e(item["term"])}</h3><p>{e(item["definition"])}</p></article>' for item in study['glossary'])
     def review_id(item):
-        return f' id="src-{e(item["id"])}"' if aliases else ''
-    review_rows = ''.join(f'<tr{review_id(item)}><td><a href="{e(records[item["id"]]["source_page"])}" target="_blank" rel="noopener noreferrer">{e(records[item["id"]]["name"])}</a></td><td>{e(item["note"])}</td></tr>' for item in study['source_review'] if item['id'] in records)
+        return f' id="src-{e(item["id"])}"' if aliases or item["id"] in withheld.values() else ''
+    review_rows = ''.join(f'<tr{review_id(item)}><td>{review_label(records[item["id"]], withheld)}</td><td>{e(item["note"])}</td></tr>' for item in study['source_review'] if item['id'] in records)
     featured_rows = ''.join(resource_row(course, path, featured=True) for path in featured)
-    all_rows = ''.join(resource_row(course, path) for path in files)
+    all_rows = ''.join(resource_row(course, path, withheld_id=withheld.get(path)) for path in files)
     description = f'{course["title"]}：{len(study["modules"])} 个精编模块、{sum(len(m["points"]) for m in study["modules"])} 个核心要点、{len(study["questions"])} 道带解析自测题；{len(files)} 份原资料已全部下载并处理。'
     content = f'''<section class="hero"><div><div class="eyebrow">{e(course['category'])} · 全量资料精编课程</div><h1>{e(course['title'])}</h1><p>{e(study['overview'])}</p><div class="actions"><a class="btn" href="#framework">开始精编讲义</a><a class="btn secondary" href="./practice.html">闭卷自测</a>{tool_button}<a class="btn ghost" href="#resources">原资料书架</a></div></div><aside class="hero-meta"><div class="metric"><strong>{len(study['modules'])}</strong><span>精编模块</span></div><div class="metric"><strong>{len(study['questions'])}</strong><span>解析自测题</span></div><div class="metric"><strong>{ledger['downloaded']} / {ledger['expected']}</strong><span>资料已下载处理</span></div></aside></section>
 <div class="notice"><strong>资料处理：</strong>{ledger['downloaded']} 份原文件已下载并完成哈希校验与逐份内容提取，共 {ledger['bytes'] / 1024 / 1024:.1f} MiB、提取文本 {ledger['text_chars']:,} 字符。原文件保留在本地课程资料区；网页保留 NWU.icu 原始入口。精编内容不替代任课教师当学期要求。</div>
@@ -148,6 +170,8 @@ def render_guide(course, shell, resource_row, score_resource):
 {plan_section('06 · 10 小时完整复习', 'ten_hour', study['plans']['ten_hour'], jump_modules)}
 <section class="section" id="resources"><div class="section-head"><div><div class="step-label">07 · 原资料与处理台账</div><h2>NWU.icu 资料书架</h2><p class="section-intro">共 {len(files)} 份，下载和处理状态已逐份记录。下列链接回到原站；本地完整文件与提取文本用于本轮精编。</p></div><button class="btn ghost" type="button" data-expand-resources>展开完整资料清单</button></div><div class="resource-panel"><div class="resource-toolbar"><input id="resource-search" type="search" placeholder="搜索本科目文件名或目录…" aria-label="搜索本科目资料"><span class="count" id="resource-visible-count">{len(files)} / {len(files)} 份</span></div><div class="resource-list featured-resource-list">{featured_rows}</div><details class="resource-details" id="all-resources"><summary>完整资料清单（{len(files)} 份）</summary><div class="resource-list">{all_rows}</div></details><div class="resource-empty">没有匹配的资料，请换一个关键词。</div></div><details class="source-review"><summary>逐份资料处理与使用记录（{len(study['source_review'])} 份）</summary><div class="table-wrap"><table class="sources-table"><thead><tr><th>原文件</th><th>处理后的使用方式</th></tr></thead><tbody>{review_rows}</tbody></table></div></details></section>
 <section class="section"><div class="section-head"><div><div class="step-label">下一步</div><h2>闭卷完成 {len(study['questions'])} 道自测题</h2><p class="section-intro">先写答案，再展开解析；勾选进度只保存在当前浏览器。</p></div><a class="btn" href="./practice.html">进入闭卷自测</a></div></section>'''
+    if withheld:
+        content = content.replace('下列链接回到原站；', '可公开的资料链接回到原站；不宜分享的条目只保留本站说明。')
     if study.get('source_notice'):
         start = content.index('<div class="notice"><strong>资料处理：</strong>')
         end = content.index('</div>', start) + len('</div>')

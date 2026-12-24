@@ -1,0 +1,322 @@
+{
+  "slug": "mao-gai",
+  "title": "毛概",
+  "expected": 14,
+  "downloaded": 14,
+  "processed": 14,
+  "bytes": 44996521,
+  "text_chars": 332551,
+  "status_counts": {
+    "processed_with_warning": 14
+  },
+  "complete": true,
+  "records": [
+    {
+      "id": "9a9a4acbd9b1b8e7",
+      "slug": "mao-gai",
+      "source_path": "/【1】中国特色课程(毛概马原)/毛概/往年真题/毛概真题2021.pdf",
+      "name": "毛概真题2021.pdf",
+      "source_page": "https://nwu.icu/disk/%E3%80%901%E3%80%91%E4%B8%AD%E5%9B%BD%E7%89%B9%E8%89%B2%E8%AF%BE%E7%A8%8B(%E6%AF%9B%E6%A6%82%E9%A9%AC%E5%8E%9F)/%E6%AF%9B%E6%A6%82/%E5%BE%80%E5%B9%B4%E7%9C%9F%E9%A2%98/%E6%AF%9B%E6%A6%82%E7%9C%9F%E9%A2%982021.pdf",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%901%E3%80%91%E4%B8%AD%E5%9B%BD%E7%89%B9%E8%89%B2%E8%AF%BE%E7%A8%8B%28%E6%AF%9B%E6%A6%82%E9%A9%AC%E5%8E%9F%29%2F%E6%AF%9B%E6%A6%82%2F%E5%BE%80%E5%B9%B4%E7%9C%9F%E9%A2%98%2F%E6%AF%9B%E6%A6%82%E7%9C%9F%E9%A2%982021.pdf",
+      "local_file": ".course-data/mao-gai/originals/9a9a4acbd9b1b8e7-毛概真题2021.pdf",
+      "processed_text": ".course-data/mao-gai/processed/9a9a4acbd9b1b8e7.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 270914,
+      "sha256": "0ef986de3f6042f22366a9160e536ea05812bfd540636aed8d572548bbaf8fd3",
+      "content_type": "application/pdf",
+      "downloaded_at": "2026-12-24T11:52:08Z",
+      "text_chars": 2483,
+      "extractor": "course-specific textual review",
+      "warnings": [
+        "PDF 共 1 页；提取页：1"
+      ],
+      "error": ""
+    },
+    {
+      "id": "9380a8af0cd1c714",
+      "slug": "mao-gai",
+      "source_path": "/【1】中国特色课程(毛概马原)/毛概/往年真题/毛泽东思想和中国特色社会主义理论体系试题（2022-2023）-西北大学.pdf",
+      "name": "毛泽东思想和中国特色社会主义理论体系试题（2022-2023）-西北大学.pdf",
+      "local_file": ".course-data/mao-gai/originals/9380a8af0cd1c714-毛泽东思想和中国特色社会主义理论体系试题（2022-2023）-西北大学.pdf",
+      "processed_text": ".course-data/mao-gai/processed/9380a8af0cd1c714.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 142669,
+      "sha256": "41e4869348dce4e018616eac09954be6f7778ee93835d1f923ae3889c045d191",
+      "content_type": "application/pdf",
+      "downloaded_at": "2026-12-24T11:51:49Z",
+      "text_chars": 1463,
+      "extractor": "course-specific textual review",
+      "warnings": [
+        "PDF 共 2 页；提取页：1,2"
+      ],
+      "error": ""
+    },
+    {
+      "id": "c74cb9b594bf42fb",
+      "slug": "mao-gai",
+      "source_path": "/【1】中国特色课程(毛概马原)/毛概/往年真题/西北大学2010-2014毛概真题(详细解答版本).doc",
+      "name": "西北大学2010-2014毛概真题(详细解答版本).doc",
+      "source_page": "https://nwu.icu/disk/%E3%80%901%E3%80%91%E4%B8%AD%E5%9B%BD%E7%89%B9%E8%89%B2%E8%AF%BE%E7%A8%8B(%E6%AF%9B%E6%A6%82%E9%A9%AC%E5%8E%9F)/%E6%AF%9B%E6%A6%82/%E5%BE%80%E5%B9%B4%E7%9C%9F%E9%A2%98/%E8%A5%BF%E5%8C%97%E5%A4%A7%E5%AD%A62010-2014%E6%AF%9B%E6%A6%82%E7%9C%9F%E9%A2%98(%E8%AF%A6%E7%BB%86%E8%A7%A3%E7%AD%94%E7%89%88%E6%9C%AC).doc",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%901%E3%80%91%E4%B8%AD%E5%9B%BD%E7%89%B9%E8%89%B2%E8%AF%BE%E7%A8%8B%28%E6%AF%9B%E6%A6%82%E9%A9%AC%E5%8E%9F%29%2F%E6%AF%9B%E6%A6%82%2F%E5%BE%80%E5%B9%B4%E7%9C%9F%E9%A2%98%2F%E8%A5%BF%E5%8C%97%E5%A4%A7%E5%AD%A62010-2014%E6%AF%9B%E6%A6%82%E7%9C%9F%E9%A2%98%28%E8%AF%A6%E7%BB%86%E8%A7%A3%E7%AD%94%E7%89%88%E6%9C%AC%29.doc",
+      "local_file": ".course-data/mao-gai/originals/c74cb9b594bf42fb-西北大学2010-2014毛概真题(详细解答版本).doc",
+      "processed_text": ".course-data/mao-gai/processed/c74cb9b594bf42fb.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 47104,
+      "sha256": "2629d08343a2ea933cc5b81023c871902d383a1b02ca3e6d62571d40d1bc2184",
+      "content_type": "application/msword",
+      "downloaded_at": "2026-12-24T11:51:55Z",
+      "text_chars": 9854,
+      "extractor": "course-specific textual review",
+      "warnings": [
+        "旧版 Word 私下转换文本"
+      ],
+      "error": ""
+    },
+    {
+      "id": "db0333777e6c503d",
+      "slug": "mao-gai",
+      "source_path": "/【1】中国特色课程(毛概马原)/毛概/往年真题/西北大学2011-2015五年毛概试题(仅题目).docx",
+      "name": "西北大学2011-2015五年毛概试题(仅题目).docx",
+      "source_page": "https://nwu.icu/disk/%E3%80%901%E3%80%91%E4%B8%AD%E5%9B%BD%E7%89%B9%E8%89%B2%E8%AF%BE%E7%A8%8B(%E6%AF%9B%E6%A6%82%E9%A9%AC%E5%8E%9F)/%E6%AF%9B%E6%A6%82/%E5%BE%80%E5%B9%B4%E7%9C%9F%E9%A2%98/%E8%A5%BF%E5%8C%97%E5%A4%A7%E5%AD%A62011-2015%E4%BA%94%E5%B9%B4%E6%AF%9B%E6%A6%82%E8%AF%95%E9%A2%98(%E4%BB%85%E9%A2%98%E7%9B%AE).docx",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%901%E3%80%91%E4%B8%AD%E5%9B%BD%E7%89%B9%E8%89%B2%E8%AF%BE%E7%A8%8B%28%E6%AF%9B%E6%A6%82%E9%A9%AC%E5%8E%9F%29%2F%E6%AF%9B%E6%A6%82%2F%E5%BE%80%E5%B9%B4%E7%9C%9F%E9%A2%98%2F%E8%A5%BF%E5%8C%97%E5%A4%A7%E5%AD%A62011-2015%E4%BA%94%E5%B9%B4%E6%AF%9B%E6%A6%82%E8%AF%95%E9%A2%98%28%E4%BB%85%E9%A2%98%E7%9B%AE%29.docx",
+      "local_file": ".course-data/mao-gai/originals/db0333777e6c503d-西北大学2011-2015五年毛概试题(仅题目).docx",
+      "processed_text": ".course-data/mao-gai/processed/db0333777e6c503d.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 16012,
+      "sha256": "7d58df27e4829c1f6fa8e7159b7c26e5024e04e0362a12c1aad4aca728a63d8c",
+      "content_type": "application/octet-stream",
+      "downloaded_at": "2026-12-24T11:51:48Z",
+      "text_chars": 1873,
+      "extractor": "course-specific textual review",
+      "warnings": [
+        "段落 107；表 0"
+      ],
+      "error": ""
+    },
+    {
+      "id": "c69ccffc421d471d",
+      "slug": "mao-gai",
+      "source_path": "/【1】中国特色课程(毛概马原)/毛概/往年真题/西北大学2019年6月毛概真题.pdf",
+      "name": "西北大学2019年6月毛概真题.pdf",
+      "source_page": "https://nwu.icu/disk/%E3%80%901%E3%80%91%E4%B8%AD%E5%9B%BD%E7%89%B9%E8%89%B2%E8%AF%BE%E7%A8%8B(%E6%AF%9B%E6%A6%82%E9%A9%AC%E5%8E%9F)/%E6%AF%9B%E6%A6%82/%E5%BE%80%E5%B9%B4%E7%9C%9F%E9%A2%98/%E8%A5%BF%E5%8C%97%E5%A4%A7%E5%AD%A62019%E5%B9%B46%E6%9C%88%E6%AF%9B%E6%A6%82%E7%9C%9F%E9%A2%98.pdf",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%901%E3%80%91%E4%B8%AD%E5%9B%BD%E7%89%B9%E8%89%B2%E8%AF%BE%E7%A8%8B%28%E6%AF%9B%E6%A6%82%E9%A9%AC%E5%8E%9F%29%2F%E6%AF%9B%E6%A6%82%2F%E5%BE%80%E5%B9%B4%E7%9C%9F%E9%A2%98%2F%E8%A5%BF%E5%8C%97%E5%A4%A7%E5%AD%A62019%E5%B9%B46%E6%9C%88%E6%AF%9B%E6%A6%82%E7%9C%9F%E9%A2%98.pdf",
+      "local_file": ".course-data/mao-gai/originals/c69ccffc421d471d-西北大学2019年6月毛概真题.pdf",
+      "processed_text": ".course-data/mao-gai/processed/c69ccffc421d471d.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 82588,
+      "sha256": "cdf658559052ca7427c379977a88a173f4438511b291321a80865d428f6683fa",
+      "content_type": "application/pdf",
+      "downloaded_at": "2026-12-24T11:52:02Z",
+      "text_chars": 338,
+      "extractor": "course-specific textual review",
+      "warnings": [
+        "PDF 共 1 页；提取页：1"
+      ],
+      "error": ""
+    },
+    {
+      "id": "29229c6b7cb5f7b3",
+      "slug": "mao-gai",
+      "source_path": "/【1】中国特色课程(毛概马原)/毛概/毛概2021年春所用复习资料.zip",
+      "name": "毛概2021年春所用复习资料.zip",
+      "source_page": "https://nwu.icu/disk/%E3%80%901%E3%80%91%E4%B8%AD%E5%9B%BD%E7%89%B9%E8%89%B2%E8%AF%BE%E7%A8%8B(%E6%AF%9B%E6%A6%82%E9%A9%AC%E5%8E%9F)/%E6%AF%9B%E6%A6%82/%E6%AF%9B%E6%A6%822021%E5%B9%B4%E6%98%A5%E6%89%80%E7%94%A8%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99.zip",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%901%E3%80%91%E4%B8%AD%E5%9B%BD%E7%89%B9%E8%89%B2%E8%AF%BE%E7%A8%8B%28%E6%AF%9B%E6%A6%82%E9%A9%AC%E5%8E%9F%29%2F%E6%AF%9B%E6%A6%82%2F%E6%AF%9B%E6%A6%822021%E5%B9%B4%E6%98%A5%E6%89%80%E7%94%A8%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99.zip",
+      "local_file": ".course-data/mao-gai/originals/29229c6b7cb5f7b3-毛概2021年春所用复习资料.zip",
+      "processed_text": ".course-data/mao-gai/processed/29229c6b7cb5f7b3.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 10496153,
+      "sha256": "8892ed17dfbe3c4c944d94261b800960c375d78c7c4510f7231d03dfb6eb8478",
+      "content_type": "application/zip",
+      "downloaded_at": "2026-12-24T11:52:34Z",
+      "text_chars": 164475,
+      "extractor": "course-specific textual review",
+      "warnings": [
+        "17份包内文档已提取；按代表段核读，多份与单列资料重叠。"
+      ],
+      "error": ""
+    },
+    {
+      "id": "91df4d8142caf34c",
+      "slug": "mao-gai",
+      "source_path": "/【1】中国特色课程(毛概马原)/毛概/课本及课后答案/2018版毛概课后题答案.pdf",
+      "name": "2018版毛概课后题答案.pdf",
+      "source_page": "https://nwu.icu/disk/%E3%80%901%E3%80%91%E4%B8%AD%E5%9B%BD%E7%89%B9%E8%89%B2%E8%AF%BE%E7%A8%8B(%E6%AF%9B%E6%A6%82%E9%A9%AC%E5%8E%9F)/%E6%AF%9B%E6%A6%82/%E8%AF%BE%E6%9C%AC%E5%8F%8A%E8%AF%BE%E5%90%8E%E7%AD%94%E6%A1%88/2018%E7%89%88%E6%AF%9B%E6%A6%82%E8%AF%BE%E5%90%8E%E9%A2%98%E7%AD%94%E6%A1%88.pdf",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%901%E3%80%91%E4%B8%AD%E5%9B%BD%E7%89%B9%E8%89%B2%E8%AF%BE%E7%A8%8B%28%E6%AF%9B%E6%A6%82%E9%A9%AC%E5%8E%9F%29%2F%E6%AF%9B%E6%A6%82%2F%E8%AF%BE%E6%9C%AC%E5%8F%8A%E8%AF%BE%E5%90%8E%E7%AD%94%E6%A1%88%2F2018%E7%89%88%E6%AF%9B%E6%A6%82%E8%AF%BE%E5%90%8E%E9%A2%98%E7%AD%94%E6%A1%88.pdf",
+      "local_file": ".course-data/mao-gai/originals/91df4d8142caf34c-2018版毛概课后题答案.pdf",
+      "processed_text": ".course-data/mao-gai/processed/91df4d8142caf34c.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 92980,
+      "sha256": "14d2b35bf1906791b2ebd7d2b537e089928285c6c818513d0ab71f13f185072d",
+      "content_type": "application/pdf",
+      "downloaded_at": "2026-12-24T11:52:09Z",
+      "text_chars": 26970,
+      "extractor": "course-specific textual review",
+      "warnings": [
+        "PDF 共 39 页；提取页：1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39"
+      ],
+      "error": ""
+    },
+    {
+      "id": "2e34348e53c12bc9",
+      "slug": "mao-gai",
+      "source_path": "/【1】中国特色课程(毛概马原)/毛概/课本及课后答案/毛概教材课本（2018年版）.pdf",
+      "name": "毛概教材课本（2018年版）.pdf",
+      "source_page": "https://nwu.icu/disk/%E3%80%901%E3%80%91%E4%B8%AD%E5%9B%BD%E7%89%B9%E8%89%B2%E8%AF%BE%E7%A8%8B(%E6%AF%9B%E6%A6%82%E9%A9%AC%E5%8E%9F)/%E6%AF%9B%E6%A6%82/%E8%AF%BE%E6%9C%AC%E5%8F%8A%E8%AF%BE%E5%90%8E%E7%AD%94%E6%A1%88/%E6%AF%9B%E6%A6%82%E6%95%99%E6%9D%90%E8%AF%BE%E6%9C%AC%EF%BC%882018%E5%B9%B4%E7%89%88%EF%BC%89.pdf",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%901%E3%80%91%E4%B8%AD%E5%9B%BD%E7%89%B9%E8%89%B2%E8%AF%BE%E7%A8%8B%28%E6%AF%9B%E6%A6%82%E9%A9%AC%E5%8E%9F%29%2F%E6%AF%9B%E6%A6%82%2F%E8%AF%BE%E6%9C%AC%E5%8F%8A%E8%AF%BE%E5%90%8E%E7%AD%94%E6%A1%88%2F%E6%AF%9B%E6%A6%82%E6%95%99%E6%9D%90%E8%AF%BE%E6%9C%AC%EF%BC%882018%E5%B9%B4%E7%89%88%EF%BC%89.pdf",
+      "local_file": ".course-data/mao-gai/originals/2e34348e53c12bc9-毛概教材课本（2018年版）.pdf",
+      "processed_text": ".course-data/mao-gai/processed/2e34348e53c12bc9.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 30227074,
+      "sha256": "1d5fda05d4fe7798fb95e331dba3d08f6eea27490a239c541c8f11b4a07031f2",
+      "content_type": "application/pdf",
+      "downloaded_at": "2026-12-24T11:52:26Z",
+      "text_chars": 17336,
+      "extractor": "course-specific textual review",
+      "warnings": [
+        "PDF 共 333 页；提取页：1,2,3,4,5,6,7,8,9,10,11,12,28,56,84,112,139,167,195,223,250,278,306,333"
+      ],
+      "error": ""
+    },
+    {
+      "id": "79773246dbbb6520",
+      "slug": "mao-gai",
+      "source_path": "/【1】中国特色课程(毛概马原)/毛概/重点及资料/2018新版毛概重点.pdf",
+      "name": "2018新版毛概重点.pdf",
+      "source_page": "https://nwu.icu/disk/%E3%80%901%E3%80%91%E4%B8%AD%E5%9B%BD%E7%89%B9%E8%89%B2%E8%AF%BE%E7%A8%8B(%E6%AF%9B%E6%A6%82%E9%A9%AC%E5%8E%9F)/%E6%AF%9B%E6%A6%82/%E9%87%8D%E7%82%B9%E5%8F%8A%E8%B5%84%E6%96%99/2018%E6%96%B0%E7%89%88%E6%AF%9B%E6%A6%82%E9%87%8D%E7%82%B9.pdf",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%901%E3%80%91%E4%B8%AD%E5%9B%BD%E7%89%B9%E8%89%B2%E8%AF%BE%E7%A8%8B%28%E6%AF%9B%E6%A6%82%E9%A9%AC%E5%8E%9F%29%2F%E6%AF%9B%E6%A6%82%2F%E9%87%8D%E7%82%B9%E5%8F%8A%E8%B5%84%E6%96%99%2F2018%E6%96%B0%E7%89%88%E6%AF%9B%E6%A6%82%E9%87%8D%E7%82%B9.pdf",
+      "local_file": ".course-data/mao-gai/originals/79773246dbbb6520-2018新版毛概重点.pdf",
+      "processed_text": ".course-data/mao-gai/processed/79773246dbbb6520.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 340639,
+      "sha256": "9b56b4ffdd59a32dfd08e4d70ede35338b95fc4d1f81ca41d5565c564976b503",
+      "content_type": "application/pdf",
+      "downloaded_at": "2026-12-24T11:52:21Z",
+      "text_chars": 13734,
+      "extractor": "course-specific textual review",
+      "warnings": [
+        "PDF 共 15 页；提取页：1,2,3,4,5,6,7,8,9,10,11,12,13,14,15"
+      ],
+      "error": ""
+    },
+    {
+      "id": "a95b81307c457d92",
+      "slug": "mao-gai",
+      "source_path": "/【1】中国特色课程(毛概马原)/毛概/重点及资料/2022毛概题库.docx",
+      "name": "2022毛概题库.docx",
+      "source_page": "https://nwu.icu/disk/%E3%80%901%E3%80%91%E4%B8%AD%E5%9B%BD%E7%89%B9%E8%89%B2%E8%AF%BE%E7%A8%8B(%E6%AF%9B%E6%A6%82%E9%A9%AC%E5%8E%9F)/%E6%AF%9B%E6%A6%82/%E9%87%8D%E7%82%B9%E5%8F%8A%E8%B5%84%E6%96%99/2022%E6%AF%9B%E6%A6%82%E9%A2%98%E5%BA%93.docx",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%901%E3%80%91%E4%B8%AD%E5%9B%BD%E7%89%B9%E8%89%B2%E8%AF%BE%E7%A8%8B%28%E6%AF%9B%E6%A6%82%E9%A9%AC%E5%8E%9F%29%2F%E6%AF%9B%E6%A6%82%2F%E9%87%8D%E7%82%B9%E5%8F%8A%E8%B5%84%E6%96%99%2F2022%E6%AF%9B%E6%A6%82%E9%A2%98%E5%BA%93.docx",
+      "local_file": ".course-data/mao-gai/originals/a95b81307c457d92-2022毛概题库.docx",
+      "processed_text": ".course-data/mao-gai/processed/a95b81307c457d92.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 551716,
+      "sha256": "c79d24255b808ddd43b2f58a7d730deed0c631502b5be30d67d9155683a22a0d",
+      "content_type": "application/octet-stream",
+      "downloaded_at": "2026-12-24T11:52:19Z",
+      "text_chars": 48594,
+      "extractor": "course-specific textual review",
+      "warnings": [
+        "段落 2175；表 0"
+      ],
+      "error": ""
+    },
+    {
+      "id": "faf92386967a51ff",
+      "slug": "mao-gai",
+      "source_path": "/【1】中国特色课程(毛概马原)/毛概/重点及资料/2023习思想复习笔记资料.pdf",
+      "name": "2023习思想复习笔记资料.pdf",
+      "source_page": "https://nwu.icu/disk/%E3%80%901%E3%80%91%E4%B8%AD%E5%9B%BD%E7%89%B9%E8%89%B2%E8%AF%BE%E7%A8%8B(%E6%AF%9B%E6%A6%82%E9%A9%AC%E5%8E%9F)/%E6%AF%9B%E6%A6%82/%E9%87%8D%E7%82%B9%E5%8F%8A%E8%B5%84%E6%96%99/2023%E4%B9%A0%E6%80%9D%E6%83%B3%E5%A4%8D%E4%B9%A0%E7%AC%94%E8%AE%B0%E8%B5%84%E6%96%99.pdf",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%901%E3%80%91%E4%B8%AD%E5%9B%BD%E7%89%B9%E8%89%B2%E8%AF%BE%E7%A8%8B%28%E6%AF%9B%E6%A6%82%E9%A9%AC%E5%8E%9F%29%2F%E6%AF%9B%E6%A6%82%2F%E9%87%8D%E7%82%B9%E5%8F%8A%E8%B5%84%E6%96%99%2F2023%E4%B9%A0%E6%80%9D%E6%83%B3%E5%A4%8D%E4%B9%A0%E7%AC%94%E8%AE%B0%E8%B5%84%E6%96%99.pdf",
+      "local_file": ".course-data/mao-gai/originals/faf92386967a51ff-2023习思想复习笔记资料.pdf",
+      "processed_text": ".course-data/mao-gai/processed/faf92386967a51ff.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 2546400,
+      "sha256": "f76e85f8b4d102b172f834a7d11f865c37f16e714acd729027d902b7cdd30e82",
+      "content_type": "application/pdf",
+      "downloaded_at": "2026-12-24T11:52:19Z",
+      "text_chars": 11747,
+      "extractor": "course-specific textual review",
+      "warnings": [
+        "PDF 共 39 页；提取页：1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39"
+      ],
+      "error": ""
+    },
+    {
+      "id": "db92b66a4a517d71",
+      "slug": "mao-gai",
+      "source_path": "/【1】中国特色课程(毛概马原)/毛概/重点及资料/名词解释.doc",
+      "name": "名词解释.doc",
+      "source_page": "https://nwu.icu/disk/%E3%80%901%E3%80%91%E4%B8%AD%E5%9B%BD%E7%89%B9%E8%89%B2%E8%AF%BE%E7%A8%8B(%E6%AF%9B%E6%A6%82%E9%A9%AC%E5%8E%9F)/%E6%AF%9B%E6%A6%82/%E9%87%8D%E7%82%B9%E5%8F%8A%E8%B5%84%E6%96%99/%E5%90%8D%E8%AF%8D%E8%A7%A3%E9%87%8A.doc",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%901%E3%80%91%E4%B8%AD%E5%9B%BD%E7%89%B9%E8%89%B2%E8%AF%BE%E7%A8%8B%28%E6%AF%9B%E6%A6%82%E9%A9%AC%E5%8E%9F%29%2F%E6%AF%9B%E6%A6%82%2F%E9%87%8D%E7%82%B9%E5%8F%8A%E8%B5%84%E6%96%99%2F%E5%90%8D%E8%AF%8D%E8%A7%A3%E9%87%8A.doc",
+      "local_file": ".course-data/mao-gai/originals/db92b66a4a517d71-名词解释.doc",
+      "processed_text": ".course-data/mao-gai/processed/db92b66a4a517d71.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 28672,
+      "sha256": "70f9849cd3039354309d985542f9959a1bc05a9f93f09e61c6032ac0d2c2104c",
+      "content_type": "application/msword",
+      "downloaded_at": "2026-12-24T11:52:35Z",
+      "text_chars": 2090,
+      "extractor": "course-specific textual review",
+      "warnings": [
+        "旧版 Word 私下转换文本"
+      ],
+      "error": ""
+    },
+    {
+      "id": "26d76b36f15d80b8",
+      "slug": "mao-gai",
+      "source_path": "/【1】中国特色课程(毛概马原)/毛概/重点及资料/毛概2018年版课后习题答案及每章小结内容.doc",
+      "name": "毛概2018年版课后习题答案及每章小结内容.doc",
+      "source_page": "https://nwu.icu/disk/%E3%80%901%E3%80%91%E4%B8%AD%E5%9B%BD%E7%89%B9%E8%89%B2%E8%AF%BE%E7%A8%8B(%E6%AF%9B%E6%A6%82%E9%A9%AC%E5%8E%9F)/%E6%AF%9B%E6%A6%82/%E9%87%8D%E7%82%B9%E5%8F%8A%E8%B5%84%E6%96%99/%E6%AF%9B%E6%A6%822018%E5%B9%B4%E7%89%88%E8%AF%BE%E5%90%8E%E4%B9%A0%E9%A2%98%E7%AD%94%E6%A1%88%E5%8F%8A%E6%AF%8F%E7%AB%A0%E5%B0%8F%E7%BB%93%E5%86%85%E5%AE%B9.doc",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%901%E3%80%91%E4%B8%AD%E5%9B%BD%E7%89%B9%E8%89%B2%E8%AF%BE%E7%A8%8B%28%E6%AF%9B%E6%A6%82%E9%A9%AC%E5%8E%9F%29%2F%E6%AF%9B%E6%A6%82%2F%E9%87%8D%E7%82%B9%E5%8F%8A%E8%B5%84%E6%96%99%2F%E6%AF%9B%E6%A6%822018%E5%B9%B4%E7%89%88%E8%AF%BE%E5%90%8E%E4%B9%A0%E9%A2%98%E7%AD%94%E6%A1%88%E5%8F%8A%E6%AF%8F%E7%AB%A0%E5%B0%8F%E7%BB%93%E5%86%85%E5%AE%B9.doc",
+      "local_file": ".course-data/mao-gai/originals/26d76b36f15d80b8-毛概2018年版课后习题答案及每章小结内容.doc",
+      "processed_text": ".course-data/mao-gai/processed/26d76b36f15d80b8.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 92672,
+      "sha256": "788f46b57a755ad512e1a16c80fff43f49facbb9bc8700fb7a5b00a1bbda701d",
+      "content_type": "application/msword",
+      "downloaded_at": "2026-12-24T11:52:35Z",
+      "text_chars": 18160,
+      "extractor": "course-specific textual review",
+      "warnings": [
+        "旧版 Word 私下转换文本"
+      ],
+      "error": ""
+    },
+    {
+      "id": "2e12a32c4a839410",
+      "slug": "mao-gai",
+      "source_path": "/【1】中国特色课程(毛概马原)/毛概/重点及资料/毛概复习题(按照考试试卷题目整理).doc",
+      "name": "毛概复习题(按照考试试卷题目整理).doc",
+      "source_page": "https://nwu.icu/disk/%E3%80%901%E3%80%91%E4%B8%AD%E5%9B%BD%E7%89%B9%E8%89%B2%E8%AF%BE%E7%A8%8B(%E6%AF%9B%E6%A6%82%E9%A9%AC%E5%8E%9F)/%E6%AF%9B%E6%A6%82/%E9%87%8D%E7%82%B9%E5%8F%8A%E8%B5%84%E6%96%99/%E6%AF%9B%E6%A6%82%E5%A4%8D%E4%B9%A0%E9%A2%98(%E6%8C%89%E7%85%A7%E8%80%83%E8%AF%95%E8%AF%95%E5%8D%B7%E9%A2%98%E7%9B%AE%E6%95%B4%E7%90%86).doc",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%901%E3%80%91%E4%B8%AD%E5%9B%BD%E7%89%B9%E8%89%B2%E8%AF%BE%E7%A8%8B%28%E6%AF%9B%E6%A6%82%E9%A9%AC%E5%8E%9F%29%2F%E6%AF%9B%E6%A6%82%2F%E9%87%8D%E7%82%B9%E5%8F%8A%E8%B5%84%E6%96%99%2F%E6%AF%9B%E6%A6%82%E5%A4%8D%E4%B9%A0%E9%A2%98%28%E6%8C%89%E7%85%A7%E8%80%83%E8%AF%95%E8%AF%95%E5%8D%B7%E9%A2%98%E7%9B%AE%E6%95%B4%E7%90%86%29.doc",
+      "local_file": ".course-data/mao-gai/originals/2e12a32c4a839410-毛概复习题(按照考试试卷题目整理).doc",
+      "processed_text": ".course-data/mao-gai/processed/2e12a32c4a839410.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 60928,
+      "sha256": "80ecfbed54efd1a6c9ab9ab31de22f6dba38cb6fef130387bbf15f2dca6b8cff",
+      "content_type": "application/msword",
+      "downloaded_at": "2026-12-24T11:52:35Z",
+      "text_chars": 13434,
+      "extractor": "course-specific textual review",
+      "warnings": [
+        "旧版 Word 私下转换文本"
+      ],
+      "error": ""
+    }
+  ],
+  "processing_scope": "14份原目录文件逐件取回并校验，333页教材分层抽取23页；其他扫描材料和长文档抽读，2021压缩包17份文档按代表段核查，非逐字校勘。一个留署名的回忆件不公开直链、原卷或署名。"
+}
