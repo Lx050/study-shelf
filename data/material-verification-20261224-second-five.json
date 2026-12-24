@@ -1,0 +1,41 @@
+{
+  "scope": "selected-courses",
+  "courses": 5,
+  "files": 88,
+  "bytes": 1074795654,
+  "text_chars": 879959,
+  "sha256_verified": true,
+  "errors": [],
+  "course_summaries": [
+    {
+      "slug": "calculus",
+      "files": 31,
+      "bytes": 594852370,
+      "text_chars": 133336
+    },
+    {
+      "slug": "circuit-analysis",
+      "files": 10,
+      "bytes": 161013057,
+      "text_chars": 312258
+    },
+    {
+      "slug": "digital-circuits",
+      "files": 25,
+      "bytes": 169966873,
+      "text_chars": 159520
+    },
+    {
+      "slug": "computer-organization",
+      "files": 9,
+      "bytes": 27836107,
+      "text_chars": 208854
+    },
+    {
+      "slug": "communication-principles",
+      "files": 13,
+      "bytes": 121127247,
+      "text_chars": 65991
+    }
+  ]
+}

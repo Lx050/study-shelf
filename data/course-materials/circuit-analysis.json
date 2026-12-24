@@ -1,0 +1,531 @@
+{
+  "slug": "circuit-analysis",
+  "title": "电路分析",
+  "expected": 10,
+  "downloaded": 10,
+  "processed": 10,
+  "bytes": 161013057,
+  "text_chars": 312325,
+  "status_counts": {
+    "processed_with_warning": 8,
+    "processed": 2
+  },
+  "complete": true,
+  "records": [
+    {
+      "id": "cf48566b227221e0",
+      "slug": "circuit-analysis",
+      "source_path": "/【3】学院课程/【112】物理学院/电路分析/《电路》(第四版)邱关源，高等教育出版社(1).pdf",
+      "name": "《电路》(第四版)邱关源，高等教育出版社(1).pdf",
+      "source_page": "https://nwu.icu/disk/%E3%80%903%E3%80%91%E5%AD%A6%E9%99%A2%E8%AF%BE%E7%A8%8B/%E3%80%90112%E3%80%91%E7%89%A9%E7%90%86%E5%AD%A6%E9%99%A2/%E7%94%B5%E8%B7%AF%E5%88%86%E6%9E%90/%E3%80%8A%E7%94%B5%E8%B7%AF%E3%80%8B(%E7%AC%AC%E5%9B%9B%E7%89%88)%E9%82%B1%E5%85%B3%E6%BA%90%EF%BC%8C%E9%AB%98%E7%AD%89%E6%95%99%E8%82%B2%E5%87%BA%E7%89%88%E7%A4%BE(1).pdf",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%903%E3%80%91%E5%AD%A6%E9%99%A2%E8%AF%BE%E7%A8%8B%2F%E3%80%90112%E3%80%91%E7%89%A9%E7%90%86%E5%AD%A6%E9%99%A2%2F%E7%94%B5%E8%B7%AF%E5%88%86%E6%9E%90%2F%E3%80%8A%E7%94%B5%E8%B7%AF%E3%80%8B%28%E7%AC%AC%E5%9B%9B%E7%89%88%29%E9%82%B1%E5%85%B3%E6%BA%90%EF%BC%8C%E9%AB%98%E7%AD%89%E6%95%99%E8%82%B2%E5%87%BA%E7%89%88%E7%A4%BE%281%29.pdf",
+      "local_file": ".course-data/circuit-analysis/originals/cf48566b227221e0-《电路》(第四版)邱关源，高等教育出版社(1).pdf",
+      "processed_text": ".course-data/circuit-analysis/processed/cf48566b227221e0.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 6872927,
+      "sha256": "5731baf4bb69fffbf641ddc97f5a4e70670325aa0a3945f519567a381cbfa208",
+      "content_type": "application/pdf",
+      "downloaded_at": "2026-12-24T10:51:18Z",
+      "text_chars": 13872,
+      "extraction": {
+        "pages": 507,
+        "ocr_sample_pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          170,
+          254,
+          339,
+          507
+        ],
+        "text_layer_scanned_pages": 507
+      },
+      "review_note": "第四版教材扫描件 507 页；抽读目录与电路模型、相量等页，核对术语。文字层及抽样 OCR 不等于逐页校读，模糊电路图不用于取数。",
+      "extractor": "PyMuPDF：遍历页文字层 + 明示页号抽样 OCR（中文/英文）"
+    },
+    {
+      "id": "30f7e6668463923c",
+      "slug": "circuit-analysis",
+      "source_path": "/【3】学院课程/【112】物理学院/电路分析/大学教材全解+电路+邱关源第五版5版+课后习题考研真题答案解析.pdf",
+      "name": "大学教材全解+电路+邱关源第五版5版+课后习题考研真题答案解析.pdf",
+      "source_page": "https://nwu.icu/disk/%E3%80%903%E3%80%91%E5%AD%A6%E9%99%A2%E8%AF%BE%E7%A8%8B/%E3%80%90112%E3%80%91%E7%89%A9%E7%90%86%E5%AD%A6%E9%99%A2/%E7%94%B5%E8%B7%AF%E5%88%86%E6%9E%90/%E5%A4%A7%E5%AD%A6%E6%95%99%E6%9D%90%E5%85%A8%E8%A7%A3%2B%E7%94%B5%E8%B7%AF%2B%E9%82%B1%E5%85%B3%E6%BA%90%E7%AC%AC%E4%BA%94%E7%89%885%E7%89%88%2B%E8%AF%BE%E5%90%8E%E4%B9%A0%E9%A2%98%E8%80%83%E7%A0%94%E7%9C%9F%E9%A2%98%E7%AD%94%E6%A1%88%E8%A7%A3%E6%9E%90.pdf",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%903%E3%80%91%E5%AD%A6%E9%99%A2%E8%AF%BE%E7%A8%8B%2F%E3%80%90112%E3%80%91%E7%89%A9%E7%90%86%E5%AD%A6%E9%99%A2%2F%E7%94%B5%E8%B7%AF%E5%88%86%E6%9E%90%2F%E5%A4%A7%E5%AD%A6%E6%95%99%E6%9D%90%E5%85%A8%E8%A7%A3%2B%E7%94%B5%E8%B7%AF%2B%E9%82%B1%E5%85%B3%E6%BA%90%E7%AC%AC%E4%BA%94%E7%89%885%E7%89%88%2B%E8%AF%BE%E5%90%8E%E4%B9%A0%E9%A2%98%E8%80%83%E7%A0%94%E7%9C%9F%E9%A2%98%E7%AD%94%E6%A1%88%E8%A7%A3%E6%9E%90.pdf",
+      "local_file": ".course-data/circuit-analysis/originals/30f7e6668463923c-大学教材全解+电路+邱关源第五版5版+课后习题考研真题答案解析.pdf",
+      "processed_text": ".course-data/circuit-analysis/processed/30f7e6668463923c.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 76694452,
+      "sha256": "e4b3d5a2a4e3f8d8de1fc4b6f62a677c2a52e3c01b30b8c466a307c9e568418f",
+      "content_type": "application/pdf",
+      "downloaded_at": "2026-12-24T10:55:53Z",
+      "text_chars": 9074,
+      "extraction": {
+        "pages": 459,
+        "ocr_sample_pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          154,
+          230,
+          307
+        ],
+        "text_layer_scanned_pages": 459
+      },
+      "review_note": "第五版配套全解扫描件 459 页；抽读前部目录可辨矩阵与二端口等拓展章，仅作章节边界参考。未复刻整书题面，也不把“考研”题名当作本校试题。",
+      "extractor": "PyMuPDF：遍历页文字层 + 明示页号抽样 OCR（中文/英文）"
+    },
+    {
+      "id": "be1cb3afc5a85251",
+      "slug": "circuit-analysis",
+      "source_path": "/【3】学院课程/【112】物理学院/电路分析/电路习题解析.pdf",
+      "name": "电路习题解析.pdf",
+      "source_page": "https://nwu.icu/disk/%E3%80%903%E3%80%91%E5%AD%A6%E9%99%A2%E8%AF%BE%E7%A8%8B/%E3%80%90112%E3%80%91%E7%89%A9%E7%90%86%E5%AD%A6%E9%99%A2/%E7%94%B5%E8%B7%AF%E5%88%86%E6%9E%90/%E7%94%B5%E8%B7%AF%E4%B9%A0%E9%A2%98%E8%A7%A3%E6%9E%90.pdf",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%903%E3%80%91%E5%AD%A6%E9%99%A2%E8%AF%BE%E7%A8%8B%2F%E3%80%90112%E3%80%91%E7%89%A9%E7%90%86%E5%AD%A6%E9%99%A2%2F%E7%94%B5%E8%B7%AF%E5%88%86%E6%9E%90%2F%E7%94%B5%E8%B7%AF%E4%B9%A0%E9%A2%98%E8%A7%A3%E6%9E%90.pdf",
+      "local_file": ".course-data/circuit-analysis/originals/be1cb3afc5a85251-电路习题解析.pdf",
+      "processed_text": ".course-data/circuit-analysis/processed/be1cb3afc5a85251.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 18560043,
+      "sha256": "e787cd7cf51831f582c5174a29ad15badec487e1f4d5610476d4029e73917e4d",
+      "content_type": "application/pdf",
+      "downloaded_at": "2026-12-24T10:51:34Z",
+      "text_chars": 11453,
+      "extraction": {
+        "pages": 299,
+        "ocr_sample_pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          100,
+          150,
+          200,
+          299
+        ],
+        "text_layer_scanned_pages": 299
+      },
+      "review_note": "299 页辅导扫描件；抽样段落可辨等效、端口、相量，作为课程层次参考。图像/OCR 局部杂乱，不从这些页恢复原电路数值。",
+      "extractor": "PyMuPDF：遍历页文字层 + 明示页号抽样 OCR（中文/英文）"
+    },
+    {
+      "id": "a07d62d4151b6401",
+      "slug": "circuit-analysis",
+      "source_path": "/【3】学院课程/【112】物理学院/电路分析/电路分析ppt.rar",
+      "name": "电路分析ppt.rar",
+      "source_page": "https://nwu.icu/disk/%E3%80%903%E3%80%91%E5%AD%A6%E9%99%A2%E8%AF%BE%E7%A8%8B/%E3%80%90112%E3%80%91%E7%89%A9%E7%90%86%E5%AD%A6%E9%99%A2/%E7%94%B5%E8%B7%AF%E5%88%86%E6%9E%90/%E7%94%B5%E8%B7%AF%E5%88%86%E6%9E%90ppt.rar",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%903%E3%80%91%E5%AD%A6%E9%99%A2%E8%AF%BE%E7%A8%8B%2F%E3%80%90112%E3%80%91%E7%89%A9%E7%90%86%E5%AD%A6%E9%99%A2%2F%E7%94%B5%E8%B7%AF%E5%88%86%E6%9E%90%2F%E7%94%B5%E8%B7%AF%E5%88%86%E6%9E%90ppt.rar",
+      "local_file": ".course-data/circuit-analysis/originals/a07d62d4151b6401-电路分析ppt.rar",
+      "processed_text": ".course-data/circuit-analysis/processed/a07d62d4151b6401.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 15789502,
+      "sha256": "29c499aeb8f0a45c6e27aa7c83bde6d59af791fd7ac184a9a5999471ebe2a3a7",
+      "content_type": "application/octet-stream",
+      "downloaded_at": "2026-12-24T10:51:26Z",
+      "text_chars": 135665,
+      "extraction": {
+        "entries": [
+          [
+            "电路分析/电路第五版课件第10章.ppt",
+            7928
+          ],
+          [
+            "电路分析/电路第五版课件第11章.ppt",
+            5272
+          ],
+          [
+            "电路分析/电路第五版课件第12章.ppt",
+            8782
+          ],
+          [
+            "电路分析/电路第五版课件第13章.ppt",
+            4897
+          ],
+          [
+            "电路分析/电路第五版课件第14章.ppt",
+            5922
+          ],
+          [
+            "电路分析/电路第五版课件第15章.ppt",
+            6977
+          ],
+          [
+            "电路分析/电路第五版课件第16章.ppt",
+            7306
+          ],
+          [
+            "电路分析/电路第五版课件第17章.ppt",
+            7103
+          ],
+          [
+            "电路分析/电路第五版课件第18章.ppt",
+            7774
+          ],
+          [
+            "电路分析/电路第五版课件第1章.ppt",
+            8287
+          ],
+          [
+            "电路分析/电路第五版课件第2章.ppt",
+            6562
+          ],
+          [
+            "电路分析/电路第五版课件第3章.ppt",
+            7883
+          ],
+          [
+            "电路分析/电路第五版课件第4章.ppt",
+            10656
+          ],
+          [
+            "电路分析/电路第五版课件第5章.ppt",
+            3604
+          ],
+          [
+            "电路分析/电路第五版课件第6章.ppt",
+            4424
+          ],
+          [
+            "电路分析/电路第五版课件第7章.ppt",
+            16304
+          ],
+          [
+            "电路分析/电路第五版课件第8章.ppt",
+            6073
+          ],
+          [
+            "电路分析/电路第五版课件第9章.ppt",
+            9381
+          ]
+        ]
+      },
+      "review_note": "压缩内 18 份传统课件，按 PowerPoint 文本记录提取。核对第 3 章网孔/结点、第 4 章网络定理、第 7 章动态、第 8–9 章相量与功率、第 11–12 章谐振与三相。数值示例另编。",
+      "extractor": "libarchive + OLE PowerPoint 文本记录（18 份）"
+    },
+    {
+      "id": "67d77c598e440bd5",
+      "slug": "circuit-analysis",
+      "source_path": "/【3】学院课程/【112】物理学院/电路分析/电路分析基础复习提纲.doc",
+      "name": "电路分析基础复习提纲.doc",
+      "source_page": "https://nwu.icu/disk/%E3%80%903%E3%80%91%E5%AD%A6%E9%99%A2%E8%AF%BE%E7%A8%8B/%E3%80%90112%E3%80%91%E7%89%A9%E7%90%86%E5%AD%A6%E9%99%A2/%E7%94%B5%E8%B7%AF%E5%88%86%E6%9E%90/%E7%94%B5%E8%B7%AF%E5%88%86%E6%9E%90%E5%9F%BA%E7%A1%80%E5%A4%8D%E4%B9%A0%E6%8F%90%E7%BA%B2.doc",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%903%E3%80%91%E5%AD%A6%E9%99%A2%E8%AF%BE%E7%A8%8B%2F%E3%80%90112%E3%80%91%E7%89%A9%E7%90%86%E5%AD%A6%E9%99%A2%2F%E7%94%B5%E8%B7%AF%E5%88%86%E6%9E%90%2F%E7%94%B5%E8%B7%AF%E5%88%86%E6%9E%90%E5%9F%BA%E7%A1%80%E5%A4%8D%E4%B9%A0%E6%8F%90%E7%BA%B2.doc",
+      "local_file": ".course-data/circuit-analysis/originals/67d77c598e440bd5-电路分析基础复习提纲.doc",
+      "processed_text": ".course-data/circuit-analysis/processed/67d77c598e440bd5.txt",
+      "download_status": "downloaded",
+      "process_status": "processed",
+      "size": 1514496,
+      "sha256": "80e6086bfece4651623d4714f7bca50fd7d028e4a6db36164d43575d62673b73",
+      "content_type": "application/msword",
+      "downloaded_at": "2026-12-24T10:51:38Z",
+      "text_chars": 5507,
+      "extraction": {},
+      "review_note": "物理学院目录的复习提纲，正文核到电压参考方向、KCL/KVL、叠加与测试源等；用于模块 1–8。部分公式是嵌入对象，未据转换后的空白猜原式。",
+      "extractor": "LibreOffice Word 文字；内嵌图不作为独立数值证据"
+    },
+    {
+      "id": "d85d4af80995c61f",
+      "slug": "circuit-analysis",
+      "source_path": "/【3】学院课程/【112】物理学院/电路分析/电路分析基础试题大全及答案 (1).pdf",
+      "name": "电路分析基础试题大全及答案 (1).pdf",
+      "source_page": "https://nwu.icu/disk/%E3%80%903%E3%80%91%E5%AD%A6%E9%99%A2%E8%AF%BE%E7%A8%8B/%E3%80%90112%E3%80%91%E7%89%A9%E7%90%86%E5%AD%A6%E9%99%A2/%E7%94%B5%E8%B7%AF%E5%88%86%E6%9E%90/%E7%94%B5%E8%B7%AF%E5%88%86%E6%9E%90%E5%9F%BA%E7%A1%80%E8%AF%95%E9%A2%98%E5%A4%A7%E5%85%A8%E5%8F%8A%E7%AD%94%E6%A1%88%20(1).pdf",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%903%E3%80%91%E5%AD%A6%E9%99%A2%E8%AF%BE%E7%A8%8B%2F%E3%80%90112%E3%80%91%E7%89%A9%E7%90%86%E5%AD%A6%E9%99%A2%2F%E7%94%B5%E8%B7%AF%E5%88%86%E6%9E%90%2F%E7%94%B5%E8%B7%AF%E5%88%86%E6%9E%90%E5%9F%BA%E7%A1%80%E8%AF%95%E9%A2%98%E5%A4%A7%E5%85%A8%E5%8F%8A%E7%AD%94%E6%A1%88%20%281%29.pdf",
+      "local_file": ".course-data/circuit-analysis/originals/d85d4af80995c61f-电路分析基础试题大全及答案 (1).pdf",
+      "processed_text": ".course-data/circuit-analysis/processed/d85d4af80995c61f.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 10367084,
+      "sha256": "64e6b51d1ac74192366bced993fd8ecf1d6980a17d18a73d602932e1928b6477",
+      "content_type": "application/pdf",
+      "downloaded_at": "2026-12-24T10:52:13Z",
+      "text_chars": 10340,
+      "extraction": {
+        "pages": 51,
+        "ocr_sample_pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          10,
+          18,
+          26,
+          35,
+          51
+        ],
+        "text_layer_scanned_pages": 51
+      },
+      "review_note": "试题汇编副本，51 页；可辨开篇单口短路电流、相量与谐振题型。与另一份开篇重合但整份文件指纹不同，未作为独立考试或原题答案依据。",
+      "extractor": "PyMuPDF：遍历页文字层 + 明示页号抽样 OCR（中文/英文）"
+    },
+    {
+      "id": "bbb26ee270995f38",
+      "slug": "circuit-analysis",
+      "source_path": "/【3】学院课程/【112】物理学院/电路分析/电路分析基础试题大全及答案.pdf",
+      "name": "电路分析基础试题大全及答案.pdf",
+      "source_page": "https://nwu.icu/disk/%E3%80%903%E3%80%91%E5%AD%A6%E9%99%A2%E8%AF%BE%E7%A8%8B/%E3%80%90112%E3%80%91%E7%89%A9%E7%90%86%E5%AD%A6%E9%99%A2/%E7%94%B5%E8%B7%AF%E5%88%86%E6%9E%90/%E7%94%B5%E8%B7%AF%E5%88%86%E6%9E%90%E5%9F%BA%E7%A1%80%E8%AF%95%E9%A2%98%E5%A4%A7%E5%85%A8%E5%8F%8A%E7%AD%94%E6%A1%88.pdf",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%903%E3%80%91%E5%AD%A6%E9%99%A2%E8%AF%BE%E7%A8%8B%2F%E3%80%90112%E3%80%91%E7%89%A9%E7%90%86%E5%AD%A6%E9%99%A2%2F%E7%94%B5%E8%B7%AF%E5%88%86%E6%9E%90%2F%E7%94%B5%E8%B7%AF%E5%88%86%E6%9E%90%E5%9F%BA%E7%A1%80%E8%AF%95%E9%A2%98%E5%A4%A7%E5%85%A8%E5%8F%8A%E7%AD%94%E6%A1%88.pdf",
+      "local_file": ".course-data/circuit-analysis/originals/bbb26ee270995f38-电路分析基础试题大全及答案.pdf",
+      "processed_text": ".course-data/circuit-analysis/processed/bbb26ee270995f38.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 10417129,
+      "sha256": "5411453eef81e642f4686f9d5b4d7ed289e25fd45e990a04180d6fbdb785b911",
+      "content_type": "application/pdf",
+      "downloaded_at": "2026-12-24T10:51:53Z",
+      "text_chars": 9676,
+      "extraction": {
+        "pages": 51,
+        "ocr_sample_pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          18,
+          26,
+          35,
+          51
+        ],
+        "text_layer_scanned_pages": 51
+      },
+      "review_note": "试题汇编，51 页；抽核开篇电流、端口等题型，部分题图符号不清，故不把 OCR 数值移入自测。无可核定的本校学期与身份。",
+      "extractor": "PyMuPDF：遍历页文字层 + 明示页号抽样 OCR（中文/英文）"
+    },
+    {
+      "id": "d388def2d12559d5",
+      "slug": "circuit-analysis",
+      "source_path": "/【3】学院课程/【112】物理学院/电路分析/电路分析课件.zip",
+      "name": "电路分析课件.zip",
+      "source_page": "https://nwu.icu/disk/%E3%80%903%E3%80%91%E5%AD%A6%E9%99%A2%E8%AF%BE%E7%A8%8B/%E3%80%90112%E3%80%91%E7%89%A9%E7%90%86%E5%AD%A6%E9%99%A2/%E7%94%B5%E8%B7%AF%E5%88%86%E6%9E%90/%E7%94%B5%E8%B7%AF%E5%88%86%E6%9E%90%E8%AF%BE%E4%BB%B6.zip",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%903%E3%80%91%E5%AD%A6%E9%99%A2%E8%AF%BE%E7%A8%8B%2F%E3%80%90112%E3%80%91%E7%89%A9%E7%90%86%E5%AD%A6%E9%99%A2%2F%E7%94%B5%E8%B7%AF%E5%88%86%E6%9E%90%2F%E7%94%B5%E8%B7%AF%E5%88%86%E6%9E%90%E8%AF%BE%E4%BB%B6.zip",
+      "local_file": ".course-data/circuit-analysis/originals/d388def2d12559d5-电路分析课件.zip",
+      "processed_text": ".course-data/circuit-analysis/processed/d388def2d12559d5.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 18361810,
+      "sha256": "4a0d662cc3b20995b0a74e0afc0d303a061afe585950f4780759d8b87cfdf3a8",
+      "content_type": "application/zip",
+      "downloaded_at": "2026-12-24T10:55:12Z",
+      "text_chars": 73871,
+      "extraction": {
+        "entries": [
+          [
+            "10--含有耦合电感的电路分析.ppt",
+            4989
+          ],
+          [
+            "11--三相电路分析.ppt",
+            4034
+          ],
+          [
+            "1--电路模型与基尔霍夫定律--20220103.pptx",
+            9345
+          ],
+          [
+            "2--电阻电路的等效变换方法--20220111.pptx",
+            6612
+          ],
+          [
+            "3--电阻电路的分析方法--20220325.ppt",
+            13486
+          ],
+          [
+            "4--电路定理--20220407(1).pptx",
+            4964
+          ],
+          [
+            "5--动态元件与动态电路导论--20220414.pptx",
+            6508
+          ],
+          [
+            "6--一阶电路分析--20220418.ppt",
+            11709
+          ],
+          [
+            "8--电路的相量分析方法--20220424.ppt",
+            4956
+          ],
+          [
+            "9--正弦稳态电路分析--20220422.ppt",
+            6924
+          ]
+        ]
+      },
+      "review_note": "压缩内有 10 个课件文件；核读电路模型、结点电压列式、电路定理、一阶与三相。章号并不连续。对应内容用于交叉检查，不照搬课件原图。",
+      "extractor": "ZIP + PPT / PPTX 文本（10 份）"
+    },
+    {
+      "id": "d2a7dde066ba1b5d",
+      "slug": "circuit-analysis",
+      "source_path": "/【3】学院课程/【112】物理学院/电路分析/电路题目.zip",
+      "name": "电路题目.zip",
+      "source_page": "https://nwu.icu/disk/%E3%80%903%E3%80%91%E5%AD%A6%E9%99%A2%E8%AF%BE%E7%A8%8B/%E3%80%90112%E3%80%91%E7%89%A9%E7%90%86%E5%AD%A6%E9%99%A2/%E7%94%B5%E8%B7%AF%E5%88%86%E6%9E%90/%E7%94%B5%E8%B7%AF%E9%A2%98%E7%9B%AE.zip",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%903%E3%80%91%E5%AD%A6%E9%99%A2%E8%AF%BE%E7%A8%8B%2F%E3%80%90112%E3%80%91%E7%89%A9%E7%90%86%E5%AD%A6%E9%99%A2%2F%E7%94%B5%E8%B7%AF%E5%88%86%E6%9E%90%2F%E7%94%B5%E8%B7%AF%E9%A2%98%E7%9B%AE.zip",
+      "local_file": ".course-data/circuit-analysis/originals/d2a7dde066ba1b5d-电路题目.zip",
+      "processed_text": ".course-data/circuit-analysis/processed/d2a7dde066ba1b5d.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 921118,
+      "sha256": "1179e15119ccff47bf3e104f6e8f0c284477a98cd5302c12811b7a0f2d17d013",
+      "content_type": "application/zip",
+      "downloaded_at": "2026-12-24T10:52:07Z",
+      "text_chars": 37360,
+      "extraction": {
+        "entries": [
+          [
+            "电路题目/电路分析期中练习题.doc",
+            2054
+          ],
+          [
+            "电路题目/电路分析期中练习题答案.doc",
+            729
+          ],
+          [
+            "电路题目/电路分析期末练习题.doc",
+            2468
+          ],
+          [
+            "电路题目/电路分析期末练习题答案.doc",
+            733
+          ],
+          [
+            "电路题目/电路第10章练习题.doc",
+            1864
+          ],
+          [
+            "电路题目/电路第10章练习题答案.doc",
+            662
+          ],
+          [
+            "电路题目/电路第1章练习题.doc",
+            2172
+          ],
+          [
+            "电路题目/电路第1章练习题答案.doc",
+            588
+          ],
+          [
+            "电路题目/电路第2章练习题.doc",
+            1817
+          ],
+          [
+            "电路题目/电路第2章练习题答案.doc",
+            572
+          ],
+          [
+            "电路题目/电路第3章练习题.doc",
+            2267
+          ],
+          [
+            "电路题目/电路第3章练习题答案.doc",
+            846
+          ],
+          [
+            "电路题目/电路第4章练习题.doc",
+            2578
+          ],
+          [
+            "电路题目/电路第4章练习题答案.doc",
+            2465
+          ],
+          [
+            "电路题目/电路第5章练习题.doc",
+            2253
+          ],
+          [
+            "电路题目/电路第5章练习题答案.doc",
+            327
+          ],
+          [
+            "电路题目/电路第6章练习题.doc",
+            2233
+          ],
+          [
+            "电路题目/电路第6章练习题答案.doc",
+            647
+          ],
+          [
+            "电路题目/电路第7章练习题.doc",
+            2223
+          ],
+          [
+            "电路题目/电路第7章练习题答案.doc",
+            748
+          ],
+          [
+            "电路题目/电路第8章练习题.doc",
+            2756
+          ],
+          [
+            "电路题目/电路第8章练习题答案.doc",
+            636
+          ],
+          [
+            "电路题目/电路第9章练习题.doc",
+            2175
+          ],
+          [
+            "电路题目/电路第9章练习题答案.doc",
+            606
+          ],
+          [
+            "电路题目/电路练习题封面.doc",
+            238
+          ]
+        ]
+      },
+      "review_note": "题包共 25 个 Word 文件（练习、答案及封面）。据第 1 章单选 1、期中练习单选 1、第 5 章单选 1 的考法改写题 5、10、34，重列条件并独立求解；“期中/期末练习”不等于学校历年卷。",
+      "extractor": "ZIP + LibreOffice Word 文字（25 份，部分内嵌公式与图不在文字层）"
+    },
+    {
+      "id": "c604e7d032f5cb78",
+      "slug": "circuit-analysis",
+      "source_path": "/【3】学院课程/【117】信息科学技术学院(软件学院)/电路分析/电路分析基础复习提纲.doc",
+      "name": "电路分析基础复习提纲.doc",
+      "source_page": "https://nwu.icu/disk/%E3%80%903%E3%80%91%E5%AD%A6%E9%99%A2%E8%AF%BE%E7%A8%8B/%E3%80%90117%E3%80%91%E4%BF%A1%E6%81%AF%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF%E5%AD%A6%E9%99%A2(%E8%BD%AF%E4%BB%B6%E5%AD%A6%E9%99%A2)/%E7%94%B5%E8%B7%AF%E5%88%86%E6%9E%90/%E7%94%B5%E8%B7%AF%E5%88%86%E6%9E%90%E5%9F%BA%E7%A1%80%E5%A4%8D%E4%B9%A0%E6%8F%90%E7%BA%B2.doc",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%903%E3%80%91%E5%AD%A6%E9%99%A2%E8%AF%BE%E7%A8%8B%2F%E3%80%90117%E3%80%91%E4%BF%A1%E6%81%AF%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF%E5%AD%A6%E9%99%A2%28%E8%BD%AF%E4%BB%B6%E5%AD%A6%E9%99%A2%29%2F%E7%94%B5%E8%B7%AF%E5%88%86%E6%9E%90%2F%E7%94%B5%E8%B7%AF%E5%88%86%E6%9E%90%E5%9F%BA%E7%A1%80%E5%A4%8D%E4%B9%A0%E6%8F%90%E7%BA%B2.doc",
+      "local_file": ".course-data/circuit-analysis/originals/c604e7d032f5cb78-电路分析基础复习提纲.doc",
+      "processed_text": ".course-data/circuit-analysis/processed/c604e7d032f5cb78.txt",
+      "download_status": "downloaded",
+      "process_status": "processed",
+      "size": 1514496,
+      "sha256": "80e6086bfece4651623d4714f7bca50fd7d028e4a6db36164d43575d62673b73",
+      "content_type": "application/msword",
+      "downloaded_at": "2026-12-24T10:52:39Z",
+      "text_chars": 5507,
+      "extraction": {},
+      "review_note": "信息学院目录的同名提纲，完整文件 SHA‑256 与物理学院条目相同，正文也相同；保留入口，不当作第二份独立依据。",
+      "extractor": "LibreOffice Word 文字；内嵌图不作为独立数值证据"
+    }
+  ],
+  "verification_scope": "10 个目录入口、9 个独立文件指纹；核验大小与 SHA‑256，逐文件提取可读内容。扫描资料仅抽选页 OCR，未声称逐页核读；相同题型或重复入口不作独立考次。"
+}

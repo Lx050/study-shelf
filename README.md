@@ -8,7 +8,7 @@
 
 ## 全学科资料库
 
-2026 年 12 月 24 日收录 **155 门课程**，原有 3 门精编课程、NWU.icu 课程目录中的 150 门课程，以及 2 门补充精编课程。现有 **31 门正文精编**（29 门目录课程 + 2 门补充课程），连同 3 门独立课程，共 34 门精编，其余目录课程保留知识框架或资料导读；合计整理 **1,453 个 NWU.icu 原资料入口**，覆盖思想政治、公共基础、英语四六级、经管、地质、物理、生科、数学、化工、信息、文遗和通识选修。
+2026 年 12 月 24 日收录 **155 门课程**，原有 3 门精编课程、NWU.icu 课程目录中的 150 门课程，以及 2 门补充精编课程。现有 **36 门正文精编**（34 门目录课程 + 2 门补充课程），连同 3 门独立课程，共 39 门精编，其余目录课程保留知识框架或资料导读；合计整理 **1,453 个 NWU.icu 原资料入口**，覆盖思想政治、公共基础、英语四六级、经管、地质、物理、生科、数学、化工、信息、文遗和通识选修。
 
 - `guide.html`：复习框架、30 分钟启动路径、原资料书架与开放教材补充。
 - `practice.html`：主动回忆和原资料练习提示；勾选进度只保存在当前浏览器。
@@ -19,11 +19,23 @@
 
 ### 精编验收范围
 
-31 门标准精编课程共 306 个模块、1,721 个核心要点、1,408 道带答案解析的题，均有 30 分钟、6 小时和 10 小时路线。原先 26 门、208 份资料的[核验记录](data/material-verification.json)保留；本轮 5 门另有[分批核验记录](data/material-verification-20261224-five.json)。两批合计 293 条资料记录，不代表 293 个独立作品。
+36 门标准精编课程共 356 个模块、1,973 个核心要点、1,664 道带答案解析的题，均有 30 分钟、6 小时和 10 小时路线。原先 26 门、208 份资料的[核验记录](data/material-verification.json)保留；其后两轮分别留下[第一批五门](data/material-verification-20261224-five.json)和[第二批五门](data/material-verification-20261224-second-five.json)的核验记录。三批共 381 条资料记录，不等于 381 个独立作品。
 
-本轮五门包括[模拟电子电路](courses/analog-electronics/)、[C 语言](courses/c-language/)、[概率论](courses/probability/)、[电磁场与电磁波](courses/electromagnetic-fields-waves/)和[微观经济学](courses/microeconomics/)。这五门增补 46 个模块、247 个要点、233 道题；点击「30 分钟急救」可直接跳到站内讲义，自测附推导与答案，实验页用按钮操作，无须下载原件。旧的急救及章节书签仍可用。
+第一批五门包括[模拟电子电路](courses/analog-electronics/)、[C 语言](courses/c-language/)、[概率论](courses/probability/)、[电磁场与电磁波](courses/electromagnetic-fields-waves/)和[微观经济学](courses/microeconomics/)。这五门增补 46 个模块、247 个要点、233 道题；点击「30 分钟急救」可直接跳到站内讲义，自测附推导与答案，实验页用按钮操作，无须下载原件。旧的急救及章节书签仍可用。
 
-五科共重新核验 85 个原资料入口（按 SHA-256 是 81 个不同文件）。取回并检查文件不等于逐字校勘；扫描件、重复卷、抽读长教材以及未运行媒体的边界均注在科内「逐份资料处理与使用记录」。原始文件、整卷截图、OCR 全文和作答记录不随网页发布，练习按自编或改编标注。其他课程保留原有状态，不以“有入口”代替“已精编”。
+第一批共重新核验 85 个原资料入口（按 SHA-256 是 81 个不同文件）。取回并检查文件不等于逐字校勘；扫描件、重复卷、抽读长教材以及未运行媒体的边界均注在科内「逐份资料处理与使用记录」。原始文件、整卷截图、OCR 全文和作答记录不随网页发布，练习按自编或改编标注。其他课程保留原有状态，不以“有入口”代替“已精编”。
+
+第二批共 50 个模块、252 个要点、256 道自测（242 道自编，14 道注明改编）。从每科「30 分钟急救」可以跳到要学的知识点；讲义、交互实验、答案和来源说明都在站内。新题库的勾选与原资料导读的清单分别保存，不会把旧勾选误算成已做的新题。
+
+| 课程 | 模块 / 要点 / 自测 | 可以动手验证什么 |
+| --- | --- | --- |
+| [微积分（高等数学）](courses/calculus/) | 11 / 55 / 57 | [割线到切线、矩形求和、积分区域换序](courses/calculus/lab.html) |
+| [数字电路](courses/digital-circuits/) | 10 / 50 / 50 | [卡诺图跨边圈组、触发沿、ADC 量化边界](courses/digital-circuits/logic-lab.html) |
+| [计算机组成原理](courses/computer-organization/) | 9 / 45 / 45 | [补码进位与溢出、Cache 命中、流水线逐拍](courses/computer-organization/lab.html) |
+| [通信原理](courses/communication-principles/) | 10 / 52 / 54 | [采样混叠、码间干扰、带先验的判决门限](courses/communication-principles/lab.html) |
+| [电路分析](courses/circuit-analysis/) | 10 / 50 / 50 | [接入分压负载、交换表笔、RC 充放电](courses/circuit-analysis/lab.html) |
+
+第二批 88 个原资料入口，按完整文件 SHA-256 去重为 84 份。各科逐份说明了重复、扫描抽页、实验程序未运行等限制；资料下载与抽核不等同于逐页校勘，更不是当期出题范围。原始文件、识别全文、整卷图像、个人作答和成绩均不发布。
 
 ```bash
 python3 scripts/validate_library.py
@@ -31,7 +43,7 @@ python3 scripts/verify_materials.py --study-only
 # 单课程复核：python scripts/validate_study.py --slug organizational-behavior
 # 有本批私有原件时：
 python3 scripts/verify_materials.py --slug c-language --slug analog-electronics --slug probability --slug electromagnetic-fields-waves --slug microeconomics --report data/material-verification-20261224-five.json
-# 可选：Playwright + 本机 Chromium 实际检查五科两种视口
+# 可选：Playwright + 本机 Chromium 实际检查有站内实验的全部课程，两种视口
 python3 tests/test_course_reading_browser.py --chromium /path/to/chromium
 ```
 

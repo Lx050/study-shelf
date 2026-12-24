@@ -47,7 +47,8 @@
   const course = document.body.dataset.course;
   const checks = $$('[data-check]');
   if (course && checks.length) {
-    const key = `study-shelf:${course}:practice`;
+    const revision = document.body.dataset.practiceRevision;
+    const key = `study-shelf:${course}:practice` + (revision ? ':' + revision : '');
     let saved = [];
     try {
       const value = JSON.parse(localStorage.getItem(key) || '[]');

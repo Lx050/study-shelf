@@ -148,6 +148,11 @@ def render_guide(course, shell, resource_row, score_resource):
 {plan_section('06 · 10 小时完整复习', 'ten_hour', study['plans']['ten_hour'], jump_modules)}
 <section class="section" id="resources"><div class="section-head"><div><div class="step-label">07 · 原资料与处理台账</div><h2>NWU.icu 资料书架</h2><p class="section-intro">共 {len(files)} 份，下载和处理状态已逐份记录。下列链接回到原站；本地完整文件与提取文本用于本轮精编。</p></div><button class="btn ghost" type="button" data-expand-resources>展开完整资料清单</button></div><div class="resource-panel"><div class="resource-toolbar"><input id="resource-search" type="search" placeholder="搜索本科目文件名或目录…" aria-label="搜索本科目资料"><span class="count" id="resource-visible-count">{len(files)} / {len(files)} 份</span></div><div class="resource-list featured-resource-list">{featured_rows}</div><details class="resource-details" id="all-resources"><summary>完整资料清单（{len(files)} 份）</summary><div class="resource-list">{all_rows}</div></details><div class="resource-empty">没有匹配的资料，请换一个关键词。</div></div><details class="source-review"><summary>逐份资料处理与使用记录（{len(study['source_review'])} 份）</summary><div class="table-wrap"><table class="sources-table"><thead><tr><th>原文件</th><th>处理后的使用方式</th></tr></thead><tbody>{review_rows}</tbody></table></div></details></section>
 <section class="section"><div class="section-head"><div><div class="step-label">下一步</div><h2>闭卷完成 {len(study['questions'])} 道自测题</h2><p class="section-intro">先写答案，再展开解析；勾选进度只保存在当前浏览器。</p></div><a class="btn" href="./practice.html">进入闭卷自测</a></div></section>'''
+    if study.get('source_notice'):
+        start = content.index('<div class="notice"><strong>资料处理：</strong>')
+        end = content.index('</div>', start) + len('</div>')
+        content = (content[:start] + '<div class="notice"><strong>资料核验：</strong>'
+                   + e(study['source_notice']) + '</div>' + content[end:])
     if aliases:
         # Source notes remain readable without opening or redistributing the original files.
         content = content.replace('<details class="source-review">', '<details open class="source-review">')
@@ -167,4 +172,13 @@ def render_practice(course, shell):
         rows.append(f'''<article class="practice-item study-question" data-question-type="{e(question.get('type', '综合'))}"><input type="checkbox" id="check-{index}" data-check aria-label="标记第 {index} 题完成"><div><h3><label for="check-{index}">{index:02d}. [{e(question.get('type', '综合'))} · {e(question.get('difficulty', '基础'))}] {e(question['prompt'])}</label></h3><p>{origin} · 对应模块 <a href="guide.html#{e(question['module_id'])}">{e(question['module_id'])}</a> {citations(question.get('source_ids', []), records, local)}</p><details><summary>完成后核对答案与解析</summary><p><strong>答案：</strong>{e(question['answer'])}</p><p><strong>解析：</strong>{e(question['explanation'])}</p></details></div></article>''')
     description = f'{course["title"]}闭卷自测，共 {len(rows)} 题，含答案、解析与原资料出处。'
     content = f'''<section class="hero"><div><div class="eyebrow">{e(course['title'])} · 闭卷自测</div><h1>{len(rows)} 道精编自测题</h1><p>先独立完成，再展开答案。概念题要能复述条件，计算与应用题要保留步骤。</p><div class="actions"><a class="btn secondary" href="./guide.html">返回精编讲义</a><button class="btn ghost" type="button" data-print>打印题目</button><button class="btn ghost" type="button" id="practice-reset">清空勾选</button></div></div><aside class="hero-meta"><div class="metric"><strong>{len(rows)}</strong><span>答案与解析</span></div><div class="metric"><strong>{len(study['modules'])}</strong><span>关联模块</span></div><div class="metric"><strong>0</strong><span>上传记录</span></div></aside></section><div class="notice"><strong>闭卷规则：</strong>先写完整答案再展开核对。自编题用于主动回忆，不冒充历年真题；原资料改编题保留来源编号。</div><div class="practice-progress"><strong id="practice-complete">0 / {len(rows)} 题完成</strong><div class="progress-track"><div class="progress-fill"></div></div></div><section class="practice-list">{''.join(rows)}</section>'''
-    return shell(title=f'{course["title"]} · 闭卷自测与解析', description=description, content=content, course_slug=slug, practice=True)
+    document = shell(title=f'{course["title"]} · 闭卷自测与解析', description=description, content=content, course_slug=slug, practice=True)
+    # A former reading checklist and a new, unrelated question bank must not share checkmarks.
+    # Unversioned courses keep their existing key and byte-for-byte HTML.
+    version = study.get('practice_revision')
+    if version is not None:
+        if not isinstance(version, str) or not re.fullmatch(r'[a-z0-9][a-z0-9-]{0,39}', version):
+            raise ValueError(f'{slug}: invalid practice_revision')
+        document = document.replace('<body data-course=', f'<body data-practice-revision="{version}" data-course=', 1)
+        document = document.replace('assets/library.js"', 'assets/library.js?v=practice-revision-1"', 1)
+    return document

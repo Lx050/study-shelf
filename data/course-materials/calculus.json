@@ -1,0 +1,1002 @@
+{
+  "slug": "calculus",
+  "title": "微积分（高等数学）",
+  "expected": 31,
+  "downloaded": 31,
+  "processed": 31,
+  "bytes": 594852370,
+  "text_chars": 133336,
+  "status_counts": {
+    "processed": 25,
+    "processed_with_warning": 6
+  },
+  "complete": true,
+  "processing_scope": "31 个条目按 SHA-256 为 28 个文件；原件按实际页或包内代表成员抽核，并非全部页面校勘，文字层乱码/水印/扫描问题见逐份说明。",
+  "records": [
+    {
+      "id": "74354027fbd15c18",
+      "slug": "calculus",
+      "source_path": "/【2】全校基本课程(高数计算机语文)/微积分(高数)(高等数学)/习题册答案/微积分高数第一层次习题册答案/高数第一层次1、2册答案.pdf",
+      "name": "高数第一层次1、2册答案.pdf",
+      "source_page": "https://nwu.icu/disk/%E3%80%902%E3%80%91%E5%85%A8%E6%A0%A1%E5%9F%BA%E6%9C%AC%E8%AF%BE%E7%A8%8B(%E9%AB%98%E6%95%B0%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%AF%AD%E6%96%87)/%E5%BE%AE%E7%A7%AF%E5%88%86(%E9%AB%98%E6%95%B0)(%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6)/%E4%B9%A0%E9%A2%98%E5%86%8C%E7%AD%94%E6%A1%88/%E5%BE%AE%E7%A7%AF%E5%88%86%E9%AB%98%E6%95%B0%E7%AC%AC%E4%B8%80%E5%B1%82%E6%AC%A1%E4%B9%A0%E9%A2%98%E5%86%8C%E7%AD%94%E6%A1%88/%E9%AB%98%E6%95%B0%E7%AC%AC%E4%B8%80%E5%B1%82%E6%AC%A11%E3%80%812%E5%86%8C%E7%AD%94%E6%A1%88.pdf",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%902%E3%80%91%E5%85%A8%E6%A0%A1%E5%9F%BA%E6%9C%AC%E8%AF%BE%E7%A8%8B%28%E9%AB%98%E6%95%B0%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%AF%AD%E6%96%87%29%2F%E5%BE%AE%E7%A7%AF%E5%88%86%28%E9%AB%98%E6%95%B0%29%28%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6%29%2F%E4%B9%A0%E9%A2%98%E5%86%8C%E7%AD%94%E6%A1%88%2F%E5%BE%AE%E7%A7%AF%E5%88%86%E9%AB%98%E6%95%B0%E7%AC%AC%E4%B8%80%E5%B1%82%E6%AC%A1%E4%B9%A0%E9%A2%98%E5%86%8C%E7%AD%94%E6%A1%88%2F%E9%AB%98%E6%95%B0%E7%AC%AC%E4%B8%80%E5%B1%82%E6%AC%A11%E3%80%812%E5%86%8C%E7%AD%94%E6%A1%88.pdf",
+      "local_file": ".course-data/calculus/originals/74354027fbd15c18-高数第一层次1、2册答案.pdf",
+      "processed_text": ".course-data/calculus/processed/74354027fbd15c18.txt",
+      "size": 8935396,
+      "sha256": "db81573c7af440ecd07687e8fd2bbf36612b52209b4ccf6153ef6fc634c9a93e",
+      "download_status": "downloaded",
+      "process_status": "processed",
+      "downloaded_at": "2026-12-24T10:52:23Z",
+      "extractor": "private sample: PyMuPDF / OCR / archive members / Office conversion",
+      "sample_scope": {
+        "pdf_pages": 94,
+        "sampled_pages": [
+          1,
+          6,
+          20,
+          38,
+          57,
+          75,
+          94
+        ]
+      },
+      "text_chars": 7636,
+      "warnings": [],
+      "processed_at": "2026-12-24T10:54:54Z"
+    },
+    {
+      "id": "107ed08cb6f02e54",
+      "slug": "calculus",
+      "source_path": "/【2】全校基本课程(高数计算机语文)/微积分(高数)(高等数学)/习题册答案/微积分高数第一层次习题册答案/高数第一层次习题答案1.pdf",
+      "name": "高数第一层次习题答案1.pdf",
+      "source_page": "https://nwu.icu/disk/%E3%80%902%E3%80%91%E5%85%A8%E6%A0%A1%E5%9F%BA%E6%9C%AC%E8%AF%BE%E7%A8%8B(%E9%AB%98%E6%95%B0%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%AF%AD%E6%96%87)/%E5%BE%AE%E7%A7%AF%E5%88%86(%E9%AB%98%E6%95%B0)(%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6)/%E4%B9%A0%E9%A2%98%E5%86%8C%E7%AD%94%E6%A1%88/%E5%BE%AE%E7%A7%AF%E5%88%86%E9%AB%98%E6%95%B0%E7%AC%AC%E4%B8%80%E5%B1%82%E6%AC%A1%E4%B9%A0%E9%A2%98%E5%86%8C%E7%AD%94%E6%A1%88/%E9%AB%98%E6%95%B0%E7%AC%AC%E4%B8%80%E5%B1%82%E6%AC%A1%E4%B9%A0%E9%A2%98%E7%AD%94%E6%A1%881.pdf",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%902%E3%80%91%E5%85%A8%E6%A0%A1%E5%9F%BA%E6%9C%AC%E8%AF%BE%E7%A8%8B%28%E9%AB%98%E6%95%B0%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%AF%AD%E6%96%87%29%2F%E5%BE%AE%E7%A7%AF%E5%88%86%28%E9%AB%98%E6%95%B0%29%28%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6%29%2F%E4%B9%A0%E9%A2%98%E5%86%8C%E7%AD%94%E6%A1%88%2F%E5%BE%AE%E7%A7%AF%E5%88%86%E9%AB%98%E6%95%B0%E7%AC%AC%E4%B8%80%E5%B1%82%E6%AC%A1%E4%B9%A0%E9%A2%98%E5%86%8C%E7%AD%94%E6%A1%88%2F%E9%AB%98%E6%95%B0%E7%AC%AC%E4%B8%80%E5%B1%82%E6%AC%A1%E4%B9%A0%E9%A2%98%E7%AD%94%E6%A1%881.pdf",
+      "local_file": ".course-data/calculus/originals/107ed08cb6f02e54-高数第一层次习题答案1.pdf",
+      "processed_text": ".course-data/calculus/processed/107ed08cb6f02e54.txt",
+      "size": 19720653,
+      "sha256": "2e8f992020e8d01481e4d18bb1b0243211ba8a261bc51e3afe9e3280b0cbf813",
+      "download_status": "downloaded",
+      "process_status": "processed",
+      "downloaded_at": "2026-12-24T10:52:23Z",
+      "extractor": "private sample: PyMuPDF / OCR / archive members / Office conversion",
+      "sample_scope": {
+        "pdf_pages": 54,
+        "sampled_pages": [
+          1,
+          6,
+          12,
+          22,
+          33,
+          43,
+          54
+        ]
+      },
+      "text_chars": 4708,
+      "warnings": [],
+      "processed_at": "2026-12-24T10:54:36Z"
+    },
+    {
+      "id": "090ce0494a4549d9",
+      "slug": "calculus",
+      "source_path": "/【2】全校基本课程(高数计算机语文)/微积分(高数)(高等数学)/习题册答案/微积分高数第一层次习题册答案/高数第一层次习题答案2.pdf",
+      "name": "高数第一层次习题答案2.pdf",
+      "source_page": "https://nwu.icu/disk/%E3%80%902%E3%80%91%E5%85%A8%E6%A0%A1%E5%9F%BA%E6%9C%AC%E8%AF%BE%E7%A8%8B(%E9%AB%98%E6%95%B0%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%AF%AD%E6%96%87)/%E5%BE%AE%E7%A7%AF%E5%88%86(%E9%AB%98%E6%95%B0)(%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6)/%E4%B9%A0%E9%A2%98%E5%86%8C%E7%AD%94%E6%A1%88/%E5%BE%AE%E7%A7%AF%E5%88%86%E9%AB%98%E6%95%B0%E7%AC%AC%E4%B8%80%E5%B1%82%E6%AC%A1%E4%B9%A0%E9%A2%98%E5%86%8C%E7%AD%94%E6%A1%88/%E9%AB%98%E6%95%B0%E7%AC%AC%E4%B8%80%E5%B1%82%E6%AC%A1%E4%B9%A0%E9%A2%98%E7%AD%94%E6%A1%882.pdf",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%902%E3%80%91%E5%85%A8%E6%A0%A1%E5%9F%BA%E6%9C%AC%E8%AF%BE%E7%A8%8B%28%E9%AB%98%E6%95%B0%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%AF%AD%E6%96%87%29%2F%E5%BE%AE%E7%A7%AF%E5%88%86%28%E9%AB%98%E6%95%B0%29%28%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6%29%2F%E4%B9%A0%E9%A2%98%E5%86%8C%E7%AD%94%E6%A1%88%2F%E5%BE%AE%E7%A7%AF%E5%88%86%E9%AB%98%E6%95%B0%E7%AC%AC%E4%B8%80%E5%B1%82%E6%AC%A1%E4%B9%A0%E9%A2%98%E5%86%8C%E7%AD%94%E6%A1%88%2F%E9%AB%98%E6%95%B0%E7%AC%AC%E4%B8%80%E5%B1%82%E6%AC%A1%E4%B9%A0%E9%A2%98%E7%AD%94%E6%A1%882.pdf",
+      "local_file": ".course-data/calculus/originals/090ce0494a4549d9-高数第一层次习题答案2.pdf",
+      "processed_text": ".course-data/calculus/processed/090ce0494a4549d9.txt",
+      "size": 7900572,
+      "sha256": "a44919202d9d8df8e7e3d34c212849729111fe454e8d0954aafefdb892455a04",
+      "download_status": "downloaded",
+      "process_status": "processed",
+      "downloaded_at": "2026-12-24T10:52:45Z",
+      "extractor": "private sample: PyMuPDF / OCR / archive members / Office conversion",
+      "sample_scope": {
+        "pdf_pages": 48,
+        "sampled_pages": [
+          1,
+          6,
+          10,
+          20,
+          29,
+          39,
+          48
+        ]
+      },
+      "text_chars": 10002,
+      "warnings": [],
+      "processed_at": "2026-12-24T10:55:30Z"
+    },
+    {
+      "id": "3057a365e53a68c7",
+      "slug": "calculus",
+      "source_path": "/【2】全校基本课程(高数计算机语文)/微积分(高数)(高等数学)/习题册答案/微积分高数第一层次习题册答案/高数第一层次习题答案3.pdf",
+      "name": "高数第一层次习题答案3.pdf",
+      "source_page": "https://nwu.icu/disk/%E3%80%902%E3%80%91%E5%85%A8%E6%A0%A1%E5%9F%BA%E6%9C%AC%E8%AF%BE%E7%A8%8B(%E9%AB%98%E6%95%B0%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%AF%AD%E6%96%87)/%E5%BE%AE%E7%A7%AF%E5%88%86(%E9%AB%98%E6%95%B0)(%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6)/%E4%B9%A0%E9%A2%98%E5%86%8C%E7%AD%94%E6%A1%88/%E5%BE%AE%E7%A7%AF%E5%88%86%E9%AB%98%E6%95%B0%E7%AC%AC%E4%B8%80%E5%B1%82%E6%AC%A1%E4%B9%A0%E9%A2%98%E5%86%8C%E7%AD%94%E6%A1%88/%E9%AB%98%E6%95%B0%E7%AC%AC%E4%B8%80%E5%B1%82%E6%AC%A1%E4%B9%A0%E9%A2%98%E7%AD%94%E6%A1%883.pdf",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%902%E3%80%91%E5%85%A8%E6%A0%A1%E5%9F%BA%E6%9C%AC%E8%AF%BE%E7%A8%8B%28%E9%AB%98%E6%95%B0%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%AF%AD%E6%96%87%29%2F%E5%BE%AE%E7%A7%AF%E5%88%86%28%E9%AB%98%E6%95%B0%29%28%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6%29%2F%E4%B9%A0%E9%A2%98%E5%86%8C%E7%AD%94%E6%A1%88%2F%E5%BE%AE%E7%A7%AF%E5%88%86%E9%AB%98%E6%95%B0%E7%AC%AC%E4%B8%80%E5%B1%82%E6%AC%A1%E4%B9%A0%E9%A2%98%E5%86%8C%E7%AD%94%E6%A1%88%2F%E9%AB%98%E6%95%B0%E7%AC%AC%E4%B8%80%E5%B1%82%E6%AC%A1%E4%B9%A0%E9%A2%98%E7%AD%94%E6%A1%883.pdf",
+      "local_file": ".course-data/calculus/originals/3057a365e53a68c7-高数第一层次习题答案3.pdf",
+      "processed_text": ".course-data/calculus/processed/3057a365e53a68c7.txt",
+      "size": 8155797,
+      "sha256": "3b3451b2706669793b9e39e564f0fed4e37b28be205c9d2039f925855ba37860",
+      "download_status": "downloaded",
+      "process_status": "processed",
+      "downloaded_at": "2026-12-24T10:53:00Z",
+      "extractor": "private sample: PyMuPDF / OCR / archive members / Office conversion",
+      "sample_scope": {
+        "pdf_pages": 60,
+        "sampled_pages": [
+          1,
+          6,
+          13,
+          25,
+          36,
+          48,
+          60
+        ]
+      },
+      "text_chars": 5786,
+      "warnings": [],
+      "processed_at": "2026-12-24T10:55:20Z"
+    },
+    {
+      "id": "fbaf1aefbf81375b",
+      "slug": "calculus",
+      "source_path": "/【2】全校基本课程(高数计算机语文)/微积分(高数)(高等数学)/习题册答案/微积分高数第一层次习题册答案/高数第一层次习题答案4.pdf",
+      "name": "高数第一层次习题答案4.pdf",
+      "source_page": "https://nwu.icu/disk/%E3%80%902%E3%80%91%E5%85%A8%E6%A0%A1%E5%9F%BA%E6%9C%AC%E8%AF%BE%E7%A8%8B(%E9%AB%98%E6%95%B0%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%AF%AD%E6%96%87)/%E5%BE%AE%E7%A7%AF%E5%88%86(%E9%AB%98%E6%95%B0)(%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6)/%E4%B9%A0%E9%A2%98%E5%86%8C%E7%AD%94%E6%A1%88/%E5%BE%AE%E7%A7%AF%E5%88%86%E9%AB%98%E6%95%B0%E7%AC%AC%E4%B8%80%E5%B1%82%E6%AC%A1%E4%B9%A0%E9%A2%98%E5%86%8C%E7%AD%94%E6%A1%88/%E9%AB%98%E6%95%B0%E7%AC%AC%E4%B8%80%E5%B1%82%E6%AC%A1%E4%B9%A0%E9%A2%98%E7%AD%94%E6%A1%884.pdf",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%902%E3%80%91%E5%85%A8%E6%A0%A1%E5%9F%BA%E6%9C%AC%E8%AF%BE%E7%A8%8B%28%E9%AB%98%E6%95%B0%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%AF%AD%E6%96%87%29%2F%E5%BE%AE%E7%A7%AF%E5%88%86%28%E9%AB%98%E6%95%B0%29%28%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6%29%2F%E4%B9%A0%E9%A2%98%E5%86%8C%E7%AD%94%E6%A1%88%2F%E5%BE%AE%E7%A7%AF%E5%88%86%E9%AB%98%E6%95%B0%E7%AC%AC%E4%B8%80%E5%B1%82%E6%AC%A1%E4%B9%A0%E9%A2%98%E5%86%8C%E7%AD%94%E6%A1%88%2F%E9%AB%98%E6%95%B0%E7%AC%AC%E4%B8%80%E5%B1%82%E6%AC%A1%E4%B9%A0%E9%A2%98%E7%AD%94%E6%A1%884.pdf",
+      "local_file": ".course-data/calculus/originals/fbaf1aefbf81375b-高数第一层次习题答案4.pdf",
+      "processed_text": ".course-data/calculus/processed/fbaf1aefbf81375b.txt",
+      "size": 8508320,
+      "sha256": "32f785a8a8a6130237491aecdb7fd99e766ad041c49c6aea43970dd400b5d39f",
+      "download_status": "downloaded",
+      "process_status": "processed",
+      "downloaded_at": "2026-12-24T10:52:22Z",
+      "extractor": "private sample: PyMuPDF / OCR / archive members / Office conversion",
+      "sample_scope": {
+        "pdf_pages": 56,
+        "sampled_pages": [
+          1,
+          6,
+          12,
+          23,
+          34,
+          45,
+          56
+        ]
+      },
+      "text_chars": 6038,
+      "warnings": [],
+      "processed_at": "2026-12-24T10:54:59Z"
+    },
+    {
+      "id": "e778d2e9033c5977",
+      "slug": "calculus",
+      "source_path": "/【2】全校基本课程(高数计算机语文)/微积分(高数)(高等数学)/习题册答案/微积分高数第一层次习题册答案四本全.zip",
+      "name": "微积分高数第一层次习题册答案四本全.zip",
+      "source_page": "https://nwu.icu/disk/%E3%80%902%E3%80%91%E5%85%A8%E6%A0%A1%E5%9F%BA%E6%9C%AC%E8%AF%BE%E7%A8%8B(%E9%AB%98%E6%95%B0%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%AF%AD%E6%96%87)/%E5%BE%AE%E7%A7%AF%E5%88%86(%E9%AB%98%E6%95%B0)(%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6)/%E4%B9%A0%E9%A2%98%E5%86%8C%E7%AD%94%E6%A1%88/%E5%BE%AE%E7%A7%AF%E5%88%86%E9%AB%98%E6%95%B0%E7%AC%AC%E4%B8%80%E5%B1%82%E6%AC%A1%E4%B9%A0%E9%A2%98%E5%86%8C%E7%AD%94%E6%A1%88%E5%9B%9B%E6%9C%AC%E5%85%A8.zip",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%902%E3%80%91%E5%85%A8%E6%A0%A1%E5%9F%BA%E6%9C%AC%E8%AF%BE%E7%A8%8B%28%E9%AB%98%E6%95%B0%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%AF%AD%E6%96%87%29%2F%E5%BE%AE%E7%A7%AF%E5%88%86%28%E9%AB%98%E6%95%B0%29%28%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6%29%2F%E4%B9%A0%E9%A2%98%E5%86%8C%E7%AD%94%E6%A1%88%2F%E5%BE%AE%E7%A7%AF%E5%88%86%E9%AB%98%E6%95%B0%E7%AC%AC%E4%B8%80%E5%B1%82%E6%AC%A1%E4%B9%A0%E9%A2%98%E5%86%8C%E7%AD%94%E6%A1%88%E5%9B%9B%E6%9C%AC%E5%85%A8.zip",
+      "local_file": ".course-data/calculus/originals/e778d2e9033c5977-微积分高数第一层次习题册答案四本全.zip",
+      "processed_text": ".course-data/calculus/processed/e778d2e9033c5977.txt",
+      "size": 44286364,
+      "sha256": "84f6d2d2435347bfb20ad28bab50f4968eadda5254b6ed444983a099bc4b917e",
+      "download_status": "downloaded",
+      "process_status": "processed",
+      "downloaded_at": "2026-12-24T10:54:31Z",
+      "extractor": "private sample: PyMuPDF / OCR / archive members / Office conversion",
+      "sample_scope": {
+        "readable_format_members": 4,
+        "sampled_members": [
+          [
+            "1",
+            ".pdf",
+            "共54页，抽样[1, 54]"
+          ],
+          [
+            "2",
+            ".pdf",
+            "共48页，抽样[1, 48]"
+          ],
+          [
+            "3",
+            ".pdf",
+            "共60页，抽样[1, 60]"
+          ]
+        ]
+      },
+      "text_chars": 4063,
+      "warnings": [],
+      "processed_at": "2026-12-24T10:55:42Z"
+    },
+    {
+      "id": "26b18d949cdbdd15",
+      "slug": "calculus",
+      "source_path": "/【2】全校基本课程(高数计算机语文)/微积分(高数)(高等数学)/习题册答案/微积分高数第二层次练习册答案/微积分三、四册答案.pdf",
+      "name": "微积分三、四册答案.pdf",
+      "source_page": "https://nwu.icu/disk/%E3%80%902%E3%80%91%E5%85%A8%E6%A0%A1%E5%9F%BA%E6%9C%AC%E8%AF%BE%E7%A8%8B(%E9%AB%98%E6%95%B0%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%AF%AD%E6%96%87)/%E5%BE%AE%E7%A7%AF%E5%88%86(%E9%AB%98%E6%95%B0)(%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6)/%E4%B9%A0%E9%A2%98%E5%86%8C%E7%AD%94%E6%A1%88/%E5%BE%AE%E7%A7%AF%E5%88%86%E9%AB%98%E6%95%B0%E7%AC%AC%E4%BA%8C%E5%B1%82%E6%AC%A1%E7%BB%83%E4%B9%A0%E5%86%8C%E7%AD%94%E6%A1%88/%E5%BE%AE%E7%A7%AF%E5%88%86%E4%B8%89%E3%80%81%E5%9B%9B%E5%86%8C%E7%AD%94%E6%A1%88.pdf",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%902%E3%80%91%E5%85%A8%E6%A0%A1%E5%9F%BA%E6%9C%AC%E8%AF%BE%E7%A8%8B%28%E9%AB%98%E6%95%B0%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%AF%AD%E6%96%87%29%2F%E5%BE%AE%E7%A7%AF%E5%88%86%28%E9%AB%98%E6%95%B0%29%28%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6%29%2F%E4%B9%A0%E9%A2%98%E5%86%8C%E7%AD%94%E6%A1%88%2F%E5%BE%AE%E7%A7%AF%E5%88%86%E9%AB%98%E6%95%B0%E7%AC%AC%E4%BA%8C%E5%B1%82%E6%AC%A1%E7%BB%83%E4%B9%A0%E5%86%8C%E7%AD%94%E6%A1%88%2F%E5%BE%AE%E7%A7%AF%E5%88%86%E4%B8%89%E3%80%81%E5%9B%9B%E5%86%8C%E7%AD%94%E6%A1%88.pdf",
+      "local_file": ".course-data/calculus/originals/26b18d949cdbdd15-微积分三、四册答案.pdf",
+      "processed_text": ".course-data/calculus/processed/26b18d949cdbdd15.txt",
+      "size": 16691786,
+      "sha256": "d86379483ac4514ebac24fb2ea55730cd11926a017d8623c88d1089b8807d5d2",
+      "download_status": "downloaded",
+      "process_status": "processed",
+      "downloaded_at": "2026-12-24T10:52:11Z",
+      "extractor": "private sample: PyMuPDF / OCR / archive members / Office conversion",
+      "sample_scope": {
+        "pdf_pages": 116,
+        "sampled_pages": [
+          1,
+          6,
+          24,
+          47,
+          70,
+          93,
+          116
+        ]
+      },
+      "text_chars": 4756,
+      "warnings": [],
+      "processed_at": "2026-12-24T10:53:11Z"
+    },
+    {
+      "id": "a3b47c039a5e4044",
+      "slug": "calculus",
+      "source_path": "/【2】全校基本课程(高数计算机语文)/微积分(高数)(高等数学)/习题册答案/微积分高数第二层次练习册答案/微积分第一册答案（全）.pdf",
+      "name": "微积分第一册答案（全）.pdf",
+      "source_page": "https://nwu.icu/disk/%E3%80%902%E3%80%91%E5%85%A8%E6%A0%A1%E5%9F%BA%E6%9C%AC%E8%AF%BE%E7%A8%8B(%E9%AB%98%E6%95%B0%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%AF%AD%E6%96%87)/%E5%BE%AE%E7%A7%AF%E5%88%86(%E9%AB%98%E6%95%B0)(%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6)/%E4%B9%A0%E9%A2%98%E5%86%8C%E7%AD%94%E6%A1%88/%E5%BE%AE%E7%A7%AF%E5%88%86%E9%AB%98%E6%95%B0%E7%AC%AC%E4%BA%8C%E5%B1%82%E6%AC%A1%E7%BB%83%E4%B9%A0%E5%86%8C%E7%AD%94%E6%A1%88/%E5%BE%AE%E7%A7%AF%E5%88%86%E7%AC%AC%E4%B8%80%E5%86%8C%E7%AD%94%E6%A1%88%EF%BC%88%E5%85%A8%EF%BC%89.pdf",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%902%E3%80%91%E5%85%A8%E6%A0%A1%E5%9F%BA%E6%9C%AC%E8%AF%BE%E7%A8%8B%28%E9%AB%98%E6%95%B0%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%AF%AD%E6%96%87%29%2F%E5%BE%AE%E7%A7%AF%E5%88%86%28%E9%AB%98%E6%95%B0%29%28%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6%29%2F%E4%B9%A0%E9%A2%98%E5%86%8C%E7%AD%94%E6%A1%88%2F%E5%BE%AE%E7%A7%AF%E5%88%86%E9%AB%98%E6%95%B0%E7%AC%AC%E4%BA%8C%E5%B1%82%E6%AC%A1%E7%BB%83%E4%B9%A0%E5%86%8C%E7%AD%94%E6%A1%88%2F%E5%BE%AE%E7%A7%AF%E5%88%86%E7%AC%AC%E4%B8%80%E5%86%8C%E7%AD%94%E6%A1%88%EF%BC%88%E5%85%A8%EF%BC%89.pdf",
+      "local_file": ".course-data/calculus/originals/a3b47c039a5e4044-微积分第一册答案（全）.pdf",
+      "processed_text": ".course-data/calculus/processed/a3b47c039a5e4044.txt",
+      "size": 7900572,
+      "sha256": "a44919202d9d8df8e7e3d34c212849729111fe454e8d0954aafefdb892455a04",
+      "download_status": "downloaded",
+      "process_status": "processed",
+      "downloaded_at": "2026-12-24T10:51:55Z",
+      "extractor": "private sample: PyMuPDF / OCR / archive members / Office conversion",
+      "sample_scope": {
+        "pdf_pages": 48,
+        "sampled_pages": [
+          1,
+          6,
+          10,
+          20,
+          29,
+          39,
+          48
+        ]
+      },
+      "text_chars": 10002,
+      "warnings": [],
+      "processed_at": "2026-12-24T10:54:20Z"
+    },
+    {
+      "id": "44a1f640fc429cdf",
+      "slug": "calculus",
+      "source_path": "/【2】全校基本课程(高数计算机语文)/微积分(高数)(高等数学)/习题册答案/微积分高数第二层次练习册答案/微积分第二册答案（全）.pdf",
+      "name": "微积分第二册答案（全）.pdf",
+      "source_page": "https://nwu.icu/disk/%E3%80%902%E3%80%91%E5%85%A8%E6%A0%A1%E5%9F%BA%E6%9C%AC%E8%AF%BE%E7%A8%8B(%E9%AB%98%E6%95%B0%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%AF%AD%E6%96%87)/%E5%BE%AE%E7%A7%AF%E5%88%86(%E9%AB%98%E6%95%B0)(%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6)/%E4%B9%A0%E9%A2%98%E5%86%8C%E7%AD%94%E6%A1%88/%E5%BE%AE%E7%A7%AF%E5%88%86%E9%AB%98%E6%95%B0%E7%AC%AC%E4%BA%8C%E5%B1%82%E6%AC%A1%E7%BB%83%E4%B9%A0%E5%86%8C%E7%AD%94%E6%A1%88/%E5%BE%AE%E7%A7%AF%E5%88%86%E7%AC%AC%E4%BA%8C%E5%86%8C%E7%AD%94%E6%A1%88%EF%BC%88%E5%85%A8%EF%BC%89.pdf",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%902%E3%80%91%E5%85%A8%E6%A0%A1%E5%9F%BA%E6%9C%AC%E8%AF%BE%E7%A8%8B%28%E9%AB%98%E6%95%B0%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%AF%AD%E6%96%87%29%2F%E5%BE%AE%E7%A7%AF%E5%88%86%28%E9%AB%98%E6%95%B0%29%28%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6%29%2F%E4%B9%A0%E9%A2%98%E5%86%8C%E7%AD%94%E6%A1%88%2F%E5%BE%AE%E7%A7%AF%E5%88%86%E9%AB%98%E6%95%B0%E7%AC%AC%E4%BA%8C%E5%B1%82%E6%AC%A1%E7%BB%83%E4%B9%A0%E5%86%8C%E7%AD%94%E6%A1%88%2F%E5%BE%AE%E7%A7%AF%E5%88%86%E7%AC%AC%E4%BA%8C%E5%86%8C%E7%AD%94%E6%A1%88%EF%BC%88%E5%85%A8%EF%BC%89.pdf",
+      "local_file": ".course-data/calculus/originals/44a1f640fc429cdf-微积分第二册答案（全）.pdf",
+      "processed_text": ".course-data/calculus/processed/44a1f640fc429cdf.txt",
+      "size": 19720653,
+      "sha256": "2e8f992020e8d01481e4d18bb1b0243211ba8a261bc51e3afe9e3280b0cbf813",
+      "download_status": "downloaded",
+      "process_status": "processed",
+      "downloaded_at": "2026-12-24T10:52:37Z",
+      "extractor": "private sample: PyMuPDF / OCR / archive members / Office conversion",
+      "sample_scope": {
+        "pdf_pages": 54,
+        "sampled_pages": [
+          1,
+          6,
+          12,
+          22,
+          33,
+          43,
+          54
+        ]
+      },
+      "text_chars": 4708,
+      "warnings": [],
+      "processed_at": "2026-12-24T10:54:57Z"
+    },
+    {
+      "id": "32caba0acaaba6b9",
+      "slug": "calculus",
+      "source_path": "/【2】全校基本课程(高数计算机语文)/微积分(高数)(高等数学)/习题册答案/微积分高数第二层次练习册答案四本全.zip",
+      "name": "微积分高数第二层次练习册答案四本全.zip",
+      "source_page": "https://nwu.icu/disk/%E3%80%902%E3%80%91%E5%85%A8%E6%A0%A1%E5%9F%BA%E6%9C%AC%E8%AF%BE%E7%A8%8B(%E9%AB%98%E6%95%B0%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%AF%AD%E6%96%87)/%E5%BE%AE%E7%A7%AF%E5%88%86(%E9%AB%98%E6%95%B0)(%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6)/%E4%B9%A0%E9%A2%98%E5%86%8C%E7%AD%94%E6%A1%88/%E5%BE%AE%E7%A7%AF%E5%88%86%E9%AB%98%E6%95%B0%E7%AC%AC%E4%BA%8C%E5%B1%82%E6%AC%A1%E7%BB%83%E4%B9%A0%E5%86%8C%E7%AD%94%E6%A1%88%E5%9B%9B%E6%9C%AC%E5%85%A8.zip",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%902%E3%80%91%E5%85%A8%E6%A0%A1%E5%9F%BA%E6%9C%AC%E8%AF%BE%E7%A8%8B%28%E9%AB%98%E6%95%B0%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%AF%AD%E6%96%87%29%2F%E5%BE%AE%E7%A7%AF%E5%88%86%28%E9%AB%98%E6%95%B0%29%28%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6%29%2F%E4%B9%A0%E9%A2%98%E5%86%8C%E7%AD%94%E6%A1%88%2F%E5%BE%AE%E7%A7%AF%E5%88%86%E9%AB%98%E6%95%B0%E7%AC%AC%E4%BA%8C%E5%B1%82%E6%AC%A1%E7%BB%83%E4%B9%A0%E5%86%8C%E7%AD%94%E6%A1%88%E5%9B%9B%E6%9C%AC%E5%85%A8.zip",
+      "local_file": ".course-data/calculus/originals/32caba0acaaba6b9-微积分高数第二层次练习册答案四本全.zip",
+      "processed_text": ".course-data/calculus/processed/32caba0acaaba6b9.txt",
+      "size": 33111487,
+      "sha256": "c9de03e186b4e4c8d98776d7cf1607bd8650448cfa4a669db4c65d854f7c7006",
+      "download_status": "downloaded",
+      "process_status": "processed",
+      "downloaded_at": "2026-12-24T10:54:13Z",
+      "extractor": "private sample: PyMuPDF / OCR / archive members / Office conversion",
+      "sample_scope": {
+        "readable_format_members": 3,
+        "sampled_members": [
+          [
+            "1",
+            ".pdf",
+            "共116页，抽样[1, 116]"
+          ],
+          [
+            "2",
+            ".pdf",
+            "共48页，抽样[1, 48]"
+          ],
+          [
+            "3",
+            ".pdf",
+            "共54页，抽样[1, 54]"
+          ]
+        ]
+      },
+      "text_chars": 4064,
+      "warnings": [],
+      "processed_at": "2026-12-24T10:55:33Z"
+    },
+    {
+      "id": "7677a5d5c472529f",
+      "slug": "calculus",
+      "source_path": "/【2】全校基本课程(高数计算机语文)/微积分(高数)(高等数学)/微积分 重要公式及性质.pdf",
+      "name": "微积分 重要公式及性质.pdf",
+      "source_page": "https://nwu.icu/disk/%E3%80%902%E3%80%91%E5%85%A8%E6%A0%A1%E5%9F%BA%E6%9C%AC%E8%AF%BE%E7%A8%8B(%E9%AB%98%E6%95%B0%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%AF%AD%E6%96%87)/%E5%BE%AE%E7%A7%AF%E5%88%86(%E9%AB%98%E6%95%B0)(%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6)/%E5%BE%AE%E7%A7%AF%E5%88%86%20%E9%87%8D%E8%A6%81%E5%85%AC%E5%BC%8F%E5%8F%8A%E6%80%A7%E8%B4%A8.pdf",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%902%E3%80%91%E5%85%A8%E6%A0%A1%E5%9F%BA%E6%9C%AC%E8%AF%BE%E7%A8%8B%28%E9%AB%98%E6%95%B0%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%AF%AD%E6%96%87%29%2F%E5%BE%AE%E7%A7%AF%E5%88%86%28%E9%AB%98%E6%95%B0%29%28%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6%29%2F%E5%BE%AE%E7%A7%AF%E5%88%86%20%E9%87%8D%E8%A6%81%E5%85%AC%E5%BC%8F%E5%8F%8A%E6%80%A7%E8%B4%A8.pdf",
+      "local_file": ".course-data/calculus/originals/7677a5d5c472529f-微积分 重要公式及性质.pdf",
+      "processed_text": ".course-data/calculus/processed/7677a5d5c472529f.txt",
+      "size": 1199373,
+      "sha256": "08f78c9eff7563eee219d42449f0f8d4ed22f6728b8cd8a7b93fb477fda6d68a",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "downloaded_at": "2026-12-24T10:51:50Z",
+      "extractor": "private sample: PyMuPDF / OCR / archive members / Office conversion",
+      "sample_scope": {
+        "pdf_pages": 31,
+        "sampled_pages": [
+          1,
+          6,
+          7,
+          13,
+          19,
+          25,
+          31
+        ]
+      },
+      "text_chars": 3854,
+      "warnings": [
+        "文字层、旋转扫描或水印影响机器提取；内容边界详见来源说明。"
+      ],
+      "processed_at": "2026-12-24T10:53:02Z"
+    },
+    {
+      "id": "2ecfe7fc8613f90c",
+      "slug": "calculus",
+      "source_path": "/【2】全校基本课程(高数计算机语文)/微积分(高数)(高等数学)/期中期末试卷/2015高数第三层次期末.zip",
+      "name": "2015高数第三层次期末.zip",
+      "source_page": "https://nwu.icu/disk/%E3%80%902%E3%80%91%E5%85%A8%E6%A0%A1%E5%9F%BA%E6%9C%AC%E8%AF%BE%E7%A8%8B(%E9%AB%98%E6%95%B0%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%AF%AD%E6%96%87)/%E5%BE%AE%E7%A7%AF%E5%88%86(%E9%AB%98%E6%95%B0)(%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6)/%E6%9C%9F%E4%B8%AD%E6%9C%9F%E6%9C%AB%E8%AF%95%E5%8D%B7/2015%E9%AB%98%E6%95%B0%E7%AC%AC%E4%B8%89%E5%B1%82%E6%AC%A1%E6%9C%9F%E6%9C%AB.zip",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%902%E3%80%91%E5%85%A8%E6%A0%A1%E5%9F%BA%E6%9C%AC%E8%AF%BE%E7%A8%8B%28%E9%AB%98%E6%95%B0%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%AF%AD%E6%96%87%29%2F%E5%BE%AE%E7%A7%AF%E5%88%86%28%E9%AB%98%E6%95%B0%29%28%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6%29%2F%E6%9C%9F%E4%B8%AD%E6%9C%9F%E6%9C%AB%E8%AF%95%E5%8D%B7%2F2015%E9%AB%98%E6%95%B0%E7%AC%AC%E4%B8%89%E5%B1%82%E6%AC%A1%E6%9C%9F%E6%9C%AB.zip",
+      "local_file": ".course-data/calculus/originals/2ecfe7fc8613f90c-2015高数第三层次期末.zip",
+      "processed_text": ".course-data/calculus/processed/2ecfe7fc8613f90c.txt",
+      "size": 4827730,
+      "sha256": "515b83437382f1e095379214b3be7a9882b4d1b1496655d4cb3ef437b86c7974",
+      "download_status": "downloaded",
+      "process_status": "processed",
+      "downloaded_at": "2026-12-24T10:51:47Z",
+      "extractor": "private sample: PyMuPDF / OCR / archive members / Office conversion",
+      "sample_scope": {
+        "readable_format_members": 2,
+        "sampled_members": [
+          [
+            "1",
+            ".jpg",
+            "图片"
+          ],
+          [
+            "2",
+            ".jpg",
+            "图片"
+          ]
+        ]
+      },
+      "text_chars": 2246,
+      "warnings": [],
+      "processed_at": "2026-12-24T10:52:44Z"
+    },
+    {
+      "id": "91a4f89dddcc27db",
+      "slug": "calculus",
+      "source_path": "/【2】全校基本课程(高数计算机语文)/微积分(高数)(高等数学)/期中期末试卷/2016-2020微积分（第一层次）Ⅰ期末考试题及答案-392-.pdf",
+      "name": "2016-2020微积分（第一层次）Ⅰ期末考试题及答案-392-.pdf",
+      "source_page": "https://nwu.icu/disk/%E3%80%902%E3%80%91%E5%85%A8%E6%A0%A1%E5%9F%BA%E6%9C%AC%E8%AF%BE%E7%A8%8B(%E9%AB%98%E6%95%B0%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%AF%AD%E6%96%87)/%E5%BE%AE%E7%A7%AF%E5%88%86(%E9%AB%98%E6%95%B0)(%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6)/%E6%9C%9F%E4%B8%AD%E6%9C%9F%E6%9C%AB%E8%AF%95%E5%8D%B7/2016-2020%E5%BE%AE%E7%A7%AF%E5%88%86%EF%BC%88%E7%AC%AC%E4%B8%80%E5%B1%82%E6%AC%A1%EF%BC%89%E2%85%A0%E6%9C%9F%E6%9C%AB%E8%80%83%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88-392-.pdf",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%902%E3%80%91%E5%85%A8%E6%A0%A1%E5%9F%BA%E6%9C%AC%E8%AF%BE%E7%A8%8B%28%E9%AB%98%E6%95%B0%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%AF%AD%E6%96%87%29%2F%E5%BE%AE%E7%A7%AF%E5%88%86%28%E9%AB%98%E6%95%B0%29%28%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6%29%2F%E6%9C%9F%E4%B8%AD%E6%9C%9F%E6%9C%AB%E8%AF%95%E5%8D%B7%2F2016-2020%E5%BE%AE%E7%A7%AF%E5%88%86%EF%BC%88%E7%AC%AC%E4%B8%80%E5%B1%82%E6%AC%A1%EF%BC%89%E2%85%A0%E6%9C%9F%E6%9C%AB%E8%80%83%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88-392-.pdf",
+      "local_file": ".course-data/calculus/originals/91a4f89dddcc27db-2016-2020微积分（第一层次）Ⅰ期末考试题及答案-392-.pdf",
+      "processed_text": ".course-data/calculus/processed/91a4f89dddcc27db.txt",
+      "size": 31739096,
+      "sha256": "683f98c05e54a6c09ba0bb812650d85798bfe7ac74dc179437b069e383aa9ea6",
+      "download_status": "downloaded",
+      "process_status": "processed",
+      "downloaded_at": "2026-12-24T10:53:14Z",
+      "extractor": "private sample: PyMuPDF / OCR / archive members / Office conversion",
+      "sample_scope": {
+        "pdf_pages": 13,
+        "sampled_pages": [
+          1,
+          3,
+          6,
+          8,
+          11,
+          13
+        ]
+      },
+      "text_chars": 12291,
+      "warnings": [],
+      "processed_at": "2026-12-24T10:55:14Z"
+    },
+    {
+      "id": "0b3cfdc10c74d071",
+      "slug": "calculus",
+      "source_path": "/【2】全校基本课程(高数计算机语文)/微积分(高数)(高等数学)/期中期末试卷/2016-2020微积分（第一层次）Ⅰ期末考试题及答案[392].pdf",
+      "name": "2016-2020微积分（第一层次）Ⅰ期末考试题及答案[392].pdf",
+      "source_page": "https://nwu.icu/disk/%E3%80%902%E3%80%91%E5%85%A8%E6%A0%A1%E5%9F%BA%E6%9C%AC%E8%AF%BE%E7%A8%8B(%E9%AB%98%E6%95%B0%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%AF%AD%E6%96%87)/%E5%BE%AE%E7%A7%AF%E5%88%86(%E9%AB%98%E6%95%B0)(%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6)/%E6%9C%9F%E4%B8%AD%E6%9C%9F%E6%9C%AB%E8%AF%95%E5%8D%B7/2016-2020%E5%BE%AE%E7%A7%AF%E5%88%86%EF%BC%88%E7%AC%AC%E4%B8%80%E5%B1%82%E6%AC%A1%EF%BC%89%E2%85%A0%E6%9C%9F%E6%9C%AB%E8%80%83%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88%5B392%5D.pdf",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%902%E3%80%91%E5%85%A8%E6%A0%A1%E5%9F%BA%E6%9C%AC%E8%AF%BE%E7%A8%8B%28%E9%AB%98%E6%95%B0%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%AF%AD%E6%96%87%29%2F%E5%BE%AE%E7%A7%AF%E5%88%86%28%E9%AB%98%E6%95%B0%29%28%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6%29%2F%E6%9C%9F%E4%B8%AD%E6%9C%9F%E6%9C%AB%E8%AF%95%E5%8D%B7%2F2016-2020%E5%BE%AE%E7%A7%AF%E5%88%86%EF%BC%88%E7%AC%AC%E4%B8%80%E5%B1%82%E6%AC%A1%EF%BC%89%E2%85%A0%E6%9C%9F%E6%9C%AB%E8%80%83%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88%5B392%5D.pdf",
+      "local_file": ".course-data/calculus/originals/0b3cfdc10c74d071-2016-2020微积分（第一层次）Ⅰ期末考试题及答案[392].pdf",
+      "processed_text": ".course-data/calculus/processed/0b3cfdc10c74d071.txt",
+      "size": 31739096,
+      "sha256": "683f98c05e54a6c09ba0bb812650d85798bfe7ac74dc179437b069e383aa9ea6",
+      "download_status": "downloaded",
+      "process_status": "processed",
+      "downloaded_at": "2026-12-24T10:53:41Z",
+      "extractor": "private sample: PyMuPDF / OCR / archive members / Office conversion",
+      "sample_scope": {
+        "pdf_pages": 13,
+        "sampled_pages": [
+          1,
+          3,
+          6,
+          8,
+          11,
+          13
+        ]
+      },
+      "text_chars": 12353,
+      "warnings": [],
+      "processed_at": "2026-12-24T10:55:15Z"
+    },
+    {
+      "id": "b44b58a87ae87b57",
+      "slug": "calculus",
+      "source_path": "/【2】全校基本课程(高数计算机语文)/微积分(高数)(高等数学)/期中期末试卷/2020-2021学年第一学期微积分（第一层次）期末考试题.pdf",
+      "name": "2020-2021学年第一学期微积分（第一层次）期末考试题.pdf",
+      "source_page": "https://nwu.icu/disk/%E3%80%902%E3%80%91%E5%85%A8%E6%A0%A1%E5%9F%BA%E6%9C%AC%E8%AF%BE%E7%A8%8B(%E9%AB%98%E6%95%B0%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%AF%AD%E6%96%87)/%E5%BE%AE%E7%A7%AF%E5%88%86(%E9%AB%98%E6%95%B0)(%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6)/%E6%9C%9F%E4%B8%AD%E6%9C%9F%E6%9C%AB%E8%AF%95%E5%8D%B7/2020-2021%E5%AD%A6%E5%B9%B4%E7%AC%AC%E4%B8%80%E5%AD%A6%E6%9C%9F%E5%BE%AE%E7%A7%AF%E5%88%86%EF%BC%88%E7%AC%AC%E4%B8%80%E5%B1%82%E6%AC%A1%EF%BC%89%E6%9C%9F%E6%9C%AB%E8%80%83%E8%AF%95%E9%A2%98.pdf",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%902%E3%80%91%E5%85%A8%E6%A0%A1%E5%9F%BA%E6%9C%AC%E8%AF%BE%E7%A8%8B%28%E9%AB%98%E6%95%B0%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%AF%AD%E6%96%87%29%2F%E5%BE%AE%E7%A7%AF%E5%88%86%28%E9%AB%98%E6%95%B0%29%28%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6%29%2F%E6%9C%9F%E4%B8%AD%E6%9C%9F%E6%9C%AB%E8%AF%95%E5%8D%B7%2F2020-2021%E5%AD%A6%E5%B9%B4%E7%AC%AC%E4%B8%80%E5%AD%A6%E6%9C%9F%E5%BE%AE%E7%A7%AF%E5%88%86%EF%BC%88%E7%AC%AC%E4%B8%80%E5%B1%82%E6%AC%A1%EF%BC%89%E6%9C%9F%E6%9C%AB%E8%80%83%E8%AF%95%E9%A2%98.pdf",
+      "local_file": ".course-data/calculus/originals/b44b58a87ae87b57-2020-2021学年第一学期微积分（第一层次）期末考试题.pdf",
+      "processed_text": ".course-data/calculus/processed/b44b58a87ae87b57.txt",
+      "size": 386097,
+      "sha256": "1322b0c5daa89e8240337f03dc02a1729a4d3c90a379f215229a0663f7435640",
+      "download_status": "downloaded",
+      "process_status": "processed",
+      "downloaded_at": "2026-12-24T10:51:15Z",
+      "extractor": "private sample: PyMuPDF / OCR / archive members / Office conversion",
+      "sample_scope": {
+        "pdf_pages": 2,
+        "sampled_pages": [
+          1,
+          2
+        ]
+      },
+      "text_chars": 1554,
+      "warnings": [],
+      "processed_at": "2026-12-24T10:53:24Z"
+    },
+    {
+      "id": "d14a6e43d2dd98fa",
+      "slug": "calculus",
+      "source_path": "/【2】全校基本课程(高数计算机语文)/微积分(高数)(高等数学)/期中期末试卷/2020-2021学年第二学期微积分（第一层次）期末考试题.pdf",
+      "name": "2020-2021学年第二学期微积分（第一层次）期末考试题.pdf",
+      "source_page": "https://nwu.icu/disk/%E3%80%902%E3%80%91%E5%85%A8%E6%A0%A1%E5%9F%BA%E6%9C%AC%E8%AF%BE%E7%A8%8B(%E9%AB%98%E6%95%B0%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%AF%AD%E6%96%87)/%E5%BE%AE%E7%A7%AF%E5%88%86(%E9%AB%98%E6%95%B0)(%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6)/%E6%9C%9F%E4%B8%AD%E6%9C%9F%E6%9C%AB%E8%AF%95%E5%8D%B7/2020-2021%E5%AD%A6%E5%B9%B4%E7%AC%AC%E4%BA%8C%E5%AD%A6%E6%9C%9F%E5%BE%AE%E7%A7%AF%E5%88%86%EF%BC%88%E7%AC%AC%E4%B8%80%E5%B1%82%E6%AC%A1%EF%BC%89%E6%9C%9F%E6%9C%AB%E8%80%83%E8%AF%95%E9%A2%98.pdf",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%902%E3%80%91%E5%85%A8%E6%A0%A1%E5%9F%BA%E6%9C%AC%E8%AF%BE%E7%A8%8B%28%E9%AB%98%E6%95%B0%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%AF%AD%E6%96%87%29%2F%E5%BE%AE%E7%A7%AF%E5%88%86%28%E9%AB%98%E6%95%B0%29%28%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6%29%2F%E6%9C%9F%E4%B8%AD%E6%9C%9F%E6%9C%AB%E8%AF%95%E5%8D%B7%2F2020-2021%E5%AD%A6%E5%B9%B4%E7%AC%AC%E4%BA%8C%E5%AD%A6%E6%9C%9F%E5%BE%AE%E7%A7%AF%E5%88%86%EF%BC%88%E7%AC%AC%E4%B8%80%E5%B1%82%E6%AC%A1%EF%BC%89%E6%9C%9F%E6%9C%AB%E8%80%83%E8%AF%95%E9%A2%98.pdf",
+      "local_file": ".course-data/calculus/originals/d14a6e43d2dd98fa-2020-2021学年第二学期微积分（第一层次）期末考试题.pdf",
+      "processed_text": ".course-data/calculus/processed/d14a6e43d2dd98fa.txt",
+      "size": 137520,
+      "sha256": "102eea8bd8a76d382f8da666276e7c67636f5735dac5e5a974e96ae2ac2b4854",
+      "download_status": "downloaded",
+      "process_status": "processed",
+      "downloaded_at": "2026-12-24T10:51:14Z",
+      "extractor": "private sample: PyMuPDF / OCR / archive members / Office conversion",
+      "sample_scope": {
+        "pdf_pages": 4,
+        "sampled_pages": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "text_chars": 1688,
+      "warnings": [],
+      "processed_at": "2026-12-24T10:54:06Z"
+    },
+    {
+      "id": "f58b67af8e819717",
+      "slug": "calculus",
+      "source_path": "/【2】全校基本课程(高数计算机语文)/微积分(高数)(高等数学)/期中期末试卷/2020-2021第一学期微积分期末试卷.pdf",
+      "name": "2020-2021第一学期微积分期末试卷.pdf",
+      "source_page": "https://nwu.icu/disk/%E3%80%902%E3%80%91%E5%85%A8%E6%A0%A1%E5%9F%BA%E6%9C%AC%E8%AF%BE%E7%A8%8B(%E9%AB%98%E6%95%B0%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%AF%AD%E6%96%87)/%E5%BE%AE%E7%A7%AF%E5%88%86(%E9%AB%98%E6%95%B0)(%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6)/%E6%9C%9F%E4%B8%AD%E6%9C%9F%E6%9C%AB%E8%AF%95%E5%8D%B7/2020-2021%E7%AC%AC%E4%B8%80%E5%AD%A6%E6%9C%9F%E5%BE%AE%E7%A7%AF%E5%88%86%E6%9C%9F%E6%9C%AB%E8%AF%95%E5%8D%B7.pdf",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%902%E3%80%91%E5%85%A8%E6%A0%A1%E5%9F%BA%E6%9C%AC%E8%AF%BE%E7%A8%8B%28%E9%AB%98%E6%95%B0%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%AF%AD%E6%96%87%29%2F%E5%BE%AE%E7%A7%AF%E5%88%86%28%E9%AB%98%E6%95%B0%29%28%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6%29%2F%E6%9C%9F%E4%B8%AD%E6%9C%9F%E6%9C%AB%E8%AF%95%E5%8D%B7%2F2020-2021%E7%AC%AC%E4%B8%80%E5%AD%A6%E6%9C%9F%E5%BE%AE%E7%A7%AF%E5%88%86%E6%9C%9F%E6%9C%AB%E8%AF%95%E5%8D%B7.pdf",
+      "local_file": ".course-data/calculus/originals/f58b67af8e819717-2020-2021第一学期微积分期末试卷.pdf",
+      "processed_text": ".course-data/calculus/processed/f58b67af8e819717.txt",
+      "size": 547179,
+      "sha256": "14f9fc9eb6e8ac398e01cc85c0076f1358079a905148cab63decc2401ed4c670",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "downloaded_at": "2026-12-24T10:51:33Z",
+      "extractor": "private sample: PyMuPDF / OCR / archive members / Office conversion",
+      "sample_scope": {
+        "pdf_pages": 3,
+        "sampled_pages": [
+          1,
+          2,
+          3
+        ]
+      },
+      "text_chars": 3952,
+      "warnings": [
+        "文字层、旋转扫描或水印影响机器提取；内容边界详见来源说明。"
+      ],
+      "processed_at": "2026-12-24T10:54:34Z"
+    },
+    {
+      "id": "eb578638e3bb1634",
+      "slug": "calculus",
+      "source_path": "/【2】全校基本课程(高数计算机语文)/微积分(高数)(高等数学)/期中期末试卷/2020年中外-数学2-期末(线上考试).pdf",
+      "name": "2020年中外-数学2-期末(线上考试).pdf",
+      "source_page": "https://nwu.icu/disk/%E3%80%902%E3%80%91%E5%85%A8%E6%A0%A1%E5%9F%BA%E6%9C%AC%E8%AF%BE%E7%A8%8B(%E9%AB%98%E6%95%B0%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%AF%AD%E6%96%87)/%E5%BE%AE%E7%A7%AF%E5%88%86(%E9%AB%98%E6%95%B0)(%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6)/%E6%9C%9F%E4%B8%AD%E6%9C%9F%E6%9C%AB%E8%AF%95%E5%8D%B7/2020%E5%B9%B4%E4%B8%AD%E5%A4%96-%E6%95%B0%E5%AD%A62-%E6%9C%9F%E6%9C%AB(%E7%BA%BF%E4%B8%8A%E8%80%83%E8%AF%95).pdf",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%902%E3%80%91%E5%85%A8%E6%A0%A1%E5%9F%BA%E6%9C%AC%E8%AF%BE%E7%A8%8B%28%E9%AB%98%E6%95%B0%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%AF%AD%E6%96%87%29%2F%E5%BE%AE%E7%A7%AF%E5%88%86%28%E9%AB%98%E6%95%B0%29%28%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6%29%2F%E6%9C%9F%E4%B8%AD%E6%9C%9F%E6%9C%AB%E8%AF%95%E5%8D%B7%2F2020%E5%B9%B4%E4%B8%AD%E5%A4%96-%E6%95%B0%E5%AD%A62-%E6%9C%9F%E6%9C%AB%28%E7%BA%BF%E4%B8%8A%E8%80%83%E8%AF%95%29.pdf",
+      "local_file": ".course-data/calculus/originals/eb578638e3bb1634-2020年中外-数学2-期末(线上考试).pdf",
+      "processed_text": ".course-data/calculus/processed/eb578638e3bb1634.txt",
+      "size": 171927,
+      "sha256": "589dbb08a8a2341312c6a09dba9d0659dd7f87ee1aa066ffe1919e06b30df0f2",
+      "download_status": "downloaded",
+      "process_status": "processed",
+      "downloaded_at": "2026-12-24T10:51:14Z",
+      "extractor": "private sample: PyMuPDF / OCR / archive members / Office conversion",
+      "sample_scope": {
+        "pdf_pages": 2,
+        "sampled_pages": [
+          1,
+          2
+        ]
+      },
+      "text_chars": 1973,
+      "warnings": [],
+      "processed_at": "2026-12-24T10:53:49Z"
+    },
+    {
+      "id": "602cdfa2e0fd360a",
+      "slug": "calculus",
+      "source_path": "/【2】全校基本课程(高数计算机语文)/微积分(高数)(高等数学)/期中期末试卷/2020高数第一层次期中考试.zip",
+      "name": "2020高数第一层次期中考试.zip",
+      "source_page": "https://nwu.icu/disk/%E3%80%902%E3%80%91%E5%85%A8%E6%A0%A1%E5%9F%BA%E6%9C%AC%E8%AF%BE%E7%A8%8B(%E9%AB%98%E6%95%B0%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%AF%AD%E6%96%87)/%E5%BE%AE%E7%A7%AF%E5%88%86(%E9%AB%98%E6%95%B0)(%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6)/%E6%9C%9F%E4%B8%AD%E6%9C%9F%E6%9C%AB%E8%AF%95%E5%8D%B7/2020%E9%AB%98%E6%95%B0%E7%AC%AC%E4%B8%80%E5%B1%82%E6%AC%A1%E6%9C%9F%E4%B8%AD%E8%80%83%E8%AF%95.zip",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%902%E3%80%91%E5%85%A8%E6%A0%A1%E5%9F%BA%E6%9C%AC%E8%AF%BE%E7%A8%8B%28%E9%AB%98%E6%95%B0%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%AF%AD%E6%96%87%29%2F%E5%BE%AE%E7%A7%AF%E5%88%86%28%E9%AB%98%E6%95%B0%29%28%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6%29%2F%E6%9C%9F%E4%B8%AD%E6%9C%9F%E6%9C%AB%E8%AF%95%E5%8D%B7%2F2020%E9%AB%98%E6%95%B0%E7%AC%AC%E4%B8%80%E5%B1%82%E6%AC%A1%E6%9C%9F%E4%B8%AD%E8%80%83%E8%AF%95.zip",
+      "local_file": ".course-data/calculus/originals/602cdfa2e0fd360a-2020高数第一层次期中考试.zip",
+      "processed_text": ".course-data/calculus/processed/602cdfa2e0fd360a.txt",
+      "size": 518659,
+      "sha256": "482569273bf22cc67feb7f189088c384d38700fc677dea944b593fc698035124",
+      "download_status": "downloaded",
+      "process_status": "processed",
+      "downloaded_at": "2026-12-24T10:51:33Z",
+      "extractor": "private sample: PyMuPDF / OCR / archive members / Office conversion",
+      "sample_scope": {
+        "readable_format_members": 3,
+        "sampled_members": [
+          [
+            "1",
+            ".jpg",
+            "图片"
+          ],
+          [
+            "2",
+            ".jpg",
+            "图片"
+          ],
+          [
+            "3",
+            ".jpg",
+            "图片"
+          ]
+        ]
+      },
+      "text_chars": 802,
+      "warnings": [],
+      "processed_at": "2026-12-24T10:53:06Z"
+    },
+    {
+      "id": "2c86b77707590a7d",
+      "slug": "calculus",
+      "source_path": "/【2】全校基本课程(高数计算机语文)/微积分(高数)(高等数学)/期中期末试卷/2022-2023学年第二学期《微积分（第一层次）》期中考试试题.pdf",
+      "name": "2022-2023学年第二学期《微积分（第一层次）》期中考试试题.pdf",
+      "source_page": "https://nwu.icu/disk/%E3%80%902%E3%80%91%E5%85%A8%E6%A0%A1%E5%9F%BA%E6%9C%AC%E8%AF%BE%E7%A8%8B(%E9%AB%98%E6%95%B0%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%AF%AD%E6%96%87)/%E5%BE%AE%E7%A7%AF%E5%88%86(%E9%AB%98%E6%95%B0)(%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6)/%E6%9C%9F%E4%B8%AD%E6%9C%9F%E6%9C%AB%E8%AF%95%E5%8D%B7/2022-2023%E5%AD%A6%E5%B9%B4%E7%AC%AC%E4%BA%8C%E5%AD%A6%E6%9C%9F%E3%80%8A%E5%BE%AE%E7%A7%AF%E5%88%86%EF%BC%88%E7%AC%AC%E4%B8%80%E5%B1%82%E6%AC%A1%EF%BC%89%E3%80%8B%E6%9C%9F%E4%B8%AD%E8%80%83%E8%AF%95%E8%AF%95%E9%A2%98.pdf",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%902%E3%80%91%E5%85%A8%E6%A0%A1%E5%9F%BA%E6%9C%AC%E8%AF%BE%E7%A8%8B%28%E9%AB%98%E6%95%B0%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%AF%AD%E6%96%87%29%2F%E5%BE%AE%E7%A7%AF%E5%88%86%28%E9%AB%98%E6%95%B0%29%28%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6%29%2F%E6%9C%9F%E4%B8%AD%E6%9C%9F%E6%9C%AB%E8%AF%95%E5%8D%B7%2F2022-2023%E5%AD%A6%E5%B9%B4%E7%AC%AC%E4%BA%8C%E5%AD%A6%E6%9C%9F%E3%80%8A%E5%BE%AE%E7%A7%AF%E5%88%86%EF%BC%88%E7%AC%AC%E4%B8%80%E5%B1%82%E6%AC%A1%EF%BC%89%E3%80%8B%E6%9C%9F%E4%B8%AD%E8%80%83%E8%AF%95%E8%AF%95%E9%A2%98.pdf",
+      "local_file": ".course-data/calculus/originals/2c86b77707590a7d-2022-2023学年第二学期《微积分（第一层次）》期中考试试题.pdf",
+      "processed_text": ".course-data/calculus/processed/2c86b77707590a7d.txt",
+      "size": 97179,
+      "sha256": "aef1b6d4ea81c28996d01c89a53db173ed1cfee5b699429299401661cfcd9048",
+      "download_status": "downloaded",
+      "process_status": "processed",
+      "downloaded_at": "2026-12-24T10:51:14Z",
+      "extractor": "private sample: PyMuPDF / OCR / archive members / Office conversion",
+      "sample_scope": {
+        "pdf_pages": 1,
+        "sampled_pages": [
+          1
+        ]
+      },
+      "text_chars": 702,
+      "warnings": [],
+      "processed_at": "2026-12-24T10:52:21Z"
+    },
+    {
+      "id": "0b0b730f4d219165",
+      "slug": "calculus",
+      "source_path": "/【2】全校基本课程(高数计算机语文)/微积分(高数)(高等数学)/期中期末试卷/微积分上历年考题.zip",
+      "name": "微积分上历年考题.zip",
+      "source_page": "https://nwu.icu/disk/%E3%80%902%E3%80%91%E5%85%A8%E6%A0%A1%E5%9F%BA%E6%9C%AC%E8%AF%BE%E7%A8%8B(%E9%AB%98%E6%95%B0%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%AF%AD%E6%96%87)/%E5%BE%AE%E7%A7%AF%E5%88%86(%E9%AB%98%E6%95%B0)(%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6)/%E6%9C%9F%E4%B8%AD%E6%9C%9F%E6%9C%AB%E8%AF%95%E5%8D%B7/%E5%BE%AE%E7%A7%AF%E5%88%86%E4%B8%8A%E5%8E%86%E5%B9%B4%E8%80%83%E9%A2%98.zip",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%902%E3%80%91%E5%85%A8%E6%A0%A1%E5%9F%BA%E6%9C%AC%E8%AF%BE%E7%A8%8B%28%E9%AB%98%E6%95%B0%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%AF%AD%E6%96%87%29%2F%E5%BE%AE%E7%A7%AF%E5%88%86%28%E9%AB%98%E6%95%B0%29%28%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6%29%2F%E6%9C%9F%E4%B8%AD%E6%9C%9F%E6%9C%AB%E8%AF%95%E5%8D%B7%2F%E5%BE%AE%E7%A7%AF%E5%88%86%E4%B8%8A%E5%8E%86%E5%B9%B4%E8%80%83%E9%A2%98.zip",
+      "local_file": ".course-data/calculus/originals/0b0b730f4d219165-微积分上历年考题.zip",
+      "processed_text": ".course-data/calculus/processed/0b0b730f4d219165.txt",
+      "size": 49557724,
+      "sha256": "f6693e87a0b7abc1ef9079de9fae985bcd462e222a32b1e1e06aaba961f825f0",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "downloaded_at": "2026-12-24T10:55:12Z",
+      "extractor": "private sample: PyMuPDF / OCR / archive members / Office conversion",
+      "sample_scope": {
+        "readable_format_members": 25,
+        "sampled_members": [
+          [
+            "1",
+            ".jpg",
+            "图片"
+          ],
+          [
+            "2",
+            ".jpg",
+            "图片"
+          ],
+          [
+            "3",
+            ".jpg",
+            "图片"
+          ]
+        ]
+      },
+      "text_chars": 1342,
+      "warnings": [
+        "文字层、旋转扫描或水印影响机器提取；内容边界详见来源说明。"
+      ],
+      "processed_at": "2026-12-24T10:55:49Z"
+    },
+    {
+      "id": "3ced6e71ad9cfa9f",
+      "slug": "calculus",
+      "source_path": "/【2】全校基本课程(高数计算机语文)/微积分(高数)(高等数学)/期中期末试卷/微积分下历年考题.zip",
+      "name": "微积分下历年考题.zip",
+      "source_page": "https://nwu.icu/disk/%E3%80%902%E3%80%91%E5%85%A8%E6%A0%A1%E5%9F%BA%E6%9C%AC%E8%AF%BE%E7%A8%8B(%E9%AB%98%E6%95%B0%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%AF%AD%E6%96%87)/%E5%BE%AE%E7%A7%AF%E5%88%86(%E9%AB%98%E6%95%B0)(%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6)/%E6%9C%9F%E4%B8%AD%E6%9C%9F%E6%9C%AB%E8%AF%95%E5%8D%B7/%E5%BE%AE%E7%A7%AF%E5%88%86%E4%B8%8B%E5%8E%86%E5%B9%B4%E8%80%83%E9%A2%98.zip",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%902%E3%80%91%E5%85%A8%E6%A0%A1%E5%9F%BA%E6%9C%AC%E8%AF%BE%E7%A8%8B%28%E9%AB%98%E6%95%B0%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%AF%AD%E6%96%87%29%2F%E5%BE%AE%E7%A7%AF%E5%88%86%28%E9%AB%98%E6%95%B0%29%28%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6%29%2F%E6%9C%9F%E4%B8%AD%E6%9C%9F%E6%9C%AB%E8%AF%95%E5%8D%B7%2F%E5%BE%AE%E7%A7%AF%E5%88%86%E4%B8%8B%E5%8E%86%E5%B9%B4%E8%80%83%E9%A2%98.zip",
+      "local_file": ".course-data/calculus/originals/3ced6e71ad9cfa9f-微积分下历年考题.zip",
+      "processed_text": ".course-data/calculus/processed/3ced6e71ad9cfa9f.txt",
+      "size": 1709906,
+      "sha256": "9b37a96b598be30af6fae7f98d017fd33b83150f570edc771b3db470e1592928",
+      "download_status": "downloaded",
+      "process_status": "processed",
+      "downloaded_at": "2026-12-24T10:51:40Z",
+      "extractor": "private sample: PyMuPDF / OCR / archive members / Office conversion",
+      "sample_scope": {
+        "readable_format_members": 3,
+        "sampled_members": [
+          [
+            "1",
+            ".pdf",
+            "共14页，抽样[1, 14]"
+          ],
+          [
+            "2",
+            ".pdf",
+            "共2页，抽样[1, 2]"
+          ],
+          [
+            "3",
+            ".pdf",
+            "共1页，抽样[1]"
+          ]
+        ]
+      },
+      "text_chars": 5829,
+      "warnings": [],
+      "processed_at": "2026-12-24T10:53:02Z"
+    },
+    {
+      "id": "bac52e003820b076",
+      "slug": "calculus",
+      "source_path": "/【2】全校基本课程(高数计算机语文)/微积分(高数)(高等数学)/期中期末试卷/微积分下学期期末卷子.rar",
+      "name": "微积分下学期期末卷子.rar",
+      "source_page": "https://nwu.icu/disk/%E3%80%902%E3%80%91%E5%85%A8%E6%A0%A1%E5%9F%BA%E6%9C%AC%E8%AF%BE%E7%A8%8B(%E9%AB%98%E6%95%B0%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%AF%AD%E6%96%87)/%E5%BE%AE%E7%A7%AF%E5%88%86(%E9%AB%98%E6%95%B0)(%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6)/%E6%9C%9F%E4%B8%AD%E6%9C%9F%E6%9C%AB%E8%AF%95%E5%8D%B7/%E5%BE%AE%E7%A7%AF%E5%88%86%E4%B8%8B%E5%AD%A6%E6%9C%9F%E6%9C%9F%E6%9C%AB%E5%8D%B7%E5%AD%90.rar",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%902%E3%80%91%E5%85%A8%E6%A0%A1%E5%9F%BA%E6%9C%AC%E8%AF%BE%E7%A8%8B%28%E9%AB%98%E6%95%B0%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%AF%AD%E6%96%87%29%2F%E5%BE%AE%E7%A7%AF%E5%88%86%28%E9%AB%98%E6%95%B0%29%28%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6%29%2F%E6%9C%9F%E4%B8%AD%E6%9C%9F%E6%9C%AB%E8%AF%95%E5%8D%B7%2F%E5%BE%AE%E7%A7%AF%E5%88%86%E4%B8%8B%E5%AD%A6%E6%9C%9F%E6%9C%9F%E6%9C%AB%E5%8D%B7%E5%AD%90.rar",
+      "local_file": ".course-data/calculus/originals/bac52e003820b076-微积分下学期期末卷子.rar",
+      "processed_text": ".course-data/calculus/processed/bac52e003820b076.txt",
+      "size": 28912270,
+      "sha256": "8588d81487568b430e8571ac0c9f458c065e0d2a50c4ecdc4478a3be443bc7d2",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "downloaded_at": "2026-12-24T10:52:59Z",
+      "extractor": "private sample: PyMuPDF / OCR / archive members / Office conversion",
+      "sample_scope": {
+        "readable_format_members": 4,
+        "sampled_members": [
+          [
+            "1",
+            ".jpg",
+            "图片"
+          ],
+          [
+            "2",
+            ".jpg",
+            "图片"
+          ],
+          [
+            "3",
+            ".jpg",
+            "图片"
+          ]
+        ]
+      },
+      "text_chars": 3230,
+      "warnings": [
+        "文字层、旋转扫描或水印影响机器提取；内容边界详见来源说明。"
+      ],
+      "processed_at": "2026-12-24T10:55:13Z"
+    },
+    {
+      "id": "c2c71cebdf8d3a7e",
+      "slug": "calculus",
+      "source_path": "/【2】全校基本课程(高数计算机语文)/微积分(高数)(高等数学)/期中期末试卷/微积分第二层次上学期期末卷子.zip",
+      "name": "微积分第二层次上学期期末卷子.zip",
+      "source_page": "https://nwu.icu/disk/%E3%80%902%E3%80%91%E5%85%A8%E6%A0%A1%E5%9F%BA%E6%9C%AC%E8%AF%BE%E7%A8%8B(%E9%AB%98%E6%95%B0%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%AF%AD%E6%96%87)/%E5%BE%AE%E7%A7%AF%E5%88%86(%E9%AB%98%E6%95%B0)(%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6)/%E6%9C%9F%E4%B8%AD%E6%9C%9F%E6%9C%AB%E8%AF%95%E5%8D%B7/%E5%BE%AE%E7%A7%AF%E5%88%86%E7%AC%AC%E4%BA%8C%E5%B1%82%E6%AC%A1%E4%B8%8A%E5%AD%A6%E6%9C%9F%E6%9C%9F%E6%9C%AB%E5%8D%B7%E5%AD%90.zip",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%902%E3%80%91%E5%85%A8%E6%A0%A1%E5%9F%BA%E6%9C%AC%E8%AF%BE%E7%A8%8B%28%E9%AB%98%E6%95%B0%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%AF%AD%E6%96%87%29%2F%E5%BE%AE%E7%A7%AF%E5%88%86%28%E9%AB%98%E6%95%B0%29%28%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6%29%2F%E6%9C%9F%E4%B8%AD%E6%9C%9F%E6%9C%AB%E8%AF%95%E5%8D%B7%2F%E5%BE%AE%E7%A7%AF%E5%88%86%E7%AC%AC%E4%BA%8C%E5%B1%82%E6%AC%A1%E4%B8%8A%E5%AD%A6%E6%9C%9F%E6%9C%9F%E6%9C%AB%E5%8D%B7%E5%AD%90.zip",
+      "local_file": ".course-data/calculus/originals/c2c71cebdf8d3a7e-微积分第二层次上学期期末卷子.zip",
+      "processed_text": ".course-data/calculus/processed/c2c71cebdf8d3a7e.txt",
+      "size": 1965786,
+      "sha256": "b2b249f29860831402b4163d2fe78d12fd9072e3ad5ec69335eee6a8af049d39",
+      "download_status": "downloaded",
+      "process_status": "processed",
+      "downloaded_at": "2026-12-24T10:51:41Z",
+      "extractor": "private sample: PyMuPDF / OCR / archive members / Office conversion",
+      "sample_scope": {
+        "readable_format_members": 4,
+        "sampled_members": [
+          [
+            "1",
+            ".doc",
+            "转换后3页，抽样[1, 2, 3]"
+          ],
+          [
+            "2",
+            ".doc",
+            "转换后3页，抽样[1, 2, 3]"
+          ],
+          [
+            "3",
+            ".doc",
+            "转换后3页，抽样[1, 2, 3]"
+          ]
+        ]
+      },
+      "text_chars": 3249,
+      "warnings": [],
+      "processed_at": "2026-12-24T10:53:49Z"
+    },
+    {
+      "id": "489ba359c2c0d345",
+      "slug": "calculus",
+      "source_path": "/【2】全校基本课程(高数计算机语文)/微积分(高数)(高等数学)/期中期末试卷/期中卷子(第一层次第一学期).jpg",
+      "name": "期中卷子(第一层次第一学期).jpg",
+      "source_page": "https://nwu.icu/disk/%E3%80%902%E3%80%91%E5%85%A8%E6%A0%A1%E5%9F%BA%E6%9C%AC%E8%AF%BE%E7%A8%8B(%E9%AB%98%E6%95%B0%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%AF%AD%E6%96%87)/%E5%BE%AE%E7%A7%AF%E5%88%86(%E9%AB%98%E6%95%B0)(%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6)/%E6%9C%9F%E4%B8%AD%E6%9C%9F%E6%9C%AB%E8%AF%95%E5%8D%B7/%E6%9C%9F%E4%B8%AD%E5%8D%B7%E5%AD%90(%E7%AC%AC%E4%B8%80%E5%B1%82%E6%AC%A1%E7%AC%AC%E4%B8%80%E5%AD%A6%E6%9C%9F).jpg",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%902%E3%80%91%E5%85%A8%E6%A0%A1%E5%9F%BA%E6%9C%AC%E8%AF%BE%E7%A8%8B%28%E9%AB%98%E6%95%B0%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%AF%AD%E6%96%87%29%2F%E5%BE%AE%E7%A7%AF%E5%88%86%28%E9%AB%98%E6%95%B0%29%28%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6%29%2F%E6%9C%9F%E4%B8%AD%E6%9C%9F%E6%9C%AB%E8%AF%95%E5%8D%B7%2F%E6%9C%9F%E4%B8%AD%E5%8D%B7%E5%AD%90%28%E7%AC%AC%E4%B8%80%E5%B1%82%E6%AC%A1%E7%AC%AC%E4%B8%80%E5%AD%A6%E6%9C%9F%29.jpg",
+      "local_file": ".course-data/calculus/originals/489ba359c2c0d345-期中卷子(第一层次第一学期).jpg",
+      "processed_text": ".course-data/calculus/processed/489ba359c2c0d345.txt",
+      "size": 72491,
+      "sha256": "ac54441fbc26c4e2ebb2c5572f05979f975cd6e5735b6883f413eaae7749065b",
+      "download_status": "downloaded",
+      "process_status": "processed",
+      "downloaded_at": "2026-12-24T10:51:14Z",
+      "extractor": "private sample: PyMuPDF / OCR / archive members / Office conversion",
+      "sample_scope": {
+        "image": true
+      },
+      "text_chars": 592,
+      "warnings": [],
+      "processed_at": "2026-12-24T10:52:52Z"
+    },
+    {
+      "id": "a32a279c75ea4261",
+      "slug": "calculus",
+      "source_path": "/【2】全校基本课程(高数计算机语文)/微积分(高数)(高等数学)/期中期末试卷/期中卷子(第三层次第一学期).JPG",
+      "name": "期中卷子(第三层次第一学期).JPG",
+      "source_page": "https://nwu.icu/disk/%E3%80%902%E3%80%91%E5%85%A8%E6%A0%A1%E5%9F%BA%E6%9C%AC%E8%AF%BE%E7%A8%8B(%E9%AB%98%E6%95%B0%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%AF%AD%E6%96%87)/%E5%BE%AE%E7%A7%AF%E5%88%86(%E9%AB%98%E6%95%B0)(%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6)/%E6%9C%9F%E4%B8%AD%E6%9C%9F%E6%9C%AB%E8%AF%95%E5%8D%B7/%E6%9C%9F%E4%B8%AD%E5%8D%B7%E5%AD%90(%E7%AC%AC%E4%B8%89%E5%B1%82%E6%AC%A1%E7%AC%AC%E4%B8%80%E5%AD%A6%E6%9C%9F).JPG",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%902%E3%80%91%E5%85%A8%E6%A0%A1%E5%9F%BA%E6%9C%AC%E8%AF%BE%E7%A8%8B%28%E9%AB%98%E6%95%B0%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%AF%AD%E6%96%87%29%2F%E5%BE%AE%E7%A7%AF%E5%88%86%28%E9%AB%98%E6%95%B0%29%28%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6%29%2F%E6%9C%9F%E4%B8%AD%E6%9C%9F%E6%9C%AB%E8%AF%95%E5%8D%B7%2F%E6%9C%9F%E4%B8%AD%E5%8D%B7%E5%AD%90%28%E7%AC%AC%E4%B8%89%E5%B1%82%E6%AC%A1%E7%AC%AC%E4%B8%80%E5%AD%A6%E6%9C%9F%29.JPG",
+      "local_file": ".course-data/calculus/originals/a32a279c75ea4261-期中卷子(第三层次第一学期).JPG",
+      "processed_text": ".course-data/calculus/processed/a32a279c75ea4261.txt",
+      "size": 58350,
+      "sha256": "74af1e4e58b03c07e434e0bec4ee74dd1bed632c76be59e35ed47c3c83aa6118",
+      "download_status": "downloaded",
+      "process_status": "processed",
+      "downloaded_at": "2026-12-24T10:51:14Z",
+      "extractor": "private sample: PyMuPDF / OCR / archive members / Office conversion",
+      "sample_scope": {
+        "image": true
+      },
+      "text_chars": 406,
+      "warnings": [],
+      "processed_at": "2026-12-24T10:53:06Z"
+    },
+    {
+      "id": "c9710942b1c05525",
+      "slug": "calculus",
+      "source_path": "/【2】全校基本课程(高数计算机语文)/微积分(高数)(高等数学)/期中期末试卷/高等数学D试题.doc",
+      "name": "高等数学D试题.doc",
+      "source_page": "https://nwu.icu/disk/%E3%80%902%E3%80%91%E5%85%A8%E6%A0%A1%E5%9F%BA%E6%9C%AC%E8%AF%BE%E7%A8%8B(%E9%AB%98%E6%95%B0%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%AF%AD%E6%96%87)/%E5%BE%AE%E7%A7%AF%E5%88%86(%E9%AB%98%E6%95%B0)(%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6)/%E6%9C%9F%E4%B8%AD%E6%9C%9F%E6%9C%AB%E8%AF%95%E5%8D%B7/%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6D%E8%AF%95%E9%A2%98.doc",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%902%E3%80%91%E5%85%A8%E6%A0%A1%E5%9F%BA%E6%9C%AC%E8%AF%BE%E7%A8%8B%28%E9%AB%98%E6%95%B0%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%AF%AD%E6%96%87%29%2F%E5%BE%AE%E7%A7%AF%E5%88%86%28%E9%AB%98%E6%95%B0%29%28%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6%29%2F%E6%9C%9F%E4%B8%AD%E6%9C%9F%E6%9C%AB%E8%AF%95%E5%8D%B7%2F%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6D%E8%AF%95%E9%A2%98.doc",
+      "local_file": ".course-data/calculus/originals/c9710942b1c05525-高等数学D试题.doc",
+      "processed_text": ".course-data/calculus/processed/c9710942b1c05525.txt",
+      "size": 668160,
+      "sha256": "3db53bf00de0c323d4ca295277608458cc10a628514169df91d34dcb358fd78a",
+      "download_status": "downloaded",
+      "process_status": "processed",
+      "downloaded_at": "2026-12-24T10:51:34Z",
+      "extractor": "private sample: PyMuPDF / OCR / archive members / Office conversion",
+      "sample_scope": {
+        "pdf_pages_converted": 7,
+        "sampled_pages": [
+          1,
+          4,
+          7
+        ]
+      },
+      "text_chars": 1717,
+      "warnings": [],
+      "processed_at": "2026-12-24T10:53:44Z"
+    },
+    {
+      "id": "849d3c105e73a963",
+      "slug": "calculus",
+      "source_path": "/【2】全校基本课程(高数计算机语文)/微积分(高数)(高等数学)/课本答案/高数第二层次上册(同济第七版)答案.pdf",
+      "name": "高数第二层次上册(同济第七版)答案.pdf",
+      "source_page": "https://nwu.icu/disk/%E3%80%902%E3%80%91%E5%85%A8%E6%A0%A1%E5%9F%BA%E6%9C%AC%E8%AF%BE%E7%A8%8B(%E9%AB%98%E6%95%B0%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%AF%AD%E6%96%87)/%E5%BE%AE%E7%A7%AF%E5%88%86(%E9%AB%98%E6%95%B0)(%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6)/%E8%AF%BE%E6%9C%AC%E7%AD%94%E6%A1%88/%E9%AB%98%E6%95%B0%E7%AC%AC%E4%BA%8C%E5%B1%82%E6%AC%A1%E4%B8%8A%E5%86%8C(%E5%90%8C%E6%B5%8E%E7%AC%AC%E4%B8%83%E7%89%88)%E7%AD%94%E6%A1%88.pdf",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%902%E3%80%91%E5%85%A8%E6%A0%A1%E5%9F%BA%E6%9C%AC%E8%AF%BE%E7%A8%8B%28%E9%AB%98%E6%95%B0%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%AF%AD%E6%96%87%29%2F%E5%BE%AE%E7%A7%AF%E5%88%86%28%E9%AB%98%E6%95%B0%29%28%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6%29%2F%E8%AF%BE%E6%9C%AC%E7%AD%94%E6%A1%88%2F%E9%AB%98%E6%95%B0%E7%AC%AC%E4%BA%8C%E5%B1%82%E6%AC%A1%E4%B8%8A%E5%86%8C%28%E5%90%8C%E6%B5%8E%E7%AC%AC%E4%B8%83%E7%89%88%29%E7%AD%94%E6%A1%88.pdf",
+      "local_file": ".course-data/calculus/originals/849d3c105e73a963-高数第二层次上册(同济第七版)答案.pdf",
+      "processed_text": ".course-data/calculus/processed/849d3c105e73a963.txt",
+      "size": 43022069,
+      "sha256": "f1591bbfecced3970d441302518e017425d38b6e17fe5dbfbf08ce0b1b3fd6b5",
+      "download_status": "downloaded",
+      "process_status": "processed",
+      "downloaded_at": "2026-12-24T10:54:47Z",
+      "extractor": "private sample: PyMuPDF / OCR / archive members / Office conversion",
+      "sample_scope": {
+        "pdf_pages": 403,
+        "sampled_pages": [
+          1,
+          6,
+          81,
+          162,
+          242,
+          323,
+          403
+        ]
+      },
+      "text_chars": 4325,
+      "warnings": [],
+      "processed_at": "2026-12-24T10:55:50Z"
+    },
+    {
+      "id": "a9189b82229512da",
+      "slug": "calculus",
+      "source_path": "/【2】全校基本课程(高数计算机语文)/微积分(高数)(高等数学)/课本答案/高数第二层次下册(同济第七版)答案.pdf",
+      "name": "高数第二层次下册(同济第七版)答案.pdf",
+      "source_page": "https://nwu.icu/disk/%E3%80%902%E3%80%91%E5%85%A8%E6%A0%A1%E5%9F%BA%E6%9C%AC%E8%AF%BE%E7%A8%8B(%E9%AB%98%E6%95%B0%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%AF%AD%E6%96%87)/%E5%BE%AE%E7%A7%AF%E5%88%86(%E9%AB%98%E6%95%B0)(%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6)/%E8%AF%BE%E6%9C%AC%E7%AD%94%E6%A1%88/%E9%AB%98%E6%95%B0%E7%AC%AC%E4%BA%8C%E5%B1%82%E6%AC%A1%E4%B8%8B%E5%86%8C(%E5%90%8C%E6%B5%8E%E7%AC%AC%E4%B8%83%E7%89%88)%E7%AD%94%E6%A1%88.pdf",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%902%E3%80%91%E5%85%A8%E6%A0%A1%E5%9F%BA%E6%9C%AC%E8%AF%BE%E7%A8%8B%28%E9%AB%98%E6%95%B0%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%AF%AD%E6%96%87%29%2F%E5%BE%AE%E7%A7%AF%E5%88%86%28%E9%AB%98%E6%95%B0%29%28%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6%29%2F%E8%AF%BE%E6%9C%AC%E7%AD%94%E6%A1%88%2F%E9%AB%98%E6%95%B0%E7%AC%AC%E4%BA%8C%E5%B1%82%E6%AC%A1%E4%B8%8B%E5%86%8C%28%E5%90%8C%E6%B5%8E%E7%AC%AC%E4%B8%83%E7%89%88%29%E7%AD%94%E6%A1%88.pdf",
+      "local_file": ".course-data/calculus/originals/a9189b82229512da-高数第二层次下册(同济第七版)答案.pdf",
+      "processed_text": ".course-data/calculus/processed/a9189b82229512da.txt",
+      "size": 28991167,
+      "sha256": "93bb576f29eb5a7470bb6cc3d5d2c8592f654a3405367c4a1968c8468d20e940",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "downloaded_at": "2026-12-24T10:52:49Z",
+      "extractor": "private sample: PyMuPDF / OCR / archive members / Office conversion",
+      "sample_scope": {
+        "pdf_pages": 348,
+        "sampled_pages": [
+          1,
+          6,
+          70,
+          140,
+          209,
+          279,
+          348
+        ]
+      },
+      "text_chars": 518,
+      "warnings": [
+        "文字层、旋转扫描或水印影响机器提取；内容边界详见来源说明。"
+      ],
+      "processed_at": "2026-12-24T10:54:58Z"
+    },
+    {
+      "id": "7d627348fe27b11e",
+      "slug": "calculus",
+      "source_path": "/【2】全校基本课程(高数计算机语文)/微积分(高数)(高等数学)/课本答案/高等数学 第7版 下册 同济大学.pdf",
+      "name": "高等数学 第7版 下册 同济大学.pdf",
+      "source_page": "https://nwu.icu/disk/%E3%80%902%E3%80%91%E5%85%A8%E6%A0%A1%E5%9F%BA%E6%9C%AC%E8%AF%BE%E7%A8%8B(%E9%AB%98%E6%95%B0%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%AF%AD%E6%96%87)/%E5%BE%AE%E7%A7%AF%E5%88%86(%E9%AB%98%E6%95%B0)(%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6)/%E8%AF%BE%E6%9C%AC%E7%AD%94%E6%A1%88/%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6%20%E7%AC%AC7%E7%89%88%20%E4%B8%8B%E5%86%8C%20%E5%90%8C%E6%B5%8E%E5%A4%A7%E5%AD%A6.pdf",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%902%E3%80%91%E5%85%A8%E6%A0%A1%E5%9F%BA%E6%9C%AC%E8%AF%BE%E7%A8%8B%28%E9%AB%98%E6%95%B0%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%AF%AD%E6%96%87%29%2F%E5%BE%AE%E7%A7%AF%E5%88%86%28%E9%AB%98%E6%95%B0%29%28%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6%29%2F%E8%AF%BE%E6%9C%AC%E7%AD%94%E6%A1%88%2F%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6%20%E7%AC%AC7%E7%89%88%20%E4%B8%8B%E5%86%8C%20%E5%90%8C%E6%B5%8E%E5%A4%A7%E5%AD%A6.pdf",
+      "local_file": ".course-data/calculus/originals/7d627348fe27b11e-高等数学 第7版 下册 同济大学.pdf",
+      "processed_text": ".course-data/calculus/processed/7d627348fe27b11e.txt",
+      "size": 161173796,
+      "sha256": "5060083ef35caf6b2bf6e766d7dad43597d821d51627a990a9b725cdfd827ae0",
+      "download_status": "downloaded",
+      "process_status": "processed",
+      "downloaded_at": "2026-12-24T10:54:52Z",
+      "extractor": "private sample: PyMuPDF / OCR / archive members / Office conversion",
+      "sample_scope": {
+        "pdf_pages": 365,
+        "sampled_pages": [
+          1,
+          6,
+          74,
+          147,
+          219,
+          292,
+          365
+        ]
+      },
+      "text_chars": 5008,
+      "warnings": [],
+      "processed_at": "2026-12-24T10:55:58Z"
+    },
+    {
+      "id": "74ed7f5e5bae3e2f",
+      "slug": "calculus",
+      "source_path": "/【2】全校基本课程(高数计算机语文)/微积分(高数)(高等数学)/高等数学 重要公式及性质.pdf",
+      "name": "高等数学 重要公式及性质.pdf",
+      "source_page": "https://nwu.icu/disk/%E3%80%902%E3%80%91%E5%85%A8%E6%A0%A1%E5%9F%BA%E6%9C%AC%E8%AF%BE%E7%A8%8B(%E9%AB%98%E6%95%B0%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%AF%AD%E6%96%87)/%E5%BE%AE%E7%A7%AF%E5%88%86(%E9%AB%98%E6%95%B0)(%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6)/%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6%20%E9%87%8D%E8%A6%81%E5%85%AC%E5%BC%8F%E5%8F%8A%E6%80%A7%E8%B4%A8.pdf",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%902%E3%80%91%E5%85%A8%E6%A0%A1%E5%9F%BA%E6%9C%AC%E8%AF%BE%E7%A8%8B%28%E9%AB%98%E6%95%B0%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%AF%AD%E6%96%87%29%2F%E5%BE%AE%E7%A7%AF%E5%88%86%28%E9%AB%98%E6%95%B0%29%28%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6%29%2F%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6%20%E9%87%8D%E8%A6%81%E5%85%AC%E5%BC%8F%E5%8F%8A%E6%80%A7%E8%B4%A8.pdf",
+      "local_file": ".course-data/calculus/originals/74ed7f5e5bae3e2f-高等数学 重要公式及性质.pdf",
+      "processed_text": ".course-data/calculus/processed/74ed7f5e5bae3e2f.txt",
+      "size": 32425195,
+      "sha256": "c36696ba054794ad24f6de7e30b188d8f40912fb7d94166e5fe54dda96e19ad3",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "downloaded_at": "2026-12-24T10:53:33Z",
+      "extractor": "private sample: PyMuPDF / OCR / archive members / Office conversion",
+      "sample_scope": {
+        "pdf_pages": 346,
+        "sampled_pages": [
+          1,
+          6,
+          70,
+          139,
+          208,
+          277,
+          346
+        ]
+      },
+      "text_chars": 3942,
+      "warnings": [
+        "文字层、旋转扫描或水印影响机器提取；内容边界详见来源说明。"
+      ],
+      "processed_at": "2026-12-24T10:55:14Z"
+    }
+  ]
+}

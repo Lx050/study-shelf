@@ -1,0 +1,457 @@
+{
+  "slug": "communication-principles",
+  "title": "通信原理",
+  "expected": 13,
+  "downloaded": 13,
+  "processed": 13,
+  "bytes": 121127247,
+  "text_chars": 65991,
+  "status_counts": {
+    "processed_with_warning": 12,
+    "processed": 1
+  },
+  "complete": true,
+  "records": [
+    {
+      "id": "2e51bc1c734f3d06",
+      "slug": "communication-principles",
+      "source_path": "/【3】学院课程/【117】信息科学技术学院(软件学院)/现代通信原理/现代通信原理复习资料整合.doc",
+      "name": "现代通信原理复习资料整合.doc",
+      "source_page": "https://nwu.icu/disk/%E3%80%903%E3%80%91%E5%AD%A6%E9%99%A2%E8%AF%BE%E7%A8%8B/%E3%80%90117%E3%80%91%E4%BF%A1%E6%81%AF%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF%E5%AD%A6%E9%99%A2(%E8%BD%AF%E4%BB%B6%E5%AD%A6%E9%99%A2)/%E7%8E%B0%E4%BB%A3%E9%80%9A%E4%BF%A1%E5%8E%9F%E7%90%86/%E7%8E%B0%E4%BB%A3%E9%80%9A%E4%BF%A1%E5%8E%9F%E7%90%86%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99%E6%95%B4%E5%90%88.doc",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%903%E3%80%91%E5%AD%A6%E9%99%A2%E8%AF%BE%E7%A8%8B%2F%E3%80%90117%E3%80%91%E4%BF%A1%E6%81%AF%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF%E5%AD%A6%E9%99%A2%28%E8%BD%AF%E4%BB%B6%E5%AD%A6%E9%99%A2%29%2F%E7%8E%B0%E4%BB%A3%E9%80%9A%E4%BF%A1%E5%8E%9F%E7%90%86%2F%E7%8E%B0%E4%BB%A3%E9%80%9A%E4%BF%A1%E5%8E%9F%E7%90%86%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99%E6%95%B4%E5%90%88.doc",
+      "local_file": ".course-data/communication-principles/originals/2e51bc1c734f3d06-现代通信原理复习资料整合.doc",
+      "processed_text": ".course-data/communication-principles/processed/2e51bc1c734f3d06.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 4173824,
+      "sha256": "00c1881ce89e06cb482a433d87352476d76f816cb823e1779fb87739bdb13026",
+      "content_type": "application/msword",
+      "downloaded_at": "2026-12-24T10:51:15Z",
+      "extractor": "LibreOffice text conversion",
+      "warnings": [
+        "只核文字及题型，不以导出后的公式排版作依据。"
+      ],
+      "error": "",
+      "text_chars": 6908,
+      "processed_at": "2026-12-24T10:52:46Z"
+    },
+    {
+      "id": "5f2e57016b116279",
+      "slug": "communication-principles",
+      "source_path": "/【3】学院课程/【117】信息科学技术学院(软件学院)/通信原理/2017-2018通信原理试卷（修订版）-通信工程.pdf",
+      "name": "2017-2018通信原理试卷（修订版）-通信工程.pdf",
+      "source_page": "https://nwu.icu/disk/%E3%80%903%E3%80%91%E5%AD%A6%E9%99%A2%E8%AF%BE%E7%A8%8B/%E3%80%90117%E3%80%91%E4%BF%A1%E6%81%AF%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF%E5%AD%A6%E9%99%A2(%E8%BD%AF%E4%BB%B6%E5%AD%A6%E9%99%A2)/%E9%80%9A%E4%BF%A1%E5%8E%9F%E7%90%86/2017-2018%E9%80%9A%E4%BF%A1%E5%8E%9F%E7%90%86%E8%AF%95%E5%8D%B7%EF%BC%88%E4%BF%AE%E8%AE%A2%E7%89%88%EF%BC%89-%E9%80%9A%E4%BF%A1%E5%B7%A5%E7%A8%8B.pdf",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%903%E3%80%91%E5%AD%A6%E9%99%A2%E8%AF%BE%E7%A8%8B%2F%E3%80%90117%E3%80%91%E4%BF%A1%E6%81%AF%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF%E5%AD%A6%E9%99%A2%28%E8%BD%AF%E4%BB%B6%E5%AD%A6%E9%99%A2%29%2F%E9%80%9A%E4%BF%A1%E5%8E%9F%E7%90%86%2F2017-2018%E9%80%9A%E4%BF%A1%E5%8E%9F%E7%90%86%E8%AF%95%E5%8D%B7%EF%BC%88%E4%BF%AE%E8%AE%A2%E7%89%88%EF%BC%89-%E9%80%9A%E4%BF%A1%E5%B7%A5%E7%A8%8B.pdf",
+      "local_file": ".course-data/communication-principles/originals/5f2e57016b116279-2017-2018通信原理试卷（修订版）-通信工程.pdf",
+      "processed_text": ".course-data/communication-principles/processed/5f2e57016b116279.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 2257528,
+      "sha256": "0984ce58047b0fcc4a1881b283d965e1b81956cdcc7c3895bab07e2422c0f82e",
+      "content_type": "application/pdf",
+      "downloaded_at": "2026-12-24T10:51:15Z",
+      "pages": 6,
+      "pages_examined": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "ocr_pages_examined": [
+        1,
+        2,
+        5
+      ],
+      "extractor": "PDF text / selective Chinese OCR",
+      "warnings": [
+        "扫描与公式识别不作为逐字校勘。"
+      ],
+      "error": "",
+      "text_chars": 2596,
+      "processed_at": "2026-12-24T10:52:59Z"
+    },
+    {
+      "id": "a7f6ce7179a7eec4",
+      "slug": "communication-principles",
+      "source_path": "/【3】学院课程/【117】信息科学技术学院(软件学院)/通信原理/2018-2019通信原理（扫描增强版）.pdf",
+      "name": "2018-2019通信原理（扫描增强版）.pdf",
+      "source_page": "https://nwu.icu/disk/%E3%80%903%E3%80%91%E5%AD%A6%E9%99%A2%E8%AF%BE%E7%A8%8B/%E3%80%90117%E3%80%91%E4%BF%A1%E6%81%AF%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF%E5%AD%A6%E9%99%A2(%E8%BD%AF%E4%BB%B6%E5%AD%A6%E9%99%A2)/%E9%80%9A%E4%BF%A1%E5%8E%9F%E7%90%86/2018-2019%E9%80%9A%E4%BF%A1%E5%8E%9F%E7%90%86%EF%BC%88%E6%89%AB%E6%8F%8F%E5%A2%9E%E5%BC%BA%E7%89%88%EF%BC%89.pdf",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%903%E3%80%91%E5%AD%A6%E9%99%A2%E8%AF%BE%E7%A8%8B%2F%E3%80%90117%E3%80%91%E4%BF%A1%E6%81%AF%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF%E5%AD%A6%E9%99%A2%28%E8%BD%AF%E4%BB%B6%E5%AD%A6%E9%99%A2%29%2F%E9%80%9A%E4%BF%A1%E5%8E%9F%E7%90%86%2F2018-2019%E9%80%9A%E4%BF%A1%E5%8E%9F%E7%90%86%EF%BC%88%E6%89%AB%E6%8F%8F%E5%A2%9E%E5%BC%BA%E7%89%88%EF%BC%89.pdf",
+      "local_file": ".course-data/communication-principles/originals/a7f6ce7179a7eec4-2018-2019通信原理（扫描增强版）.pdf",
+      "processed_text": ".course-data/communication-principles/processed/a7f6ce7179a7eec4.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 1312801,
+      "sha256": "abc572d81ad618a5a6e155824d12b4d5782da7ebcc759df1409520c79b637942",
+      "content_type": "application/pdf",
+      "downloaded_at": "2026-12-24T10:51:16Z",
+      "pages": 3,
+      "pages_examined": [
+        1,
+        2,
+        3
+      ],
+      "ocr_pages_examined": [
+        1,
+        2,
+        3
+      ],
+      "extractor": "PDF text / selective Chinese OCR",
+      "warnings": [
+        "扫描与公式识别不作为逐字校勘。"
+      ],
+      "error": "",
+      "text_chars": 1941,
+      "processed_at": "2026-12-24T10:53:14Z"
+    },
+    {
+      "id": "9e34f75a3d6ffd54",
+      "slug": "communication-principles",
+      "source_path": "/【3】学院课程/【117】信息科学技术学院(软件学院)/通信原理/2019级-通信原理实验报告-通信工程-仅供参考.pdf",
+      "name": "2019级-通信原理实验报告-通信工程-仅供参考.pdf",
+      "source_page": "https://nwu.icu/disk/%E3%80%903%E3%80%91%E5%AD%A6%E9%99%A2%E8%AF%BE%E7%A8%8B/%E3%80%90117%E3%80%91%E4%BF%A1%E6%81%AF%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF%E5%AD%A6%E9%99%A2(%E8%BD%AF%E4%BB%B6%E5%AD%A6%E9%99%A2)/%E9%80%9A%E4%BF%A1%E5%8E%9F%E7%90%86/2019%E7%BA%A7-%E9%80%9A%E4%BF%A1%E5%8E%9F%E7%90%86%E5%AE%9E%E9%AA%8C%E6%8A%A5%E5%91%8A-%E9%80%9A%E4%BF%A1%E5%B7%A5%E7%A8%8B-%E4%BB%85%E4%BE%9B%E5%8F%82%E8%80%83.pdf",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%903%E3%80%91%E5%AD%A6%E9%99%A2%E8%AF%BE%E7%A8%8B%2F%E3%80%90117%E3%80%91%E4%BF%A1%E6%81%AF%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF%E5%AD%A6%E9%99%A2%28%E8%BD%AF%E4%BB%B6%E5%AD%A6%E9%99%A2%29%2F%E9%80%9A%E4%BF%A1%E5%8E%9F%E7%90%86%2F2019%E7%BA%A7-%E9%80%9A%E4%BF%A1%E5%8E%9F%E7%90%86%E5%AE%9E%E9%AA%8C%E6%8A%A5%E5%91%8A-%E9%80%9A%E4%BF%A1%E5%B7%A5%E7%A8%8B-%E4%BB%85%E4%BE%9B%E5%8F%82%E8%80%83.pdf",
+      "local_file": ".course-data/communication-principles/originals/9e34f75a3d6ffd54-2019级-通信原理实验报告-通信工程-仅供参考.pdf",
+      "processed_text": ".course-data/communication-principles/processed/9e34f75a3d6ffd54.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 17123607,
+      "sha256": "ac0dc25c2061eb929f04045c6ecd2472523658b45bb82365641e004d1fa90584",
+      "content_type": "application/pdf",
+      "downloaded_at": "2026-12-24T10:53:06Z",
+      "pages": 76,
+      "pages_examined": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        20,
+        39,
+        58,
+        75,
+        76
+      ],
+      "ocr_pages_examined": [],
+      "extractor": "PDF text / selective Chinese OCR",
+      "warnings": [
+        "扫描与公式识别不作为逐字校勘。",
+        "长件抽读指定物理页，未逐页判读。"
+      ],
+      "error": "",
+      "text_chars": 4601,
+      "processed_at": "2026-12-24T10:53:08Z"
+    },
+    {
+      "id": "24cfabe9bf6e34a0",
+      "slug": "communication-principles",
+      "source_path": "/【3】学院课程/【117】信息科学技术学院(软件学院)/通信原理/2020-2021期末 现代通信原理-许萍，曹正文.pdf",
+      "name": "2020-2021期末 现代通信原理-许萍，曹正文.pdf",
+      "source_page": "https://nwu.icu/disk/%E3%80%903%E3%80%91%E5%AD%A6%E9%99%A2%E8%AF%BE%E7%A8%8B/%E3%80%90117%E3%80%91%E4%BF%A1%E6%81%AF%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF%E5%AD%A6%E9%99%A2(%E8%BD%AF%E4%BB%B6%E5%AD%A6%E9%99%A2)/%E9%80%9A%E4%BF%A1%E5%8E%9F%E7%90%86/2020-2021%E6%9C%9F%E6%9C%AB%20%E7%8E%B0%E4%BB%A3%E9%80%9A%E4%BF%A1%E5%8E%9F%E7%90%86-%E8%AE%B8%E8%90%8D%EF%BC%8C%E6%9B%B9%E6%AD%A3%E6%96%87.pdf",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%903%E3%80%91%E5%AD%A6%E9%99%A2%E8%AF%BE%E7%A8%8B%2F%E3%80%90117%E3%80%91%E4%BF%A1%E6%81%AF%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF%E5%AD%A6%E9%99%A2%28%E8%BD%AF%E4%BB%B6%E5%AD%A6%E9%99%A2%29%2F%E9%80%9A%E4%BF%A1%E5%8E%9F%E7%90%86%2F2020-2021%E6%9C%9F%E6%9C%AB%20%E7%8E%B0%E4%BB%A3%E9%80%9A%E4%BF%A1%E5%8E%9F%E7%90%86-%E8%AE%B8%E8%90%8D%EF%BC%8C%E6%9B%B9%E6%AD%A3%E6%96%87.pdf",
+      "local_file": ".course-data/communication-principles/originals/24cfabe9bf6e34a0-2020-2021期末 现代通信原理-许萍，曹正文.pdf",
+      "processed_text": ".course-data/communication-principles/processed/24cfabe9bf6e34a0.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 360258,
+      "sha256": "8ee90ec374c4fcf913c89826e6a0c588ed0c8fd75715f15ed2cc36173a3bfca3",
+      "content_type": "application/pdf",
+      "downloaded_at": "2026-12-24T10:51:25Z",
+      "pages": 2,
+      "pages_examined": [
+        1,
+        2
+      ],
+      "ocr_pages_examined": [
+        1,
+        2
+      ],
+      "extractor": "PDF text / selective Chinese OCR",
+      "warnings": [
+        "扫描与公式识别不作为逐字校勘。"
+      ],
+      "error": "",
+      "text_chars": 1261,
+      "processed_at": "2026-12-24T10:52:39Z"
+    },
+    {
+      "id": "8141119cd90de4cb",
+      "slug": "communication-principles",
+      "source_path": "/【3】学院课程/【117】信息科学技术学院(软件学院)/通信原理/2020-2021期末通信原理-许萍，曹正文-通信工程.pdf",
+      "name": "2020-2021期末通信原理-许萍，曹正文-通信工程.pdf",
+      "source_page": "https://nwu.icu/disk/%E3%80%903%E3%80%91%E5%AD%A6%E9%99%A2%E8%AF%BE%E7%A8%8B/%E3%80%90117%E3%80%91%E4%BF%A1%E6%81%AF%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF%E5%AD%A6%E9%99%A2(%E8%BD%AF%E4%BB%B6%E5%AD%A6%E9%99%A2)/%E9%80%9A%E4%BF%A1%E5%8E%9F%E7%90%86/2020-2021%E6%9C%9F%E6%9C%AB%E9%80%9A%E4%BF%A1%E5%8E%9F%E7%90%86-%E8%AE%B8%E8%90%8D%EF%BC%8C%E6%9B%B9%E6%AD%A3%E6%96%87-%E9%80%9A%E4%BF%A1%E5%B7%A5%E7%A8%8B.pdf",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%903%E3%80%91%E5%AD%A6%E9%99%A2%E8%AF%BE%E7%A8%8B%2F%E3%80%90117%E3%80%91%E4%BF%A1%E6%81%AF%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF%E5%AD%A6%E9%99%A2%28%E8%BD%AF%E4%BB%B6%E5%AD%A6%E9%99%A2%29%2F%E9%80%9A%E4%BF%A1%E5%8E%9F%E7%90%86%2F2020-2021%E6%9C%9F%E6%9C%AB%E9%80%9A%E4%BF%A1%E5%8E%9F%E7%90%86-%E8%AE%B8%E8%90%8D%EF%BC%8C%E6%9B%B9%E6%AD%A3%E6%96%87-%E9%80%9A%E4%BF%A1%E5%B7%A5%E7%A8%8B.pdf",
+      "local_file": ".course-data/communication-principles/originals/8141119cd90de4cb-2020-2021期末通信原理-许萍，曹正文-通信工程.pdf",
+      "processed_text": ".course-data/communication-principles/processed/8141119cd90de4cb.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 360534,
+      "sha256": "0a2a53e6159b38e587c4fca586191ee50a0843ac93272d219523a9cf8e5fcf9a",
+      "content_type": "application/pdf",
+      "downloaded_at": "2026-12-24T10:51:25Z",
+      "pages": 2,
+      "pages_examined": [
+        1,
+        2
+      ],
+      "ocr_pages_examined": [
+        1,
+        2
+      ],
+      "extractor": "PDF text / selective Chinese OCR",
+      "warnings": [
+        "扫描与公式识别不作为逐字校勘。"
+      ],
+      "error": "",
+      "text_chars": 1261,
+      "processed_at": "2026-12-24T10:52:39Z"
+    },
+    {
+      "id": "e27679acaf543a2c",
+      "slug": "communication-principles",
+      "source_path": "/【3】学院课程/【117】信息科学技术学院(软件学院)/通信原理/2022年通信原理重点（语音转文字）.docx",
+      "name": "2022年通信原理重点（语音转文字）.docx",
+      "source_page": "https://nwu.icu/disk/%E3%80%903%E3%80%91%E5%AD%A6%E9%99%A2%E8%AF%BE%E7%A8%8B/%E3%80%90117%E3%80%91%E4%BF%A1%E6%81%AF%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF%E5%AD%A6%E9%99%A2(%E8%BD%AF%E4%BB%B6%E5%AD%A6%E9%99%A2)/%E9%80%9A%E4%BF%A1%E5%8E%9F%E7%90%86/2022%E5%B9%B4%E9%80%9A%E4%BF%A1%E5%8E%9F%E7%90%86%E9%87%8D%E7%82%B9%EF%BC%88%E8%AF%AD%E9%9F%B3%E8%BD%AC%E6%96%87%E5%AD%97%EF%BC%89.docx",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%903%E3%80%91%E5%AD%A6%E9%99%A2%E8%AF%BE%E7%A8%8B%2F%E3%80%90117%E3%80%91%E4%BF%A1%E6%81%AF%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF%E5%AD%A6%E9%99%A2%28%E8%BD%AF%E4%BB%B6%E5%AD%A6%E9%99%A2%29%2F%E9%80%9A%E4%BF%A1%E5%8E%9F%E7%90%86%2F2022%E5%B9%B4%E9%80%9A%E4%BF%A1%E5%8E%9F%E7%90%86%E9%87%8D%E7%82%B9%EF%BC%88%E8%AF%AD%E9%9F%B3%E8%BD%AC%E6%96%87%E5%AD%97%EF%BC%89.docx",
+      "local_file": ".course-data/communication-principles/originals/e27679acaf543a2c-2022年通信原理重点（语音转文字）.docx",
+      "processed_text": ".course-data/communication-principles/processed/e27679acaf543a2c.txt",
+      "download_status": "downloaded",
+      "process_status": "processed",
+      "size": 19965,
+      "sha256": "12ee054d9974e03b44504ddc242323210855a3a533d9db78cc2e63c0be28ad5c",
+      "content_type": "application/octet-stream",
+      "downloaded_at": "2026-12-24T10:51:39Z",
+      "extractor": "DOCX paragraphs and tables",
+      "warnings": [],
+      "error": "",
+      "text_chars": 2916,
+      "processed_at": "2026-12-24T10:52:18Z"
+    },
+    {
+      "id": "b6319f8090914080",
+      "slug": "communication-principles",
+      "source_path": "/【3】学院课程/【117】信息科学技术学院(软件学院)/通信原理/无线通信原理实验.zip",
+      "name": "无线通信原理实验.zip",
+      "source_page": "https://nwu.icu/disk/%E3%80%903%E3%80%91%E5%AD%A6%E9%99%A2%E8%AF%BE%E7%A8%8B/%E3%80%90117%E3%80%91%E4%BF%A1%E6%81%AF%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF%E5%AD%A6%E9%99%A2(%E8%BD%AF%E4%BB%B6%E5%AD%A6%E9%99%A2)/%E9%80%9A%E4%BF%A1%E5%8E%9F%E7%90%86/%E6%97%A0%E7%BA%BF%E9%80%9A%E4%BF%A1%E5%8E%9F%E7%90%86%E5%AE%9E%E9%AA%8C.zip",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%903%E3%80%91%E5%AD%A6%E9%99%A2%E8%AF%BE%E7%A8%8B%2F%E3%80%90117%E3%80%91%E4%BF%A1%E6%81%AF%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF%E5%AD%A6%E9%99%A2%28%E8%BD%AF%E4%BB%B6%E5%AD%A6%E9%99%A2%29%2F%E9%80%9A%E4%BF%A1%E5%8E%9F%E7%90%86%2F%E6%97%A0%E7%BA%BF%E9%80%9A%E4%BF%A1%E5%8E%9F%E7%90%86%E5%AE%9E%E9%AA%8C.zip",
+      "local_file": ".course-data/communication-principles/originals/b6319f8090914080-无线通信原理实验.zip",
+      "processed_text": ".course-data/communication-principles/processed/b6319f8090914080.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 14561274,
+      "sha256": "eee404f4bcc1d4f3faddbc7ae2ff8cbc208563dd4d17d39a941561888c5df423",
+      "content_type": "application/zip",
+      "downloaded_at": "2026-12-24T10:52:15Z",
+      "entries": 83,
+      "document_members": 9,
+      "skipped_nonread_or_nonlesson_members": 74,
+      "extractor": "ZIP directory + read-only selected documents",
+      "warnings": [
+        "不运行包内程序或仿真；不使用个人信息和学生实测值。"
+      ],
+      "error": "",
+      "text_chars": 26306,
+      "processed_at": "2026-12-24T10:52:41Z"
+    },
+    {
+      "id": "fce5ce73bcec42eb",
+      "slug": "communication-principles",
+      "source_path": "/【3】学院课程/【117】信息科学技术学院(软件学院)/通信原理/通信原理.pdf",
+      "name": "通信原理.pdf",
+      "source_page": "https://nwu.icu/disk/%E3%80%903%E3%80%91%E5%AD%A6%E9%99%A2%E8%AF%BE%E7%A8%8B/%E3%80%90117%E3%80%91%E4%BF%A1%E6%81%AF%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF%E5%AD%A6%E9%99%A2(%E8%BD%AF%E4%BB%B6%E5%AD%A6%E9%99%A2)/%E9%80%9A%E4%BF%A1%E5%8E%9F%E7%90%86/%E9%80%9A%E4%BF%A1%E5%8E%9F%E7%90%86.pdf",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%903%E3%80%91%E5%AD%A6%E9%99%A2%E8%AF%BE%E7%A8%8B%2F%E3%80%90117%E3%80%91%E4%BF%A1%E6%81%AF%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF%E5%AD%A6%E9%99%A2%28%E8%BD%AF%E4%BB%B6%E5%AD%A6%E9%99%A2%29%2F%E9%80%9A%E4%BF%A1%E5%8E%9F%E7%90%86%2F%E9%80%9A%E4%BF%A1%E5%8E%9F%E7%90%86.pdf",
+      "local_file": ".course-data/communication-principles/originals/fce5ce73bcec42eb-通信原理.pdf",
+      "processed_text": ".course-data/communication-principles/processed/fce5ce73bcec42eb.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 48649937,
+      "sha256": "0b66c3f0fff581c0898c385ac1a6318439a47bb1d7f1d90264863da1004d3df5",
+      "content_type": "application/pdf",
+      "downloaded_at": "2026-12-24T10:55:23Z",
+      "pages": 257,
+      "pages_examined": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        65,
+        129,
+        193,
+        256,
+        257
+      ],
+      "ocr_pages_examined": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        65,
+        129,
+        193,
+        256,
+        257
+      ],
+      "extractor": "PDF text / selective Chinese OCR",
+      "warnings": [
+        "扫描与公式识别不作为逐字校勘。",
+        "长件抽读指定物理页，未逐页判读。"
+      ],
+      "error": "",
+      "text_chars": 7058,
+      "processed_at": "2026-12-24T10:55:59Z"
+    },
+    {
+      "id": "0f63f0e55162dc30",
+      "slug": "communication-principles",
+      "source_path": "/【3】学院课程/【117】信息科学技术学院(软件学院)/通信原理/通信原理17-18试卷.pdf",
+      "name": "通信原理17-18试卷.pdf",
+      "source_page": "https://nwu.icu/disk/%E3%80%903%E3%80%91%E5%AD%A6%E9%99%A2%E8%AF%BE%E7%A8%8B/%E3%80%90117%E3%80%91%E4%BF%A1%E6%81%AF%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF%E5%AD%A6%E9%99%A2(%E8%BD%AF%E4%BB%B6%E5%AD%A6%E9%99%A2)/%E9%80%9A%E4%BF%A1%E5%8E%9F%E7%90%86/%E9%80%9A%E4%BF%A1%E5%8E%9F%E7%90%8617-18%E8%AF%95%E5%8D%B7.pdf",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%903%E3%80%91%E5%AD%A6%E9%99%A2%E8%AF%BE%E7%A8%8B%2F%E3%80%90117%E3%80%91%E4%BF%A1%E6%81%AF%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF%E5%AD%A6%E9%99%A2%28%E8%BD%AF%E4%BB%B6%E5%AD%A6%E9%99%A2%29%2F%E9%80%9A%E4%BF%A1%E5%8E%9F%E7%90%86%2F%E9%80%9A%E4%BF%A1%E5%8E%9F%E7%90%8617-18%E8%AF%95%E5%8D%B7.pdf",
+      "local_file": ".course-data/communication-principles/originals/0f63f0e55162dc30-通信原理17-18试卷.pdf",
+      "processed_text": ".course-data/communication-principles/processed/0f63f0e55162dc30.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 2241446,
+      "sha256": "2281f8c61442b754fc2898282b604ff8c879779f9066b7109fcb57546274a4f0",
+      "content_type": "application/pdf",
+      "downloaded_at": "2026-12-24T10:52:36Z",
+      "pages": 5,
+      "pages_examined": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "ocr_pages_examined": [
+        1
+      ],
+      "extractor": "PDF text / selective Chinese OCR",
+      "warnings": [
+        "扫描与公式识别不作为逐字校勘。"
+      ],
+      "error": "",
+      "text_chars": 2481,
+      "processed_at": "2026-12-24T10:52:51Z"
+    },
+    {
+      "id": "3b6c9f62a56da3f1",
+      "slug": "communication-principles",
+      "source_path": "/【3】学院课程/【117】信息科学技术学院(软件学院)/通信原理/通信原理2022-2023.pdf",
+      "name": "通信原理2022-2023.pdf",
+      "source_page": "https://nwu.icu/disk/%E3%80%903%E3%80%91%E5%AD%A6%E9%99%A2%E8%AF%BE%E7%A8%8B/%E3%80%90117%E3%80%91%E4%BF%A1%E6%81%AF%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF%E5%AD%A6%E9%99%A2(%E8%BD%AF%E4%BB%B6%E5%AD%A6%E9%99%A2)/%E9%80%9A%E4%BF%A1%E5%8E%9F%E7%90%86/%E9%80%9A%E4%BF%A1%E5%8E%9F%E7%90%862022-2023.pdf",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%903%E3%80%91%E5%AD%A6%E9%99%A2%E8%AF%BE%E7%A8%8B%2F%E3%80%90117%E3%80%91%E4%BF%A1%E6%81%AF%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF%E5%AD%A6%E9%99%A2%28%E8%BD%AF%E4%BB%B6%E5%AD%A6%E9%99%A2%29%2F%E9%80%9A%E4%BF%A1%E5%8E%9F%E7%90%86%2F%E9%80%9A%E4%BF%A1%E5%8E%9F%E7%90%862022-2023.pdf",
+      "local_file": ".course-data/communication-principles/originals/3b6c9f62a56da3f1-通信原理2022-2023.pdf",
+      "processed_text": ".course-data/communication-principles/processed/3b6c9f62a56da3f1.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 826260,
+      "sha256": "1752dbe39a8c7281497888d190c8ea3996fb70521224f7232467c7db63dbf55e",
+      "content_type": "application/pdf",
+      "downloaded_at": "2026-12-24T10:52:43Z",
+      "pages": 2,
+      "pages_examined": [
+        1,
+        2
+      ],
+      "ocr_pages_examined": [
+        1,
+        2
+      ],
+      "extractor": "PDF text / selective Chinese OCR",
+      "warnings": [
+        "扫描与公式识别不作为逐字校勘。"
+      ],
+      "error": "",
+      "text_chars": 1626,
+      "processed_at": "2026-12-24T10:53:14Z"
+    },
+    {
+      "id": "2bb4c3f2229d157c",
+      "slug": "communication-principles",
+      "source_path": "/【3】学院课程/【117】信息科学技术学院(软件学院)/通信原理/通信原理试卷.pdf",
+      "name": "通信原理试卷.pdf",
+      "source_page": "https://nwu.icu/disk/%E3%80%903%E3%80%91%E5%AD%A6%E9%99%A2%E8%AF%BE%E7%A8%8B/%E3%80%90117%E3%80%91%E4%BF%A1%E6%81%AF%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF%E5%AD%A6%E9%99%A2(%E8%BD%AF%E4%BB%B6%E5%AD%A6%E9%99%A2)/%E9%80%9A%E4%BF%A1%E5%8E%9F%E7%90%86/%E9%80%9A%E4%BF%A1%E5%8E%9F%E7%90%86%E8%AF%95%E5%8D%B7.pdf",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%903%E3%80%91%E5%AD%A6%E9%99%A2%E8%AF%BE%E7%A8%8B%2F%E3%80%90117%E3%80%91%E4%BF%A1%E6%81%AF%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF%E5%AD%A6%E9%99%A2%28%E8%BD%AF%E4%BB%B6%E5%AD%A6%E9%99%A2%29%2F%E9%80%9A%E4%BF%A1%E5%8E%9F%E7%90%86%2F%E9%80%9A%E4%BF%A1%E5%8E%9F%E7%90%86%E8%AF%95%E5%8D%B7.pdf",
+      "local_file": ".course-data/communication-principles/originals/2bb4c3f2229d157c-通信原理试卷.pdf",
+      "processed_text": ".course-data/communication-principles/processed/2bb4c3f2229d157c.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 29112349,
+      "sha256": "9d3e195b2f7458ce9f6b85a96bc8738252470c5d7cf29afb1e657c7103bc78d4",
+      "content_type": "application/pdf",
+      "downloaded_at": "2026-12-24T10:54:11Z",
+      "pages": 21,
+      "pages_examined": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        11,
+        16,
+        20,
+        21
+      ],
+      "ocr_pages_examined": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        11,
+        16,
+        20,
+        21
+      ],
+      "extractor": "PDF text / selective Chinese OCR",
+      "warnings": [
+        "扫描与公式识别不作为逐字校勘。",
+        "长件抽读指定物理页，未逐页判读。"
+      ],
+      "error": "",
+      "text_chars": 6445,
+      "processed_at": "2026-12-24T10:54:57Z"
+    },
+    {
+      "id": "807926ace85ae05e",
+      "slug": "communication-principles",
+      "source_path": "/【3】学院课程/【117】信息科学技术学院(软件学院)/通信原理/通信原理试卷（信息未知）.pdf",
+      "name": "通信原理试卷（信息未知）.pdf",
+      "source_page": "https://nwu.icu/disk/%E3%80%903%E3%80%91%E5%AD%A6%E9%99%A2%E8%AF%BE%E7%A8%8B/%E3%80%90117%E3%80%91%E4%BF%A1%E6%81%AF%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF%E5%AD%A6%E9%99%A2(%E8%BD%AF%E4%BB%B6%E5%AD%A6%E9%99%A2)/%E9%80%9A%E4%BF%A1%E5%8E%9F%E7%90%86/%E9%80%9A%E4%BF%A1%E5%8E%9F%E7%90%86%E8%AF%95%E5%8D%B7%EF%BC%88%E4%BF%A1%E6%81%AF%E6%9C%AA%E7%9F%A5%EF%BC%89.pdf",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%903%E3%80%91%E5%AD%A6%E9%99%A2%E8%AF%BE%E7%A8%8B%2F%E3%80%90117%E3%80%91%E4%BF%A1%E6%81%AF%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF%E5%AD%A6%E9%99%A2%28%E8%BD%AF%E4%BB%B6%E5%AD%A6%E9%99%A2%29%2F%E9%80%9A%E4%BF%A1%E5%8E%9F%E7%90%86%2F%E9%80%9A%E4%BF%A1%E5%8E%9F%E7%90%86%E8%AF%95%E5%8D%B7%EF%BC%88%E4%BF%A1%E6%81%AF%E6%9C%AA%E7%9F%A5%EF%BC%89.pdf",
+      "local_file": ".course-data/communication-principles/originals/807926ace85ae05e-通信原理试卷（信息未知）.pdf",
+      "processed_text": ".course-data/communication-principles/processed/807926ace85ae05e.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 127464,
+      "sha256": "8993c13e22b98ed6d605022b622be717b3050b445b8a97c4fad634a02b7b1ec2",
+      "content_type": "application/pdf",
+      "downloaded_at": "2026-12-24T10:53:14Z",
+      "pages": 1,
+      "pages_examined": [
+        1
+      ],
+      "ocr_pages_examined": [
+        1
+      ],
+      "extractor": "PDF text / selective Chinese OCR",
+      "warnings": [
+        "扫描与公式识别不作为逐字校勘。"
+      ],
+      "error": "",
+      "text_chars": 591,
+      "processed_at": "2026-12-24T10:53:24Z"
+    }
+  ],
+  "verification_scope": "13 个入口分别下载、算 SHA-256 并提取文字或抽样；扫描公式不能按 OCR 作逐字证据。76、257、21 页长件分别抽读 11、11、10 页；实验 ZIP 仅作目录及指定教学文档判读，不执行程序。"
+}

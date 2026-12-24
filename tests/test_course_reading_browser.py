@@ -10,6 +10,35 @@ from pathlib import Path
 import json
 
 
+def exercise_lab(page,slug):
+    """Check the teaching result, not just whether an HTML page opened."""
+    hit=lambda css: page.locator(css).click()
+    read=lambda css: page.locator(css).inner_text()
+    if slug=='circuit-analysis':
+        hit('[data-load="6"]'); assert read('#meter')=='6 V'
+        hit('#pol'); assert read('#meter')=='-6 V'
+        hit('[data-t="1"]'); assert '7.06 V' in read('#rcv')
+    elif slug=='calculus':
+        hit('#hs [data-val="0.5"]'); assert '2.5' in read('#sread')
+        hit('#side [data-val="R"]'); hit('#ns [data-val="2"]'); assert '5/8' in read('#rread')
+        hit('#orient [data-val="H"]'); hit('#val [data-val="1.5"]'); assert '长度 0.5' in read('#tread')
+    elif slug=='digital-circuits':
+        hit('[data-v="199"]'); assert '011' in read('#voltage')
+        hit('#vplus'); assert '2.00 V' in read('#voltage') and '100' in read('#voltage')
+        hit('#cr'); hit('#d'); assert 'Q = 0' in read('#values')
+        hit('#cp'); assert 'Q = 1' in read('#values')
+    elif slug=='communication-principles':
+        hit('#sampling [data-v="16"]'); assert '两列立即分开' in read('#sread')
+        hit('#pulse [data-v="-0.5"]'); assert '总和恰在零门限' in read('#pread')
+        hit('#receiver [data-v="0.1"]'); assert '判负号' in read('#rread')
+        hit('#receiver [data-v="1.4"]'); assert '判正号' in read('#rread')
+    elif slug=='computer-organization':
+        hit('[data-pair="5,4"]'); assert '1001' in read('#aluout') and '有符号溢出）= 1' in read('#aluout')
+        hit('#load'); hit('#next'); assert '未命中' in read('#cacheout')
+        hit('#next'); assert '命中：有效' in read('#cacheout')
+        hit('#again'); hit('#advance'); assert '第 1 拍末' in read('#pipeout')
+
+
 def main():
     from playwright.sync_api import sync_playwright
     root=Path(__file__).resolve().parents[1]
@@ -19,11 +48,23 @@ def main():
     Thread(target=h.serve_forever,daemon=True).start()
     url='http://127.0.0.1:%d'%h.server_port
     private=[]
-    wanted={'analog-electronics':'模拟电子电路','c-language':'C 语言程序设计','electromagnetic-fields-waves':'电磁场与电磁波','probability':'概率论','microeconomics':'微观经济学'}
+    # Discover enhanced readers from their public inputs, not from a manually kept list.
+    # Older standalone readers have their own distinct navigation.
+    manifest=json.loads((root/'data/library-manifest.json').read_text())
+    wanted={}
+    for course in manifest['courses']:
+        path=root/'courses'/course['slug']/'study.json'
+        if not path.is_file():
+            continue
+        study=json.loads(path.read_text())
+        if study.get('local_tools') and study.get('legacy_anchors'):
+            wanted[course['slug']]=course['title']
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--slug',action='append',choices=wanted)
+    cli.add_argument('--base-url',help='Optional deployed shelf URL to test instead of localhost.')
     cli.add_argument('--chromium',help='Existing Chromium binary; otherwise use Playwright’s installed Chromium.')
     args=cli.parse_args()
+    if args.base_url:url=args.base_url.rstrip('/')
     if args.slug:wanted={s:wanted[s] for s in args.slug}
     with sync_playwright() as p:
         b=p.chromium.launch(executable_path=args.chromium,args=['--no-sandbox','--disable-gpu','--disable-dev-shm-usage'],headless=True)
@@ -32,7 +73,7 @@ def main():
         errors=[]
         page.on('pageerror',lambda e:errors.append(str(e)))
         page.on('console',lambda m:errors.append(m.text) if m.type=='error' else None)
-        page.on('request',lambda req:private.append(req.url) if req.url.startswith('http') and not req.url.startswith(url+'/') else None)
+        page.on('request',lambda req:private.append(req.url) if req.url.startswith('http') and not req.url.startswith(url+'/') and req.url.rstrip('/')!=url else None)
         page.goto(url+'/tests/shelf.html')
         page.wait_for_function("!/正在/.test(document.querySelector('#status').innerText)",timeout=60000)
         assert '项检查通过' in page.locator('#status').inner_text(),page.locator('#status').inner_text()
@@ -43,7 +84,7 @@ def main():
             for slug,term in wanted.items():
                 stud=json.loads((root/'courses'/slug/'study.json').read_text()); lab=stud['local_tools'][0]['href']
                 course_url=url+'/courses/'+slug+'/'
-                page.goto(url);page.locator('#query').fill(term)
+                page.goto(url+'/');page.locator('#query').fill(term)
                 enter=page.locator(f'a.enter[data-course="{slug}"]'); enter.wait_for()
                 card=enter.locator('xpath=ancestor::*[contains(concat(" ",normalize-space(@class)," ")," card ")][1]')
                 card.locator('a[href*="#rush"]').click()
@@ -58,7 +99,7 @@ def main():
                 cite=page.locator(f'article[id="{mod}"] .source-cite').first;cite.click()
                 assert page.url.startswith(course_url+'guide.html#src-'),page.url
                 assert page.locator(':target').is_visible()
-                page.goto(url);page.locator('#query').fill(term)
+                page.goto(url+'/');page.locator('#query').fill(term)
                 entry=page.locator(f'a.enter[data-course="{slug}"]');entry.wait_for();entry.click()
                 assert page.url==course_url+'guide.html'
                 assert term in page.locator('h1').inner_text()
@@ -66,8 +107,13 @@ def main():
                 page.get_by_role('link',name='互动练习').click()
                 page.locator('#local-tools a[href="%s"]'%lab).click()
                 assert page.url==course_url+lab and page.locator('h1').is_visible()
+                assert page.locator('button').count()>0,(slug,'no actionable lab controls')
+                exercise_lab(page,slug)
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(w,slug,'lab')
                 page.goto(course_url+'guide.html')
+                if stud.get('practice_revision'):
+                    # An old outline checklist used ordinal positions, unrelated to the new questions.
+                    page.evaluate("s=>{localStorage.setItem('study-shelf:'+s+':practice','[true]');}",slug)
                 page.get_by_role('link',name='闭卷自测',exact=True).first.click()
                 assert page.url==course_url+'practice.html'
                 count=len(stud['questions'])
@@ -75,7 +121,11 @@ def main():
                 page.locator('.study-question summary').first.click()
                 assert page.locator('.study-question details[open]').first.locator('p').count()>=2
                 checkbox=page.locator('.study-question input[type=checkbox]').first
+                if w==360 and stud.get('practice_revision'):
+                    assert not checkbox.is_checked(),(slug,'old checklist carried into the new question bank')
                 checkbox.set_checked(False);checkbox.check();page.reload();assert checkbox.is_checked()
+                if stud.get('practice_revision'):
+                    assert page.evaluate("s=>localStorage.getItem('study-shelf:'+s+':practice')",slug)=='[true]'
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(w,slug,'practice')
                 for old,new in stud['legacy_anchors'].items():
                     page.goto(course_url+'guide.html#'+old)
