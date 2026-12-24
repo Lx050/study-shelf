@@ -56,5 +56,32 @@ window.studyShelf = [
       ["全面从严治党","guide.html#unit/17"], ["错题本","guide.html#wrong"],
       ["25 分钟小卷","guide.html#test/mock"]
     ]
+  },
+  {
+    code: "SENSORS",
+    title: "现代传感器原理及应用",
+    shortTitle: "传感器",
+    category: "电子信息",
+    path: "courses/sensors/",
+    cover: "cover.svg",
+    keywords: "传感器 传感技术 半小时冲刺 零基础 温度 热电偶 NTC PTC μPC616 AD590 光敏 光电 转速 CCD CMOS 力敏 应变片 半桥 全桥 电桥 压阻 压电 磁敏 霍尔 气敏 湿敏 声波 超声波 智能 555 自校准",
+    summary: "从看懂分压电路到独立完成测量与控制题。",
+    plan: "30 分钟冲刺 · 6 小时 · 10 小时加练",
+    overview: "guide.html#home",
+    sprint: "guide.html#plan/0/0",
+    books: [
+      {file:"guide.html", label:"零基础讲义与交互演示", info:"8 章 · 50 个考点", entries:[
+        {id:"read/0", tone:"learn", label:"零基础入门", info:"从一盏路灯学看电路", icon:"steps"},
+        {id:"study", tone:"home", label:"完整讲义", info:"8 章 · 9 个交互演示", icon:"book"},
+        {id:"bank", tone:"exam", label:"题型练习", info:"69 道题 · 分步解析", icon:"test"}
+      ]},
+      {file:"guide.html#docs",label:"课件原页",info:"7 份资料 · 582 页 · 可放大查看"}
+    ],
+    shortcuts: [
+      ["传感器课程首页","guide.html#home"], ["公式速查","guide.html#formulas"],
+      ["符号与单位","guide.html#symbols"], ["背诵卡","guide.html#cards"],
+      ["应变电桥","guide.html#read/3"], ["霍尔效应","guide.html#read/4"],
+      ["错题本","guide.html#wrong"]
+    ]
   }
 ];

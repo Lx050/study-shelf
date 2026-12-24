@@ -12,6 +12,7 @@
 | --- | --- | --- | --- |
 | [数字信号处理](courses/dsp/) | [A · 零基础讲义](courses/dsp/guide.html?raw=1) | [B · 闭卷练习与答案](courses/dsp/practice.html?raw=1) | 6 小时 / 10 小时 |
 | [习概](courses/xigai/) | [零基础入门](courses/xigai/guide.html#learn) · [完整讲义](courses/xigai/guide.html#guide) | [六类模拟题](courses/xigai/guide.html#exam) | [30 分钟冲刺](courses/xigai/guide.html#rush) |
+| [传感器](courses/sensors/) | [零基础入门](courses/sensors/guide.html#read/0) · [完整讲义](courses/sensors/guide.html#study) | [分题型练习](courses/sensors/guide.html#bank) | [30 分钟冲刺](courses/sensors/guide.html#plan/0/0) · 6 小时 / 10 小时 |
 
 **怎样在本地使用**　[下载整套资料](https://github.com/Lx050/study-shelf/archive/refs/heads/main.zip)，解压后用浏览器打开根目录的 `index.html`，即可搜索课程并直达章节。也可以只下载表中需要的 HTML。若 GitHub 显示源代码或文件过大，使用文件页的「Download raw file」。
 
@@ -34,6 +35,12 @@
 [课程首页](https://maniforld.com/study-shelf/courses/xigai/) · [大题专项](courses/xigai/guide.html#test/hot) · [易混概念](courses/xigai/guide.html#compare)
 
 导论和资料所列的 15 章共 16 个单元。讲义、76 张考点卡和 102 道配套模拟题均在 `courses/xigai/guide.html` 中。可在课程页底部下载离线版。进度、错题、收藏保存在当前浏览器，离线文件和在线页面各自记录。
+
+## 现代传感器原理及应用
+
+[课程首页](https://maniforld.com/study-shelf/courses/sensors/) · [公式速查](courses/sensors/guide.html#formulas) · [课件原页](courses/sensors/guide.html#docs)
+
+全书共 8 章，另设电路入门。讲义包含 50 个考点、9 个交互演示、23 条公式和 69 道题。练习区标注了课件原题和自编题，进度与错题保存在当前浏览器中。解压整套资料后可离线阅读全部 582 张课件原页图。
 
 ## 新增一门课
 
