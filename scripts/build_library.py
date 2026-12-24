@@ -13,7 +13,7 @@ from collections import Counter
 from pathlib import Path, PurePosixPath
 from urllib.parse import quote
 
-from pypinyin import lazy_pinyin
+from shelf_index import build_index, compact, digest, IDENTIFIER
 from course_config import (
     CATEGORY_LABELS, DEEP_NOTES, EXCLUDE_NAMES, EXTERNAL, SLUG_BY_NAME,
     TITLE_BY_SLUG, TOPICS, VERIFIED_EXTRACTIONS,
@@ -26,26 +26,9 @@ FILE_EXTENSIONS = {
     '.zip', '.rar', '.7z', '.jpg', '.jpeg', '.png', '.gif', '.html', '.htm',
     '.swf', '.tmp', '.json', '.csv', '.epub', '.mobi', '.mp3', '.mp4', '.djvu', '.caj',
 }
-EXISTING = [
-    {
-        'slug': 'xigai', 'title': '习近平新时代中国特色社会主义思想概论', 'short': '习概',
-        'category': '思想政治与军事理论', 'college': '公共课', 'status': 'full-guide',
-        'guide': './courses/xigai/guide.html', 'practice': '', 'minutes': 90,
-        'description': '9 章精编讲义与 4 份冲刺卷。', 'resources': 0, 'topics': [],
-    },
-    {
-        'slug': 'sensors', 'title': '现代传感器原理及应用', 'short': '传感器',
-        'category': '信息科学技术学院', 'college': '信息科学技术学院', 'status': 'full-guide',
-        'guide': './courses/sensors/guide.html', 'practice': './courses/sensors/practice.html', 'minutes': 90,
-        'description': '全套复习讲义与题型练习。', 'resources': 0, 'topics': [],
-    },
-    {
-        'slug': 'dsp', 'title': '数字信号处理', 'short': 'DSP',
-        'category': '信息科学技术学院', 'college': '信息科学技术学院', 'status': 'full-guide',
-        'guide': './courses/dsp/guide.html', 'practice': './courses/dsp/practice.html', 'minutes': 150,
-        'description': '公式推导、体系化讲义与闭卷自测。', 'resources': 0, 'topics': [],
-    },
-]
+MANUAL = ROOT / 'data' / 'manual'
+MANIFEST = ROOT / 'data' / 'library-manifest.json'
+
 
 # Completed study units sourced outside the 150 NWU course directories. They remain
 # visible as supplements rather than being mislabeled as members of those 150 courses.
@@ -85,13 +68,21 @@ def source_paths(xml_path: Path) -> list[str]:
 def basic_slug(name: str) -> str:
     if name in SLUG_BY_NAME:
         return SLUG_BY_NAME[name]
+    from pypinyin import lazy_pinyin
     value = '-'.join(lazy_pinyin(name.lower())).replace('c++', 'cpp').replace('c#', 'csharp')
     value = re.sub(r'[^a-z0-9]+', '-', value).strip('-')
     return value or 'course-' + hashlib.sha1(name.encode()).hexdigest()[:8]
 
 
-def build_courses(paths: list[str]) -> list[dict]:
+def build_courses(paths: list[str], selected=None, known_study=()) -> list[dict]:
+    # Index parent directories once instead of rescanning every file per course.
     candidates = []
+    files_by_folder = {}
+    reserved = {p.stem for p in MANUAL.glob('*.json')}
+    for path in paths:
+        if is_file(path):
+            for parent in PurePosixPath(path).parents:
+                files_by_folder.setdefault(str(parent), []).append(path)
     for path in paths:
         if not path.startswith('/') or is_file(path):
             continue
@@ -111,13 +102,13 @@ def build_courses(paths: list[str]) -> list[dict]:
         if name in EXCLUDE_NAMES:
             continue
         slug = 'cet' if source == '/【4】英语四六级' else basic_slug(name)
-        if slug in {'dsp', 'sensors', 'xigai'}:
+        if slug in reserved:
             continue
         parts = source.strip('/').split('/')
         top = parts[0]
         college = parts[1] if top == '【3】学院课程' and len(parts) > 2 else CATEGORY_LABELS.get(top, top)
         category = CATEGORY_LABELS.get(top, top)
-        files = [p for p in paths if p.startswith(source.rstrip('/') + '/') and is_file(p)]
+        files = files_by_folder.get(source, [])
         if not files:
             continue
         course = merged.setdefault(slug, {
@@ -141,29 +132,43 @@ def build_courses(paths: list[str]) -> list[dict]:
             course['topics'] = ['词汇与语法', '听力', '阅读', '写作', '翻译', '真题复盘']
         course['deep_notes'] = DEEP_NOTES.get(course['slug'], [])
         course['external'] = EXTERNAL.get(course['slug'], [])
-        study_path = ROOT / 'courses' / course['slug'] / 'study.json'
-        course['study'] = json.loads(study_path.read_text()) if study_path.is_file() else None
+        course['study'] = study_for(course['slug'], selected, known_study)
         course['status'] = 'full-guide' if course['study'] or course['deep_notes'] else ('guided' if course['topics'] else 'resource-guide')
         course['minutes'] = 600 if course['study'] else min(120, 25 + len(course['files']) * 2)
         result.append(course)
     return sorted(result, key=lambda c: (c['category'], c['college'], c['title']))
 
 
-def build_supplemental_courses() -> list[dict]:
+def study_for(slug, selected, known_study):
+    if selected and slug not in selected:
+        # Only the status is needed to calculate shared totals. Never render this placeholder.
+        return slug in known_study
+    path = ROOT / 'courses' / slug / 'study.json'
+    if path.is_file():
+        return json.loads(path.read_text(encoding='utf-8'))
+    if slug in known_study:
+        raise ValueError(f'{slug}: missing tracked study.json. Check sparse checkout before building.')
+    return None
+
+
+def build_supplemental_courses(selected, previous) -> list[dict]:
     result = []
     for item in SUPPLEMENTAL:
         slug = item['slug']
-        study_path = ROOT / 'courses' / slug / 'study.json'
-        ledger_path = ROOT / 'data' / 'course-materials' / f'{slug}.json'
-        if not study_path.is_file() or not ledger_path.is_file():
-            raise FileNotFoundError(f'Supplemental course is incomplete: {slug}')
-        ledger = json.loads(ledger_path.read_text())
-        files = [record['source_path'] for record in ledger['records']]
+        study = study_for(slug, selected, previous.get('study_courses', []))
+        if not study:
+            raise ValueError(f'Supplemental course is incomplete: {slug}')
+        if selected and slug not in selected:
+            files = previous['supplemental_paths'][slug]
+        else:
+            ledger_path = ROOT / 'data' / 'course-materials' / f'{slug}.json'
+            ledger = json.loads(ledger_path.read_text(encoding='utf-8'))
+            files = [record['source_path'] for record in ledger['records']]
         source_paths = sorted({str(PurePosixPath(path).parent) for path in files})
         course = {
             **item, 'source_paths': source_paths, 'files': files,
             'topics': list(TOPICS.get(slug, [])), 'deep_notes': DEEP_NOTES.get(slug, []),
-            'external': EXTERNAL.get(slug, []), 'study': json.loads(study_path.read_text()),
+            'external': EXTERNAL.get(slug, []), 'study': study,
             'status': 'full-guide', 'minutes': 600,
         }
         result.append(course)
@@ -350,48 +355,7 @@ def index_redirect(course: dict) -> str:
     return f'''<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url=./guide.html"><title>{title}</title><link rel="canonical" href="./guide.html"></head><body><p>正在打开 <a href="./guide.html">{title}</a>…</p></body></html>'''
 
 
-def write_catalog(courses: list[dict]) -> None:
-    generated = []
-    for c in courses:
-        kind = '精编课程' if c.get('study') else '精编提纲' if c['deep_notes'] else '知识框架' if c['topics'] else '资料导读'
-        keywords = ' '.join([
-            c['title'], c['short'], c['slug'], c['category'], c['college'], *c['topics'],
-            'NWU.icu 复习资料 讲义 课件 试卷 自测 30分钟冲刺',
-            *[resource_name(path) for path in sorted(c['files'], key=score_resource)[:20]],
-        ])
-        entry = {
-            'code': c['slug'].replace('-', ' ').upper(),
-            'title': c['title'], 'shortTitle': c['short'], 'category': c['category'],
-            'path': f'courses/{c["slug"]}/', 'keywords': keywords,
-            'summary': f'{len(c["files"])} 份 NWU.icu 原资料 · {c["college"]}',
-            'plan': f'{kind} · {len(c["files"])} 份资料 · 本机保存自测进度',
-            'overview': 'guide.html',
-            'books': [
-                {'file': 'guide.html', 'label': f'{kind}与 NWU.icu 原资料', 'info': f'{len(c["files"])} 份资料 · 30 分钟启动'},
-                {'file': 'practice.html', 'label': '主动回忆自测', 'info': '按掌握程度自评 · 进度仅保存本机'},
-            ],
-            'shortcuts': [
-                ['复习框架', 'guide.html#framework'], ['30 分钟冲刺', 'guide.html#sprint'],
-                ['NWU.icu 资料书架', 'guide.html#resources'], ['自测清单', 'practice.html'],
-            ],
-        }
-        if c['deep_notes']:
-            entry['sprint'] = 'guide.html#sprint'
-        generated.append(entry)
-    core = (ROOT / 'scripts' / 'existing-catalog.js').read_text().strip()
-    if not core.endswith('];'):
-        raise ValueError('Existing catalog must end with ];')
-    additions = json.dumps(generated, ensure_ascii=False, indent=2)
-    additions = additions[additions.index('[') + 1:additions.rindex(']')].strip()
-    payload = core[:-2].rstrip()
-    if not payload.endswith('['):
-        payload += ','
-    payload += '\n  // 以下课程由 scripts/build_library.py 根据 NWU.icu 公开目录生成。\n'
-    payload += additions + '\n];\n'
-    (ROOT / 'catalog.js').write_text(payload)
-
-
-def write_sources(courses: list[dict]) -> None:
+def sources_page(courses: list[dict], manual_count: int, entries: int, source_files: int) -> str:
     total_files = sum(len(c['files']) for c in courses)
     by_category = Counter()
     for c in courses:
@@ -408,65 +372,109 @@ def write_sources(courses: list[dict]) -> None:
     external_rows = ''.join(f'<tr><td><a href="{e(url)}" target="_blank" rel="noopener noreferrer">{e(title)} ↗</a></td><td>{e(note)}</td></tr>' for url, (title, note) in sorted(unique_external.items()))
     categories = ''.join(f'<article class="topic-card"><span class="num">{count:02d}</span><h3>{e(name)}</h3><p>本轮新增学科数</p></article>' for name, count in sorted(by_category.items()))
     description = 'Study Shelf 全学科资料来源、正文提取记录、开放教材和整理边界。'
-    content = f'''<section class="hero"><div><div class="eyebrow">SOURCE LEDGER · 来源台账</div><h1>全站资料来源</h1><p>{e(description)}</p><div class="actions"><a class="btn secondary" href="./">返回复习书架</a><a class="btn ghost" href="https://nwu.icu/disk" target="_blank" rel="noopener noreferrer">访问 NWU.icu ↗</a></div></div><aside class="hero-meta"><div class="metric"><strong>{len(courses) + len(EXISTING)}</strong><span>全站学科</span></div><div class="metric"><strong>{total_files}</strong><span>新增资料链接</span></div><div class="metric"><strong>{len(unique_external)}</strong><span>开放补充来源</span></div></aside></section>
+    content = f'''<section class="hero"><div><div class="eyebrow">SOURCE LEDGER · 来源台账</div><h1>全站资料来源</h1><p>{e(description)}</p><div class="actions"><a class="btn secondary" href="./">返回复习书架</a><a class="btn ghost" href="https://nwu.icu/disk" target="_blank" rel="noopener noreferrer">访问 NWU.icu ↗</a></div></div><aside class="hero-meta"><div class="metric"><strong>{len(courses) + manual_count}</strong><span>全站学科</span></div><div class="metric"><strong>{total_files}</strong><span>新增资料链接</span></div><div class="metric"><strong>{len(unique_external)}</strong><span>开放补充来源</span></div></aside></section>
     <div class="notice"><strong>整理原则：</strong>原文件保留在 NWU.icu，本站不将其重新打包入库；精编内容只来自实际可读正文或稳定的课程知识框架。公式类 PDF 如出现字体编码问题，仅保留原文件链接，不复制乱码。</div>
     <section class="section"><div class="step-label">覆盖范围</div><h2>公共课、学院课与通识课</h2><div class="topic-grid">{categories}</div></section>
     <section class="sources-section"><div class="step-label">正文依据</div><h2>已读取并用于精编的 NWU.icu 资料</h2><p class="section-intro">检索日期：2026-12-24。以下记录描述实际读取范围，不代表对所有原文件全文校对。</p><table class="sources-table"><thead><tr><th>学科</th><th>原文件</th><th>实际使用方式</th></tr></thead><tbody>{extraction_rows}</tbody></table></section>
     <section class="sources-section"><div class="step-label">网络补充</div><h2>开放教材、课程与官方文档</h2><p class="section-intro">链接在本轮整理时已验证可访问；个别网站后续可能调整目录。</p><table class="sources-table"><thead><tr><th>来源</th><th>用途</th></tr></thead><tbody>{external_rows}</tbody></table></section>
-    <section class="sources-section"><div class="step-label">源索引</div><h2>NWU.icu 公开目录快照</h2><p class="section-intro">本轮从公开站点地图解析 2,796 个条目，其中 2,379 个按已知文件扩展名识别为文件。仓库保留 XML 快照和可重复生成脚本，便于后续更新。</p><div class="actions"><a class="btn secondary" href="https://nwu.icu/sitemap.xml" target="_blank" rel="noopener noreferrer">原站 Sitemap ↗</a><a class="btn ghost" href="https://github.com/Lx050/study-shelf" target="_blank" rel="noopener noreferrer">本站源仓库 ↗</a></div></section>'''
-    (ROOT / 'library-sources.html').write_text(shell(title='全站资料来源 · Study Shelf', description=description, content=content))
+    <section class="sources-section"><div class="step-label">源索引</div><h2>NWU.icu 公开目录快照</h2><p class="section-intro">本轮从公开站点地图解析 {entries:,} 个条目，其中 {source_files:,} 个按已知文件扩展名识别为文件。仓库保留 XML 快照和可重复生成脚本，便于后续更新。</p><div class="actions"><a class="btn secondary" href="https://nwu.icu/sitemap.xml" target="_blank" rel="noopener noreferrer">原站 Sitemap ↗</a><a class="btn ghost" href="https://github.com/Lx050/study-shelf" target="_blank" rel="noopener noreferrer">本站源仓库 ↗</a></div></section>'''
+    return shell(title='全站资料来源 · Study Shelf', description=description, content=content)
 
 
-def sync_homepage(courses: list[dict]) -> None:
-    total_courses = len(courses) + len(EXISTING)
-    total_resources = len({path for course in courses for path in course['files']})
-    path = ROOT / 'index.html'
-    text = path.read_text()
-    text = re.sub(
-        r'(<p class="collection-note"><span>)[^<]+(</span>)',
-        rf'\g<1>{total_courses} 门学科 · {total_resources:,} 份 NWU.icu 原资料\g<2>',
-        text,
-    )
-    text = re.sub(r'catalog\.js\?v=all-subjects-\d+', f'catalog.js?v=all-subjects-{total_courses}', text)
-    path.write_text(text)
-
-
-def main() -> int:
-    parser = argparse.ArgumentParser()
-    parser.add_argument('--sitemap', type=Path, default=DEFAULT_SITEMAP)
-    args = parser.parse_args()
-    paths = source_paths(args.sitemap)
-    courses = build_courses(paths)
-    sitemap_course_count = len(courses)
-    courses.extend(build_supplemental_courses())
+def build(sitemap, selected):
+    previous = json.loads(MANIFEST.read_text(encoding='utf-8')) if MANIFEST.exists() else {}
+    if selected and 'study_courses' not in previous:
+        raise ValueError('Missing incremental build metadata. Fetch the index or run a full build.')
+    manual = {p.stem: json.loads(p.read_text(encoding='utf-8')) for p in sorted(MANUAL.glob('*.json'))}
+    paths = source_paths(sitemap)
+    courses = build_courses(paths, selected, previous.get('study_courses', []))
+    extra = build_supplemental_courses(selected, previous)
+    courses.extend(extra)
     courses.sort(key=lambda c: (c['category'], c['college'], c['title']))
-    if not courses:
-        raise SystemExit('No courses generated')
-    for course in courses:
-        target = ROOT / 'courses' / course['slug']
-        target.mkdir(parents=True, exist_ok=True)
-        (target / 'guide.html').write_text(guide(course))
-        (target / 'practice.html').write_text(practice(course))
-        (target / 'index.html').write_text(index_redirect(course))
-    write_catalog(courses)
-    write_sources(courses)
-    sync_homepage(courses)
+    ids = {c['slug'] for c in courses}
+    if not courses or (selected and selected - ids - set(manual)):
+        raise ValueError(f'Unknown or empty selection: {sorted((selected or set()) - ids - set(manual))}')
+    if not set(previous.get('study_courses', [])) <= ids:
+        raise ValueError('Missing previously published study course. Check the sitemap and checkout.')
+    if not set(previous.get('manual_courses', [])) <= set(manual):
+        raise ValueError('Missing manual course metadata. Include data/manual in the checkout.')
+    # A sparse build must never silently advance unrelated shared inputs.
+    fingerprints = {c['slug']: digest(compact({k: v for k, v in c.items() if k != 'study'})) for c in courses}
+    if selected:
+        old = previous['fingerprints']
+        affected = {k for k in set(old) | set(fingerprints) if old.get(k) != fingerprints.get(k)} - selected
+        if affected:
+            raise ValueError(f'Source list or configuration also changed for {sorted(affected)}. Include these slugs.')
     manifest = {
         'source': 'https://nwu.icu/sitemap.xml', 'source_entries': len(paths),
-        'source_file_entries': sum(is_file(p) for p in paths), 'existing_courses': len(EXISTING),
-        'sitemap_courses': sitemap_course_count,
-        'supplemental_courses': len(courses) - sitemap_course_count,
-        'generated_courses': len(courses), 'total_courses': len(courses) + len(EXISTING),
+        'source_file_entries': sum(is_file(p) for p in paths), 'existing_courses': len(manual),
+        'sitemap_courses': len(courses) - len(extra), 'supplemental_courses': len(extra),
+        'generated_courses': len(courses), 'total_courses': len(courses) + len(manual),
         'resource_entries': sum(len(c['files']) for c in courses),
         'generated_resource_links': len({path for c in courses for path in c['files']}),
         'deep_courses': [c['slug'] for c in courses if c.get('study') or c['deep_notes']],
         'guided_courses': [c['slug'] for c in courses if not c.get('study') and c['topics'] and not c['deep_notes']],
+        'manual_courses': sorted(manual),
+        'study_courses': sorted(c['slug'] for c in courses if c['study']),
+        'supplemental_paths': {c['slug']: c['files'] for c in extra},
+        'fingerprints': dict(sorted(fingerprints.items())),
         'courses': [{'slug': c['slug'], 'title': c['title'], 'files': len(c['files']), 'sources': c['source_paths']} for c in courses],
     }
-    (ROOT / 'data' / 'library-manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n')
-    print(json.dumps({k: v for k, v in manifest.items() if k not in {'courses', 'guided_courses', 'deep_courses'}}, ensure_ascii=False, indent=2))
-    print('Deep courses:', ', '.join(manifest['deep_courses']))
-    return 0
+    outputs = {}
+    for course in courses:
+        slug = course['slug']
+        if selected and slug not in selected:
+            continue
+        if course.get('study'):
+            from validate_study import validate
+            issues = validate(slug, check_files=False)
+            ledger = ROOT / 'data' / 'course-materials' / f'{slug}.json'
+            if ledger.is_file():
+                records = json.loads(ledger.read_text(encoding='utf-8'))['records']
+                if sorted(r['source_path'] for r in records) != sorted(course['files']):
+                    issues.append(f'{slug}: newly listed resources must be reviewed before publication')
+            if issues:
+                raise ValueError('\n'.join(issues))
+        folder = ROOT / 'courses' / slug
+        outputs[folder / 'guide.html'] = guide(course)
+        outputs[folder / 'practice.html'] = practice(course)
+        outputs[folder / 'index.html'] = index_redirect(course)
+    outputs.update(build_index(courses, manual, selected, manifest, relative_folder))
+    outputs[ROOT / 'library-sources.html'] = sources_page(
+        courses, len(manual), len(paths), manifest['source_file_entries'])
+    outputs[MANIFEST] = json.dumps(manifest, ensure_ascii=False, indent=2) + '\n'
+    return outputs
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--sitemap', type=Path, default=DEFAULT_SITEMAP)
+    parser.add_argument('--slug', action='append', help='Only render this course. Repeat for several.')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--check', action='store_true', help='Fail on stale outputs without writing')
+    mode.add_argument('--dry-run', action='store_true', help='List changes without writing')
+    args = parser.parse_args()
+    selected = set(args.slug or [])
+    if any(not IDENTIFIER.fullmatch(s) for s in selected):
+        parser.error('Invalid course slug')
+    try:
+        outputs = build(args.sitemap, selected)
+    except (OSError, ValueError, KeyError) as exc:
+        parser.error(str(exc))
+    changes = []
+    for path, value in outputs.items():
+        payload = value.encode('utf-8')
+        if path.is_file() and path.read_bytes() == payload:
+            continue
+        changes.append(path)
+        print(path.relative_to(ROOT))
+        if not (args.check or args.dry_run):
+            path.parent.mkdir(parents=True, exist_ok=True)
+            temp = path.with_suffix(path.suffix + '.part')
+            temp.write_bytes(payload)
+            temp.replace(path)
+    print(f'{" / ".join(sorted(selected)) or "All courses"}: {len(changes)} changed of {len(outputs)} outputs')
+    return int(args.check and bool(changes))
 
 
 if __name__ == '__main__':

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>复习书架 · 界面回归检查</title>
+<style>
+  body{margin:16px auto;width:96%;font:15px/1.5 system-ui,sans-serif;color:#143c34;background:#f6f8f5}
+  h1{margin:0;font-size:18px}button{font:inherit;padding:6px 12px;cursor:pointer}
+  nav{margin:12px 0;display:flex;gap:8px;flex-wrap:wrap}#screen{overflow:auto}
+  iframe{display:block;border:1px solid #cddbd5;background:white}
+  [role=status]{font-weight:600}details{margin:5px 0}pre{white-space:pre-wrap}
+</style>
+<h1>复习书架 · 界面回归检查</h1>
+<div role="status" id="status">正在检查…</div>
+<details><summary>查看详细结果</summary><pre id="checks"></pre></details>
+<nav aria-label="视口宽度"></nav>
+<div id="screen"><iframe width="390" height="810" title="书架预览"></iframe></div>
+<script>
+const frame=document.querySelector('iframe');
+const state=document.getElementById('status'), checks=document.getElementById('checks');
+const widths=[320,390,665,768,900,1080,1360];
+const tick=()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+const el=id=>frame.contentDocument.getElementById(id);
+const all=selector=>Array.from(frame.contentDocument.querySelectorAll(selector));
+let passed=0;
+function verify(condition,message) {
+  if(!condition) throw new Error(message);
+  checks.textContent+='✓ '+message+'\n';
+  passed++;
+}
+function set(id,value) {
+  el(id).value=value;
+  el(id).dispatchEvent(new Event(id==='query'?'input':'change',{bubbles:true}));
+}
+async function search(value) {
+  set('query',value);
+  const deadline=Date.now()+18000;
+  while(el('live').textContent==='正在搜索' && Date.now()<deadline) await new Promise(r=>setTimeout(r,60));
+  verify(el('notice').hidden && el('live').textContent!=='正在搜索','完成检索「'+value+'」');
+}
+function openShelf() {
+  return new Promise(resolve=>{frame.onload=resolve;frame.src='../';});
+}
+async function run(){
+  await openShelf();
+  verify(!el('workspace').hidden,'目录成功加载');
+  verify(!all('script[src*="/search/"]').length,'打开书架不加载详细索引');
+  verify(all('#courses .card').length===12,'首屏只渲染一页');
+  for(const width of widths) {
+    frame.width=width;
+    await tick();
+    const d=frame.contentDocument;
+    verify(d.documentElement.scrollWidth<=width && all('.actions a,h2').every(n=>n.scrollWidth<=n.clientWidth+1),width+' px 没有横向溢出');
+  }
+  frame.width=390;
+  const links=new Set();
+  while(true) {
+    for(const card of all('.card')){
+      const buttons=card.querySelectorAll('.actions a');
+      if(buttons.length!==2 || buttons[0].href===buttons[1].href || !buttons[0].hash) throw new Error('课程按钮缺失或重复');
+      links.add(buttons[1].href);
+    }
+    const next=all('#pages button').at(-1);
+    if(!next||next.disabled) break;
+    next.click();
+  }
+  verify(links.size===parseInt(el('total').textContent),'逐页核对每门课的两个不同入口，共 '+links.size+' 门');
+  set('subject','math');
+  await search('线代');
+  verify(all('.enter')[0]?.dataset.course==='linear-algebra','简称优先');
+  verify(all('script[src*="/search/"]').length<all('#subjects button').length,'选择学科后只请求相关索引');
+  el('reset').click();
+  set('sort','files');
+  const counts=all('.caption p').map(n=>Number(n.textContent.match(/(\d+) 份原资料/)[1]));
+  verify(counts.every((n,i)=>!i||n<=counts[i-1]),'资料数量降序');
+  set('sort','');
+  set('kind','course');
+  verify(all('.caption p').every(n=>n.textContent.includes('精编课程')),'按内容类型筛选');
+  set('kind','');
+  await search('ＤＦＴ');
+  verify(all('.enter').some(n=>n.dataset.course==='dsp'),'全角知识点');
+  await search('高数 期中');
+  el('documents').click();
+  verify(all('.doc').some(n=>n.dataset.course==='calculus' && n.hash==='#resources' && n.search.includes('resource=')),'多关键词匹配并定位资料');
+  el('reset').click();
+  await search('no-such-course-0123456789');
+  verify(!el('empty').hidden,'空结果可恢复');
+  el('restore').click();
+  verify(all('.card').length===12,'恢复课程');
+  frame.width=390;
+  await openShelf();
+  state.textContent=passed+' 项检查通过';
+}
+for(const width of widths) {
+  const button=document.createElement('button');
+  button.textContent=width+' px';
+  button.onclick=()=>{frame.width=width;};
+  document.querySelector('nav').append(button);
+}
+run().catch(error=>{state.textContent='检查失败 · '+error.message;state.style.color='#a33d15';});
+</script>
+</html>

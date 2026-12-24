@@ -18,10 +18,17 @@
       });
       const allResources = $('#all-resources');
       if (allResources && query) allResources.open = true;
+      const toggle = $('[data-expand-resources]');
+      if (toggle && allResources) {
+        toggle.textContent = allResources.open ? '收起完整资料清单' : '展开完整资料清单';
+      }
       if (featuredList) featuredList.hidden = Boolean(query);
       if (count) count.textContent = `${visible} / ${items.length} 份`;
       if (empty) empty.style.display = visible ? 'none' : 'block';
     };
+    // The shelf links to the matching row inside this guide, never to a download.
+    const resource = new URLSearchParams(location.search).get('resource');
+    if (resource) search.value = resource;
     search.addEventListener('input', update);
     update();
   }

@@ -93,6 +93,7 @@ SLUG_BY_NAME = {
     '能源化学工程概论': 'energy-chemical-engineering-intro',
     '能源化学工艺学': 'energy-chemical-technology',
     '能源化学工艺学（煤 石油 天然气化工）': 'energy-chemical-technology',
+    '新能源与可再生能源': 'xin-neng-yuan-yu-ke-zai-sheng-neng-yuan',
     '药剂学': 'pharmaceutics',
     '药物化学': 'medicinal-chemistry',
     '药理学': 'pharmacology',

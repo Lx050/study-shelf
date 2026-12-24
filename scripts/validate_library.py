@@ -4,6 +4,9 @@ from __future__ import annotations
 
 import json
 import argparse
+from collections import Counter
+
+from shelf_index import load_catalog, read_shard, local_route, digest, SEARCH, IDENTIFIER
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -18,6 +21,7 @@ class Inspector(HTMLParser):
         self.ids = []
         self.links = []
         self.resources = 0
+        self.resource_names = []
         self.checks = 0
         self.has_main = False
         self.has_title = False
@@ -38,6 +42,7 @@ class Inspector(HTMLParser):
             self.links.append(values['src'])
         if 'data-resource' in values:
             self.resources += 1
+            self.resource_names.append(values["data-resource"].strip())
         if 'data-check' in values:
             self.checks += 1
 
@@ -51,18 +56,34 @@ def inspect(path: Path) -> Inspector:
 def main() -> int:
     cli = argparse.ArgumentParser()
     cli.add_argument('--require-study', action='store_true')
+    cli.add_argument('--slug', action='append', help='Validate just this course. Repeat for several.')
+    cli.add_argument('--public-only', action='store_true', help='Check published content without private originals')
     args = cli.parse_args()
+    selected = set(args.slug or [])
+    catalog = load_catalog()
+    cards = {c['id']: c for c in catalog['courses']}
+    expected = {c['slug'] for c in MANIFEST['courses']} | set(MANIFEST['manual_courses'])
+    if selected - expected:
+        cli.error(f'Unknown courses: {sorted(selected - expected)}')
+    if set(cards) != expected or len(cards) != len(catalog['courses']) or len(cards) != MANIFEST['total_courses']:
+        cli.error('Catalog and manifest course ids or totals disagree')
+    if catalog['resources'] != MANIFEST['generated_resource_links'] or sum(c['count'] for c in cards.values()) != MANIFEST['resource_entries']:
+        cli.error('Catalog resource totals are stale')
+    if not selected:
+        selected = expected
     errors = []
     pages = {}
     for course in MANIFEST['courses']:
         slug = course['slug']
+        if slug not in selected:
+            continue
         base = ROOT / 'courses' / slug
         study_path = base / 'study.json'
-        if args.require_study and not study_path.is_file():
+        if (args.require_study or slug in MANIFEST['study_courses']) and not study_path.is_file():
             errors.append(f'{slug}: missing study.json')
         if study_path.is_file():
             from validate_study import validate
-            errors.extend(validate(slug))
+            errors.extend(validate(slug, check_files=not args.public_only))
             study = json.loads(study_path.read_text())
         else:
             study = None
@@ -84,9 +105,63 @@ def main() -> int:
     pages[sources.resolve()] = inspect(sources)
     home = ROOT / 'index.html'
     pages[home.resolve()] = inspect(home)
-    expected_home_stats = f'{MANIFEST["total_courses"]} 门学科 · {MANIFEST["generated_resource_links"]:,} 份 NWU.icu 原资料'
-    if expected_home_stats not in home.read_text():
-        errors.append(f'index.html: stale course/resource totals; expected {expected_home_stats}')
+    if not {'query','courses','card','sort','subject','kind'} <= set(pages[home.resolve()].ids):
+        errors.append('index.html: missing shelf controls')
+    details = {}
+    for key, version in catalog['versions'].items():
+        if not IDENTIFIER.fullmatch(key):
+            cli.error(f'Invalid shard id: {key}')
+        members = {c['id'] for c in cards.values() if c['groups'][0] == key}
+        if args.slug and not members.intersection(selected):
+            continue
+        path = SEARCH / f'{key}.js'
+        if not path.is_file() or digest(path.read_text(encoding='utf-8')) != version:
+            errors.append(f'{key}: missing or stale search index')
+            continue
+        shard = read_shard(key)
+        if members != set(shard):
+            errors.append(f'{key}: search shard membership does not match catalog')
+        details.update(shard)
+    for slug in sorted(selected):
+        c = cards[slug]
+        root = ROOT / 'courses' / slug
+        if not c['groups'] or set(c['groups']) - set(catalog['subjects']):
+            errors.append(f'{slug}: missing subject')
+        if c.get('cover') and not (root / c['cover']).is_file():
+            errors.append(f'{slug}: missing cover')
+        if c['overview'] == c['sprint']:
+            errors.append(f'{slug}: identical overview and sprint')
+        if slug not in details:
+            errors.append(f'{slug}: missing search data')
+            continue
+        files = details[slug]['files']
+        if len(files) != c['count']:
+            errors.append(f'{slug}: wrong indexed file count')
+        manual = slug in MANIFEST['manual_courses']
+        if not manual:
+            guide = pages.get((root / 'guide.html').resolve())
+            if guide and Counter(f'{name} {folder}'.strip() for name, folder in files) != Counter(guide.resource_names):
+                errors.append(f'{slug}: search data does not match course file list')
+            expected_hash = 'rush' if slug in MANIFEST['study_courses'] else 'sprint'
+            if urlsplit(c['sprint']).fragment != expected_hash:
+                errors.append(f'{slug}: incorrect sprint route')
+        targets = [c['overview'], c['sprint']]
+        if not manual:
+            targets.extend(t[1] for t in details[slug]['topics'] if isinstance(t, list))
+        for route in set(targets):
+            parsed = urlsplit(local_route(route, route == c['sprint']))
+            target = (root / parsed.path).resolve()
+            if not target.is_file():
+                errors.append(f'{slug}: missing target {route}')
+            elif parsed.fragment:
+                if manual:
+                    # A hand-written app may use a hash router instead of static IDs.
+                    text = target.read_text(encoding='utf-8')
+                    if not any(token in text for token in ('id="' + parsed.fragment + '"', '#' + parsed.fragment,
+                                                             "'" + parsed.fragment + "'", '"' + parsed.fragment + '"')):
+                        errors.append(f'{slug}: unknown hand-written route {route}')
+                elif target not in pages or parsed.fragment not in pages[target].ids:
+                    errors.append(f'{slug}: missing search or sprint anchor {route}')
 
     for path, parser in pages.items():
         relative = path.relative_to(ROOT.resolve())
@@ -104,6 +179,10 @@ def main() -> int:
                     errors.append(f'{relative}: missing local anchor #{parsed.fragment}')
                 continue
             target = (path.parent / unquote(parsed.path)).resolve()
+            if args.slug and path in (home, sources) and target.is_relative_to(ROOT / 'courses'):
+                # Sparse checkouts deliberately omit other course directories.
+                if target.relative_to(ROOT / 'courses').parts[0] in expected - selected:
+                    continue
             if not target.exists():
                 errors.append(f'{relative}: broken local link {link}')
                 continue
@@ -122,7 +201,8 @@ def main() -> int:
     if errors:
         print('\n'.join(errors))
         return 1
-    print(f'OK: {MANIFEST["generated_courses"]} generated courses, {len(pages)} HTML pages, {MANIFEST["generated_resource_links"]} unique resource links')
+    print(f'OK: {len(selected)} courses, {len(selected)*2} main routes, '
+          f'{sum(cards[s]["count"] for s in selected)} indexed files, {len(pages)} parsed HTML pages')
     return 0
 
 

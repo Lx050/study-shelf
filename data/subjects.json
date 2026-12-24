@@ -1,0 +1,89 @@
+{
+  "groups": {
+    "electronics": ["电子信息", [
+      "dsp", "sensors", "automatic-control", "signals-and-systems", "analog-electronics",
+      "digital-circuits", "digital-logic", "analog-digital-circuits", "low-frequency-analog-circuits",
+      "high-frequency-circuits", "microcontrollers", "microcomputer-interface", "embedded-systems",
+      "circuit-analysis", "communication-principles", "communication-mathematics", "communication-circuits-systems",
+      "information-theory", "fpga", "fiber-optic-communication", "electromagnetic-fields-waves",
+      "electrical-electronic-engineering", "digital-image-processing"
+    ]],
+    "computing": ["计算机与软件", [
+      "computer-basics", "c-language", "cpp", "csharp", "java", "vb", "web-development", "unix",
+      "uml", "erp", "it-project-management", "computer-architecture", "computer-graphics",
+      "artificial-intelligence", "human-computer-interaction", "crowds-and-networks", "multimedia-technology",
+      "operating-systems", "advanced-operating-systems", "digital-image-processing", "database-systems",
+      "data-structures", "compiler-principles", "computer-organization", "computer-networks",
+      "software-engineering", "software-testing", "advanced-network-management", "discrete-mathematics",
+      "embedded-systems", "microcomputer-interface", "quantum-computing"
+    ]],
+    "math": ["数学与统计", [
+      "calculus", "probability", "discrete-mathematics", "linear-algebra", "engineering-mathematics",
+      "complex-analysis", "mathematical-analysis", "advanced-algebra", "mathematical-methods-physics",
+      "mathematical-culture", "biostatistics", "communication-mathematics"
+    ]],
+    "physics": ["物理与光学", [
+      "college-physics", "physics-experiment", "information-optics", "optics", "fiber-optic-communication",
+      "semiconductor-physics", "atomic-physics", "solid-state-physics", "mathematical-methods-physics",
+      "fluid-mechanics", "thermodynamics-statistical-physics", "theoretical-mechanics", "theoretical-physics",
+      "electrodynamics", "electromagnetism", "computational-physics", "modern-physics-experiment",
+      "quantum-mechanics", "quantum-computing", "electromagnetic-fields-waves", "circuit-analysis"
+    ]],
+    "chemistry": ["化学与化工", [
+      "college-chemistry", "general-chemistry", "instrumental-analysis", "catalysis", "chemical-reaction-engineering",
+      "chemical-process-control", "chemical-transport-processes", "chemical-engineering-principles",
+      "chemical-engineering-thermodynamics", "chemical-safety-environment", "chemical-design-computation",
+      "chemical-process-systems", "chemical-technology", "applied-spectroscopy", "organic-chemistry-lab",
+      "physical-chemistry", "energy-chemical-engineering-intro", "energy-chemical-technology",
+      "organic-chemistry", "biochemistry", "heritage-chemistry", "pharmaceutical-engineering",
+      "energy-chemistry-english", "modern-instrumental-analysis"
+    ]],
+    "life": ["生命科学与药学", [
+      "molecular-biology", "zoology", "modern-instrumental-analysis", "ecology", "biostatistics",
+      "cell-biology", "microbiology", "biochemistry", "pharmaceutical-engineering", "natural-medicinal-chemistry",
+      "bioprocess-analysis", "pharmaceutics", "medicinal-chemistry", "pharmacology", "pharmaceutical-polymers"
+    ]],
+    "engineering": ["工程与能源", [
+      "engineering-drawing", "experimental-data-analysis", "engineering-thermodynamics", "mechanical-principles-design",
+      "xin-neng-yuan-yu-ke-zai-sheng-neng-yuan", "process-equipment-design", "energy-chemical-engineering-intro",
+      "automatic-control", "electrical-electronic-engineering", "engineering-mathematics"
+    ]],
+    "earth": ["地球科学", ["paleontology", "geochemistry", "geophysical-exploration", "geological-surveying", "mineralogy"]],
+    "business": ["经济与管理", [
+      "accounting", "economics", "microeconomics", "economics-principles", "public-administration",
+      "management", "organizational-behavior", "project-management", "it-project-management", "erp"
+    ]],
+    "politics": ["思政与军事", [
+      "xigai", "modern-chinese-history", "military-theory", "moral-cultivation", "mao-gai",
+      "postgraduate-ideology", "marxism", "party-course"
+    ]],
+    "languages": ["语言与文学", ["college-english", "college-chinese", "cet", "foreign-literature", "english-poetry", "energy-chemistry-english"]],
+    "heritage": ["考古与文保", [
+      "immovable-heritage-conservation", "heritage-environment", "heritage-conservation-lab",
+      "heritage-materials", "heritage-chemistry", "organic-heritage-conservation", "heritage-disease-mapping",
+      "archaeology", "organic-chemistry"
+    ]],
+    "general": ["通识与写作", ["graduation-thesis", "middle-eastern-religions", "general-electives", "mathematical-culture", "college-chinese", "foreign-literature"]]
+  },
+  "first": [
+    "dsp", "xigai", "sensors", "linear-algebra", "college-physics", "computer-networks",
+    "data-structures", "college-chemistry", "college-english", "automatic-control", "signals-and-systems", "probability"
+  ],
+  "aliases": {
+    "dsp": ["数信", "数字信号", "Digital Signal Processing", "傅里叶", "傅立叶"],
+    "sensors": ["现代传感器", "传感器原理", "传感器原理及应用"],
+    "linear-algebra": ["线代", "线性代数与解析几何"],
+    "calculus": ["高数", "高等数学", "微积分"],
+    "college-physics": ["大物"], "college-english": ["大英"], "college-chemistry": ["大化"],
+    "probability": ["概率", "概率论与数理统计", "概率统计"],
+    "computer-networks": ["计网", "计算机网络技术"], "data-structures": ["数据结构与算法"],
+    "operating-systems": ["OS", "操作系统原理"], "computer-organization": ["计组"],
+    "automatic-control": ["自控", "自动控制"], "signals-and-systems": ["信号系统"],
+    "artificial-intelligence": ["AI"], "database-systems": ["数据库", "DBMS"],
+    "marxism": ["马原"], "mao-gai": ["毛泽东思想和中国特色社会主义理论体系概论"],
+    "modern-chinese-history": ["近代史", "史纲"], "moral-cultivation": ["思修", "思法"],
+    "engineering-drawing": ["工程制图"], "cpp": ["C++"], "csharp": ["C#", "C Sharp"],
+    "cet": ["英语四级", "英语六级", "四六级", "CET4", "CET6"],
+    "digital-circuits": ["数电"], "analog-electronics": ["模电"], "biochemistry": ["生化"]
+  }
+}

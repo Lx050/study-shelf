@@ -12,7 +12,7 @@ def load(path):
     return json.loads(Path(path).read_text())
 
 
-def validate(slug):
+def validate(slug, *, check_files=True):
     errors = []
     base = ROOT / 'courses' / slug
     study_path = base / 'study.json'
@@ -28,7 +28,7 @@ def validate(slug):
     ledger = load(ledger_path)
     if not ledger.get('complete'):
         errors.append(f'{slug}: material ledger is incomplete: {ledger.get("status_counts")}')
-    for record in ledger.get('records', []):
+    for record in (ledger.get("records", []) if check_files else []):
         raw = ROOT / record.get('local_file', '')
         text = ROOT / record.get('processed_text', '')
         if not raw.is_file():
