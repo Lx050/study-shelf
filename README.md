@@ -43,9 +43,9 @@
 
 ## 习概
 
-[课程首页](https://maniforld.com/study-shelf/courses/xigai/) · [大题专项](courses/xigai/guide.html#test/hot) · [易混概念](courses/xigai/guide.html#compare)
+[课程首页](https://maniforld.com/study-shelf/courses/xigai/) · [课堂重点](courses/xigai/guide.html#class) · [简答重点](courses/xigai/guide.html#short) · [论述示范](courses/xigai/guide.html#essays) · [易混概念](courses/xigai/guide.html#compare)
 
-导论和资料所列的 15 章共 16 个单元。讲义、76 张考点卡和 102 道配套模拟题均在 `courses/xigai/guide.html` 中。可在课程页底部下载离线版。进度、错题、收藏保存在当前浏览器，离线文件和在线页面各自记录。
+导论和第 1 至 17 章共 18 个单元。`courses/xigai/guide.html` 包含 101 张考点卡与 144 道练习，含 3 篇完整论述示范。页码对应教材印刷页及 PDF 页。公开内容仅含整理后的讲义和练习，教材文件与课堂记录不随站点发布。课程页底部可下载离线版。进度、错题、收藏保存在当前浏览器，离线文件和在线页面各自记录。
 
 ## 现代传感器原理及应用
 

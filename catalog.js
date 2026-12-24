@@ -37,24 +37,26 @@ window.studyShelf = [
     category: "思想政治理论",
     path: "courses/xigai/",
     cover: "cover.webp",
-    keywords: "习概 xigai 思政 习近平新时代中国特色社会主义思想概论 30分钟冲刺 考前背诵 判断 填空 单选 多选 简答 论述 模拟题 两个结合 两个确立 两个维护 六个必须坚持 社会主要矛盾 中国式现代化 全面领导 人民至上 以人民为中心 改革开放 高质量发展 新发展理念 教育 科技 人才 全过程人民民主 依法治国 文化自信 民生 生态文明 美丽中国 两山 国家安全 外交 人类命运共同体 从严治党 自我革命",
+    keywords: "习概 xigai 思政 习近平新时代中国特色社会主义思想概论 30分钟冲刺 考前背诵 判断 填空 单选 多选 简答 论述 模拟题 两个结合 两个确立 两个维护 六个必须坚持 社会主要矛盾 中国式现代化 全面领导 人民至上 以人民为中心 改革开放 高质量发展 新发展理念 教育 科技 人才 全过程人民民主 依法治国 文化自信 民生 生态文明 美丽中国 两山 国家安全 外交 人类命运共同体 从严治党 自我革命 强军目标 军队 一国两制 祖国统一 课堂重点 课后题 AI 短剧 长征精神",
     summary: "习近平新时代中国特色社会主义思想概论",
-    plan: "30 分钟冲刺 · 16 个单元 · 76 张考点卡 · 102 道模拟题",
-    overview: "guide.html#overview",
-    sprint: "guide.html#rush",
+    plan: "30 分钟冲刺 · 18 个单元 · 101 张考点卡 · 144 道练习题",
+    overview: "guide.html?v=class-1224#overview",
+    sprint: "guide.html?v=class-1224#rush",
     books: [
-      {file:"guide.html", label:"习概重点与六类题型自测", info:"76 个考点 · 102 道模拟题", entries:[
+      {file:"guide.html", label:"习概重点与六类题型自测", info:"101 个考点 · 144 道练习题", entries:[
         {id:"learn", label:"零基础入门", info:"看懂题干，跟着例题学作答", icon:"steps"},
-        {id:"guide", tone:"home", label:"完整讲义", info:"16 个单元 · 76 张考点卡", icon:"book"},
-        {id:"exam", label:"考前自测", info:"6 种题型 · 102 道模拟题", icon:"test"}
+        {id:"guide", tone:"home", label:"完整讲义", info:"18 个单元 · 101 张考点卡", icon:"book"},
+        {id:"exam", label:"考前自测", info:"6 种题型 · 144 道练习题", icon:"test"}
       ]}
     ],
     shortcuts: [
-      ["习概课程首页","guide.html#overview"], ["易混概念","guide.html#compare"],
-      ["背诵卡","guide.html#memory"], ["大题专项","guide.html#test/hot"],
-      ["以人民为中心","guide.html#unit/4"], ["生态文明","guide.html#unit/12"],
-      ["全面从严治党","guide.html#unit/17"], ["错题本","guide.html#wrong"],
-      ["25 分钟小卷","guide.html#test/mock"]
+      ["习概课程首页","guide.html?v=class-1224#overview"], ["易混概念","guide.html?v=class-1224#compare"],
+      ["背诵卡","guide.html?v=class-1224#memory"], ["大题专项","guide.html?v=class-1224#test/hot"],
+      ["以人民为中心","guide.html?v=class-1224#unit/4"], ["生态文明","guide.html?v=class-1224#unit/12"],
+      ["全面从严治党","guide.html?v=class-1224#unit/17"], ["错题本","guide.html?v=class-1224#wrong"],
+      ["课堂重点","guide.html?v=class-1224#class"], ["简答重点","guide.html?v=class-1224#short"], ["论述示范","guide.html?v=class-1224#essays"],
+      ["新时代强军目标","guide.html?v=class-1224#unit/14"], ["一国两制","guide.html?v=class-1224#unit/15"],
+      ["25 分钟小卷","guide.html?v=class-1224#test/mock"]
     ]
   },
   {
