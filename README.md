@@ -8,7 +8,7 @@
 
 ## 全学科资料库
 
-2026 年 12 月 24 日收录 **155 门课程**，原有 3 门精编课程、NWU.icu 课程目录中的 150 门课程，以及 2 门补充精编课程。本轮完成 **26 门正文精编**（24 门目录课程 + 2 门补充课程），其余目录课程保留知识框架或资料导读；合计整理 **1,453 个 NWU.icu 原资料入口**，覆盖思想政治、公共基础、英语四六级、经管、地质、物理、生科、数学、化工、信息、文遗和通识选修。
+2026 年 12 月 24 日收录 **155 门课程**，原有 3 门精编课程、NWU.icu 课程目录中的 150 门课程，以及 2 门补充精编课程。现有 **31 门正文精编**（29 门目录课程 + 2 门补充课程），连同 3 门独立课程，共 34 门精编，其余目录课程保留知识框架或资料导读；合计整理 **1,453 个 NWU.icu 原资料入口**，覆盖思想政治、公共基础、英语四六级、经管、地质、物理、生科、数学、化工、信息、文遗和通识选修。
 
 - `guide.html`：复习框架、30 分钟启动路径、原资料书架与开放教材补充。
 - `practice.html`：主动回忆和原资料练习提示；勾选进度只保存在当前浏览器。
@@ -19,12 +19,20 @@
 
 ### 精编验收范围
 
-26 门新增精编课程合计 260 个模块、1,474 个核心要点、1,175 道带答案解析的题，覆盖 208 份已下载并处理的资料。这 26 门课程均配置 30 分钟、6 小时和 10 小时复习路线；原文件大小、SHA-256 和提取文本通过 `data/material-verification.json` 所记录的统一核验。停止扩编的未完整课程只保留已有下载台账，不标为精编完成。
+31 门标准精编课程共 306 个模块、1,721 个核心要点、1,408 道带答案解析的题，均有 30 分钟、6 小时和 10 小时路线。原先 26 门、208 份资料的[核验记录](data/material-verification.json)保留；本轮 5 门另有[分批核验记录](data/material-verification-20261224-five.json)。两批合计 293 条资料记录，不代表 293 个独立作品。
+
+本轮五门包括[模拟电子电路](courses/analog-electronics/)、[C 语言](courses/c-language/)、[概率论](courses/probability/)、[电磁场与电磁波](courses/electromagnetic-fields-waves/)和[微观经济学](courses/microeconomics/)。这五门增补 46 个模块、247 个要点、233 道题；点击「30 分钟急救」可直接跳到站内讲义，自测附推导与答案，实验页用按钮操作，无须下载原件。旧的急救及章节书签仍可用。
+
+五科共重新核验 85 个原资料入口（按 SHA-256 是 81 个不同文件）。取回并检查文件不等于逐字校勘；扫描件、重复卷、抽读长教材以及未运行媒体的边界均注在科内「逐份资料处理与使用记录」。原始文件、整卷截图、OCR 全文和作答记录不随网页发布，练习按自编或改编标注。其他课程保留原有状态，不以“有入口”代替“已精编”。
 
 ```bash
 python3 scripts/validate_library.py
 python3 scripts/verify_materials.py --study-only
 # 单课程复核：python scripts/validate_study.py --slug organizational-behavior
+# 有本批私有原件时：
+python3 scripts/verify_materials.py --slug c-language --slug analog-electronics --slug probability --slug electromagnetic-fields-waves --slug microeconomics --report data/material-verification-20261224-five.json
+# 可选：Playwright + 本机 Chromium 实际检查五科两种视口
+python3 tests/test_course_reading_browser.py --chromium /path/to/chromium
 ```
 
 ## 独立编写的课程

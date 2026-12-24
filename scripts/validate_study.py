@@ -25,6 +25,12 @@ def validate(slug, *, check_files=True):
         study = load(study_path)
     except Exception as exc:
         return [f'{slug}: invalid study.json: {exc}']
+    from study_render import legacy_anchors, render_local_tools
+    try:
+        render_local_tools(study, base)
+        legacy_anchors(study)
+    except ValueError as exc:
+        errors.append(f'{slug}: {exc}')
     ledger = load(ledger_path)
     if not ledger.get('complete'):
         errors.append(f'{slug}: material ledger is incomplete: {ledger.get("status_counts")}')

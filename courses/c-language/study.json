@@ -1,0 +1,1684 @@
+{
+  "slug": "c-language",
+  "overview": "用两个整数算出 3.5，再用三格纸面内存看清指针交换。全课九个单元、九个可走读的完整程序、45 道带解析的原创题，均可在站内完成。38 个来源入口已核对（36 个不同文件哈希）；教材按页抽查，大礼包侧重 137 个源码条目，旧课件及题图有 OCR 误差。不是整套资料逐页精讲、原卷复刻或本学期押题。",
+  "modules": [
+    {
+      "id": "m01",
+      "title": "程序的第一行到最后一行",
+      "summary": "从两笔花费算平均值。先读懂一份完整程序的入口、输入、运算和输出，再把每个记号对应到一次实际动作。",
+      "points": [
+        {
+          "title": "从哪里开始",
+          "detail": "在普通宿主环境中，int main(void) 定义主函数；int 表示返回整数，void 表示没有参数。花括号 { } 把函数内的语句围起来，执行从函数体开始。",
+          "source_ids": [
+            "0756d2212f39271b",
+            "2f408ecb75cdd40a"
+          ]
+        },
+        {
+          "title": "一格装一个值",
+          "detail": "int a = 3; 读作“为整数 a 留一格并写入 3”。等号在这里给初值，不是判断相等。后面的分号标明这一条声明结束。",
+          "source_ids": [
+            "0756d2212f39271b",
+            "2f408ecb75cdd40a"
+          ]
+        },
+        {
+          "title": "先读入再计算",
+          "detail": "scanf(\"%d%d\", &a, &b) 按顺序接收两个十进制整数；%d 说明格式，&a 指向要写入的格子。只有返回值为 2 时，两个输入才都成功。",
+          "source_ids": [
+            "0756d2212f39271b",
+            "2f408ecb75cdd40a"
+          ]
+        },
+        {
+          "title": "谁先决定结果类型",
+          "detail": "(a+b)/2 的 2 是整数；如果 a、b 也是整数，除法先在整数范围内算。换成 (a+b)/2.0，用浮点除法保留半份。这里取值很小，不讨论整数加法溢出。",
+          "source_ids": [
+            "0756d2212f39271b",
+            "2f408ecb75cdd40a"
+          ]
+        },
+        {
+          "title": "把值送到屏幕",
+          "detail": "printf(\"%.1f\\n\", mean) 中，格式在双引号内，%.1f 要求小数点后保留一位，\\n 是一个换行。逗号将格式与 mean 分开，printf 不需要 mean 的地址。",
+          "source_ids": [
+            "0756d2212f39271b",
+            "2f408ecb75cdd40a"
+          ]
+        }
+      ],
+      "pitfalls": [
+        "把“将整数除法的结果赋给 double”误当成“改用浮点除法”。",
+        "scanf 的格式与目标变量类型要匹配；读 double 用 %lf，不用 %f。"
+      ],
+      "worked_example": {
+        "prompt": "费用 3 和 4，输出一位小数的平均值。",
+        "solution": "先把文本 3、4 读入两个整数；返回 2 才向下走。加法得 7；除数 2.0 使结果为 3.5；%.1f 不改变存储值，只改变显示。",
+        "answer": "显示 3.5 并换行。输入不是两个合法整数则不输出平均值。",
+        "source_ids": [
+          "0756d2212f39271b",
+          "2f408ecb75cdd40a"
+        ]
+      }
+    },
+    {
+      "id": "m02",
+      "title": "分支：在分界线上选一条路",
+      "summary": "用成绩分级看清比较、复合条件和 else 的归属。把所有分界点及其邻居代入，比凭印象猜“大约大于”更可靠。",
+      "points": [
+        {
+          "title": "比较的结果",
+          "detail": "x >= 60 包含等于 60 的情况；结果为 1 或 0。if 只区分条件是零还是非零，不要求写出“条件等于真”。",
+          "source_ids": [
+            "2f408ecb75cdd40a",
+            "344fe03022cf48ed",
+            "36bfed977eb8325e"
+          ]
+        },
+        {
+          "title": "两个问题合成一个",
+          "detail": "score < 0 || score > 100 中的 || 是“或”，任一项真就判为非法。写 0 <= x <= 100 并非区间判断，因为左侧先变成 0 或 1。",
+          "source_ids": [
+            "2f408ecb75cdd40a",
+            "344fe03022cf48ed",
+            "36bfed977eb8325e"
+          ]
+        },
+        {
+          "title": "从第一个真条件离开",
+          "detail": "if、else if、else 是一条互斥链，每次最多执行一支。先排非法，再从高到低分档，后续分支才能借用前面已排除的条件。",
+          "source_ids": [
+            "2f408ecb75cdd40a",
+            "344fe03022cf48ed",
+            "36bfed977eb8325e"
+          ]
+        },
+        {
+          "title": "逻辑短路",
+          "detail": "a != 0 && 12/a > 2 先看 a 是否非零，左边假就不算右边。&& 不是按位运算 &，不能用后者代替这里的保护条件。",
+          "source_ids": [
+            "2f408ecb75cdd40a",
+            "344fe03022cf48ed",
+            "36bfed977eb8325e"
+          ]
+        },
+        {
+          "title": "建立边界表",
+          "detail": "分档不是只测试档中间的分数。分别拿 -1、0、59、60、84、85、100、101 去走分支，能够检查端点、重叠和遗漏。",
+          "source_ids": [
+            "2f408ecb75cdd40a",
+            "344fe03022cf48ed",
+            "36bfed977eb8325e"
+          ]
+        }
+      ],
+      "pitfalls": [
+        "把 == 写作 = 并不会自动报错；赋值会改变左边变量。",
+        "多个独立 if 可能同时命中，和一条互斥的 else if 链不同。"
+      ],
+      "worked_example": {
+        "prompt": "有效分数 0 到 100，85 起为 A，60 起为 P，其他为 F；输入 85。",
+        "solution": "85 小于 0 与大于 100 均为假；随后 85>=85 为真，打印 A。其余分支即使条件也能成立，也不会再执行。",
+        "answer": "输出 A。59 输出 F、60 输出 P、101 输出 invalid。",
+        "source_ids": [
+          "2f408ecb75cdd40a",
+          "344fe03022cf48ed",
+          "36bfed977eb8325e"
+        ]
+      }
+    },
+    {
+      "id": "m03",
+      "title": "循环：把每一步写成一行",
+      "summary": "求 1 到 n 中所有奇数之和，练习初始化、判断、累加和更新。循环题先列纸面状态表，再思考最后一次为何停止。",
+      "points": [
+        {
+          "title": "四件事各在何时",
+          "detail": "for (int i=1; i<=n; i+=2) 从 i=1 开始；每轮执行前判断 i<=n，执行循环体后才加 2。两个分号把三个动作分开。",
+          "source_ids": [
+            "2f408ecb75cdd40a",
+            "9c751c826f8c7188",
+            "5016ae134915d7ce"
+          ]
+        },
+        {
+          "title": "累加器要先清零",
+          "detail": "sum += i 等价于在本例中计算 sum+i 再写回 sum。0 是加法的起点，不要让尚未赋值的局部变量参加第一次加法。",
+          "source_ids": [
+            "2f408ecb75cdd40a",
+            "9c751c826f8c7188",
+            "5016ae134915d7ce"
+          ]
+        },
+        {
+          "title": "保留已完成的部分",
+          "detail": "每次进入循环体前，sum 等于所有小于 i 的正奇数之和。做完 sum += i 和 i += 2，这句话对新的 i 依然成立。",
+          "source_ids": [
+            "2f408ecb75cdd40a",
+            "9c751c826f8c7188",
+            "5016ae134915d7ce"
+          ]
+        },
+        {
+          "title": "没进循环也有答案",
+          "detail": "当 n=0 时，第一次判断 1<=0 就失败，循环体一次也不运行。此时 sum 仍是初始的 0，不应凭空加进第一个 1。",
+          "source_ids": [
+            "2f408ecb75cdd40a",
+            "9c751c826f8c7188",
+            "5016ae134915d7ce"
+          ]
+        },
+        {
+          "title": "判断终止与类型范围",
+          "detail": "本例只接收 0 至 100，小步增长最终会超过 n，累加不会超出标准要求的 int 最小范围。把范围放大前必须重新检查溢出与用时。",
+          "source_ids": [
+            "2f408ecb75cdd40a",
+            "9c751c826f8c7188",
+            "5016ae134915d7ce"
+          ]
+        }
+      ],
+      "pitfalls": [
+        "在 for(...) 后误加分号会得到空循环体。",
+        "条件用 < 还是 <= 取决于题目是否包含上界；拿奇数上界实测最清楚。"
+      ],
+      "worked_example": {
+        "prompt": "输入 5，求不大于 5 的正奇数之和。",
+        "solution": "纸上写循环前的 (i,sum)=(1,0)、(3,1)、(5,4)，各通过检查。最后更新成 (7,9)，判断 7<=5 为假，停止。",
+        "answer": "输出 9，不是把最后用于检查的 7 也加进去。",
+        "source_ids": [
+          "2f408ecb75cdd40a",
+          "9c751c826f8c7188",
+          "5016ae134915d7ce"
+        ]
+      }
+    },
+    {
+      "id": "m04",
+      "title": "数组：格号从零开始",
+      "summary": "在三天都亏损的记录里找最大值。这里的“最大”不是 0，而是实际出现过的、最靠近零的负数。再区分查找与排序。",
+      "points": [
+        {
+          "title": "画出连续格子",
+          "detail": "int a[3] = {-7,-2,-5}; 中的 3 是格子数，格号只有 0、1、2。a[1] 读作从开头数偏移一格，得到第二项 -2。",
+          "source_ids": [
+            "dd2cad8baad793ff",
+            "e33a8498bfc527fb",
+            "6cce38952b197740"
+          ]
+        },
+        {
+          "title": "初值从数据中取",
+          "detail": "若数组非空，将 best 初始化为 a[0]。把 best 置零只适合事先知道有非负数的情况，对全负数组会得出未出现的值。",
+          "source_ids": [
+            "dd2cad8baad793ff",
+            "e33a8498bfc527fb",
+            "6cce38952b197740"
+          ]
+        },
+        {
+          "title": "维护已看过的最大值",
+          "detail": "考察 a[i] 前，best 已是前 i 个元素的最大值。若新数比 best 大就替换，否则保持不动。无需重新排序或复制数组。",
+          "source_ids": [
+            "dd2cad8baad793ff",
+            "e33a8498bfc527fb",
+            "6cce38952b197740"
+          ]
+        },
+        {
+          "title": "次数与边界",
+          "detail": "i 从 1 开始，因为第零项已经用来初始化。循环写 i<3，让最后访问 a[2]。a[3] 越过末格，不能把某次机器输出当答案。",
+          "source_ids": [
+            "dd2cad8baad793ff",
+            "e33a8498bfc527fb",
+            "6cce38952b197740"
+          ]
+        },
+        {
+          "title": "只找一项还是排全表",
+          "detail": "找最大值只需要一趟比较。若题目要求升序排列，则要真的移动元素；一趟冒泡把相邻逆序对交换，只保证有一个最大值被移到末端。",
+          "source_ids": [
+            "dd2cad8baad793ff",
+            "e33a8498bfc527fb",
+            "6cce38952b197740"
+          ]
+        }
+      ],
+      "pitfalls": [
+        "写 sizeof(a) 直接当元素个数：它返回整个数组所占字节数。",
+        "定义数组 int a[3] 合法，不代表运行时访问 a[3] 也合法。"
+      ],
+      "worked_example": {
+        "prompt": "三次结余为 -7、-2、-5，请输出最大值，不排序。",
+        "solution": "初值 -7；遇 -2 时 -2>-7，替换；遇 -5 时 -5>-2 为假。循环结束，best 指的是出现过的一个值。",
+        "answer": "输出 -2；若全相同，则初值一路保留。",
+        "source_ids": [
+          "dd2cad8baad793ff",
+          "e33a8498bfc527fb",
+          "6cce38952b197740"
+        ]
+      }
+    },
+    {
+      "id": "m05",
+      "title": "函数：参数进去，结果回来",
+      "summary": "把求最大公约数写成具名的小工具，区分实参、形参、局部变量与返回值。余数越来越小，既解释结果，也解释何时停。",
+      "points": [
+        {
+          "title": "接口说清输入输出",
+          "detail": "int gcd(int a, int b) 声明结果是 int，并在函数内部把两份整数称作 a 和 b。此处约定输入都是正整数，不处理负数或两个零。",
+          "source_ids": [
+            "68084b7e089dcfce",
+            "708c79e88f280a4d",
+            "6cce38952b197740"
+          ]
+        },
+        {
+          "title": "传值不是改原件",
+          "detail": "gcd(18,12) 把 18 和 12 的值复制给本次调用的形参。改形参不会改调用者持有的普通整数，结果用 return 带回去。",
+          "source_ids": [
+            "68084b7e089dcfce",
+            "708c79e88f280a4d",
+            "6cce38952b197740"
+          ]
+        },
+        {
+          "title": "保住还没用的值",
+          "detail": "r = a%b 要在任何覆盖前算出，再把 a 更新为旧 b，把 b 更新为 r。若先写 a=b，再算 a%b，余数会错误地变成零。",
+          "source_ids": [
+            "68084b7e089dcfce",
+            "708c79e88f280a4d",
+            "6cce38952b197740"
+          ]
+        },
+        {
+          "title": "为什么可以换一对数",
+          "detail": "对正整数，a = q*b + r，因此能同时整除 a 和 b 的数也整除 r；反过来同时整除 b、r 的数也整除 a。两对数的公因数不变。",
+          "source_ids": [
+            "68084b7e089dcfce",
+            "708c79e88f280a4d",
+            "6cce38952b197740"
+          ]
+        },
+        {
+          "title": "返回与打印不相同",
+          "detail": "return a; 将整数送回调用点，并不会自己显示到屏幕。外层 printf 才输出结果；在函数内部 printf 不能代替需要的返回值。",
+          "source_ids": [
+            "68084b7e089dcfce",
+            "708c79e88f280a4d",
+            "6cce38952b197740"
+          ]
+        }
+      ],
+      "pitfalls": [
+        "调用函数时不用在实参前重写类型；gcd(int x,int y) 不是普通调用表达式。",
+        "检查 b 非零在计算余数之前做，不能用 a%0 来判断停止。"
+      ],
+      "worked_example": {
+        "prompt": "求 18 与 12 的最大公约数，跟踪每次余数。",
+        "solution": "18%12=6，数对改为 (12,6)；12%6=0，改为 (6,0)。此时 b 为零，不再求余，返回 a=6。",
+        "answer": "输出 6。检验：6 同时整除 18 与 12。",
+        "source_ids": [
+          "68084b7e089dcfce",
+          "708c79e88f280a4d",
+          "6cce38952b197740"
+        ]
+      }
+    },
+    {
+      "id": "m06",
+      "title": "指针：认清格子的地址与格内的数",
+      "summary": "把两张标签贴到 x 和 y 的格子上，跟着箭头交换两数。从定义里的星号、表达式里的星号一直读到为什么要临时变量。",
+      "points": [
+        {
+          "title": "给地址起名字",
+          "detail": "int *p 说明 p 用来保存一个 int 对象的地址；这里的 * 是声明的一部分。不要把它读成“刚声明就已经访问了某个数”。",
+          "source_ids": [
+            "dd2cad8baad793ff",
+            "07e6071f3eb4c856"
+          ]
+        },
+        {
+          "title": "从变量找到地址",
+          "detail": "&x 取变量 x 的地址，不是它当前储存的值。在 swap(&x,&y) 中，把两个地址的副本交给了函数，箭头仍指向原来的两个对象。",
+          "source_ids": [
+            "dd2cad8baad793ff",
+            "07e6071f3eb4c856"
+          ]
+        },
+        {
+          "title": "顺箭头去取值",
+          "detail": "表达式中的 *p 才是沿地址找到目标对象。若 p=&x，则读 *p 得 x 的值，写 *p=4 会改变 x 本身；写 p 本身则改变指向。",
+          "source_ids": [
+            "dd2cad8baad793ff",
+            "07e6071f3eb4c856"
+          ]
+        },
+        {
+          "title": "用暂存避免覆盖",
+          "detail": "先 t=*p 保存第一个值，然后 *p=*q，再 *q=t。第二次赋值必须从 t 取旧值，否则两个格子都会得到原来的第二个值。",
+          "source_ids": [
+            "dd2cad8baad793ff",
+            "07e6071f3eb4c856"
+          ]
+        },
+        {
+          "title": "地址必须有有效对象",
+          "detail": "使用 *p 前要知道 p 指向仍然存在的对象。未初始化的指针、空指针、已失效的局部对象的地址，都不是可供随意读写的格子。",
+          "source_ids": [
+            "dd2cad8baad793ff",
+            "07e6071f3eb4c856"
+          ]
+        }
+      ],
+      "pitfalls": [
+        "不能把两个 int 直接当成 int* 传给 swap。",
+        "在声明 int *p, q; 中，只有 p 是指针；q 是普通 int。"
+      ],
+      "worked_example": {
+        "prompt": "x=4、y=9，通过地址交换。",
+        "solution": "调用时 p→x，q→y。t 保存 4，*p 写成 9，再把 t 的 4 经由 *q 写到 y。两处写入都发生在主函数的对象上。",
+        "answer": "输出 9 4。地址值无需猜测，画指向就够。",
+        "source_ids": [
+          "dd2cad8baad793ff",
+          "07e6071f3eb4c856"
+        ]
+      }
+    },
+    {
+      "id": "m07",
+      "title": "字符串：找到看不见的终止符",
+      "summary": "字母、数字字符与表示数值的整数不是一回事。从四个可见字符的小标签数出数字字符，顺着下标走到最后那个不可见的零。",
+      "points": [
+        {
+          "title": "字符常量与字符串",
+          "detail": "单引号 '7' 是字符常量，双引号 \"7\" 则是含一个字符和一个终止符的字符串字面量。字符 '0' 的值并不是整数 0。",
+          "source_ids": [
+            "f5f13b5e87971184",
+            "6c90dca7abc95178",
+            "e33a8498bfc527fb"
+          ]
+        },
+        {
+          "title": "把结束格也画出来",
+          "detail": "char s[]=\"B7X2\"; 得到五个 char，最后是 '\\0'，即值为零的空字符。长度为四不代表存储空间也是四个字节。",
+          "source_ids": [
+            "f5f13b5e87971184",
+            "6c90dca7abc95178",
+            "e33a8498bfc527fb"
+          ]
+        },
+        {
+          "title": "在终止符前停止",
+          "detail": "s[i]!='\\0' 的意思是本格不是结束标记才处理它。这样遍历的前提是目标数组里确有终止符，否则不断向后找会越过边界。",
+          "source_ids": [
+            "f5f13b5e87971184",
+            "6c90dca7abc95178",
+            "e33a8498bfc527fb"
+          ]
+        },
+        {
+          "title": "判断数字字符",
+          "detail": "'0'<=s[i] && s[i]<='9' 要求字符落在 C 保证连续的十个十进制数字之间。这里要数有几位，而不是把字符转成数再相加。",
+          "source_ids": [
+            "f5f13b5e87971184",
+            "6c90dca7abc95178",
+            "e33a8498bfc527fb"
+          ]
+        },
+        {
+          "title": "长度与容量是两件事",
+          "detail": "strlen(s) 在第一个终止符前数 char，不含终止符；sizeof s 在这里给数组总字节数。有多字节汉字时，两者都不能当成“可见字数”。",
+          "source_ids": [
+            "f5f13b5e87971184",
+            "6c90dca7abc95178",
+            "e33a8498bfc527fb"
+          ]
+        }
+      ],
+      "pitfalls": [
+        "空字符是反斜杠零，不是字符数字零，也不是写成两个可见字符的文本。",
+        "字符串字面量不能修改；若要改，把它初始化到可写的 char 数组里。"
+      ],
+      "worked_example": {
+        "prompt": "标签 B7X2 含几个数字字符？要把每次判断说清楚。",
+        "solution": "四次考察分别是 B、7、X、2。只有 7 和 2 同时满足上下界，于是 count 变 1、2。遇第 4 格终止符时直接退出。",
+        "answer": "输出 2；标签若为空串则输出 0。",
+        "source_ids": [
+          "f5f13b5e87971184",
+          "6c90dca7abc95178",
+          "e33a8498bfc527fb"
+        ]
+      }
+    },
+    {
+      "id": "m08",
+      "title": "结构体：把相关的格子装成一条记录",
+      "summary": "同学的代号和成绩有关联，别让两份平行数组在换序时走散。学会访问一条记录、经指针访问记录，并区分复制与别名。",
+      "points": [
+        {
+          "title": "先造类型再造对象",
+          "detail": "struct Mark { char id; int score; }; 定义一类记录。右花括号后的分号结束类型声明；定义本身没有给某个具体学生录入成绩。",
+          "source_ids": [
+            "24c8d4ebd273fb62",
+            "9f234788f2757591",
+            "de6baec6d118abc8"
+          ]
+        },
+        {
+          "title": "点号走进字段",
+          "detail": "struct Mark a={'K',70}; 按声明顺序给成员初值；a.score 取 a 的成绩字段。成员类型各自决定该字段可以怎样读写。",
+          "source_ids": [
+            "24c8d4ebd273fb62",
+            "9f234788f2757591",
+            "de6baec6d118abc8"
+          ]
+        },
+        {
+          "title": "箭头走到对象再到字段",
+          "detail": "struct Mark *p=&a; 让 p 指到整条记录。p->score 与 (*p).score 等价；不能省掉括号写作 *p.score。",
+          "source_ids": [
+            "24c8d4ebd273fb62",
+            "9f234788f2757591",
+            "de6baec6d118abc8"
+          ]
+        },
+        {
+          "title": "复制不等于指过去",
+          "detail": "struct Mark b=a; 拷贝当前两个成员，之后改变 b.score 不会改变 a.score。与 p=&a 形成对比，后一种写 p 所指对象会改 a。",
+          "source_ids": [
+            "24c8d4ebd273fb62",
+            "9f234788f2757591",
+            "de6baec6d118abc8"
+          ]
+        },
+        {
+          "title": "不要猜记录的字节数",
+          "detail": "各成员按声明顺序排列，但实现可为对齐插入填充。sizeof(struct Mark) 不必等于 sizeof(char)+sizeof(int)，跨平台文件格式不应依赖这个和。",
+          "source_ids": [
+            "24c8d4ebd273fb62",
+            "9f234788f2757591",
+            "de6baec6d118abc8"
+          ]
+        }
+      ],
+      "pitfalls": [
+        "把 a->score 写在普通结构体对象 a 上会出错，普通对象用点号。",
+        "成员编号用字符 K 时要写单引号；裸写 K 会被当作标识符。"
+      ],
+      "worked_example": {
+        "prompt": "先复制成绩 70 的记录，再给原记录加 5 分。两个成绩如何变化？",
+        "solution": "b=a 时 a、b 各有一份值。p=&a 后，p->score += 5 修改 a 的成员；b 仍保有复制那一刻的 70。",
+        "answer": "显示 K:75 70；这次的 b 不会随原记录同步更新。",
+        "source_ids": [
+          "24c8d4ebd273fb62",
+          "9f234788f2757591",
+          "de6baec6d118abc8"
+        ]
+      }
+    },
+    {
+      "id": "m09",
+      "title": "文件：区分打开、写入、定位与读回",
+      "summary": "文件也有“读到哪里”的位置。用一个只存在于本次运行的临时流说明：写完字节后，读指针不会因程序员想读就自动回到开头。",
+      "points": [
+        {
+          "title": "流与普通变量不同",
+          "detail": "FILE *f 用来操作库管理的流，不能把它理解为文件内容本身。fopen 没能打开或 tmpfile 没能创建时会返回空指针，先检查再使用。",
+          "source_ids": [
+            "da4e954eaf367e5b",
+            "de6baec6d118abc8"
+          ]
+        },
+        {
+          "title": "模式会改变已有内容",
+          "detail": "fopen(path,\"r\") 需要存在的可读文件；\"w\" 成功时会截断已有文件。\"a\" 让写入追加到末尾。选错模式可能在读取前清空想看的内容。",
+          "source_ids": [
+            "da4e954eaf367e5b",
+            "de6baec6d118abc8"
+          ]
+        },
+        {
+          "title": "写入与读位置",
+          "detail": "fputs(\"hi\",f) 送进两个可见字符，不自动添加换行或字符串终止符。检测返回值可以分辨写失败；写后不能假设下一次读取始于开头。",
+          "source_ids": [
+            "da4e954eaf367e5b",
+            "de6baec6d118abc8"
+          ]
+        },
+        {
+          "title": "定位再切换方向",
+          "detail": "本例的更新流先写后读，中间用 fseek(f,0,SEEK_SET) 移到开头，并检查它返回 0。参数依次是流、偏移量、偏移起点。",
+          "source_ids": [
+            "da4e954eaf367e5b",
+            "de6baec6d118abc8"
+          ]
+        },
+        {
+          "title": "判断这次是否读到了",
+          "detail": "fgets(buf,sizeof buf,f) 最多读容量减一的字符，成功时补终止符。用返回值决定是否处理，不要先靠 feof 猜下一次必能读到数据。",
+          "source_ids": [
+            "da4e954eaf367e5b",
+            "de6baec6d118abc8"
+          ]
+        }
+      ],
+      "pitfalls": [
+        "字符串的结束符不是每次都会写入文本文件；本例由 fgets 在内存缓冲区补上。",
+        "关闭流后不能继续通过原 FILE* 读写；有写操作时也应看 fclose 是否报告失败。"
+      ],
+      "worked_example": {
+        "prompt": "向临时流写 hi，返回开头读入四格缓冲区，再显示。",
+        "solution": "tmpfile 创建可读写的临时流；fputs 写 h、i，位置已在两字符之后。用 fseek 回开头后读取，buf 依次是 h、i、终止符。puts 只负责最后的屏幕换行。",
+        "answer": "临时流可用且读写成功时，显示 hi 并换行；无需任何外部数据文件。",
+        "source_ids": [
+          "da4e954eaf367e5b",
+          "de6baec6d118abc8"
+        ]
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "c01",
+      "type": "选择",
+      "difficulty": "基础",
+      "module_id": "m01",
+      "prompt": "double x=9/2; 打印 x 为一位小数，选 4.0、4.5 还是 5.0？",
+      "answer": "4.0。",
+      "explanation": "右侧的除法只看到两个 int，先求得 4；赋给 double 时没有重做除法。",
+      "origin": "self-authored",
+      "source_ids": [
+        "0756d2212f39271b",
+        "2f408ecb75cdd40a"
+      ]
+    },
+    {
+      "id": "c02",
+      "type": "填空",
+      "difficulty": "基础",
+      "module_id": "m01",
+      "prompt": "int n; 单独读取一个整数时，scanf(\"%d\", ___) 的空格填什么？",
+      "answer": "&n",
+      "explanation": "n 是整数值，&n 才能把待写入的 int 对象的位置交给输入函数。",
+      "origin": "self-authored",
+      "source_ids": [
+        "0756d2212f39271b",
+        "2f408ecb75cdd40a"
+      ]
+    },
+    {
+      "id": "c03",
+      "type": "读程序",
+      "difficulty": "基础",
+      "module_id": "m01",
+      "prompt": "printf(\"%d:%d\", 10/3, 10%3); 写出输出。",
+      "answer": "3:1",
+      "explanation": "10 可以拆为 3×3+1；/ 给整数商，% 给余数，冒号作为普通字符照印。",
+      "origin": "self-authored",
+      "source_ids": [
+        "0756d2212f39271b",
+        "2f408ecb75cdd40a"
+      ]
+    },
+    {
+      "id": "c04",
+      "type": "改错",
+      "difficulty": "进阶",
+      "module_id": "m01",
+      "prompt": "double t; scanf(\"%f\",&t); 哪个格式符写错？",
+      "answer": "scanf 应使用 \"%lf\"。",
+      "explanation": "scanf 根据格式决定按何种指针写入；%f 需要 float*，不能拿 double* 代替。",
+      "origin": "self-authored",
+      "source_ids": [
+        "0756d2212f39271b",
+        "2f408ecb75cdd40a"
+      ]
+    },
+    {
+      "id": "c05",
+      "type": "解释",
+      "difficulty": "基础",
+      "module_id": "m01",
+      "prompt": "输入“3 x”执行本章的 scanf，能否继续算两数平均？",
+      "answer": "不能；返回 1，程序走 return 1。",
+      "explanation": "第一个转换成功，第二个读到非整数文本而失败；不能用尚未赋值的 b 计算。",
+      "origin": "self-authored",
+      "source_ids": [
+        "0756d2212f39271b",
+        "2f408ecb75cdd40a"
+      ]
+    },
+    {
+      "id": "c06",
+      "type": "辨析",
+      "difficulty": "基础",
+      "module_id": "m02",
+      "prompt": "x=0 时，if (x) 会执行控制的语句吗？",
+      "answer": "不会。",
+      "explanation": "条件表达式的结果等于零即为假；负整数并不是假，非零时同样会进入。",
+      "origin": "self-authored",
+      "source_ids": [
+        "2f408ecb75cdd40a",
+        "344fe03022cf48ed",
+        "36bfed977eb8325e"
+      ]
+    },
+    {
+      "id": "c07",
+      "type": "填空",
+      "difficulty": "基础",
+      "module_id": "m02",
+      "prompt": "用 x 表示整数，写出在闭区间 [2,8] 内的条件。",
+      "answer": "x >= 2 && x <= 8",
+      "explanation": "两个端点都要允许取到，而且这两个条件必须同时成立，所以选逻辑与。",
+      "origin": "self-authored",
+      "source_ids": [
+        "2f408ecb75cdd40a",
+        "344fe03022cf48ed",
+        "36bfed977eb8325e"
+      ]
+    },
+    {
+      "id": "c08",
+      "type": "读程序",
+      "difficulty": "基础",
+      "module_id": "m02",
+      "prompt": "把成绩改为 84，本章程序显示什么？",
+      "answer": "P。",
+      "explanation": "先通过合法性检查，84 达不到 85，但已达到 60，故命中第二个有效分支。",
+      "origin": "self-authored",
+      "source_ids": [
+        "2f408ecb75cdd40a",
+        "344fe03022cf48ed",
+        "36bfed977eb8325e"
+      ]
+    },
+    {
+      "id": "c09",
+      "type": "改错",
+      "difficulty": "进阶",
+      "module_id": "m02",
+      "prompt": "想在 x 等于 5 时执行，写成 if (x=5)。实际上怎样？",
+      "answer": "它给 x 赋 5，条件为真；应写 x==5。",
+      "explanation": "赋值表达式也有值，这里是非零的 5。只改一个字符就改变了数据与控制流。",
+      "origin": "self-authored",
+      "source_ids": [
+        "2f408ecb75cdd40a",
+        "344fe03022cf48ed",
+        "36bfed977eb8325e"
+      ]
+    },
+    {
+      "id": "c10",
+      "type": "设计",
+      "difficulty": "进阶",
+      "module_id": "m02",
+      "prompt": "仅测试 70 为什么不足以检查及格线？给两个更有判别力的输入。",
+      "answer": "59、60，期望分别为 F、P。",
+      "explanation": "70 不能区分 >=60 和 >60；端点及其相邻值能暴露“把等号写丢”的错误。",
+      "origin": "self-authored",
+      "source_ids": [
+        "2f408ecb75cdd40a",
+        "344fe03022cf48ed",
+        "36bfed977eb8325e"
+      ]
+    },
+    {
+      "id": "c11",
+      "type": "读程序",
+      "difficulty": "基础",
+      "module_id": "m03",
+      "prompt": "本章的 n=6 时循环体执行几次？",
+      "answer": "3 次。",
+      "explanation": "能通过 i<=6 的 i 依次是 1、3、5；7 只做条件判断，不执行循环体。",
+      "origin": "self-authored",
+      "source_ids": [
+        "2f408ecb75cdd40a",
+        "9c751c826f8c7188",
+        "5016ae134915d7ce"
+      ]
+    },
+    {
+      "id": "c12",
+      "type": "填空",
+      "difficulty": "基础",
+      "module_id": "m03",
+      "prompt": "求乘积 1×2×3 时，累乘变量应先设为什么？",
+      "answer": "1。",
+      "explanation": "1 乘任何值不改变它；若误置 0，此后每次相乘仍为零。",
+      "origin": "self-authored",
+      "source_ids": [
+        "2f408ecb75cdd40a",
+        "9c751c826f8c7188",
+        "5016ae134915d7ce"
+      ]
+    },
+    {
+      "id": "c13",
+      "type": "辨析",
+      "difficulty": "基础",
+      "module_id": "m03",
+      "prompt": "while 和 do…while 在条件一开始就假时有什么不同？",
+      "answer": "while 执行 0 次；do…while 仍执行 1 次循环体。",
+      "explanation": "前者在循环体之前检查条件，后者在体后检查；区别在输入尚未发生时尤其重要。",
+      "origin": "self-authored",
+      "source_ids": [
+        "2f408ecb75cdd40a",
+        "9c751c826f8c7188",
+        "5016ae134915d7ce"
+      ]
+    },
+    {
+      "id": "c14",
+      "type": "改错",
+      "difficulty": "进阶",
+      "module_id": "m03",
+      "prompt": "for(i=0;i<3;i++); puts(\"ok\"); 会打印三行吗？",
+      "answer": "只打印一行。删去分号并把 puts 放入循环体才是三行。",
+      "explanation": "紧跟右括号的分号自身就是一条空语句，循环三次都执行空语句。",
+      "origin": "self-authored",
+      "source_ids": [
+        "2f408ecb75cdd40a",
+        "9c751c826f8c7188",
+        "5016ae134915d7ce"
+      ]
+    },
+    {
+      "id": "c15",
+      "type": "编程",
+      "difficulty": "进阶",
+      "module_id": "m03",
+      "prompt": "不用乘法，写一个循环求不超过 10 的正偶数和，并给结果。",
+      "answer": "int s=0; for(int i=2;i<=10;i+=2) s+=i; 结果 30。",
+      "explanation": "从首个正偶数 2 出发，每轮加 2，不漏过 10；逐项相加是 2+4+6+8+10。",
+      "origin": "self-authored",
+      "source_ids": [
+        "2f408ecb75cdd40a",
+        "9c751c826f8c7188",
+        "5016ae134915d7ce"
+      ]
+    },
+    {
+      "id": "c16",
+      "type": "填空",
+      "difficulty": "基础",
+      "module_id": "m04",
+      "prompt": "int a[4]={2,4,6,8}; 第三个数的下标和数值是什么？",
+      "answer": "下标 2，值 6。",
+      "explanation": "先给四格写上 0、1、2、3，再用“第几个”减 1 对应到下标。",
+      "origin": "self-authored",
+      "source_ids": [
+        "dd2cad8baad793ff",
+        "e33a8498bfc527fb",
+        "6cce38952b197740"
+      ]
+    },
+    {
+      "id": "c17",
+      "type": "辨析",
+      "difficulty": "基础",
+      "module_id": "m04",
+      "prompt": "能否读 int a[4] 的 a[4] 并把碰巧读出的数当作答案？",
+      "answer": "不能；访问越界，行为未定义。",
+      "explanation": "对象只提供四格；越界不承诺报错，也不承诺读零，因此没有可移植的输出。",
+      "origin": "self-authored",
+      "source_ids": [
+        "dd2cad8baad793ff",
+        "e33a8498bfc527fb",
+        "6cce38952b197740"
+      ]
+    },
+    {
+      "id": "c18",
+      "type": "推演",
+      "difficulty": "进阶",
+      "module_id": "m04",
+      "prompt": "[4,1,3] 从左向右做一趟升序冒泡，每次比较后是什么？",
+      "answer": "[1,4,3]，再到 [1,3,4]。",
+      "explanation": "先换相邻的 4 和 1，再换 4 和 3。本例碰巧排完，不能据此推断一趟总能排完。",
+      "origin": "self-authored",
+      "source_ids": [
+        "dd2cad8baad793ff",
+        "e33a8498bfc527fb",
+        "6cce38952b197740"
+      ]
+    },
+    {
+      "id": "c19",
+      "type": "改错",
+      "difficulty": "基础",
+      "module_id": "m04",
+      "prompt": "求 [-8,-3] 的最大值，best=0 最终会给什么错结果？",
+      "answer": "给 0；应从首项 -8 开始。",
+      "explanation": "所有候选数都不比零大，变量从未更新。零不是这组输入中的元素。",
+      "origin": "self-authored",
+      "source_ids": [
+        "dd2cad8baad793ff",
+        "e33a8498bfc527fb",
+        "6cce38952b197740"
+      ]
+    },
+    {
+      "id": "c20",
+      "type": "编程",
+      "difficulty": "进阶",
+      "module_id": "m04",
+      "prompt": "对 int a[]={2,5,7}; 写一个求元素个数的表达式。",
+      "answer": "sizeof a / sizeof a[0]，等于 3。",
+      "explanation": "总字节数除以单个元素字节数。前提是 a 此处确为数组，不是函数的指针形参。",
+      "origin": "self-authored",
+      "source_ids": [
+        "dd2cad8baad793ff",
+        "e33a8498bfc527fb",
+        "6cce38952b197740"
+      ]
+    },
+    {
+      "id": "c21",
+      "type": "概念",
+      "difficulty": "基础",
+      "module_id": "m05",
+      "prompt": "传值调用 void f(int x){x=9;}，给它传 n=2 之后 n 是多少？",
+      "answer": "仍为 2。",
+      "explanation": "形参 x 保存的是 n 的副本，赋值只发生在函数内部那一格上。",
+      "origin": "self-authored",
+      "source_ids": [
+        "68084b7e089dcfce",
+        "708c79e88f280a4d",
+        "6cce38952b197740"
+      ]
+    },
+    {
+      "id": "c22",
+      "type": "推演",
+      "difficulty": "基础",
+      "module_id": "m05",
+      "prompt": "用本章 gcd 求 gcd(20,5)，while 体执行几次？",
+      "answer": "一次，返回 5。",
+      "explanation": "第一次余数已经为零，更新为 (5,0) 后再检查条件，直接离开循环。",
+      "origin": "self-authored",
+      "source_ids": [
+        "68084b7e089dcfce",
+        "708c79e88f280a4d",
+        "6cce38952b197740"
+      ]
+    },
+    {
+      "id": "c23",
+      "type": "填空",
+      "difficulty": "基础",
+      "module_id": "m05",
+      "prompt": "需要把整数答案 k 交回调用者，函数结尾写什么？",
+      "answer": "return k;",
+      "explanation": "return 交付这个表达式的值，并结束此次函数调用；它和显示字符到屏幕不同。",
+      "origin": "self-authored",
+      "source_ids": [
+        "68084b7e089dcfce",
+        "708c79e88f280a4d",
+        "6cce38952b197740"
+      ]
+    },
+    {
+      "id": "c24",
+      "type": "解释",
+      "difficulty": "进阶",
+      "module_id": "m05",
+      "prompt": "为什么把 r 的赋值移到 a=b 后会破坏算法？",
+      "answer": "它会算成旧 b % 旧 b，得 0，丢掉原来的 a。",
+      "explanation": "本轮余数必须依赖覆盖之前的两数，应该先算临时变量再更新数对。",
+      "origin": "self-authored",
+      "source_ids": [
+        "68084b7e089dcfce",
+        "708c79e88f280a4d",
+        "6cce38952b197740"
+      ]
+    },
+    {
+      "id": "c25",
+      "type": "应用",
+      "difficulty": "进阶",
+      "module_id": "m05",
+      "prompt": "正整数参数反过来，gcd(6,15) 会失败吗？展示数对。",
+      "answer": "不会：(6,15)→(15,6)→(6,3)→(3,0)，结果 3。",
+      "explanation": "最初 6 小于 15，余数仍是 6，不影响算法；随后除数依次缩小到零。",
+      "origin": "self-authored",
+      "source_ids": [
+        "68084b7e089dcfce",
+        "708c79e88f280a4d",
+        "6cce38952b197740"
+      ]
+    },
+    {
+      "id": "c26",
+      "type": "读程序",
+      "difficulty": "基础",
+      "module_id": "m06",
+      "prompt": "int x=8; int *p=&x; *p+=2; 此时 x 是多少？",
+      "answer": "10。",
+      "explanation": "p 指向 x；*p+=2 从同一格读出 8，增加 2，再写回这格。",
+      "origin": "self-authored",
+      "source_ids": [
+        "dd2cad8baad793ff",
+        "07e6071f3eb4c856"
+      ]
+    },
+    {
+      "id": "c27",
+      "type": "辨析",
+      "difficulty": "基础",
+      "module_id": "m06",
+      "prompt": "int *p, q; 二者都是指针吗？",
+      "answer": "不是；p 是 int*，q 是 int。",
+      "explanation": "星号附在 p 的声明部分；分开写 int *p; int q; 最能看清差别。",
+      "origin": "self-authored",
+      "source_ids": [
+        "dd2cad8baad793ff",
+        "07e6071f3eb4c856"
+      ]
+    },
+    {
+      "id": "c28",
+      "type": "改错",
+      "difficulty": "基础",
+      "module_id": "m06",
+      "prompt": "交换时连续写 *p=*q; *q=*p;，初值 4、9 会变成什么？",
+      "answer": "9、9；先用临时变量保存第一个数。",
+      "explanation": "第一次赋值已经覆盖 4，第二次读到的 *p 是 9，再也恢复不了旧值。",
+      "origin": "self-authored",
+      "source_ids": [
+        "dd2cad8baad793ff",
+        "07e6071f3eb4c856"
+      ]
+    },
+    {
+      "id": "c29",
+      "type": "推演",
+      "difficulty": "进阶",
+      "module_id": "m06",
+      "prompt": "int a[]={7,8,9}; int *p=a+1; *(p+1) 是什么？",
+      "answer": "9。",
+      "explanation": "p 指向 a[1]；指针加 1 移过一个 int 元素，而不是一个字节，现在到 a[2]。",
+      "origin": "self-authored",
+      "source_ids": [
+        "dd2cad8baad793ff",
+        "07e6071f3eb4c856"
+      ]
+    },
+    {
+      "id": "c30",
+      "type": "说明",
+      "difficulty": "进阶",
+      "module_id": "m06",
+      "prompt": "能否返回函数内部 int x 的地址，等函数结束后再用它读 x？",
+      "answer": "不能让调用者据此解引用。",
+      "explanation": "普通自动局部对象的生命周期随这次函数返回而结束，原地址不再表示一个有效的 x。",
+      "origin": "self-authored",
+      "source_ids": [
+        "dd2cad8baad793ff",
+        "07e6071f3eb4c856"
+      ]
+    },
+    {
+      "id": "c31",
+      "type": "辨析",
+      "difficulty": "基础",
+      "module_id": "m07",
+      "prompt": "char s[]=\"OK\"; sizeof s 和 strlen(s) 分别是多少？",
+      "answer": "3 和 2。",
+      "explanation": "数组里是 O、K、结束符三格；字符串长度不计结束符。调用 strlen 需包含 string.h。",
+      "origin": "self-authored",
+      "source_ids": [
+        "f5f13b5e87971184",
+        "6c90dca7abc95178",
+        "e33a8498bfc527fb"
+      ]
+    },
+    {
+      "id": "c32",
+      "type": "读程序",
+      "difficulty": "基础",
+      "module_id": "m07",
+      "prompt": "char s[]={'A','\\0','B','\\0'}; 用 %s 打印，能看到 B 吗？",
+      "answer": "不能，只显示 A。",
+      "explanation": "字符数组可以在第一个空字符之后还有数据，但 %s 把第一个空字符当结束。",
+      "origin": "self-authored",
+      "source_ids": [
+        "f5f13b5e87971184",
+        "6c90dca7abc95178",
+        "e33a8498bfc527fb"
+      ]
+    },
+    {
+      "id": "c33",
+      "type": "填空",
+      "difficulty": "基础",
+      "module_id": "m07",
+      "prompt": "char t[8]; 要用 scanf 读一个不含空白的单词，限制长度的格式怎么写？",
+      "answer": "scanf(\"%7s\", t)，还应检查返回值为 1。",
+      "explanation": "七个输入字符加一个结束符刚好八格；数组名在此转换成指向首元素的指针。",
+      "origin": "self-authored",
+      "source_ids": [
+        "f5f13b5e87971184",
+        "6c90dca7abc95178",
+        "e33a8498bfc527fb"
+      ]
+    },
+    {
+      "id": "c34",
+      "type": "应用",
+      "difficulty": "进阶",
+      "module_id": "m07",
+      "prompt": "标签 \"A09\" 中两位数字的数值之和与数字字符个数各是多少？",
+      "answer": "和为 9，个数为 2。",
+      "explanation": "字符 0 同样是一个数字字符；求数值需先用字符减去字符常量 '0'，计数则只加一。",
+      "origin": "self-authored",
+      "source_ids": [
+        "f5f13b5e87971184",
+        "6c90dca7abc95178",
+        "e33a8498bfc527fb"
+      ]
+    },
+    {
+      "id": "c35",
+      "type": "改错",
+      "difficulty": "进阶",
+      "module_id": "m07",
+      "prompt": "char *p=\"sun\"; p[0]='S'; 如何改为可写？",
+      "answer": "写作 char p[]=\"sun\"; 再修改 p[0]。",
+      "explanation": "前一句让指针指向字符串字面量；后一种创建本地数组，并把字符复制进可改写的格子。",
+      "origin": "self-authored",
+      "source_ids": [
+        "f5f13b5e87971184",
+        "6c90dca7abc95178",
+        "e33a8498bfc527fb"
+      ]
+    },
+    {
+      "id": "c36",
+      "type": "填空",
+      "difficulty": "基础",
+      "module_id": "m08",
+      "prompt": "struct Mark a; 访问普通对象 a 的成员 score 写什么？",
+      "answer": "a.score",
+      "explanation": "点号左边是结构体对象，右边是该类型定义中声明过的成员名。",
+      "origin": "self-authored",
+      "source_ids": [
+        "24c8d4ebd273fb62",
+        "9f234788f2757591",
+        "de6baec6d118abc8"
+      ]
+    },
+    {
+      "id": "c37",
+      "type": "改写",
+      "difficulty": "基础",
+      "module_id": "m08",
+      "prompt": "已知 p 是指向记录的有效指针，不用箭头如何写 p->id？",
+      "answer": "(*p).id",
+      "explanation": "先用星号找到记录，再用点号取成员。括号保证先取得结构体对象。",
+      "origin": "self-authored",
+      "source_ids": [
+        "24c8d4ebd273fb62",
+        "9f234788f2757591",
+        "de6baec6d118abc8"
+      ]
+    },
+    {
+      "id": "c38",
+      "type": "推演",
+      "difficulty": "基础",
+      "module_id": "m08",
+      "prompt": "b=a 后再写 b.score=0，原来的 a.score 会清零吗？",
+      "answer": "不会。",
+      "explanation": "记录 b 与 a 拥有各自的成员存储，本例只有 char 和 int，没有共享指针指向的外部对象。",
+      "origin": "self-authored",
+      "source_ids": [
+        "24c8d4ebd273fb62",
+        "9f234788f2757591",
+        "de6baec6d118abc8"
+      ]
+    },
+    {
+      "id": "c39",
+      "type": "辨析",
+      "difficulty": "进阶",
+      "module_id": "m08",
+      "prompt": "sizeof(struct Mark) 是否必定为 5？",
+      "answer": "不必。",
+      "explanation": "int 大小是实现相关的，成员之间或记录末尾还可能插入对齐所需的填充。",
+      "origin": "self-authored",
+      "source_ids": [
+        "24c8d4ebd273fb62",
+        "9f234788f2757591",
+        "de6baec6d118abc8"
+      ]
+    },
+    {
+      "id": "c40",
+      "type": "应用",
+      "difficulty": "进阶",
+      "module_id": "m08",
+      "prompt": "struct Mark a[3]; 若要把三名同学中第二人的成绩改为 80，写一行。",
+      "answer": "a[1].score=80;",
+      "explanation": "外层是数组，先根据从零起的格号取得第二条记录，再在记录中选择 score。",
+      "origin": "self-authored",
+      "source_ids": [
+        "24c8d4ebd273fb62",
+        "9f234788f2757591",
+        "de6baec6d118abc8"
+      ]
+    },
+    {
+      "id": "c41",
+      "type": "选择",
+      "difficulty": "基础",
+      "module_id": "m09",
+      "prompt": "仅想读取一个已有文本，选 r、w、a 哪个打开模式？",
+      "answer": "r。",
+      "explanation": "w 成功时可能截断内容；a 用于追加写，均不是“只读且保留原内容”的目的。",
+      "origin": "self-authored",
+      "source_ids": [
+        "da4e954eaf367e5b",
+        "de6baec6d118abc8"
+      ]
+    },
+    {
+      "id": "c42",
+      "type": "读程序",
+      "difficulty": "基础",
+      "module_id": "m09",
+      "prompt": "fputs(\"hi\",f) 成功后往文件里写入了几个可见字符？包括换行吗？",
+      "answer": "两个，不自动写换行。",
+      "explanation": "fputs 会写字符串到终止符之前的内容；这里既没有在字符串中写换行，也不会自动补上。",
+      "origin": "self-authored",
+      "source_ids": [
+        "da4e954eaf367e5b",
+        "de6baec6d118abc8"
+      ]
+    },
+    {
+      "id": "c43",
+      "type": "填空",
+      "difficulty": "基础",
+      "module_id": "m09",
+      "prompt": "char b[6]; 调用 fgets(b,sizeof b,f)，一次最多读多少个输入字符？",
+      "answer": "5 个；余下一格留给终止符。",
+      "explanation": "长度参数包括存放结束符的空间；遇换行或文件结束还可能更早返回。",
+      "origin": "self-authored",
+      "source_ids": [
+        "da4e954eaf367e5b",
+        "de6baec6d118abc8"
+      ]
+    },
+    {
+      "id": "c44",
+      "type": "改错",
+      "difficulty": "进阶",
+      "module_id": "m09",
+      "prompt": "while(!feof(f)){ fgets(b,6,f); puts(b); } 为什么可能重复最后一行？",
+      "answer": "用 while (fgets(b,6,f) != NULL) 来控制处理。",
+      "explanation": "EOF 标志不是对未来的预测；失败的那次读取不应触发打印，缓冲区也不能当新记录。",
+      "origin": "self-authored",
+      "source_ids": [
+        "da4e954eaf367e5b",
+        "de6baec6d118abc8"
+      ]
+    },
+    {
+      "id": "c45",
+      "type": "说明",
+      "difficulty": "进阶",
+      "module_id": "m09",
+      "prompt": "循环因 fgets 返回 NULL 而结束，一定证明正常到文件末尾吗？",
+      "answer": "不一定；还可检查 ferror(f)，区分 I/O 错误。",
+      "explanation": "同一个空返回可表示结束或出错。需要可靠区分二者时，在循环后查询流的状态。",
+      "origin": "self-authored",
+      "source_ids": [
+        "da4e954eaf367e5b",
+        "de6baec6d118abc8"
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "声明",
+      "definition": "告诉编译器一个名字表示何种类型的对象或函数。"
+    },
+    {
+      "term": "实参",
+      "definition": "在调用点交给函数的表达式，例如 gcd(18,12) 中的 18 和 12。"
+    },
+    {
+      "term": "形参",
+      "definition": "函数定义中接收实参值的局部名字，每次调用有自己的副本。"
+    },
+    {
+      "term": "左值",
+      "definition": "能指代某个对象的表达式；并非所有左值都允许被写入。"
+    },
+    {
+      "term": "下标",
+      "definition": "相对首元素的偏移量，n 个元素的可访问格号是 0 到 n-1。"
+    },
+    {
+      "term": "终止符",
+      "definition": "值为 0 的 char，标记字符串的结束，不计入 strlen 长度。"
+    },
+    {
+      "term": "短路",
+      "definition": "逻辑与或在左侧已能决定真假时不求右侧，不能拿按位运算代替。"
+    },
+    {
+      "term": "循环不变量",
+      "definition": "每次循环到达同一位置都成立的陈述，可用来解释算法为何正确。"
+    },
+    {
+      "term": "指针",
+      "definition": "能保存对象地址等信息的值；只有满足类型与生命周期条件，才可解引用。"
+    },
+    {
+      "term": "解引用",
+      "definition": "在指针指向有效对象时用 * 找到那个对象，既可以读取，也可能用于写入。"
+    },
+    {
+      "term": "生命周期",
+      "definition": "对象实际存在并可通过有效引用使用的时段；离开作用域和结束生命周期要按对象种类判断。"
+    },
+    {
+      "term": "流",
+      "definition": "标准库读写数据的抽象，有状态和位置；与屏幕上的文本本身不是一回事。"
+    },
+    {
+      "term": "EOF",
+      "definition": "标准库给出的负整型常量，用来报告相关操作的结束或失败，不能把它当普通文件字符。"
+    },
+    {
+      "term": "未定义行为",
+      "definition": "语言不规定发生什么；例如访问数组末格之外，不可把一次运行结果背成答案。"
+    }
+  ],
+  "plans": {
+    "rush": [
+      {
+        "title": "读一行",
+        "minutes": 6,
+        "action": "打开代码实验台第一例，遮住输出，写出 %d、&、%.1f 各负责什么。",
+        "module_ids": [
+          "m01"
+        ]
+      },
+      {
+        "title": "划边界",
+        "minutes": 5,
+        "action": "代入分档的 59、60，选出实际执行的一支，再检查小于号是否应包含等号。",
+        "module_ids": [
+          "m02"
+        ]
+      },
+      {
+        "title": "画状态",
+        "minutes": 8,
+        "action": "列出奇数求和每轮的 i 与 sum，再写负数数组访问的三个合法下标。",
+        "module_ids": [
+          "m03",
+          "m04"
+        ]
+      },
+      {
+        "title": "跟箭头",
+        "minutes": 6,
+        "action": "画 x、y、t 三个格，把交换的两次写入按顺序填上；写出字符数组的终止格。",
+        "module_ids": [
+          "m06",
+          "m07"
+        ]
+      },
+      {
+        "title": "闭卷验收",
+        "minutes": 5,
+        "action": "完成自测第 03、14、21、33 题；有错就用一句话记录错在类型、流程还是容量。",
+        "module_ids": [
+          "m01",
+          "m03",
+          "m05",
+          "m07"
+        ]
+      }
+    ],
+    "six_hour": [
+      {
+        "title": "输入与分支",
+        "minutes": 60,
+        "action": "读第 1、2 单元，每一例先预测输出；做第 01 至 10 题并改掉第一次读错的格式符。",
+        "module_ids": [
+          "m01",
+          "m02"
+        ]
+      },
+      {
+        "title": "循环与数组",
+        "minutes": 70,
+        "action": "手算奇数和和负数组最大值，画状态表；闭卷做第 11 至 20 题。",
+        "module_ids": [
+          "m03",
+          "m04"
+        ]
+      },
+      {
+        "title": "函数与指针",
+        "minutes": 75,
+        "action": "追一次 gcd 的形参变化，再用三个格子手演交换；做第 21 至 30 题。",
+        "module_ids": [
+          "m05",
+          "m06"
+        ]
+      },
+      {
+        "title": "字符串",
+        "minutes": 45,
+        "action": "画字符串容量与终止格，区分计数和求和；核第 31 至 35 题。",
+        "module_ids": [
+          "m07"
+        ]
+      },
+      {
+        "title": "结构与文件",
+        "minutes": 60,
+        "action": "一边画复制对象，一边画流当前位置。做第 36 至 45 题并回读错误分支。",
+        "module_ids": [
+          "m08",
+          "m09"
+        ]
+      },
+      {
+        "title": "重做易错题",
+        "minutes": 50,
+        "action": "合上解析重做所有上一次未通过的题，从实验台选两例写出普通输入与边界输入的路径。",
+        "module_ids": [
+          "m01",
+          "m02",
+          "m03",
+          "m04",
+          "m05",
+          "m06",
+          "m07",
+          "m08",
+          "m09"
+        ]
+      }
+    ],
+    "ten_hour": [
+      {
+        "title": "读程序骨架",
+        "minutes": 65,
+        "action": "把示例一逐个符号写成中文；用正常及第二项无效的输入分别追踪 scanf 的返回。",
+        "module_ids": [
+          "m01"
+        ]
+      },
+      {
+        "title": "分支边界",
+        "minutes": 55,
+        "action": "写出包含 85、100 的八个分界测试，用自测第 06 至 10 题检查逻辑与和条件链。",
+        "module_ids": [
+          "m02"
+        ]
+      },
+      {
+        "title": "循环与不变量",
+        "minutes": 70,
+        "action": "用 0、5、6 各画一张求和表；不用看答案写出每轮进入循环前的陈述。",
+        "module_ids": [
+          "m03"
+        ]
+      },
+      {
+        "title": "数组和排序",
+        "minutes": 70,
+        "action": "做第 16 至 20 题；手演全负数组最值与两趟冒泡，对比找到最大值和排完整表。",
+        "module_ids": [
+          "m04"
+        ]
+      },
+      {
+        "title": "函数调试",
+        "minutes": 65,
+        "action": "把 gcd 两组实参逐次替入，写错临时变量顺序一次再解释错误，闭卷做第 21 至 25 题。",
+        "module_ids": [
+          "m05"
+        ]
+      },
+      {
+        "title": "指针与字符串",
+        "minutes": 95,
+        "action": "复制交换和标签例的格子图，说明每个 & 和 *，以空串补一组过程；做第 26 至 35 题。",
+        "module_ids": [
+          "m06",
+          "m07"
+        ]
+      },
+      {
+        "title": "记录与流",
+        "minutes": 75,
+        "action": "把记录复制与别名分开，把写入与定位分开；预测文件打开失败后哪几句不执行。",
+        "module_ids": [
+          "m08",
+          "m09"
+        ]
+      },
+      {
+        "title": "整卷订正",
+        "minutes": 105,
+        "action": "不看解析做完 45 题；按类型记录错题，再从实验台重新预测相关例的输出并说出反例。",
+        "module_ids": [
+          "m01",
+          "m02",
+          "m03",
+          "m04",
+          "m05",
+          "m06",
+          "m07",
+          "m08",
+          "m09"
+        ]
+      }
+    ]
+  },
+  "formulas": [
+    {
+      "name": "整数除法与余数",
+      "expression": "a == (a / b) * b + a % b",
+      "meaning": "整数商按趋零方向截断；余数与商能重新还原被除数。",
+      "conditions": "整数 b 非零且商可表示。"
+    },
+    {
+      "name": "数组长度",
+      "expression": "sizeof a / sizeof a[0]",
+      "meaning": "所有元素的总字节数除以一个元素的字节数。",
+      "conditions": "此处 a 的类型必须确实是完整数组，不能是已调整为指针的函数参数。"
+    },
+    {
+      "name": "结构指针取成员",
+      "expression": "p->score  等价于  (*p).score",
+      "meaning": "先找到 p 指向的结构体对象，再选名为 score 的成员。",
+      "conditions": "p 指向一个仍有效且类型匹配的结构体对象。"
+    },
+    {
+      "name": "欧几里得递推",
+      "expression": "gcd(a,b) = gcd(b,a%b)",
+      "meaning": "整除 a、b 的数也同时整除 b 及余数，反之亦然。",
+      "conditions": "此例输入为正整数；先处理 b 为零的停止条件。"
+    }
+  ],
+  "source_review": [
+    {
+      "id": "04ee282530093d15",
+      "note": "原件是按习题编号列选项的答案串，缺少对应题干；不用它倒推出知识点或正确答案。"
+    },
+    {
+      "id": "0fd6b4cbdb9d2f54",
+      "note": "抽核压缩包中的表达式、条件和程序题，作为输入输出/分支的选材旁证，不复制试卷。"
+    },
+    {
+      "id": "ebc32f6a8349fe13",
+      "note": "压缩包共 185 个非目录条目，逐项清点并读取其中 137 个 C/C++ 源文件，抽核时间分支及求幂等写法。其余 48 个附件或生成物不声称精读，原包程序不执行。"
+    },
+    {
+      "id": "94faf916da3e35e7",
+      "note": "慕课网页留有学生提交与互评；用以识别作业场景，不呈现姓名、反馈、分数或学生代码。"
+    },
+    {
+      "id": "0756d2212f39271b",
+      "note": "核对格式化输入和类型转换考查方式；模块 1 另设两笔费用题，未照录题干及选项。"
+    },
+    {
+      "id": "da4e954eaf367e5b",
+      "note": "长截图分 23 段识别，并以原图抽核转义、逻辑和文件操作。仅作主题旁证，OCR 不能核准每个符号，页面不刊截图。"
+    },
+    {
+      "id": "86a777b1325828fc",
+      "note": "原图哈希与带 (1) 的截图一致，复用同一组分段 OCR 记录，不当作第二份独立证据。"
+    },
+    {
+      "id": "d1d67d5a4d36ea9c",
+      "note": "教材 PDF 共 309 页，本轮核验快照含 192 页文本/OCR。抽核程序流程与文件函数所在片段；例题另行编写；不将抽核或 OCR 当作逐页校勘。"
+    },
+    {
+      "id": "2f408ecb75cdd40a",
+      "note": "习题集含两整数的运算和主函数返回约定；用来定位整数除法和输入校验的练习方向。"
+    },
+    {
+      "id": "24c8d4ebd273fb62",
+      "note": "六幅题图做过 OCR，结构体声明、变量与成员是可辨主题；不采信自动识别误差较大的选项。"
+    },
+    {
+      "id": "c073f54eceed4c8c",
+      "note": "两页扫描试题的参数传递与函数题可辨，扫描符号有噪声，用来确认题型，不逐字录入。"
+    },
+    {
+      "id": "344fe03022cf48ed",
+      "note": "核过整除、奇偶条件和 scanf 格式题；模块 2 改用分数边界作为独立例子。"
+    },
+    {
+      "id": "5e8133a617d956fe",
+      "note": "同组材料带有参考填法，抽核循环结构和条件表达式；不把其中用法普遍推广到所有整数。"
+    },
+    {
+      "id": "9c751c826f8c7188",
+      "note": "核过含 break 的循环输出题；用于模块 3 的停止条件与逐轮纸面追踪。"
+    },
+    {
+      "id": "9f234788f2757591",
+      "note": "有函数传参和结构体传值的辨析；用于区分模块 6、8 的值副本和地址副本。"
+    },
+    {
+      "id": "f808be7a2afc053f",
+      "note": "课件章节从数据类型延伸到结构体和文件，供九单元层次核对，并非把课件所有章目列为考试范围。"
+    },
+    {
+      "id": "90484cfc640703d3",
+      "note": "另一版本课件同样列有预处理、指针和文件；章节结构不重复计为两条独立考试证据。"
+    },
+    {
+      "id": "ab4772f77f649cdf",
+      "note": "内容侧重计算机硬件和存储等大学计算机基础知识，并非一套 C 语言考纲，只用于划定边界。"
+    },
+    {
+      "id": "cb2eae76dee4339b",
+      "note": "程序填空含数列、下标与格式输出，作为预设空格时须给上下文的依据；另出填空不照搬。"
+    },
+    {
+      "id": "68084b7e089dcfce",
+      "note": "算法例题中有多重循环、数字处理，供循环及整数算法选材；示范程序不复制老式语法。"
+    },
+    {
+      "id": "f5f13b5e87971184",
+      "note": "题库含字符串引用、数组作实参的选择题，用来核对第 7 单元的数组和指针辨析。"
+    },
+    {
+      "id": "42f490075a93a3bf",
+      "note": "抽核作业包中结构体成绩、文件读入等源码和文档；部分旧 PPT 转换超时，临时文件与编译产物未作依据。"
+    },
+    {
+      "id": "dd2cad8baad793ff",
+      "note": "数组指针实验练习一维数组元素的指向，支撑第 4、6 单元；不要求背某次运行的地址数值。"
+    },
+    {
+      "id": "6c90dca7abc95178",
+      "note": "字符串与指针实验同时含数组源码、练习文档和编译产物；核可读代码与题意，编译产物不执行。"
+    },
+    {
+      "id": "de6baec6d118abc8",
+      "note": "系列实验包含结构体、链表及文件操作，抽核其中结构字段及 fopen 用法；本站只讲明示的基础范围，不冒充链表完整教程。"
+    },
+    {
+      "id": "3d4853bf0dae8c2c",
+      "note": "基本语句仿写练习安排输入输出、多种循环的操作；借用主动追踪的训练目标，不复刻题干。"
+    },
+    {
+      "id": "36bfed977eb8325e",
+      "note": "逻辑判断实验要求能读和书写逻辑表达式；以全新成绩分档题练边界，而非抄课程答案。"
+    },
+    {
+      "id": "5016ae134915d7ce",
+      "note": "简单循环实验有循环控制与流程图练习；本站用奇数和的纸面状态表验证条件及更新。"
+    },
+    {
+      "id": "e33a8498bfc527fb",
+      "note": "数组字符串实验明确数组初始化和元素引用；只核实际练习文档，临时锁文件不作来源。"
+    },
+    {
+      "id": "708c79e88f280a4d",
+      "note": "函数基础实验含计算器和运算符判断；用来设定输入约定与返回值两个观察点，自编 gcd 示范。"
+    },
+    {
+      "id": "6cce38952b197740",
+      "note": "函数和数组实验包含排序与按序输出；用来对照一次比较、一次交换、完成排序的不同含义。"
+    },
+    {
+      "id": "07e6071f3eb4c856",
+      "note": "指针实验含通过函数求数组最大最小值；用来辨析地址与值，本页用独立交换题演示。"
+    },
+    {
+      "id": "cdbe8cd96b7f196a",
+      "note": "实验报告模板区分程序修改、运行结果和结论，只用来设计调试复盘，不发布个人字段。"
+    },
+    {
+      "id": "7210f28a5e3ef59d",
+      "note": "运行与调试讲义区分语法错误和逻辑错误，保留先预测再实测的思路；不要求使用旧 VC 工程。"
+    },
+    {
+      "id": "5a632839aa87ecc5",
+      "note": "期末题含结构化程序、编译与连接等判断，说明存在辨析题型；不把旧平台文件后缀当 C 语言要求。"
+    },
+    {
+      "id": "c874a08ea42b536b",
+      "note": "另一路径的试卷与带 (1) 版本抽取文本相同，作为版本对照，不把重复内容增加为新增题。"
+    },
+    {
+      "id": "8550f2167bd639d9",
+      "note": "期中卷含标识符、常数和程序段等选择；只抽核题型，本站的选择及读程序题为独立编写。"
+    },
+    {
+      "id": "96ed12fe3f0fb0ca",
+      "note": "这份期中卷与另一份 DOCX 的文件哈希相同，记作同一来源的副本，不复制考卷、不重复计题。"
+    }
+  ],
+  "local_tools": [
+    {
+      "href": "lab.html",
+      "title": "代码实验台：沿着九段程序走一遍",
+      "description": "完整 C11 程序、逐步状态图和输出预测。全程站内，不用安装软件；示例轨迹固定，不是在线编译器。"
+    }
+  ],
+  "legacy_anchors": {
+    "sprint": "rush",
+    "note-1": "m01",
+    "note-2": "m03",
+    "note-3": "m04",
+    "note-4": "m06",
+    "note-5": "m09"
+  }
+}

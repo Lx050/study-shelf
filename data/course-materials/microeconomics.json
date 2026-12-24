@@ -5,7 +5,7 @@
   "downloaded": 4,
   "processed": 4,
   "bytes": 566979,
-  "text_chars": 140639,
+  "text_chars": 155610,
   "status_counts": {
     "processed": 4
   },
@@ -25,15 +25,15 @@
       "size": 43008,
       "sha256": "a6a002fef374e550b5d4c351c460b63c16f90463ec6f7855e32b52f6fa6e5c2b",
       "content_type": "application/msword",
-      "downloaded_at": "2026-12-24T07:15:01Z",
-      "pages": 5,
+      "downloaded_at": "2026-12-24T09:43:39Z",
+      "error": "",
+      "pages": 9,
       "ocr_pages": 0,
       "extractor": "libreoffice+pymupdf+ocr",
       "warnings": [],
       "converted_pdf": ".course-data/microeconomics/processed/9a9724d1624f2329-parts/converted/9a9724d1624f2329-2.杨小卿《微观经济学》练习题.pdf",
-      "processed_at": "2026-12-24T07:15:32Z",
-      "text_chars": 5204,
-      "error": ""
+      "processed_at": "2026-12-24T09:44:10Z",
+      "text_chars": 5522
     },
     {
       "id": "0d5b46f6a405a028",
@@ -49,15 +49,15 @@
       "size": 37376,
       "sha256": "2c559db142d1166bf53fd35cd006d667034fcb7544b3559b5a9ee1b8f698c5fc",
       "content_type": "application/msword",
-      "downloaded_at": "2026-12-24T07:13:53Z",
-      "pages": 9,
+      "downloaded_at": "2026-12-24T09:43:39Z",
+      "error": "",
+      "pages": 12,
       "ocr_pages": 0,
       "extractor": "libreoffice+pymupdf+ocr",
       "warnings": [],
       "converted_pdf": ".course-data/microeconomics/processed/0d5b46f6a405a028-parts/converted/0d5b46f6a405a028-微观经济学名词解释汇总(完整版).pdf",
-      "processed_at": "2026-12-24T07:15:44Z",
-      "text_chars": 10288,
-      "error": ""
+      "processed_at": "2026-12-24T09:44:11Z",
+      "text_chars": 10265
     },
     {
       "id": "0bd16c7d16f3a2ce",
@@ -73,12 +73,12 @@
       "size": 14531,
       "sha256": "967932a20b34eed788fca20d890b7282046a5c206cfccb784146a5b1ed9cb9ee",
       "content_type": "application/octet-stream",
-      "downloaded_at": "2026-12-24T07:13:54Z",
+      "downloaded_at": "2026-12-24T09:43:39Z",
       "extractor": "python-docx",
       "paragraphs": 30,
       "tables": 0,
       "warnings": [],
-      "processed_at": "2026-12-24T07:15:45Z",
+      "processed_at": "2026-12-24T09:43:44Z",
       "text_chars": 238,
       "error": ""
     },
@@ -96,15 +96,15 @@
       "size": 472064,
       "sha256": "b4dc2ade84ed0dccef672e075a7cf4729aa0689454f8ad1ae8b9e0a820d36d89",
       "content_type": "application/msword",
-      "downloaded_at": "2026-12-24T07:15:17Z",
-      "pages": 80,
+      "downloaded_at": "2026-12-24T09:43:44Z",
+      "error": "",
+      "pages": 150,
       "ocr_pages": 0,
       "extractor": "libreoffice+pymupdf+ocr",
       "warnings": [],
       "converted_pdf": ".course-data/microeconomics/processed/30311c7fbca54558-parts/converted/30311c7fbca54558-经济学复习资料.pdf",
-      "processed_at": "2026-12-24T07:16:00Z",
-      "text_chars": 124909,
-      "error": ""
+      "processed_at": "2026-12-24T09:44:19Z",
+      "text_chars": 139585
     }
   ]
 }

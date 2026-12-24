@@ -5,7 +5,7 @@
   "downloaded": 2,
   "processed": 2,
   "bytes": 6187420,
-  "text_chars": 10359,
+  "text_chars": 15399,
   "status_counts": {
     "processed": 2
   },
@@ -28,10 +28,12 @@
       "downloaded_at": "2026-12-24T05:20:25Z",
       "pages": 2,
       "ocr_pages": 2,
-      "extractor": "pymupdf+ocr",
-      "warnings": [],
-      "processed_at": "2026-12-24T05:20:53Z",
-      "text_chars": 2258,
+      "extractor": "pdftoppm+tesseract(chi_sim+eng); manual visual review",
+      "warnings": [
+        "OCR 对扫描题、手写答案和公式有误识；主题与公式均以逐页渲染图核对，不把手写答案当官方解答。"
+      ],
+      "processed_at": "2026-12-24T09:50:16Z",
+      "text_chars": 3850,
       "error": ""
     },
     {
@@ -50,11 +52,13 @@
       "content_type": "application/pdf",
       "downloaded_at": "2026-12-24T05:20:25Z",
       "pages": 17,
-      "ocr_pages": 0,
-      "extractor": "pymupdf+ocr",
-      "warnings": [],
-      "processed_at": "2026-12-24T05:20:54Z",
-      "text_chars": 8101,
+      "ocr_pages": 17,
+      "extractor": "pdftoppm+tesseract(chi_sim+eng); manual visual review",
+      "warnings": [
+        "OCR 对扫描题、手写答案和公式有误识；主题与公式均以逐页渲染图核对，不把手写答案当官方解答。"
+      ],
+      "processed_at": "2026-12-24T09:50:16Z",
+      "text_chars": 11549,
       "error": ""
     }
   ]

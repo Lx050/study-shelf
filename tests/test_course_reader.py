@@ -1,0 +1,57 @@
+"""Regression tests for opt-in course reading routes. No network or private material."""
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import sys
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
+from study_render import citations, external_supplement, insert_legacy_anchors, legacy_anchors, plan_section, render_local_tools
+
+
+class CourseReader(unittest.TestCase):
+    def test_existing_course_stays_opted_out(self):
+        self.assertEqual(('', ''), render_local_tools({}, Path('.')))
+        self.assertEqual({}, legacy_anchors({'modules': []}))
+        self.assertEqual('', external_supplement({}))
+        self.assertEqual('<p>ok</p>', insert_legacy_anchors('<p>ok</p>', {}))
+
+    def test_demo_is_local_and_escapes_labels(self):
+        with TemporaryDirectory() as folder:
+            p = Path(folder)
+            (p / 'lab.html').write_text('<title>Lab</title>')
+            tool = {'href': 'lab.html', 'title': '<比对>', 'description': 'A & B'}
+            button, section = render_local_tools({'local_tools': [tool]}, p)
+            self.assertIn('href="#local-tools"', button)
+            self.assertIn('href="lab.html"', section)
+            self.assertIn('&lt;比对&gt;', section)
+            self.assertIn('A &amp; B', section)
+            for value in ['../other/lab.html', 'https://example.org/', 'x.js', 'missing.html',
+                          'guide.html', 'lab.html#x', 'subdir/lab.html', 'a.txt']:
+                with self.subTest(value=value), self.assertRaises(ValueError):
+                    render_local_tools({'local_tools': [dict(tool, href=value)]}, p)
+            with self.assertRaises(ValueError):
+                render_local_tools({'local_tools': [tool, tool]}, p)
+
+    def test_aliases_target_correct_section(self):
+        course = dict(modules=[dict(id='m01')], legacy_anchors={'sprint':'rush','note-1':'m01'})
+        aliases = legacy_anchors(course)
+        page = insert_legacy_anchors('<section id="rush">计划</section><article id="m01">章节</article>', aliases)
+        self.assertIn('<section id="rush"><span id="sprint"', page)
+        self.assertIn('<article id="m01"><span id="note-1"', page)
+        with self.assertRaises(ValueError):
+            legacy_anchors(dict(course, legacy_anchors={'sprint':'missing'}))
+        with self.assertRaises(ValueError):
+            insert_legacy_anchors('<section id="rush">', aliases)
+
+    def test_on_site_reading_without_originals(self):
+        record={'a12345':dict(name='原件',source_page='https://source.example/doc')}
+        self.assertIn('href="#src-a12345"',citations(record,record,''))
+        self.assertIn('href="guide.html#src-a12345"',citations(record,record,'guide.html'))
+        self.assertIn('href="https://source.example/doc"',citations(record,record))
+        steps=[dict(title='先看这里',minutes=30,action='读并闭卷复述',module_ids=['m01'])]
+        self.assertIn('href="#m01"',plan_section('30分钟','rush',steps,{'m01':'第一课'}))
+        self.assertNotIn('href="#m01"',plan_section('30分钟','rush',steps))
+
+
+if __name__ == '__main__':
+    unittest.main()

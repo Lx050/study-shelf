@@ -5,7 +5,7 @@
   "downloaded": 35,
   "processed": 35,
   "bytes": 109236202,
-  "text_chars": 760570,
+  "text_chars": 364198,
   "status_counts": {
     "processed": 35
   },
@@ -25,14 +25,14 @@
       "size": 391695,
       "sha256": "acb6859c8149b1dfd5c1b456e228afbfafcb96eaa2bb7bcd4a7efd77a0e2e59f",
       "content_type": "application/octet-stream",
-      "downloaded_at": "2026-12-24T04:47:49Z",
-      "extractor": "python-docx",
-      "paragraphs": 95,
-      "tables": 0,
-      "warnings": [],
-      "processed_at": "2026-12-24T05:08:09Z",
+      "error": "",
+      "downloaded_at": "2026-12-24T09:43:07Z",
+      "processed_at": "2026-12-24T09:45:02Z",
       "text_chars": 2444,
-      "error": ""
+      "warnings": [],
+      "extractor": "python-docx: paragraphs and tables",
+      "paragraphs": 95,
+      "tables": 0
     },
     {
       "id": "06ee7a0ffb34cfa4",
@@ -48,13 +48,15 @@
       "size": 11392759,
       "sha256": "992bf228df922393d9e758fc18cc25516cdbb81bd53ece24ddca18869b33456f",
       "content_type": "application/zip",
-      "downloaded_at": "2026-12-24T04:47:51Z",
-      "extractor": "unar+recursive-extract",
+      "error": "",
+      "downloaded_at": "2026-12-24T09:43:11Z",
+      "processed_at": "2026-12-24T09:45:57Z",
+      "text_chars": 6155,
+      "warnings": [
+        "照片 OCR 可能错认手写、公式、方向；不据不清晰数字反推题目。"
+      ],
       "archive_entries": 11,
-      "warnings": [],
-      "processed_at": "2026-12-24T05:17:20Z",
-      "text_chars": 39776,
-      "error": ""
+      "extractor": "zipfile + Tesseract chi_sim+eng, all JPEG members"
     },
     {
       "id": "c99f6fe3da843bb1",
@@ -70,15 +72,14 @@
       "size": 989390,
       "sha256": "826e61f6781541e5abf6cfa304081bfe4550e5d87755c2d2bd9afa3264947d27",
       "content_type": "application/msword",
-      "downloaded_at": "2026-12-24T04:50:30Z",
-      "pages": 6,
-      "ocr_pages": 0,
-      "extractor": "libreoffice+pymupdf+ocr",
-      "warnings": [],
-      "converted_pdf": ".course-data/analog-electronics/processed/c99f6fe3da843bb1-parts/converted/c99f6fe3da843bb1-2016-2017年度模电期末（A卷）答案--姜博 (1) (1).pdf",
-      "processed_at": "2026-12-24T05:18:12Z",
-      "text_chars": 1479,
-      "error": ""
+      "error": "",
+      "downloaded_at": "2026-12-24T09:43:08Z",
+      "processed_at": "2026-12-24T09:45:02Z",
+      "text_chars": 17548,
+      "warnings": [
+        "仅作可辨认语句的交叉核对；未重建版式、公式对象或插图。三份答案副本字节相同。"
+      ],
+      "extractor": "UTF-16LE: recover legible text from legacy Word binary"
     },
     {
       "id": "408800c59124ae63",
@@ -94,15 +95,14 @@
       "size": 989390,
       "sha256": "826e61f6781541e5abf6cfa304081bfe4550e5d87755c2d2bd9afa3264947d27",
       "content_type": "application/msword",
-      "downloaded_at": "2026-12-24T04:47:50Z",
-      "pages": 6,
-      "ocr_pages": 0,
-      "extractor": "libreoffice+pymupdf+ocr",
-      "warnings": [],
-      "converted_pdf": ".course-data/analog-electronics/processed/408800c59124ae63-parts/converted/408800c59124ae63-2016-2017年度模电期末（A卷）答案--姜博 (1).pdf",
-      "processed_at": "2026-12-24T05:19:09Z",
-      "text_chars": 1479,
-      "error": ""
+      "error": "",
+      "downloaded_at": "2026-12-24T09:43:07Z",
+      "processed_at": "2026-12-24T09:45:02Z",
+      "text_chars": 17548,
+      "warnings": [
+        "仅作可辨认语句的交叉核对；未重建版式、公式对象或插图。三份答案副本字节相同。"
+      ],
+      "extractor": "UTF-16LE: recover legible text from legacy Word binary"
     },
     {
       "id": "d44b3a7e8db81277",
@@ -118,15 +118,14 @@
       "size": 989390,
       "sha256": "826e61f6781541e5abf6cfa304081bfe4550e5d87755c2d2bd9afa3264947d27",
       "content_type": "application/msword",
-      "downloaded_at": "2026-12-24T04:47:54Z",
-      "pages": 6,
-      "ocr_pages": 0,
-      "extractor": "libreoffice+pymupdf+ocr",
-      "warnings": [],
-      "converted_pdf": ".course-data/analog-electronics/processed/d44b3a7e8db81277-parts/converted/d44b3a7e8db81277-2016-2017年度模电期末（A卷）答案--姜博.pdf",
-      "processed_at": "2026-12-24T05:19:57Z",
-      "text_chars": 1479,
-      "error": ""
+      "error": "",
+      "downloaded_at": "2026-12-24T09:43:17Z",
+      "processed_at": "2026-12-24T09:45:02Z",
+      "text_chars": 17548,
+      "warnings": [
+        "仅作可辨认语句的交叉核对；未重建版式、公式对象或插图。三份答案副本字节相同。"
+      ],
+      "extractor": "UTF-16LE: recover legible text from legacy Word binary"
     },
     {
       "id": "fa4cc752736f9a09",
@@ -142,13 +141,15 @@
       "size": 11148862,
       "sha256": "d174e80e6bb0909fd31313475713c3cc8e1e5265511430337f3b25f98ccac2c0",
       "content_type": "application/zip",
-      "downloaded_at": "2026-12-24T04:51:36Z",
-      "extractor": "unar+recursive-extract",
+      "error": "",
+      "downloaded_at": "2026-12-24T09:43:14Z",
+      "processed_at": "2026-12-24T09:45:07Z",
+      "text_chars": 17557,
+      "warnings": [
+        "PPS 仅恢复可辨认文本；未播放内嵌或附带媒体，图像不用于数值结论。"
+      ],
       "archive_entries": 24,
-      "warnings": [],
-      "processed_at": "2026-12-24T05:20:00Z",
-      "text_chars": 1558,
-      "error": ""
+      "extractor": "zipfile + UTF-16LE: readable phrases from legacy slide binaries"
     },
     {
       "id": "0ab8db75abd858c9",
@@ -164,13 +165,15 @@
       "size": 248354,
       "sha256": "c1c3597d1657f823d6b9297c984f29d303c1f32d3dcb37f9cf76b2bcaea567e5",
       "content_type": "application/zip",
-      "downloaded_at": "2026-12-24T04:51:52Z",
-      "extractor": "unar+recursive-extract",
+      "error": "",
+      "downloaded_at": "2026-12-24T09:43:12Z",
+      "processed_at": "2026-12-24T09:45:02Z",
+      "text_chars": 17965,
+      "warnings": [
+        "PPS 仅恢复可辨认文本；未播放内嵌或附带媒体，图像不用于数值结论。"
+      ],
       "archive_entries": 13,
-      "warnings": [],
-      "processed_at": "2026-12-24T05:20:01Z",
-      "text_chars": 815,
-      "error": ""
+      "extractor": "zipfile + UTF-16LE: readable phrases from legacy slide binaries"
     },
     {
       "id": "168fc562fd9a85a6",
@@ -186,14 +189,19 @@
       "size": 3523148,
       "sha256": "ce4f4985fba0bc8f752566e12e07162a28fa06a50f2ac75d564540da4822c434",
       "content_type": "application/pdf",
-      "downloaded_at": "2026-12-24T04:50:33Z",
+      "error": "",
+      "downloaded_at": "2026-12-24T09:43:32Z",
+      "processed_at": "2026-12-24T09:45:11Z",
+      "text_chars": 911,
+      "warnings": [
+        "OCR 对批注、小字号及公式不可靠；历史卷题面只用人工核对的部分，答案另行推导。"
+      ],
+      "extractor": "PyMuPDF text layer (all pages) + selected Tesseract chi_sim+eng OCR",
       "pages": 1,
       "ocr_pages": 1,
-      "extractor": "pymupdf+ocr",
-      "warnings": [],
-      "processed_at": "2026-12-24T05:20:55Z",
-      "text_chars": 4864,
-      "error": ""
+      "ocr_page_numbers": [
+        1
+      ]
     },
     {
       "id": "f51251392c8bd9fb",
@@ -209,12 +217,14 @@
       "size": 357341,
       "sha256": "7709108f68935714545198f21f197d54057c2975043b7710941621909cc1380c",
       "content_type": "image/jpeg",
-      "downloaded_at": "2026-12-24T04:54:47Z",
-      "extractor": "pillow+tesseract",
-      "text_chars": 3065,
-      "warnings": [],
-      "processed_at": "2026-12-24T05:21:23Z",
-      "error": ""
+      "error": "",
+      "downloaded_at": "2026-12-24T09:43:32Z",
+      "processed_at": "2026-12-24T09:45:15Z",
+      "text_chars": 2274,
+      "warnings": [
+        "照片质量与手写造成识别不确定；不作为数值题或可复原原题的证据。"
+      ],
+      "extractor": "Pillow orientation + Tesseract chi_sim+eng"
     },
     {
       "id": "b75aa53ddf2d41a4",
@@ -230,12 +240,14 @@
       "size": 295158,
       "sha256": "3b10980e5370f378f2f2c5b7269c3330a3cf77c0e8c9e49c1c6179e97e528b3b",
       "content_type": "image/jpeg",
-      "downloaded_at": "2026-12-24T04:52:30Z",
-      "extractor": "pillow+tesseract",
-      "text_chars": 2821,
-      "warnings": [],
-      "processed_at": "2026-12-24T05:21:42Z",
-      "error": ""
+      "error": "",
+      "downloaded_at": "2026-12-24T09:43:32Z",
+      "processed_at": "2026-12-24T09:45:17Z",
+      "text_chars": 2119,
+      "warnings": [
+        "照片质量与手写造成识别不确定；不作为数值题或可复原原题的证据。"
+      ],
+      "extractor": "Pillow orientation + Tesseract chi_sim+eng"
     },
     {
       "id": "8612292446d0e92e",
@@ -251,12 +263,14 @@
       "size": 345904,
       "sha256": "7b1eb195a45f763644a1fa5e96572fec475142fb8e1fab2b0485628a6920d966",
       "content_type": "image/jpeg",
-      "downloaded_at": "2026-12-24T04:54:53Z",
-      "extractor": "pillow+tesseract",
-      "text_chars": 2312,
-      "warnings": [],
-      "processed_at": "2026-12-24T05:22:07Z",
-      "error": ""
+      "error": "",
+      "downloaded_at": "2026-12-24T09:43:32Z",
+      "processed_at": "2026-12-24T09:45:24Z",
+      "text_chars": 3038,
+      "warnings": [
+        "照片质量与手写造成识别不确定；不作为数值题或可复原原题的证据。"
+      ],
+      "extractor": "Pillow orientation + Tesseract chi_sim+eng"
     },
     {
       "id": "b6f98f375cf7e8b7",
@@ -272,12 +286,14 @@
       "size": 295581,
       "sha256": "22b99458a96431db3c7553680298ece367c8c57e915655d8e34e4e26b50fa53e",
       "content_type": "image/jpeg",
-      "downloaded_at": "2026-12-24T04:52:31Z",
-      "extractor": "pillow+tesseract",
-      "text_chars": 2622,
-      "warnings": [],
-      "processed_at": "2026-12-24T05:22:30Z",
-      "error": ""
+      "error": "",
+      "downloaded_at": "2026-12-24T09:43:37Z",
+      "processed_at": "2026-12-24T09:45:24Z",
+      "text_chars": 2240,
+      "warnings": [
+        "照片质量与手写造成识别不确定；不作为数值题或可复原原题的证据。"
+      ],
+      "extractor": "Pillow orientation + Tesseract chi_sim+eng"
     },
     {
       "id": "2619743f755e1033",
@@ -293,12 +309,14 @@
       "size": 349329,
       "sha256": "489044791401a75eba6aec773e8b3fb919246c063616ec768c408f1b19770be5",
       "content_type": "image/jpeg",
-      "downloaded_at": "2026-12-24T04:52:33Z",
-      "extractor": "pillow+tesseract",
-      "text_chars": 2564,
-      "warnings": [],
-      "processed_at": "2026-12-24T05:22:58Z",
-      "error": ""
+      "error": "",
+      "downloaded_at": "2026-12-24T09:43:39Z",
+      "processed_at": "2026-12-24T09:45:33Z",
+      "text_chars": 1899,
+      "warnings": [
+        "照片质量与手写造成识别不确定；不作为数值题或可复原原题的证据。"
+      ],
+      "extractor": "Pillow orientation + Tesseract chi_sim+eng"
     },
     {
       "id": "14d5be8af17e07d9",
@@ -314,12 +332,14 @@
       "size": 329700,
       "sha256": "27d0de3fb3260e1076d3c93a160b2b03cb1ac0442f42029a6ec62ee4abdb3bc1",
       "content_type": "image/jpeg",
-      "downloaded_at": "2026-12-24T04:55:53Z",
-      "extractor": "pillow+tesseract",
-      "text_chars": 4298,
-      "warnings": [],
-      "processed_at": "2026-12-24T05:23:23Z",
-      "error": ""
+      "error": "",
+      "downloaded_at": "2026-12-24T09:43:37Z",
+      "processed_at": "2026-12-24T09:45:34Z",
+      "text_chars": 3026,
+      "warnings": [
+        "照片质量与手写造成识别不确定；不作为数值题或可复原原题的证据。"
+      ],
+      "extractor": "Pillow orientation + Tesseract chi_sim+eng"
     },
     {
       "id": "9812a6156336be29",
@@ -335,14 +355,33 @@
       "size": 28657633,
       "sha256": "716b835e1b1278cca11f782e9208d74e3878f4e818d95a800459cde797bf2fa5",
       "content_type": "application/pdf",
-      "downloaded_at": "2026-12-24T04:54:55Z",
+      "error": "",
+      "downloaded_at": "2026-12-24T09:43:44Z",
+      "processed_at": "2026-12-24T09:46:59Z",
+      "text_chars": 18664,
+      "warnings": [
+        "670 页扫描教材仅抽页 OCR；保留可用原生文本，不作逐页复核或全书引述。"
+      ],
+      "extractor": "PyMuPDF text layer (all pages) + selected Tesseract chi_sim+eng OCR",
       "pages": 670,
-      "ocr_pages": 658,
-      "extractor": "pymupdf+ocr",
-      "warnings": [],
-      "processed_at": "2026-12-24T06:43:35Z",
-      "text_chars": 481070,
-      "error": ""
+      "ocr_pages": 15,
+      "ocr_page_numbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        15,
+        31,
+        67,
+        141,
+        196,
+        381,
+        551
+      ]
     },
     {
       "id": "6173da195a9c0fc9",
@@ -358,14 +397,17 @@
       "size": 8097741,
       "sha256": "8ac19a3f6c0958163b28d5161bb880931ecdfcf344aa5d8d2e8494392f59b4c1",
       "content_type": "application/pdf",
-      "downloaded_at": "2026-12-24T04:57:03Z",
-      "pages": 139,
-      "ocr_pages": 0,
-      "extractor": "pymupdf+ocr",
+      "error": "",
+      "downloaded_at": "2026-12-24T09:43:54Z",
+      "processed_at": "2026-12-24T09:45:36Z",
+      "text_chars": 87424,
       "warnings": [],
-      "processed_at": "2026-12-24T06:43:37Z",
-      "text_chars": 127260,
-      "error": ""
+      "extractor": "PyMuPDF text layer (all pages) + selected Tesseract chi_sim+eng OCR",
+      "pages": 139,
+      "ocr_pages": 1,
+      "ocr_page_numbers": [
+        31
+      ]
     },
     {
       "id": "99b1e7956183e78b",
@@ -381,14 +423,14 @@
       "size": 106795,
       "sha256": "6c5de0ba519a9021678cb97202d93e89b337d3adfeb22d98a9ee809492e19716",
       "content_type": "application/octet-stream",
-      "downloaded_at": "2026-12-24T04:55:02Z",
-      "extractor": "python-docx",
-      "paragraphs": 49,
-      "tables": 3,
+      "error": "",
+      "downloaded_at": "2026-12-24T09:43:53Z",
+      "processed_at": "2026-12-24T09:45:36Z",
+      "text_chars": 1866,
       "warnings": [],
-      "processed_at": "2026-12-24T06:43:38Z",
-      "text_chars": 1804,
-      "error": ""
+      "extractor": "python-docx: paragraphs and tables",
+      "paragraphs": 49,
+      "tables": 3
     },
     {
       "id": "496117d60716d528",
@@ -404,14 +446,14 @@
       "size": 108487,
       "sha256": "49ffeaa7fd8c405fcf8bd0096eb435d07685dd676c785ff3ac8a071147bead23",
       "content_type": "application/octet-stream",
-      "downloaded_at": "2026-12-24T04:55:14Z",
-      "extractor": "python-docx",
-      "paragraphs": 76,
-      "tables": 5,
+      "error": "",
+      "downloaded_at": "2026-12-24T09:43:53Z",
+      "processed_at": "2026-12-24T09:45:36Z",
+      "text_chars": 3210,
       "warnings": [],
-      "processed_at": "2026-12-24T06:43:38Z",
-      "text_chars": 3042,
-      "error": ""
+      "extractor": "python-docx: paragraphs and tables",
+      "paragraphs": 76,
+      "tables": 5
     },
     {
       "id": "52eafb6e30696273",
@@ -427,14 +469,14 @@
       "size": 618633,
       "sha256": "403c0054df93a91cec3f0c80683161e8a9ec738a1d2bfef7bac4f970acd877b4",
       "content_type": "application/octet-stream",
-      "downloaded_at": "2026-12-24T04:58:52Z",
-      "extractor": "python-docx",
-      "paragraphs": 87,
-      "tables": 7,
+      "error": "",
+      "downloaded_at": "2026-12-24T09:43:53Z",
+      "processed_at": "2026-12-24T09:45:36Z",
+      "text_chars": 1910,
       "warnings": [],
-      "processed_at": "2026-12-24T06:43:38Z",
-      "text_chars": 1785,
-      "error": ""
+      "extractor": "python-docx: paragraphs and tables",
+      "paragraphs": 87,
+      "tables": 7
     },
     {
       "id": "c8506acb51704855",
@@ -450,14 +492,14 @@
       "size": 313940,
       "sha256": "7cf540950a872e3cba8e6adf3afd5d8d0dafa9098bc1238dfcd39cce408ba2ea",
       "content_type": "application/octet-stream",
-      "downloaded_at": "2026-12-24T04:57:02Z",
-      "extractor": "python-docx",
-      "paragraphs": 74,
-      "tables": 6,
+      "error": "",
+      "downloaded_at": "2026-12-24T09:43:57Z",
+      "processed_at": "2026-12-24T09:45:36Z",
+      "text_chars": 2737,
       "warnings": [],
-      "processed_at": "2026-12-24T06:43:38Z",
-      "text_chars": 2545,
-      "error": ""
+      "extractor": "python-docx: paragraphs and tables",
+      "paragraphs": 74,
+      "tables": 6
     },
     {
       "id": "29347949fb6cc1ae",
@@ -473,14 +515,14 @@
       "size": 626713,
       "sha256": "4d2e7533059553603be9d50ada67d17bd63fc2a4ae791d8fabbb66464549c0af",
       "content_type": "application/octet-stream",
-      "downloaded_at": "2026-12-24T04:57:03Z",
-      "extractor": "python-docx",
-      "paragraphs": 96,
-      "tables": 3,
+      "error": "",
+      "downloaded_at": "2026-12-24T09:43:57Z",
+      "processed_at": "2026-12-24T09:45:36Z",
+      "text_chars": 2976,
       "warnings": [],
-      "processed_at": "2026-12-24T06:43:38Z",
-      "text_chars": 2686,
-      "error": ""
+      "extractor": "python-docx: paragraphs and tables",
+      "paragraphs": 96,
+      "tables": 3
     },
     {
       "id": "fba449516d726e88",
@@ -496,14 +538,14 @@
       "size": 238817,
       "sha256": "d45e21a87eac49497196f1070698deedda488ca17b94372e0eeca70ddd923754",
       "content_type": "application/octet-stream",
-      "downloaded_at": "2026-12-24T04:57:38Z",
-      "extractor": "python-docx",
-      "paragraphs": 93,
-      "tables": 5,
+      "error": "",
+      "downloaded_at": "2026-12-24T09:43:59Z",
+      "processed_at": "2026-12-24T09:45:37Z",
+      "text_chars": 3811,
       "warnings": [],
-      "processed_at": "2026-12-24T06:43:38Z",
-      "text_chars": 3255,
-      "error": ""
+      "extractor": "python-docx: paragraphs and tables",
+      "paragraphs": 93,
+      "tables": 5
     },
     {
       "id": "f2480b274e465bb1",
@@ -519,14 +561,14 @@
       "size": 241541,
       "sha256": "db463ed11d4652528d5dfe59e100f6ae9d02f2b548ccb56cb830632ddf10a374",
       "content_type": "application/octet-stream",
-      "downloaded_at": "2026-12-24T04:57:10Z",
-      "extractor": "python-docx",
-      "paragraphs": 64,
-      "tables": 1,
+      "error": "",
+      "downloaded_at": "2026-12-24T09:43:59Z",
+      "processed_at": "2026-12-24T09:45:37Z",
+      "text_chars": 1642,
       "warnings": [],
-      "processed_at": "2026-12-24T06:43:39Z",
-      "text_chars": 1581,
-      "error": ""
+      "extractor": "python-docx: paragraphs and tables",
+      "paragraphs": 64,
+      "tables": 1
     },
     {
       "id": "19cd278fbbcf8642",
@@ -542,14 +584,14 @@
       "size": 2206924,
       "sha256": "a5778c92f9a9ea23f1ed621e33e4d586f26dee46d3ab301616fc165e9e13905c",
       "content_type": "application/octet-stream",
-      "downloaded_at": "2026-12-24T04:57:13Z",
-      "extractor": "python-docx",
-      "paragraphs": 115,
-      "tables": 1,
+      "error": "",
+      "downloaded_at": "2026-12-24T09:44:11Z",
+      "processed_at": "2026-12-24T09:45:37Z",
+      "text_chars": 3102,
       "warnings": [],
-      "processed_at": "2026-12-24T06:43:39Z",
-      "text_chars": 3069,
-      "error": ""
+      "extractor": "python-docx: paragraphs and tables",
+      "paragraphs": 115,
+      "tables": 1
     },
     {
       "id": "2585397131cd5491",
@@ -565,14 +607,14 @@
       "size": 328171,
       "sha256": "26726e40f4b233b389657a902a91a93b36487e828968a4d3151eb4965d425daa",
       "content_type": "application/octet-stream",
-      "downloaded_at": "2026-12-24T04:57:14Z",
-      "extractor": "python-docx",
-      "paragraphs": 91,
-      "tables": 4,
+      "error": "",
+      "downloaded_at": "2026-12-24T09:44:09Z",
+      "processed_at": "2026-12-24T09:45:37Z",
+      "text_chars": 2842,
       "warnings": [],
-      "processed_at": "2026-12-24T06:43:39Z",
-      "text_chars": 2475,
-      "error": ""
+      "extractor": "python-docx: paragraphs and tables",
+      "paragraphs": 91,
+      "tables": 4
     },
     {
       "id": "b88052215e98ac13",
@@ -588,13 +630,15 @@
       "size": 523426,
       "sha256": "786157423334b46f7874e805a0a148b948f237209b6702c6adc607ec56b131b6",
       "content_type": "application/zip",
-      "downloaded_at": "2026-12-24T04:57:15Z",
-      "extractor": "unar+recursive-extract",
+      "error": "",
+      "downloaded_at": "2026-12-24T09:44:11Z",
+      "processed_at": "2026-12-24T09:45:37Z",
+      "text_chars": 184,
+      "warnings": [
+        "仅清点仿真文件及主题；未运行 Multisim，不作仿真验证。"
+      ],
       "archive_entries": 6,
-      "warnings": [],
-      "processed_at": "2026-12-24T06:43:40Z",
-      "text_chars": 453,
-      "error": ""
+      "extractor": "zipfile: decoded GBK names of MS14 members"
     },
     {
       "id": "280593dd70e19875",
@@ -610,13 +654,15 @@
       "size": 1556484,
       "sha256": "5a64b35e638f79c01404fa109260836950201253a9e31e7a17b0f051a9bb1ed5",
       "content_type": "application/zip",
-      "downloaded_at": "2026-12-24T04:57:17Z",
-      "extractor": "unar+recursive-extract",
+      "error": "",
+      "downloaded_at": "2026-12-24T09:44:10Z",
+      "processed_at": "2026-12-24T09:46:51Z",
+      "text_chars": 17520,
+      "warnings": [
+        "照片 OCR 可能错认手写、公式、方向；不据不清晰数字反推题目。"
+      ],
       "archive_entries": 12,
-      "warnings": [],
-      "processed_at": "2026-12-24T06:45:46Z",
-      "text_chars": 20017,
-      "error": ""
+      "extractor": "zipfile + Tesseract chi_sim+eng, all JPEG members"
     },
     {
       "id": "fe9b28ff4ce928a6",
@@ -632,14 +678,14 @@
       "size": 531813,
       "sha256": "2cb8df56e6b8f1570da93a118f228b5d58402ef92a4dcc636e7c2082212d86cb",
       "content_type": "application/octet-stream",
-      "downloaded_at": "2026-12-24T04:57:24Z",
-      "extractor": "python-docx",
-      "paragraphs": 614,
-      "tables": 0,
+      "error": "",
+      "downloaded_at": "2026-12-24T09:44:15Z",
+      "processed_at": "2026-12-24T09:45:58Z",
+      "text_chars": 8054,
       "warnings": [],
-      "processed_at": "2026-12-24T06:45:46Z",
-      "text_chars": 7732,
-      "error": ""
+      "extractor": "python-docx: paragraphs and tables",
+      "paragraphs": 614,
+      "tables": 0
     },
     {
       "id": "4230624bee306c8b",
@@ -655,14 +701,15 @@
       "size": 1454696,
       "sha256": "bcbe165a21eda3740998fc6e3ae33c4b2a2eb56e524f2cfed3da9da57cf24fab",
       "content_type": "application/pdf",
-      "downloaded_at": "2026-12-24T05:03:54Z",
+      "error": "",
+      "downloaded_at": "2026-12-24T09:44:15Z",
+      "processed_at": "2026-12-24T09:45:58Z",
+      "text_chars": 6954,
+      "warnings": [],
+      "extractor": "PyMuPDF text layer (all pages) + selected Tesseract chi_sim+eng OCR",
       "pages": 22,
       "ocr_pages": 0,
-      "extractor": "pymupdf+ocr",
-      "warnings": [],
-      "processed_at": "2026-12-24T06:45:46Z",
-      "text_chars": 8866,
-      "error": ""
+      "ocr_page_numbers": []
     },
     {
       "id": "6db09f574772e9dd",
@@ -678,14 +725,14 @@
       "size": 369410,
       "sha256": "257e8a77f847e97090c68bdacc7e7f7fd0cf0a9cbe6ba592d2c75b2b58d06013",
       "content_type": "application/octet-stream",
-      "downloaded_at": "2026-12-24T04:57:39Z",
-      "extractor": "python-docx",
-      "paragraphs": 443,
-      "tables": 0,
+      "error": "",
+      "downloaded_at": "2026-12-24T09:44:13Z",
+      "processed_at": "2026-12-24T09:45:58Z",
+      "text_chars": 6521,
       "warnings": [],
-      "processed_at": "2026-12-24T06:45:47Z",
-      "text_chars": 6317,
-      "error": ""
+      "extractor": "python-docx: paragraphs and tables",
+      "paragraphs": 443,
+      "tables": 0
     },
     {
       "id": "0f968d6855b3b541",
@@ -701,13 +748,15 @@
       "size": 606830,
       "sha256": "850ce15d9f840a2bfb397861b1165af8e9adbcaa0879f2099cf9e1b03c1dbead",
       "content_type": "application/zip",
-      "downloaded_at": "2026-12-24T05:02:08Z",
-      "extractor": "unar+recursive-extract",
+      "error": "",
+      "downloaded_at": "2026-12-24T09:44:13Z",
+      "processed_at": "2026-12-24T09:46:20Z",
+      "text_chars": 6143,
+      "warnings": [
+        "照片 OCR 可能错认手写、公式、方向；不据不清晰数字反推题目。"
+      ],
       "archive_entries": 4,
-      "warnings": [],
-      "processed_at": "2026-12-24T06:46:29Z",
-      "text_chars": 8205,
-      "error": ""
+      "extractor": "zipfile + Tesseract chi_sim+eng, all JPEG members"
     },
     {
       "id": "aff7844dfe503951",
@@ -723,14 +772,23 @@
       "size": 6694400,
       "sha256": "5210244815791707c9eef2af3823623ddb16979143f08c6e5f812f9ec5b2a9ab",
       "content_type": "application/pdf",
-      "downloaded_at": "2026-12-24T05:05:36Z",
+      "error": "",
+      "downloaded_at": "2026-12-24T09:44:32Z",
+      "processed_at": "2026-12-24T09:46:53Z",
+      "text_chars": 3280,
+      "warnings": [
+        "OCR 对批注、小字号及公式不可靠；历史卷题面只用人工核对的部分，答案另行推导。"
+      ],
+      "extractor": "PyMuPDF text layer (all pages) + selected Tesseract chi_sim+eng OCR",
       "pages": 5,
       "ocr_pages": 5,
-      "extractor": "pymupdf+ocr",
-      "warnings": [],
-      "processed_at": "2026-12-24T06:46:56Z",
-      "text_chars": 3346,
-      "error": ""
+      "ocr_page_numbers": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
     },
     {
       "id": "ffe0843176439202",
@@ -746,14 +804,23 @@
       "size": 7061610,
       "sha256": "f56361dfb866b6d9cb515ba8e42871db7fc7179bed8772c092865e562df3a796",
       "content_type": "application/pdf",
-      "downloaded_at": "2026-12-24T05:02:17Z",
+      "error": "",
+      "downloaded_at": "2026-12-24T09:44:32Z",
+      "processed_at": "2026-12-24T09:47:03Z",
+      "text_chars": 1534,
+      "warnings": [
+        "OCR 对批注、小字号及公式不可靠；历史卷题面只用人工核对的部分，答案另行推导。"
+      ],
+      "extractor": "PyMuPDF text layer (all pages) + selected Tesseract chi_sim+eng OCR",
       "pages": 5,
       "ocr_pages": 5,
-      "extractor": "pymupdf+ocr",
-      "warnings": [],
-      "processed_at": "2026-12-24T06:47:11Z",
-      "text_chars": 1385,
-      "error": ""
+      "ocr_page_numbers": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
     },
     {
       "id": "257d37faf4c56aff",
@@ -769,13 +836,15 @@
       "size": 1004313,
       "sha256": "206f60f9035dc83d237896e485b53970893c3a26ad6fe52d85ba44c92ad49c5e",
       "content_type": "application/zip",
-      "downloaded_at": "2026-12-24T05:02:19Z",
-      "extractor": "unar+recursive-extract",
+      "error": "",
+      "downloaded_at": "2026-12-24T09:44:31Z",
+      "processed_at": "2026-12-24T09:46:53Z",
+      "text_chars": 30198,
+      "warnings": [
+        "PPS 仅恢复可辨认文本；未播放内嵌或附带媒体，图像不用于数值结论。"
+      ],
       "archive_entries": 15,
-      "warnings": [],
-      "processed_at": "2026-12-24T06:47:12Z",
-      "text_chars": 931,
-      "error": ""
+      "extractor": "zipfile + UTF-16LE: readable phrases from legacy slide binaries"
     },
     {
       "id": "51f37e9f49c7990d",
@@ -791,13 +860,16 @@
       "size": 16241824,
       "sha256": "19fa447d19a073c38aff5099ac84a001530dc85244c3be052e9d40f266e4cf9c",
       "content_type": "application/zip",
-      "downloaded_at": "2026-12-24T05:08:08Z",
-      "extractor": "unar+recursive-extract",
+      "error": "",
+      "downloaded_at": "2026-12-24T09:44:37Z",
+      "processed_at": "2026-12-24T09:46:53Z",
+      "text_chars": 41354,
+      "warnings": [
+        "PPS 仅恢复可辨认文本；未播放内嵌或附带媒体，图像不用于数值结论。"
+      ],
       "archive_entries": 18,
-      "warnings": [],
-      "processed_at": "2026-12-24T06:47:14Z",
-      "text_chars": 1170,
-      "error": ""
+      "extractor": "zipfile + UTF-16LE: readable phrases from legacy slide binaries"
     }
-  ]
+  ],
+  "verification_scope": "逐文件校验原件大小和 SHA-256；文字和核读深度见各条记录。相同 SHA 不重复当作独立题源。"
 }

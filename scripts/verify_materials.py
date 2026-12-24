@@ -20,11 +20,20 @@ def digest(path):
 def main():
     parser = argparse.ArgumentParser(description='Verify original files, SHA-256 hashes and processed texts.')
     parser.add_argument('--study-only', action='store_true', help='verify only courses with a complete study.json')
+    parser.add_argument('--slug', action='append', default=[], help='Verify selected courses only; repeat for more.')
+    parser.add_argument('--report', type=Path, help='Write a separate verification JSON to this path.')
     args = parser.parse_args()
+    if args.slug and not args.report:
+        parser.error('--slug requires --report so a partial run cannot replace the full-site record')
     errors = []
     course_summaries = []
     manifest = json.loads((ROOT / 'data/library-manifest.json').read_text())
     courses = manifest['courses']
+    if args.slug:
+        selected = set(args.slug)
+        if selected - {c['slug'] for c in courses}:
+            parser.error('unknown selected course')
+        courses = [c for c in courses if c['slug'] in selected]
     if args.study_only:
         courses = [course for course in courses if (ROOT / 'courses' / course['slug'] / 'study.json').is_file()]
     for index, course in enumerate(courses, 1):
@@ -61,12 +70,12 @@ def main():
         course_summaries.append({'slug': slug, 'files': len(ledger.get('records', [])), 'bytes': raw_bytes, 'text_chars': text_chars})
         print(f'[{index}/{len(courses)}] {slug}: {len(ledger.get("records", []))} files, {raw_bytes} bytes', flush=True)
     report = {
-        'scope': 'study-only' if args.study_only else 'all-courses',
+        'scope': 'selected-courses' if args.slug else ('study-only' if args.study_only else 'all-courses'),
         'courses': len(course_summaries), 'files': sum(c['files'] for c in course_summaries),
         'bytes': sum(c['bytes'] for c in course_summaries), 'text_chars': sum(c['text_chars'] for c in course_summaries),
         'sha256_verified': not errors, 'errors': errors, 'course_summaries': course_summaries,
     }
-    (ROOT / 'data/material-verification.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
+    (args.report or (ROOT / 'data/material-verification.json')).write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
     print(json.dumps({k: v for k, v in report.items() if k not in {'errors', 'course_summaries'}}, ensure_ascii=False, indent=2))
     if errors:
         print('\n'.join(errors))

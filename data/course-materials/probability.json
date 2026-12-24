@@ -5,9 +5,9 @@
   "downloaded": 6,
   "processed": 6,
   "bytes": 60793227,
-  "text_chars": 310739,
+  "text_chars": 290724,
   "status_counts": {
-    "processed": 6
+    "processed_with_warning": 6
   },
   "complete": true,
   "records": [
@@ -21,16 +21,18 @@
       "local_file": ".course-data/probability/originals/eb85bef13c29d7af-2018概率论期末考试卷及老师上课漏的五道大题.zip",
       "processed_text": ".course-data/probability/processed/eb85bef13c29d7af.txt",
       "download_status": "downloaded",
-      "process_status": "processed",
+      "process_status": "processed_with_warning",
       "size": 478713,
       "sha256": "edbc2b85e99ae14588d252a6c902d5e995aa6dab7e3693a61f867e556868c236",
       "content_type": "application/zip",
-      "downloaded_at": "2026-12-24T03:51:32Z",
-      "extractor": "unar+recursive-extract",
+      "downloaded_at": "2026-12-24T09:43:07Z",
+      "extractor": "zipfile+Pillow+Tesseract chi_sim/eng",
       "archive_entries": 3,
-      "warnings": [],
-      "processed_at": "2026-12-24T03:54:17Z",
-      "text_chars": 4896,
+      "warnings": [
+        "手写解题与卷面照片的公式 OCR 误差较多，本版以原图目视核对主题，不采用识别出的原题答案。"
+      ],
+      "processed_at": "2026-12-24T09:44:20Z",
+      "text_chars": 3406,
       "error": ""
     },
     {
@@ -43,16 +45,18 @@
       "local_file": ".course-data/probability/originals/c2261ff39fd08e43-2018概率论期末试卷.zip",
       "processed_text": ".course-data/probability/processed/c2261ff39fd08e43.txt",
       "download_status": "downloaded",
-      "process_status": "processed",
+      "process_status": "processed_with_warning",
       "size": 9932542,
       "sha256": "e61970aeac20e464641e1f8fac03d02cef99ea63d65d43636c395ed7b4a52d9e",
       "content_type": "application/zip",
-      "downloaded_at": "2026-12-24T03:51:43Z",
-      "extractor": "unar+recursive-extract",
+      "downloaded_at": "2026-12-24T09:43:07Z",
+      "extractor": "zipfile+Pillow+Tesseract chi_sim/eng",
       "archive_entries": 2,
-      "warnings": [],
-      "processed_at": "2026-12-24T03:55:40Z",
-      "text_chars": 3927,
+      "warnings": [
+        "两幅试卷照片有折痕、裁切和公式识别误差，本版在原图辨认题型，不逐题转载。"
+      ],
+      "processed_at": "2026-12-24T09:44:20Z",
+      "text_chars": 2886,
       "error": ""
     },
     {
@@ -65,17 +69,19 @@
       "local_file": ".course-data/probability/originals/6ce79da78bd20d98-《概率论与数理统计习题全解指南》浙大版（第四版）答案.pdf",
       "processed_text": ".course-data/probability/processed/6ce79da78bd20d98.txt",
       "download_status": "downloaded",
-      "process_status": "processed",
+      "process_status": "processed_with_warning",
       "size": 48379614,
       "sha256": "4043e251670800aee4ceff5c0c53144a645c3379f57a5b0a17498a94d920e5df",
       "content_type": "application/pdf",
-      "downloaded_at": "2026-12-24T03:52:45Z",
+      "downloaded_at": "2026-12-24T09:43:27Z",
       "pages": 299,
       "ocr_pages": 298,
-      "extractor": "pymupdf+ocr",
-      "warnings": [],
-      "processed_at": "2026-12-24T06:00:51Z",
-      "text_chars": 269329,
+      "extractor": "PyMuPDF+Tesseract chi_sim/eng",
+      "warnings": [
+        "299 页扫描书按 PDF 页提取、抽查章节；识别文本不等于逐字人工校对，公式不能直接作为标准答案。"
+      ],
+      "processed_at": "2026-12-24T09:51:30Z",
+      "text_chars": 266931,
       "error": ""
     },
     {
@@ -88,17 +94,19 @@
       "local_file": ".course-data/probability/originals/a14134f75315d73c-概率论 重要公式及性质.pdf",
       "processed_text": ".course-data/probability/processed/a14134f75315d73c.txt",
       "download_status": "downloaded",
-      "process_status": "processed",
+      "process_status": "processed_with_warning",
       "size": 1298344,
       "sha256": "586940d397d509b9ebe1ae49ba2dc2b0977c59a717ec2fcb417979ef325b3f4f",
       "content_type": "application/pdf",
-      "downloaded_at": "2026-12-24T03:51:44Z",
+      "downloaded_at": "2026-12-24T09:43:10Z",
       "pages": 31,
-      "ocr_pages": 0,
-      "extractor": "pymupdf+ocr",
-      "warnings": [],
-      "processed_at": "2026-12-24T06:00:52Z",
-      "text_chars": 23308,
+      "ocr_pages": 31,
+      "extractor": "PyMuPDF+Tesseract chi_sim/eng",
+      "warnings": [
+        "内嵌字体映射异常，跳过损坏文本层，对 31 页原图做本地 OCR；章名可核，算式另以原理推导。"
+      ],
+      "processed_at": "2026-12-24T09:44:37Z",
+      "text_chars": 8261,
       "error": ""
     },
     {
@@ -111,17 +119,19 @@
       "local_file": ".course-data/probability/originals/9884b1d600bb959a-概率论期中考试试题与答案.pdf",
       "processed_text": ".course-data/probability/processed/9884b1d600bb959a.txt",
       "download_status": "downloaded",
-      "process_status": "processed",
+      "process_status": "processed_with_warning",
       "size": 531485,
       "sha256": "8238f1bcee8a7ff934da3e61bbf00ecb652605e478918ee51bcbe92f33545e47",
       "content_type": "application/pdf",
-      "downloaded_at": "2026-12-24T03:52:59Z",
+      "downloaded_at": "2026-12-24T09:43:10Z",
       "pages": 6,
       "ocr_pages": 0,
-      "extractor": "pymupdf+ocr",
-      "warnings": [],
-      "processed_at": "2026-12-24T06:00:52Z",
-      "text_chars": 6119,
+      "extractor": "PyMuPDF native text",
+      "warnings": [
+        "部分数学符号由旧式字体编码组成，不能以抽取字符串代替原公式。"
+      ],
+      "processed_at": "2026-12-24T09:44:05Z",
+      "text_chars": 6049,
       "error": ""
     },
     {
@@ -134,17 +144,19 @@
       "local_file": ".course-data/probability/originals/8279ff7eeb724d00-概率论期末复习知识点.docx",
       "processed_text": ".course-data/probability/processed/8279ff7eeb724d00.txt",
       "download_status": "downloaded",
-      "process_status": "processed",
+      "process_status": "processed_with_warning",
       "size": 172529,
       "sha256": "ae932f5ccac3506ddd527ba492732b4c0f78a14668350836ed7e8042b2ad8f7a",
       "content_type": "application/octet-stream",
-      "downloaded_at": "2026-12-24T03:51:45Z",
-      "extractor": "python-docx",
+      "downloaded_at": "2026-12-24T09:43:29Z",
+      "extractor": "python-docx paragraphs+tables",
       "paragraphs": 232,
       "tables": 3,
-      "warnings": [],
-      "processed_at": "2026-12-24T06:00:53Z",
-      "text_chars": 3160,
+      "warnings": [
+        "段落及表格文字已提取，嵌入公式对象不完整，未将缺字猜作原文。"
+      ],
+      "processed_at": "2026-12-24T09:44:05Z",
+      "text_chars": 3191,
       "error": ""
     }
   ]

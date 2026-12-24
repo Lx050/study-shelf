@@ -1,0 +1,41 @@
+{
+  "scope": "selected-courses",
+  "courses": 5,
+  "files": 85,
+  "bytes": 258398264,
+  "text_chars": 2140621,
+  "sha256_verified": true,
+  "errors": [],
+  "course_summaries": [
+    {
+      "slug": "probability",
+      "files": 6,
+      "bytes": 60793227,
+      "text_chars": 290724
+    },
+    {
+      "slug": "c-language",
+      "files": 38,
+      "bytes": 81614436,
+      "text_chars": 1314690
+    },
+    {
+      "slug": "microeconomics",
+      "files": 4,
+      "bytes": 566979,
+      "text_chars": 155610
+    },
+    {
+      "slug": "analog-electronics",
+      "files": 35,
+      "bytes": 109236202,
+      "text_chars": 364198
+    },
+    {
+      "slug": "electromagnetic-fields-waves",
+      "files": 2,
+      "bytes": 6187420,
+      "text_chars": 15399
+    }
+  ]
+}
