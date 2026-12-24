@@ -1,4 +1,5 @@
 """Regression checks in a temporary one-course checkout, with no originals or network."""
+import hashlib
 import json
 from pathlib import Path
 import shutil
@@ -50,7 +51,9 @@ class IncrementalBuild(unittest.TestCase):
         self.assertEqual(dry, self.call('--slug', 'management'))
         self.modify('title')
         changes = self.call('--slug', 'management').splitlines()[:-1]
-        self.assertEqual(set(changes), {'courses/management/guide.html', 'assets/search/business.js', 'catalog.js'})
+        self.assertEqual(set(changes), {'courses/management/guide.html', 'assets/search/business.js', 'catalog.js', 'index.html'})
+        version = hashlib.sha256((self.work / 'catalog.js').read_bytes()).hexdigest()[:16]
+        self.assertIn(f'src="catalog.js?v={version}"', (self.work / 'index.html').read_text())
         self.call('--slug', 'management', '--check')
         self.call('--slug', 'management', '--public-only', script='validate_library')
 

@@ -155,4 +155,13 @@ def build_index(courses, manual, selected, manifest, relative_folder):
             'versions': dict(sorted(versions.items()))}
     body = ',\n'.join(compact(cards[k]) for k in sorted(cards))
     outputs[CATALOG] = PREFIX + compact(meta)[:-1] + ',"courses":[\n' + body + '\n]};\n'
+    # Shelf URLs and catalog.js stay stable. Version only its reference so a changed
+    # index cannot be paired with a browser/CDN copy for a previous deployment.
+    home = ROOT / 'index.html'
+    home_text, count = re.subn(r'(src="catalog\.js\?v=)[a-zA-Z0-9_-]+(")',
+                               lambda m: m[1] + digest(outputs[CATALOG]) + m[2],
+                               home.read_text(encoding='utf-8'))
+    if count != 1:
+        raise ValueError('Expected one versioned catalog.js script reference in index.html')
+    outputs[home] = home_text
     return outputs
