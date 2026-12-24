@@ -1,0 +1,1271 @@
+{
+  "source": "https://nwu.icu/sitemap.xml",
+  "source_entries": 2796,
+  "source_file_entries": 2379,
+  "existing_courses": 3,
+  "generated_courses": 150,
+  "total_courses": 153,
+  "generated_resource_links": 1448,
+  "deep_courses": [
+    "c-language",
+    "microeconomics",
+    "management",
+    "operating-systems",
+    "database-systems",
+    "analog-electronics",
+    "marxism"
+  ],
+  "guided_courses": [
+    "college-chemistry",
+    "college-physics",
+    "calculus",
+    "probability",
+    "discrete-mathematics",
+    "linear-algebra",
+    "molecular-biology",
+    "ecology",
+    "cell-biology",
+    "microbiology",
+    "biochemistry",
+    "complex-analysis",
+    "mathematical-analysis",
+    "advanced-algebra",
+    "chemical-engineering-principles",
+    "chemical-engineering-thermodynamics",
+    "physical-chemistry",
+    "organic-chemistry",
+    "artificial-intelligence",
+    "signals-and-systems",
+    "information-theory",
+    "digital-circuits",
+    "data-structures",
+    "compiler-principles",
+    "computer-organization",
+    "computer-networks",
+    "software-engineering",
+    "software-testing",
+    "communication-principles",
+    "archaeology",
+    "modern-chinese-history",
+    "moral-cultivation",
+    "mao-gai",
+    "cet",
+    "electromagnetic-fields-waves"
+  ],
+  "courses": [
+    {
+      "slug": "college-chemistry",
+      "title": "大学化学",
+      "files": 3,
+      "sources": [
+        "/【2】全校基本课程(高数计算机语文)/大学化学"
+      ]
+    },
+    {
+      "slug": "college-physics",
+      "title": "大学物理",
+      "files": 6,
+      "sources": [
+        "/【2】全校基本课程(高数计算机语文)/大学物理"
+      ]
+    },
+    {
+      "slug": "college-english",
+      "title": "大学英语",
+      "files": 3,
+      "sources": [
+        "/【2】全校基本课程(高数计算机语文)/大学英语"
+      ]
+    },
+    {
+      "slug": "college-chinese",
+      "title": "大学语文",
+      "files": 17,
+      "sources": [
+        "/【2】全校基本课程(高数计算机语文)/大学语文"
+      ]
+    },
+    {
+      "slug": "engineering-drawing",
+      "title": "工图",
+      "files": 12,
+      "sources": [
+        "/【2】全校基本课程(高数计算机语文)/工图"
+      ]
+    },
+    {
+      "slug": "calculus",
+      "title": "微积分（高等数学）",
+      "files": 31,
+      "sources": [
+        "/【2】全校基本课程(高数计算机语文)/微积分(高数)(高等数学)"
+      ]
+    },
+    {
+      "slug": "general-chemistry",
+      "title": "普通化学",
+      "files": 11,
+      "sources": [
+        "/【2】全校基本课程(高数计算机语文)/普通化学"
+      ]
+    },
+    {
+      "slug": "physics-experiment",
+      "title": "普通物理实验",
+      "files": 14,
+      "sources": [
+        "/【2】全校基本课程(高数计算机语文)/普通物理实验(基础物理实验)"
+      ]
+    },
+    {
+      "slug": "probability",
+      "title": "概率论",
+      "files": 6,
+      "sources": [
+        "/【2】全校基本课程(高数计算机语文)/概率论"
+      ]
+    },
+    {
+      "slug": "discrete-mathematics",
+      "title": "离散数学",
+      "files": 3,
+      "sources": [
+        "/【2】全校基本课程(高数计算机语文)/离散数学"
+      ]
+    },
+    {
+      "slug": "linear-algebra",
+      "title": "线性代数",
+      "files": 8,
+      "sources": [
+        "/【2】全校基本课程(高数计算机语文)/线性代数"
+      ]
+    },
+    {
+      "slug": "computer-basics",
+      "title": "计算机基础",
+      "files": 10,
+      "sources": [
+        "/【2】全校基本课程(高数计算机语文)/计算机基础"
+      ]
+    },
+    {
+      "slug": "c-language",
+      "title": "C 语言程序设计",
+      "files": 38,
+      "sources": [
+        "/【2】全校基本课程(高数计算机语文)/c语言 程序设计",
+        "/【3】学院课程/【117】信息科学技术学院(软件学院)/C语言"
+      ]
+    },
+    {
+      "slug": "engineering-mathematics",
+      "title": "工程数学",
+      "files": 3,
+      "sources": [
+        "/【2】全校基本课程(高数计算机语文)/工程数学",
+        "/【3】学院课程/【117】信息科学技术学院(软件学院)/工程数学"
+      ]
+    },
+    {
+      "slug": "accounting",
+      "title": "会计学",
+      "files": 3,
+      "sources": [
+        "/【3】学院课程/【103】经济管理学院/会计学"
+      ]
+    },
+    {
+      "slug": "economics",
+      "title": "微观与宏观经济学",
+      "files": 7,
+      "sources": [
+        "/【3】学院课程/【103】经济管理学院/微观&宏观"
+      ]
+    },
+    {
+      "slug": "microeconomics",
+      "title": "微观经济学",
+      "files": 4,
+      "sources": [
+        "/【3】学院课程/【103】经济管理学院/微观经济学"
+      ]
+    },
+    {
+      "slug": "economics-principles",
+      "title": "经济学原理",
+      "files": 7,
+      "sources": [
+        "/【3】学院课程/【103】经济管理学院/经济学原理"
+      ]
+    },
+    {
+      "slug": "public-administration",
+      "title": "公共管理",
+      "files": 2,
+      "sources": [
+        "/【3】学院课程/【104】公共管理学院/公共管理"
+      ]
+    },
+    {
+      "slug": "management",
+      "title": "管理学",
+      "files": 2,
+      "sources": [
+        "/【3】学院课程/【104】公共管理学院/管理学"
+      ]
+    },
+    {
+      "slug": "organizational-behavior",
+      "title": "组织行为学",
+      "files": 3,
+      "sources": [
+        "/【3】学院课程/【104】公共管理学院/组织行为学"
+      ]
+    },
+    {
+      "slug": "paleontology",
+      "title": "古生物",
+      "files": 1,
+      "sources": [
+        "/【3】学院课程/【110】地质学系/古生物"
+      ]
+    },
+    {
+      "slug": "geochemistry",
+      "title": "地球化学",
+      "files": 1,
+      "sources": [
+        "/【3】学院课程/【110】地质学系/地球化学"
+      ]
+    },
+    {
+      "slug": "geophysical-exploration",
+      "title": "地球物理勘探概论",
+      "files": 1,
+      "sources": [
+        "/【3】学院课程/【110】地质学系/地球物理勘探概论"
+      ]
+    },
+    {
+      "slug": "geological-surveying",
+      "title": "地质地形测量学",
+      "files": 1,
+      "sources": [
+        "/【3】学院课程/【110】地质学系/地质地形测量学"
+      ]
+    },
+    {
+      "slug": "mineralogy",
+      "title": "矿物学",
+      "files": 4,
+      "sources": [
+        "/【3】学院课程/【110】地质学系/矿物学"
+      ]
+    },
+    {
+      "slug": "information-optics",
+      "title": "信息光学",
+      "files": 4,
+      "sources": [
+        "/【3】学院课程/【112】物理学院/信息光学"
+      ]
+    },
+    {
+      "slug": "optics",
+      "title": "光学",
+      "files": 3,
+      "sources": [
+        "/【3】学院课程/【112】物理学院/光学"
+      ]
+    },
+    {
+      "slug": "fiber-optic-communication",
+      "title": "光纤通信原理",
+      "files": 2,
+      "sources": [
+        "/【3】学院课程/【112】物理学院/光纤通信原理"
+      ]
+    },
+    {
+      "slug": "semiconductor-physics",
+      "title": "半导体物理",
+      "files": 2,
+      "sources": [
+        "/【3】学院课程/【112】物理学院/半导体物理"
+      ]
+    },
+    {
+      "slug": "atomic-physics",
+      "title": "原子物理学",
+      "files": 2,
+      "sources": [
+        "/【3】学院课程/【112】物理学院/原子物理学"
+      ]
+    },
+    {
+      "slug": "solid-state-physics",
+      "title": "固体物理学",
+      "files": 11,
+      "sources": [
+        "/【3】学院课程/【112】物理学院/固体物理学"
+      ]
+    },
+    {
+      "slug": "mathematical-methods-physics",
+      "title": "数学物理方法",
+      "files": 4,
+      "sources": [
+        "/【3】学院课程/【112】物理学院/数学物理方法"
+      ]
+    },
+    {
+      "slug": "analog-digital-circuits",
+      "title": "模拟电路数字电路",
+      "files": 5,
+      "sources": [
+        "/【3】学院课程/【112】物理学院/模拟电路数字电路"
+      ]
+    },
+    {
+      "slug": "fluid-mechanics",
+      "title": "流体力学",
+      "files": 1,
+      "sources": [
+        "/【3】学院课程/【112】物理学院/流体力学"
+      ]
+    },
+    {
+      "slug": "thermodynamics-statistical-physics",
+      "title": "热力学统计物理",
+      "files": 2,
+      "sources": [
+        "/【3】学院课程/【112】物理学院/热力学统计物理"
+      ]
+    },
+    {
+      "slug": "theoretical-mechanics",
+      "title": "理论力学",
+      "files": 4,
+      "sources": [
+        "/【3】学院课程/【112】物理学院/理论力学"
+      ]
+    },
+    {
+      "slug": "theoretical-physics",
+      "title": "理论物理",
+      "files": 1,
+      "sources": [
+        "/【3】学院课程/【112】物理学院/理论物理"
+      ]
+    },
+    {
+      "slug": "electrodynamics",
+      "title": "电动力学",
+      "files": 14,
+      "sources": [
+        "/【3】学院课程/【112】物理学院/电动力学"
+      ]
+    },
+    {
+      "slug": "electromagnetism",
+      "title": "电磁学",
+      "files": 7,
+      "sources": [
+        "/【3】学院课程/【112】物理学院/电磁学"
+      ]
+    },
+    {
+      "slug": "computational-physics",
+      "title": "计算物理",
+      "files": 1,
+      "sources": [
+        "/【3】学院课程/【112】物理学院/计算物理"
+      ]
+    },
+    {
+      "slug": "modern-physics-experiment",
+      "title": "近物实验",
+      "files": 4,
+      "sources": [
+        "/【3】学院课程/【112】物理学院/近物实验"
+      ]
+    },
+    {
+      "slug": "quantum-mechanics",
+      "title": "量子力学",
+      "files": 5,
+      "sources": [
+        "/【3】学院课程/【112】物理学院/量子力学"
+      ]
+    },
+    {
+      "slug": "quantum-computing",
+      "title": "量子计算",
+      "files": 1,
+      "sources": [
+        "/【3】学院课程/【112】物理学院/量子计算"
+      ]
+    },
+    {
+      "slug": "microcomputer-interface",
+      "title": "微机原理与接口技术",
+      "files": 13,
+      "sources": [
+        "/【3】学院课程/【112】物理学院/微机原理与接口",
+        "/【3】学院课程/【117】信息科学技术学院(软件学院)/微机原理及接口技术"
+      ]
+    },
+    {
+      "slug": "circuit-analysis",
+      "title": "电路分析",
+      "files": 10,
+      "sources": [
+        "/【3】学院课程/【112】物理学院/电路分析",
+        "/【3】学院课程/【117】信息科学技术学院(软件学院)/电路分析"
+      ]
+    },
+    {
+      "slug": "molecular-biology",
+      "title": "分子生物学",
+      "files": 6,
+      "sources": [
+        "/【3】学院课程/【113】生科院/分子生物学"
+      ]
+    },
+    {
+      "slug": "zoology",
+      "title": "动物学",
+      "files": 1,
+      "sources": [
+        "/【3】学院课程/【113】生科院/动物学"
+      ]
+    },
+    {
+      "slug": "modern-instrumental-analysis",
+      "title": "现代仪器分析",
+      "files": 1,
+      "sources": [
+        "/【3】学院课程/【113】生科院/现代仪器分析"
+      ]
+    },
+    {
+      "slug": "ecology",
+      "title": "生态学",
+      "files": 2,
+      "sources": [
+        "/【3】学院课程/【113】生科院/生态学"
+      ]
+    },
+    {
+      "slug": "biostatistics",
+      "title": "生物统计学",
+      "files": 1,
+      "sources": [
+        "/【3】学院课程/【113】生科院/生物统计学"
+      ]
+    },
+    {
+      "slug": "cell-biology",
+      "title": "细胞生物学",
+      "files": 119,
+      "sources": [
+        "/【3】学院课程/【113】生科院/细胞生物学"
+      ]
+    },
+    {
+      "slug": "microbiology",
+      "title": "微生物学",
+      "files": 8,
+      "sources": [
+        "/【3】学院课程/【113】生科院/微生物学",
+        "/【3】学院课程/【115】化工学院/微生物学"
+      ]
+    },
+    {
+      "slug": "biochemistry",
+      "title": "生物化学",
+      "files": 5,
+      "sources": [
+        "/【3】学院课程/【113】生科院/生物化学",
+        "/【3】学院课程/【115】化工学院/生物化学"
+      ]
+    },
+    {
+      "slug": "complex-analysis",
+      "title": "复变函数",
+      "files": 7,
+      "sources": [
+        "/【3】学院课程/【114】数学学院/复变函数"
+      ]
+    },
+    {
+      "slug": "mathematical-analysis",
+      "title": "数学分析",
+      "files": 4,
+      "sources": [
+        "/【3】学院课程/【114】数学学院/数学分析"
+      ]
+    },
+    {
+      "slug": "advanced-algebra",
+      "title": "高等代数",
+      "files": 4,
+      "sources": [
+        "/【3】学院课程/【114】数学学院/高等代数"
+      ]
+    },
+    {
+      "slug": "instrumental-analysis",
+      "title": "仪器分析",
+      "files": 6,
+      "sources": [
+        "/【3】学院课程/【115】化工学院/仪器分析"
+      ]
+    },
+    {
+      "slug": "catalysis",
+      "title": "催化",
+      "files": 12,
+      "sources": [
+        "/【3】学院课程/【115】化工学院/催化"
+      ]
+    },
+    {
+      "slug": "pharmaceutical-engineering",
+      "title": "制药工程",
+      "files": 6,
+      "sources": [
+        "/【3】学院课程/【115】化工学院/制药工程"
+      ]
+    },
+    {
+      "slug": "chemical-reaction-engineering",
+      "title": "化学反应工程",
+      "files": 5,
+      "sources": [
+        "/【3】学院课程/【115】化工学院/化学反应工程"
+      ]
+    },
+    {
+      "slug": "chemical-process-control",
+      "title": "化工仪表及自动化",
+      "files": 17,
+      "sources": [
+        "/【3】学院课程/【115】化工学院/化工仪表及自动化"
+      ]
+    },
+    {
+      "slug": "chemical-transport-processes",
+      "title": "化工传递过程",
+      "files": 6,
+      "sources": [
+        "/【3】学院课程/【115】化工学院/化工传递过程"
+      ]
+    },
+    {
+      "slug": "chemical-engineering-principles",
+      "title": "化工原理",
+      "files": 11,
+      "sources": [
+        "/【3】学院课程/【115】化工学院/化工原理"
+      ]
+    },
+    {
+      "slug": "chemical-engineering-thermodynamics",
+      "title": "化工热力学",
+      "files": 7,
+      "sources": [
+        "/【3】学院课程/【115】化工学院/化工热力学"
+      ]
+    },
+    {
+      "slug": "chemical-safety-environment",
+      "title": "化工环保与安全",
+      "files": 8,
+      "sources": [
+        "/【3】学院课程/【115】化工学院/化工环保与安全"
+      ]
+    },
+    {
+      "slug": "chemical-design-computation",
+      "title": "化工设计与计算",
+      "files": 16,
+      "sources": [
+        "/【3】学院课程/【115】化工学院/化工设计与计算"
+      ]
+    },
+    {
+      "slug": "chemical-process-systems",
+      "title": "化工过程分析与合成-系统工程",
+      "files": 4,
+      "sources": [
+        "/【3】学院课程/【115】化工学院/化工过程分析与合成-系统工程"
+      ]
+    },
+    {
+      "slug": "natural-medicinal-chemistry",
+      "title": "天然药物化学",
+      "files": 22,
+      "sources": [
+        "/【3】学院课程/【115】化工学院/天然药物化学"
+      ]
+    },
+    {
+      "slug": "experimental-data-analysis",
+      "title": "实验数据处理",
+      "files": 15,
+      "sources": [
+        "/【3】学院课程/【115】化工学院/实验数据处理"
+      ]
+    },
+    {
+      "slug": "engineering-thermodynamics",
+      "title": "工程热力学",
+      "files": 5,
+      "sources": [
+        "/【3】学院课程/【115】化工学院/工程热力学"
+      ]
+    },
+    {
+      "slug": "chemical-technology",
+      "title": "工艺化工工艺学",
+      "files": 2,
+      "sources": [
+        "/【3】学院课程/【115】化工学院/工艺化工工艺学"
+      ]
+    },
+    {
+      "slug": "applied-spectroscopy",
+      "title": "应用波谱分析",
+      "files": 14,
+      "sources": [
+        "/【3】学院课程/【115】化工学院/应用波谱分析"
+      ]
+    },
+    {
+      "slug": "xin-neng-yuan-yu-ke-zai-sheng-neng-yuan",
+      "title": "新能源与可再生能源",
+      "files": 3,
+      "sources": [
+        "/【3】学院课程/【115】化工学院/新能源与可再生能源"
+      ]
+    },
+    {
+      "slug": "organic-chemistry-lab",
+      "title": "有机实验",
+      "files": 2,
+      "sources": [
+        "/【3】学院课程/【115】化工学院/有机实验"
+      ]
+    },
+    {
+      "slug": "mechanical-principles-design",
+      "title": "机械原理与设计",
+      "files": 21,
+      "sources": [
+        "/【3】学院课程/【115】化工学院/机械原理与设计"
+      ]
+    },
+    {
+      "slug": "physical-chemistry",
+      "title": "物理化学",
+      "files": 3,
+      "sources": [
+        "/【3】学院课程/【115】化工学院/物理化学"
+      ]
+    },
+    {
+      "slug": "bioprocess-analysis",
+      "title": "生物过程分析检测",
+      "files": 1,
+      "sources": [
+        "/【3】学院课程/【115】化工学院/生物过程分析检测"
+      ]
+    },
+    {
+      "slug": "electrical-electronic-engineering",
+      "title": "电工电子",
+      "files": 31,
+      "sources": [
+        "/【3】学院课程/【115】化工学院/电工电子"
+      ]
+    },
+    {
+      "slug": "energy-chemistry-english",
+      "title": "能化专业英语",
+      "files": 1,
+      "sources": [
+        "/【3】学院课程/【115】化工学院/能化专业英语"
+      ]
+    },
+    {
+      "slug": "energy-chemical-engineering-intro",
+      "title": "能源化学工程概论",
+      "files": 4,
+      "sources": [
+        "/【3】学院课程/【115】化工学院/能源化学工程概论"
+      ]
+    },
+    {
+      "slug": "energy-chemical-technology",
+      "title": "能源化学工艺学",
+      "files": 16,
+      "sources": [
+        "/【3】学院课程/【115】化工学院/能源化学工艺学",
+        "/【3】学院课程/【115】化工学院/能源化学工艺学（煤 石油 天然气化工）"
+      ]
+    },
+    {
+      "slug": "pharmaceutics",
+      "title": "药剂学",
+      "files": 1,
+      "sources": [
+        "/【3】学院课程/【115】化工学院/药剂学"
+      ]
+    },
+    {
+      "slug": "medicinal-chemistry",
+      "title": "药物化学",
+      "files": 2,
+      "sources": [
+        "/【3】学院课程/【115】化工学院/药物化学"
+      ]
+    },
+    {
+      "slug": "pharmacology",
+      "title": "药理学",
+      "files": 2,
+      "sources": [
+        "/【3】学院课程/【115】化工学院/药理学"
+      ]
+    },
+    {
+      "slug": "pharmaceutical-polymers",
+      "title": "药用高分子材料学",
+      "files": 7,
+      "sources": [
+        "/【3】学院课程/【115】化工学院/药用高分子材料学"
+      ]
+    },
+    {
+      "slug": "process-equipment-design",
+      "title": "过程设备设计",
+      "files": 14,
+      "sources": [
+        "/【3】学院课程/【115】化工学院/过程设备设计"
+      ]
+    },
+    {
+      "slug": "organic-chemistry",
+      "title": "有机化学",
+      "files": 53,
+      "sources": [
+        "/【3】学院课程/【115】化工学院/有机化学",
+        "/【3】学院课程/【119】文化遗产学院/有机化学"
+      ]
+    },
+    {
+      "slug": "cpp",
+      "title": "C++",
+      "files": 20,
+      "sources": [
+        "/【3】学院课程/【117】信息科学技术学院(软件学院)/C++"
+      ]
+    },
+    {
+      "slug": "erp",
+      "title": "ERP",
+      "files": 1,
+      "sources": [
+        "/【3】学院课程/【117】信息科学技术学院(软件学院)/ERP"
+      ]
+    },
+    {
+      "slug": "fpga",
+      "title": "FPGA",
+      "files": 1,
+      "sources": [
+        "/【3】学院课程/【117】信息科学技术学院(软件学院)/FPGA"
+      ]
+    },
+    {
+      "slug": "it-project-management",
+      "title": "IT项目管理",
+      "files": 5,
+      "sources": [
+        "/【3】学院课程/【117】信息科学技术学院(软件学院)/IT项目管理"
+      ]
+    },
+    {
+      "slug": "java",
+      "title": "Java",
+      "files": 7,
+      "sources": [
+        "/【3】学院课程/【117】信息科学技术学院(软件学院)/Java"
+      ]
+    },
+    {
+      "slug": "uml",
+      "title": "UML",
+      "files": 2,
+      "sources": [
+        "/【3】学院课程/【117】信息科学技术学院(软件学院)/UML"
+      ]
+    },
+    {
+      "slug": "unix",
+      "title": "Unix",
+      "files": 1,
+      "sources": [
+        "/【3】学院课程/【117】信息科学技术学院(软件学院)/Unix"
+      ]
+    },
+    {
+      "slug": "vb",
+      "title": "VB",
+      "files": 1,
+      "sources": [
+        "/【3】学院课程/【117】信息科学技术学院(软件学院)/VB"
+      ]
+    },
+    {
+      "slug": "web-development",
+      "title": "Web",
+      "files": 1,
+      "sources": [
+        "/【3】学院课程/【117】信息科学技术学院(软件学院)/Web"
+      ]
+    },
+    {
+      "slug": "csharp",
+      "title": "c#(c sharp)",
+      "files": 1,
+      "sources": [
+        "/【3】学院课程/【117】信息科学技术学院(软件学院)/c#(c sharp)"
+      ]
+    },
+    {
+      "slug": "artificial-intelligence",
+      "title": "人工智能",
+      "files": 4,
+      "sources": [
+        "/【3】学院课程/【117】信息科学技术学院(软件学院)/人工智能"
+      ]
+    },
+    {
+      "slug": "human-computer-interaction",
+      "title": "人机交互",
+      "files": 4,
+      "sources": [
+        "/【3】学院课程/【117】信息科学技术学院(软件学院)/人机交互"
+      ]
+    },
+    {
+      "slug": "crowds-and-networks",
+      "title": "人群与网络",
+      "files": 3,
+      "sources": [
+        "/【3】学院课程/【117】信息科学技术学院(软件学院)/人群与网络"
+      ]
+    },
+    {
+      "slug": "low-frequency-analog-circuits",
+      "title": "低频模拟电路",
+      "files": 1,
+      "sources": [
+        "/【3】学院课程/【117】信息科学技术学院(软件学院)/低频模拟电路"
+      ]
+    },
+    {
+      "slug": "computer-architecture",
+      "title": "体系结构",
+      "files": 2,
+      "sources": [
+        "/【3】学院课程/【117】信息科学技术学院(软件学院)/体系结构"
+      ]
+    },
+    {
+      "slug": "signals-and-systems",
+      "title": "信号与系统",
+      "files": 11,
+      "sources": [
+        "/【3】学院课程/【117】信息科学技术学院(软件学院)/信号与系统"
+      ]
+    },
+    {
+      "slug": "information-theory",
+      "title": "信息论",
+      "files": 13,
+      "sources": [
+        "/【3】学院课程/【117】信息科学技术学院(软件学院)/信息论"
+      ]
+    },
+    {
+      "slug": "microcontrollers",
+      "title": "单片机",
+      "files": 9,
+      "sources": [
+        "/【3】学院课程/【117】信息科学技术学院(软件学院)/单片机"
+      ]
+    },
+    {
+      "slug": "computer-graphics",
+      "title": "图形学",
+      "files": 3,
+      "sources": [
+        "/【3】学院课程/【117】信息科学技术学院(软件学院)/图形学"
+      ]
+    },
+    {
+      "slug": "multimedia-technology",
+      "title": "多媒体技术",
+      "files": 1,
+      "sources": [
+        "/【3】学院课程/【117】信息科学技术学院(软件学院)/多媒体技术"
+      ]
+    },
+    {
+      "slug": "embedded-systems",
+      "title": "嵌入式",
+      "files": 4,
+      "sources": [
+        "/【3】学院课程/【117】信息科学技术学院(软件学院)/嵌入式"
+      ]
+    },
+    {
+      "slug": "operating-systems",
+      "title": "操作系统",
+      "files": 6,
+      "sources": [
+        "/【3】学院课程/【117】信息科学技术学院(软件学院)/操作系统"
+      ]
+    },
+    {
+      "slug": "digital-image-processing",
+      "title": "数字图像处理",
+      "files": 3,
+      "sources": [
+        "/【3】学院课程/【117】信息科学技术学院(软件学院)/数字图像处理"
+      ]
+    },
+    {
+      "slug": "digital-circuits",
+      "title": "数字电路(数电)",
+      "files": 25,
+      "sources": [
+        "/【3】学院课程/【117】信息科学技术学院(软件学院)/数字电路(数电)"
+      ]
+    },
+    {
+      "slug": "digital-logic",
+      "title": "数字逻辑原理与应用",
+      "files": 1,
+      "sources": [
+        "/【3】学院课程/【117】信息科学技术学院(软件学院)/数字逻辑原理与应用"
+      ]
+    },
+    {
+      "slug": "database-systems",
+      "title": "数据库系统概论",
+      "files": 13,
+      "sources": [
+        "/【3】学院课程/【117】信息科学技术学院(软件学院)/数据库"
+      ]
+    },
+    {
+      "slug": "data-structures",
+      "title": "数据结构",
+      "files": 9,
+      "sources": [
+        "/【3】学院课程/【117】信息科学技术学院(软件学院)/数据结构"
+      ]
+    },
+    {
+      "slug": "analog-electronics",
+      "title": "模拟电子电路",
+      "files": 35,
+      "sources": [
+        "/【3】学院课程/【117】信息科学技术学院(软件学院)/模拟电子电路",
+        "/【3】学院课程/【117】信息科学技术学院(软件学院)/模拟电路"
+      ]
+    },
+    {
+      "slug": "compiler-principles",
+      "title": "编译原理",
+      "files": 6,
+      "sources": [
+        "/【3】学院课程/【117】信息科学技术学院(软件学院)/编译原理",
+        "/【3】学院课程/【117】信息科学技术学院(软件学院)/编译技术"
+      ]
+    },
+    {
+      "slug": "computer-organization",
+      "title": "计算机组成原理",
+      "files": 9,
+      "sources": [
+        "/【3】学院课程/【117】信息科学技术学院(软件学院)/计算机组成原理"
+      ]
+    },
+    {
+      "slug": "computer-networks",
+      "title": "计算机网络",
+      "files": 56,
+      "sources": [
+        "/【3】学院课程/【117】信息科学技术学院(软件学院)/计算机网络"
+      ]
+    },
+    {
+      "slug": "software-engineering",
+      "title": "软件工程",
+      "files": 5,
+      "sources": [
+        "/【3】学院课程/【117】信息科学技术学院(软件学院)/软件工程"
+      ]
+    },
+    {
+      "slug": "software-testing",
+      "title": "软件测试",
+      "files": 2,
+      "sources": [
+        "/【3】学院课程/【117】信息科学技术学院(软件学院)/软件测试"
+      ]
+    },
+    {
+      "slug": "communication-principles",
+      "title": "通信原理",
+      "files": 13,
+      "sources": [
+        "/【3】学院课程/【117】信息科学技术学院(软件学院)/现代通信原理",
+        "/【3】学院课程/【117】信息科学技术学院(软件学院)/通信原理"
+      ]
+    },
+    {
+      "slug": "communication-mathematics",
+      "title": "通信数学",
+      "files": 1,
+      "sources": [
+        "/【3】学院课程/【117】信息科学技术学院(软件学院)/通信数学"
+      ]
+    },
+    {
+      "slug": "communication-circuits-systems",
+      "title": "通信电路与系统",
+      "files": 1,
+      "sources": [
+        "/【3】学院课程/【117】信息科学技术学院(软件学院)/通信电路与系统"
+      ]
+    },
+    {
+      "slug": "project-management",
+      "title": "项目管理",
+      "files": 2,
+      "sources": [
+        "/【3】学院课程/【117】信息科学技术学院(软件学院)/项目管理"
+      ]
+    },
+    {
+      "slug": "advanced-operating-systems",
+      "title": "高级操作系统",
+      "files": 1,
+      "sources": [
+        "/【3】学院课程/【117】信息科学技术学院(软件学院)/高级操作系统"
+      ]
+    },
+    {
+      "slug": "advanced-network-management",
+      "title": "高级网络管理",
+      "files": 1,
+      "sources": [
+        "/【3】学院课程/【117】信息科学技术学院(软件学院)/高级网络管理"
+      ]
+    },
+    {
+      "slug": "high-frequency-circuits",
+      "title": "高频电子线路",
+      "files": 7,
+      "sources": [
+        "/【3】学院课程/【117】信息科学技术学院(软件学院)/高频电子线路",
+        "/【3】学院课程/【117】信息科学技术学院(软件学院)/高频电路"
+      ]
+    },
+    {
+      "slug": "immovable-heritage-conservation",
+      "title": "不可移动文物保护",
+      "files": 9,
+      "sources": [
+        "/【3】学院课程/【119】文化遗产学院/不可移动文物保护"
+      ]
+    },
+    {
+      "slug": "heritage-environment",
+      "title": "文物保存环境概论",
+      "files": 2,
+      "sources": [
+        "/【3】学院课程/【119】文化遗产学院/文物保存环境概论"
+      ]
+    },
+    {
+      "slug": "heritage-conservation-lab",
+      "title": "文物保护技术实验",
+      "files": 1,
+      "sources": [
+        "/【3】学院课程/【119】文化遗产学院/文物保护技术实验"
+      ]
+    },
+    {
+      "slug": "heritage-materials",
+      "title": "文物保护材料学",
+      "files": 2,
+      "sources": [
+        "/【3】学院课程/【119】文化遗产学院/文物保护材料学"
+      ]
+    },
+    {
+      "slug": "heritage-chemistry",
+      "title": "文遗化学",
+      "files": 2,
+      "sources": [
+        "/【3】学院课程/【119】文化遗产学院/文遗化学"
+      ]
+    },
+    {
+      "slug": "organic-heritage-conservation",
+      "title": "有机质文物保护",
+      "files": 2,
+      "sources": [
+        "/【3】学院课程/【119】文化遗产学院/有机质文物保护"
+      ]
+    },
+    {
+      "slug": "heritage-disease-mapping",
+      "title": "病害图",
+      "files": 1,
+      "sources": [
+        "/【3】学院课程/【119】文化遗产学院/病害图"
+      ]
+    },
+    {
+      "slug": "archaeology",
+      "title": "考古学通论",
+      "files": 6,
+      "sources": [
+        "/【3】学院课程/【119】文化遗产学院/考古学",
+        "/【3】学院课程/【119】文化遗产学院/考古学概论",
+        "/【3】学院课程/【119】文化遗产学院/考古学通论"
+      ]
+    },
+    {
+      "slug": "modern-chinese-history",
+      "title": "中国近现代史纲要",
+      "files": 2,
+      "sources": [
+        "/【1】中国特色课程(毛概马原)/近代史"
+      ]
+    },
+    {
+      "slug": "military-theory",
+      "title": "军事理论",
+      "files": 17,
+      "sources": [
+        "/【1】中国特色课程(毛概马原)/军事理论"
+      ]
+    },
+    {
+      "slug": "moral-cultivation",
+      "title": "思想道德与法治",
+      "files": 10,
+      "sources": [
+        "/【1】中国特色课程(毛概马原)/思修"
+      ]
+    },
+    {
+      "slug": "mao-gai",
+      "title": "毛概",
+      "files": 14,
+      "sources": [
+        "/【1】中国特色课程(毛概马原)/毛概"
+      ]
+    },
+    {
+      "slug": "postgraduate-ideology",
+      "title": "研究生思政课",
+      "files": 2,
+      "sources": [
+        "/【1】中国特色课程(毛概马原)/研究生思政课"
+      ]
+    },
+    {
+      "slug": "marxism",
+      "title": "马克思主义基本原理",
+      "files": 6,
+      "sources": [
+        "/【1】中国特色课程(毛概马原)/马原"
+      ]
+    },
+    {
+      "slug": "cet",
+      "title": "大学英语四六级",
+      "files": 289,
+      "sources": [
+        "/【4】英语四六级"
+      ]
+    },
+    {
+      "slug": "middle-eastern-religions",
+      "title": "中东宗教",
+      "files": 13,
+      "sources": [
+        "/【5】通识选修/中东宗教"
+      ]
+    },
+    {
+      "slug": "party-course",
+      "title": "党课",
+      "files": 1,
+      "sources": [
+        "/【5】通识选修/党课"
+      ]
+    },
+    {
+      "slug": "foreign-literature",
+      "title": "外国文学作品赏析",
+      "files": 1,
+      "sources": [
+        "/【5】通识选修/外国文学作品赏析"
+      ]
+    },
+    {
+      "slug": "mathematical-culture",
+      "title": "数学文化",
+      "files": 1,
+      "sources": [
+        "/【5】通识选修/数学文化"
+      ]
+    },
+    {
+      "slug": "general-electives",
+      "title": "智慧树通识课资料",
+      "files": 1,
+      "sources": [
+        "/【5】通识选修/智慧树"
+      ]
+    },
+    {
+      "slug": "electromagnetic-fields-waves",
+      "title": "电磁场与电磁波",
+      "files": 2,
+      "sources": [
+        "/【5】通识选修/电磁场与电磁波"
+      ]
+    },
+    {
+      "slug": "english-poetry",
+      "title": "英语诗歌",
+      "files": 1,
+      "sources": [
+        "/【5】通识选修/英语诗歌"
+      ]
+    }
+  ]
+}

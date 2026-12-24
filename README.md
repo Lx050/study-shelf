@@ -1,10 +1,21 @@
 # 复习书架 · Study Shelf
 
-按学科归档的课程复习资料。每门课有独立目录，讲义与练习可单独下载。
+按学科归档的课程复习资料。每门课有独立目录，讲义与练习可单独打开。
 
-[在线书架](https://lx050.github.io/study-shelf/) · [数字信号处理讲义](https://lx050.github.io/study-shelf/courses/dsp/guide.html) · [闭卷练习与答案](https://lx050.github.io/study-shelf/courses/dsp/practice.html)
+[在线书架](https://maniforld.com/study-shelf/) · [全站资料来源](https://maniforld.com/study-shelf/library-sources.html) · [数字信号处理讲义](https://maniforld.com/study-shelf/courses/dsp/guide.html) · [闭卷练习与答案](https://maniforld.com/study-shelf/courses/dsp/practice.html)
 
-在线版通过 GitHub Pages 发布，使用默认分支的根目录。若站点尚未启用，可以先下载到本地。
+在线版通过 GitHub Pages 发布，使用默认分支的根目录。
+
+## 全学科资料库
+
+当前共 **153 门学科**：保留原有 3 门精编课程，新增 7 门正文精编、35 门知识框架导读和 108 门全量资料导读。新课程合计整理 **1,448 个 NWU.icu 原资料入口**，覆盖思想政治、公共基础、英语四六级、经管、地质、物理、生科、数学、化工、信息、文遗和通识选修。
+
+- `guide.html`：复习框架、30 分钟启动路径、原资料书架与开放教材补充。
+- `practice.html`：主动回忆和原资料练习提示；勾选进度只保存在当前浏览器。
+- `library-sources.html`：正文提取记录、外部来源、覆盖范围和整理边界。
+- `catalog.js`：首页实际目录，保留原三门课的封面、讲义和快捷入口。
+
+原文件不重复搬运进仓库。资料导读不等于官方考试范围；课程版本、教材和考核要求以任课教师当学期通知为准。
 
 ## 课程
 
@@ -41,6 +52,19 @@
 [课程首页](https://maniforld.com/study-shelf/courses/sensors/) · [公式速查](courses/sensors/guide.html#formulas) · [课件原页](courses/sensors/guide.html#docs)
 
 全书共 8 章，另设电路入门。讲义包含 50 个考点、9 个交互演示、23 条公式和 69 道题。练习区标注了课件原题和自编题，进度与错题保存在当前浏览器中。解压整套资料后可离线阅读全部 582 张课件原页图。
+
+## 更新全学科资料
+
+1. 将最新的 `https://nwu.icu/sitemap.xml?page=1` 保存为 `data/nwu-sitemap.xml`。
+2. 在 `scripts/course_config.py` 维护课程网址归并、知识框架、精编提纲和开放来源。
+3. 安装生成依赖并重建静态页面：
+
+   ```bash
+   python -m pip install pypinyin
+   python scripts/build_library.py
+   ```
+
+生成结果与课程数量写入 `data/library-manifest.json`。`scripts/existing-catalog.js` 是原三门课程的目录基线，生成器只追加新课程，不覆盖其讲义、封面或快捷入口。
 
 ## 新增一门课
 
