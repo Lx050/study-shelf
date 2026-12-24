@@ -1,0 +1,167 @@
+{
+  "scope": "study-only",
+  "courses": 26,
+  "files": 208,
+  "bytes": 1497495446,
+  "text_chars": 4630146,
+  "sha256_verified": true,
+  "errors": [],
+  "course_summaries": [
+    {
+      "slug": "college-chemistry",
+      "files": 3,
+      "bytes": 1992193,
+      "text_chars": 43208
+    },
+    {
+      "slug": "college-physics",
+      "files": 6,
+      "bytes": 192190129,
+      "text_chars": 83680
+    },
+    {
+      "slug": "college-english",
+      "files": 3,
+      "bytes": 513319951,
+      "text_chars": 142585
+    },
+    {
+      "slug": "college-chinese",
+      "files": 17,
+      "bytes": 124312940,
+      "text_chars": 140525
+    },
+    {
+      "slug": "engineering-drawing",
+      "files": 12,
+      "bytes": 112825481,
+      "text_chars": 220749
+    },
+    {
+      "slug": "general-chemistry",
+      "files": 11,
+      "bytes": 54962183,
+      "text_chars": 911922
+    },
+    {
+      "slug": "physics-experiment",
+      "files": 14,
+      "bytes": 82749565,
+      "text_chars": 354536
+    },
+    {
+      "slug": "discrete-mathematics",
+      "files": 3,
+      "bytes": 17590960,
+      "text_chars": 188097
+    },
+    {
+      "slug": "linear-algebra",
+      "files": 8,
+      "bytes": 30960106,
+      "text_chars": 203667
+    },
+    {
+      "slug": "computer-basics",
+      "files": 10,
+      "bytes": 4064877,
+      "text_chars": 100626
+    },
+    {
+      "slug": "engineering-mathematics",
+      "files": 3,
+      "bytes": 5414722,
+      "text_chars": 10165
+    },
+    {
+      "slug": "accounting",
+      "files": 3,
+      "bytes": 84797,
+      "text_chars": 16682
+    },
+    {
+      "slug": "management",
+      "files": 2,
+      "bytes": 115402,
+      "text_chars": 16218
+    },
+    {
+      "slug": "organizational-behavior",
+      "files": 3,
+      "bytes": 148057,
+      "text_chars": 15188
+    },
+    {
+      "slug": "paleontology",
+      "files": 1,
+      "bytes": 352389,
+      "text_chars": 1051
+    },
+    {
+      "slug": "microcomputer-interface",
+      "files": 13,
+      "bytes": 128933969,
+      "text_chars": 737703
+    },
+    {
+      "slug": "complex-analysis",
+      "files": 7,
+      "bytes": 23262220,
+      "text_chars": 62504
+    },
+    {
+      "slug": "web-development",
+      "files": 1,
+      "bytes": 12562969,
+      "text_chars": 17280
+    },
+    {
+      "slug": "signals-and-systems",
+      "files": 11,
+      "bytes": 6804511,
+      "text_chars": 322492
+    },
+    {
+      "slug": "data-structures",
+      "files": 9,
+      "bytes": 31699899,
+      "text_chars": 46874
+    },
+    {
+      "slug": "computer-networks",
+      "files": 56,
+      "bytes": 133839117,
+      "text_chars": 915039
+    },
+    {
+      "slug": "software-engineering",
+      "files": 5,
+      "bytes": 17581497,
+      "text_chars": 42840
+    },
+    {
+      "slug": "advanced-operating-systems",
+      "files": 1,
+      "bytes": 146690,
+      "text_chars": 1033
+    },
+    {
+      "slug": "automatic-control",
+      "files": 1,
+      "bytes": 167100,
+      "text_chars": 1077
+    },
+    {
+      "slug": "graduation-thesis",
+      "files": 4,
+      "bytes": 1372762,
+      "text_chars": 26967
+    },
+    {
+      "slug": "foreign-literature",
+      "files": 1,
+      "bytes": 40960,
+      "text_chars": 7438
+    }
+  ]
+}

@@ -95,12 +95,12 @@ window.studyShelf = [
     "path": "courses/college-chemistry/",
     "keywords": "大学化学 大学化学 college-chemistry 全校公共基础课 全校公共基础课 物质结构与化学键 化学热力学 化学平衡 电化学 化学反应速率 元素与化合物 NWU.icu 复习资料 讲义 课件 试卷 自测 30分钟冲刺 普通化学复习提纲(全).doc 分析化学期末复习资料.doc 大学有机化学复习总结-详细资料.doc",
     "summary": "3 份 NWU.icu 原资料 · 全校公共基础课",
-    "plan": "知识框架 · 3 份资料 · 本机保存自测进度",
+    "plan": "精编课程 · 3 份资料 · 本机保存自测进度",
     "overview": "guide.html",
     "books": [
       {
         "file": "guide.html",
-        "label": "知识框架与 NWU.icu 原资料",
+        "label": "精编课程与 NWU.icu 原资料",
         "info": "3 份资料 · 30 分钟启动"
       },
       {
@@ -136,12 +136,12 @@ window.studyShelf = [
     "path": "courses/college-physics/",
     "keywords": "大学物理 大学物理 college-physics 全校公共基础课 全校公共基础课 质点运动与牛顿定律 动量、能量与角动量 刚体转动 机械振动与波动 热学 电磁学与光学 NWU.icu 复习资料 讲义 课件 试卷 自测 30分钟冲刺 物理实验12年考试卷.pdf 物理学第四版上-刘克哲.pdf 物理学第四版下-刘克哲.pdf 西北大学物理习题册答案_2.pdf 物理上17-18试卷.zip 西北大学物理习题册答案.tmp",
     "summary": "6 份 NWU.icu 原资料 · 全校公共基础课",
-    "plan": "知识框架 · 6 份资料 · 本机保存自测进度",
+    "plan": "精编课程 · 6 份资料 · 本机保存自测进度",
     "overview": "guide.html",
     "books": [
       {
         "file": "guide.html",
-        "label": "知识框架与 NWU.icu 原资料",
+        "label": "精编课程与 NWU.icu 原资料",
         "info": "6 份资料 · 30 分钟启动"
       },
       {
@@ -177,12 +177,12 @@ window.studyShelf = [
     "path": "courses/college-english/",
     "keywords": "大学英语 大学英语 college-english 全校公共基础课 全校公共基础课 NWU.icu 复习资料 讲义 课件 试卷 自测 30分钟冲刺 大学英语综合教程2(秦秀白、张怀健版)课后练习答案.docx 新世纪视听说教程第一册（第三版）听力MP3资料下载.zip 视听说音视频.zip",
     "summary": "3 份 NWU.icu 原资料 · 全校公共基础课",
-    "plan": "资料导读 · 3 份资料 · 本机保存自测进度",
+    "plan": "精编课程 · 3 份资料 · 本机保存自测进度",
     "overview": "guide.html",
     "books": [
       {
         "file": "guide.html",
-        "label": "资料导读与 NWU.icu 原资料",
+        "label": "精编课程与 NWU.icu 原资料",
         "info": "3 份资料 · 30 分钟启动"
       },
       {
@@ -218,12 +218,12 @@ window.studyShelf = [
     "path": "courses/college-chinese/",
     "keywords": "大学语文 大学语文 college-chinese 全校公共基础课 全校公共基础课 NWU.icu 复习资料 讲义 课件 试卷 自测 30分钟冲刺 大学语文复习资料(全).doc 2013-2014年西大大学语文试题A-1.doc 2013-2014年西大大学语文试题A-2.doc 2014-2015年西大大学语文试题A-1.doc 2014-2015年西大大学语文试题A-2.doc 2016-2017年西大大学语文试题A-1.doc 2016-2017年西大大学语文试题A-2.doc 大学语文第2版(吴宝玲)高等教育出版社.pdf 高等语文(刘卫平)西北大学出版社.pdf 高等语文_刘卫平主编.pdf 大语2012-2013下A1.doc 大语2012-2013下A2.doc 大语2012-2013下B1.doc 大语2012-2013下B2.doc 语文课本课文.doc 2018年大学语文.pptx 大学语文2019试卷部分.jpg",
     "summary": "17 份 NWU.icu 原资料 · 全校公共基础课",
-    "plan": "资料导读 · 17 份资料 · 本机保存自测进度",
+    "plan": "精编课程 · 17 份资料 · 本机保存自测进度",
     "overview": "guide.html",
     "books": [
       {
         "file": "guide.html",
-        "label": "资料导读与 NWU.icu 原资料",
+        "label": "精编课程与 NWU.icu 原资料",
         "info": "17 份资料 · 30 分钟启动"
       },
       {
@@ -259,12 +259,12 @@ window.studyShelf = [
     "path": "courses/engineering-drawing/",
     "keywords": "工图 工图 engineering-drawing 全校公共基础课 全校公共基础课 NWU.icu 复习资料 讲义 课件 试卷 自测 30分钟冲刺 1 投影法基础(1).ppt 2 基本体的投影.ppt 3 叠加.ppt 4 截切-2.ppt 5 相交.ppt 6 组合体.ppt 7 机件图样的画法.ppt 8 轴测图.ppt 9 尺寸标注.ppt 工图习题解答.ppt 工程制图.ppt 工程制图课件.zip",
     "summary": "12 份 NWU.icu 原资料 · 全校公共基础课",
-    "plan": "资料导读 · 12 份资料 · 本机保存自测进度",
+    "plan": "精编课程 · 12 份资料 · 本机保存自测进度",
     "overview": "guide.html",
     "books": [
       {
         "file": "guide.html",
-        "label": "资料导读与 NWU.icu 原资料",
+        "label": "精编课程与 NWU.icu 原资料",
         "info": "12 份资料 · 30 分钟启动"
       },
       {
@@ -341,12 +341,12 @@ window.studyShelf = [
     "path": "courses/general-chemistry/",
     "keywords": "普通化学 普通化学 general-chemistry 全校公共基础课 全校公共基础课 NWU.icu 复习资料 讲义 课件 试卷 自测 30分钟冲刺 普通化学复习提纲(全).doc 分析化学期末复习资料.doc 大学有机化学复习总结-详细资料.doc 试题A(1).pdf 试题A.pdf 试题B(1).pdf 试题B.pdf 00 普通化学第1-3章 20211106 期中要点1-2.pdf 00 普通化学第1-3章 20211106 期中要点3.pdf 化学教材 (1).pdf 化学教材.pdf",
     "summary": "11 份 NWU.icu 原资料 · 全校公共基础课",
-    "plan": "资料导读 · 11 份资料 · 本机保存自测进度",
+    "plan": "精编课程 · 11 份资料 · 本机保存自测进度",
     "overview": "guide.html",
     "books": [
       {
         "file": "guide.html",
-        "label": "资料导读与 NWU.icu 原资料",
+        "label": "精编课程与 NWU.icu 原资料",
         "info": "11 份资料 · 30 分钟启动"
       },
       {
@@ -382,12 +382,12 @@ window.studyShelf = [
     "path": "courses/physics-experiment/",
     "keywords": "普通物理实验 普通物理实验 physics-experiment 全校公共基础课 全校公共基础课 NWU.icu 复习资料 讲义 课件 试卷 自测 30分钟冲刺 2017_物理实验讲义(北校区).doc 12-13年物理实验考试卷.pdf 18-19年物理实验试卷.pdf 大物实验数据仅供参考.pdf 物理实验考试复习资料（18-19年试卷+资料）.zip 磁性物质居里温度的测定.docx 金属比热容.docx 弹簧振子运动规律的研究.doc 18-19年物理实验试卷(1).jpg 18-19年物理实验试卷(3).jpg 18-19年物理实验试卷(4).jpg 18-19年物理实验试卷（2）.jpg 2007-2008基础物理实验期末试卷.zip 大物实验报告 (1).zip",
     "summary": "14 份 NWU.icu 原资料 · 全校公共基础课",
-    "plan": "资料导读 · 14 份资料 · 本机保存自测进度",
+    "plan": "精编课程 · 14 份资料 · 本机保存自测进度",
     "overview": "guide.html",
     "books": [
       {
         "file": "guide.html",
-        "label": "资料导读与 NWU.icu 原资料",
+        "label": "精编课程与 NWU.icu 原资料",
         "info": "14 份资料 · 30 分钟启动"
       },
       {
@@ -464,12 +464,12 @@ window.studyShelf = [
     "path": "courses/discrete-mathematics/",
     "keywords": "离散数学 离散数学 discrete-mathematics 全校公共基础课 全校公共基础课 命题逻辑 谓词逻辑 集合与关系 函数与映射 图论 树与代数结构 NWU.icu 复习资料 讲义 课件 试卷 自测 30分钟冲刺 离散数学--期末复习.doc 离散数学整理版(20140115).zip 离散数学近5年期末试题.zip",
     "summary": "3 份 NWU.icu 原资料 · 全校公共基础课",
-    "plan": "知识框架 · 3 份资料 · 本机保存自测进度",
+    "plan": "精编课程 · 3 份资料 · 本机保存自测进度",
     "overview": "guide.html",
     "books": [
       {
         "file": "guide.html",
-        "label": "知识框架与 NWU.icu 原资料",
+        "label": "精编课程与 NWU.icu 原资料",
         "info": "3 份资料 · 30 分钟启动"
       },
       {
@@ -505,12 +505,12 @@ window.studyShelf = [
     "path": "courses/linear-algebra/",
     "keywords": "线性代数 线性代数 linear-algebra 全校公共基础课 全校公共基础课 行列式 矩阵及其运算 向量组与线性相关性 线性方程组 特征值与特征向量 二次型 NWU.icu 复习资料 讲义 课件 试卷 自测 30分钟冲刺 A大学线性代数必过复习资料.doc 线性代数 重要公式及性质.pdf 线性代数公式.pdf 2017考研数学：线性代数必考公式与定理.docx A线性代数公式大全.doc 工数期末考试2014A.pdf 线性代数附册 学习辅导与习题全解 同济·第6版.pdf 西北大学2016-2017学年第二学期线性代数期末考试真题.jpg",
     "summary": "8 份 NWU.icu 原资料 · 全校公共基础课",
-    "plan": "知识框架 · 8 份资料 · 本机保存自测进度",
+    "plan": "精编课程 · 8 份资料 · 本机保存自测进度",
     "overview": "guide.html",
     "books": [
       {
         "file": "guide.html",
-        "label": "知识框架与 NWU.icu 原资料",
+        "label": "精编课程与 NWU.icu 原资料",
         "info": "8 份资料 · 30 分钟启动"
       },
       {
@@ -546,12 +546,12 @@ window.studyShelf = [
     "path": "courses/computer-basics/",
     "keywords": "计算机基础 计算机基础 computer-basics 全校公共基础课 全校公共基础课 NWU.icu 复习资料 讲义 课件 试卷 自测 30分钟冲刺 计算机组成原理复习要点(复习必过).docx 《大学计算机基础》期末复习要点.doc Access知识点汇总.doc 2013级C期末试题(冯筠).doc 西北大学C语言课后习题第一章.pdf 西北大学C语言课后习题第三章.pdf 西北大学C语言课后习题第二章.pdf 西北大学C语言课后习题第四章.pdf VFP 数据库讲课内容 (new).docx VB习题答案.doc",
     "summary": "10 份 NWU.icu 原资料 · 全校公共基础课",
-    "plan": "资料导读 · 10 份资料 · 本机保存自测进度",
+    "plan": "精编课程 · 10 份资料 · 本机保存自测进度",
     "overview": "guide.html",
     "books": [
       {
         "file": "guide.html",
-        "label": "资料导读与 NWU.icu 原资料",
+        "label": "精编课程与 NWU.icu 原资料",
         "info": "10 份资料 · 30 分钟启动"
       },
       {
@@ -629,12 +629,12 @@ window.studyShelf = [
     "path": "courses/engineering-mathematics/",
     "keywords": "工程数学 工程数学 engineering-mathematics 全校公共基础课 / 学院专业课 【117】信息科学技术学院(软件学院)、全校公共基础课 NWU.icu 复习资料 讲义 课件 试卷 自测 30分钟冲刺 2023年12月真题.pdf 工数期末考试2014A.pdf 2020工程数学期末试卷.7z",
     "summary": "3 份 NWU.icu 原资料 · 【117】信息科学技术学院(软件学院)、全校公共基础课",
-    "plan": "资料导读 · 3 份资料 · 本机保存自测进度",
+    "plan": "精编课程 · 3 份资料 · 本机保存自测进度",
     "overview": "guide.html",
     "books": [
       {
         "file": "guide.html",
-        "label": "资料导读与 NWU.icu 原资料",
+        "label": "精编课程与 NWU.icu 原资料",
         "info": "3 份资料 · 30 分钟启动"
       },
       {
@@ -670,12 +670,12 @@ window.studyShelf = [
     "path": "courses/accounting/",
     "keywords": "会计学 会计学 accounting 学院专业课 【103】经济管理学院 NWU.icu 复习资料 讲义 课件 试卷 自测 30分钟冲刺 会计复习资料.docx 会计学复习资料A.docx 基础会计复习资料.docx",
     "summary": "3 份 NWU.icu 原资料 · 【103】经济管理学院",
-    "plan": "资料导读 · 3 份资料 · 本机保存自测进度",
+    "plan": "精编课程 · 3 份资料 · 本机保存自测进度",
     "overview": "guide.html",
     "books": [
       {
         "file": "guide.html",
-        "label": "资料导读与 NWU.icu 原资料",
+        "label": "精编课程与 NWU.icu 原资料",
         "info": "3 份资料 · 30 分钟启动"
       },
       {
@@ -876,12 +876,12 @@ window.studyShelf = [
     "path": "courses/management/",
     "keywords": "管理学 管理学 management 学院专业课 【104】公共管理学院 管理者角色与技能 管理思想与决策 计划与目标管理 组织设计 领导与激励 沟通与控制 NWU.icu 复习资料 讲义 课件 试卷 自测 30分钟冲刺 管理学复习重点.doc 管理学复习资料.docx",
     "summary": "2 份 NWU.icu 原资料 · 【104】公共管理学院",
-    "plan": "精编提纲 · 2 份资料 · 本机保存自测进度",
+    "plan": "精编课程 · 2 份资料 · 本机保存自测进度",
     "overview": "guide.html",
     "books": [
       {
         "file": "guide.html",
-        "label": "精编提纲与 NWU.icu 原资料",
+        "label": "精编课程与 NWU.icu 原资料",
         "info": "2 份资料 · 30 分钟启动"
       },
       {
@@ -918,12 +918,12 @@ window.studyShelf = [
     "path": "courses/organizational-behavior/",
     "keywords": "组织行为学 组织行为学 organizational-behavior 学院专业课 【104】公共管理学院 NWU.icu 复习资料 讲义 课件 试卷 自测 30分钟冲刺 组织行为学期末重点复习资料.doc 组织行为学复习资料.docx 组织行为学知识点归纳.docx",
     "summary": "3 份 NWU.icu 原资料 · 【104】公共管理学院",
-    "plan": "资料导读 · 3 份资料 · 本机保存自测进度",
+    "plan": "精编课程 · 3 份资料 · 本机保存自测进度",
     "overview": "guide.html",
     "books": [
       {
         "file": "guide.html",
-        "label": "资料导读与 NWU.icu 原资料",
+        "label": "精编课程与 NWU.icu 原资料",
         "info": "3 份资料 · 30 分钟启动"
       },
       {
@@ -959,12 +959,12 @@ window.studyShelf = [
     "path": "courses/paleontology/",
     "keywords": "古生物 古生物 paleontology 学院专业课 【110】地质学系 NWU.icu 复习资料 讲义 课件 试卷 自测 30分钟冲刺 2018年古生物(刘建妮)期末试题.pdf",
     "summary": "1 份 NWU.icu 原资料 · 【110】地质学系",
-    "plan": "资料导读 · 1 份资料 · 本机保存自测进度",
+    "plan": "精编课程 · 1 份资料 · 本机保存自测进度",
     "overview": "guide.html",
     "books": [
       {
         "file": "guide.html",
-        "label": "资料导读与 NWU.icu 原资料",
+        "label": "精编课程与 NWU.icu 原资料",
         "info": "1 份资料 · 30 分钟启动"
       },
       {
@@ -1902,12 +1902,12 @@ window.studyShelf = [
     "path": "courses/microcomputer-interface/",
     "keywords": "微机原理与接口技术 微机原理与接口技术 microcomputer-interface 学院专业课 【112】物理学院、【117】信息科学技术学院(软件学院) NWU.icu 复习资料 讲义 课件 试卷 自测 30分钟冲刺 微机原理及接口技术期末复习资料重点归纳.doc 微机原理与接口技术-复习题.doc 2016-2018微机原理期末考试试卷（增强扫描）.pdf 2018微机原理期末试卷.pdf 2021-2022年 微机原理期中考试试卷-通信工程.pdf 微型计算机原理与接口技术_清华第四版-吴宁.pdf 微机原理(第三版)冯博琴答案.pdf 微机原理指令合集.docx 32位微型计算机原理   史新福  第3版  西工大版   答案.ppt 物理学院 微机原理与接口技术16-18期末试题.7z 2016-2017微机原理试卷.zip 2018微机原理期末试卷.zip 微机原理ppt.zip",
     "summary": "13 份 NWU.icu 原资料 · 【112】物理学院、【117】信息科学技术学院(软件学院)",
-    "plan": "资料导读 · 13 份资料 · 本机保存自测进度",
+    "plan": "精编课程 · 13 份资料 · 本机保存自测进度",
     "overview": "guide.html",
     "books": [
       {
         "file": "guide.html",
-        "label": "资料导读与 NWU.icu 原资料",
+        "label": "精编课程与 NWU.icu 原资料",
         "info": "13 份资料 · 30 分钟启动"
       },
       {
@@ -2312,12 +2312,12 @@ window.studyShelf = [
     "path": "courses/complex-analysis/",
     "keywords": "复变函数 复变函数 complex-analysis 学院专业课 【114】数学学院 复数与复变函数 解析函数 复积分 级数 留数 共形映射 NWU.icu 复习资料 讲义 课件 试卷 自测 30分钟冲刺 2022年复变函数期中试题（两份）.pdf 2023-2024学年第一学期复变函数与数理方程期中考试题.pdf 《高等数学  物理类专业用  第4册》_12650068.pdf 复变与数理方程2022.pdf 《复变函数与积分变换》期末考试试卷及答案.doc 复变函数(第四版)课后习题答案.pdf 川大版高数第四册最全答案.pdf",
     "summary": "7 份 NWU.icu 原资料 · 【114】数学学院",
-    "plan": "知识框架 · 7 份资料 · 本机保存自测进度",
+    "plan": "精编课程 · 7 份资料 · 本机保存自测进度",
     "overview": "guide.html",
     "books": [
       {
         "file": "guide.html",
-        "label": "知识框架与 NWU.icu 原资料",
+        "label": "精编课程与 NWU.icu 原资料",
         "info": "7 份资料 · 30 分钟启动"
       },
       {
@@ -4034,12 +4034,12 @@ window.studyShelf = [
     "path": "courses/web-development/",
     "keywords": "Web Web web-development 学院专业课 【117】信息科学技术学院(软件学院) NWU.icu 复习资料 讲义 课件 试卷 自测 30分钟冲刺 web何路考题.rar",
     "summary": "1 份 NWU.icu 原资料 · 【117】信息科学技术学院(软件学院)",
-    "plan": "资料导读 · 1 份资料 · 本机保存自测进度",
+    "plan": "精编课程 · 1 份资料 · 本机保存自测进度",
     "overview": "guide.html",
     "books": [
       {
         "file": "guide.html",
-        "label": "资料导读与 NWU.icu 原资料",
+        "label": "精编课程与 NWU.icu 原资料",
         "info": "1 份资料 · 30 分钟启动"
       },
       {
@@ -4321,12 +4321,12 @@ window.studyShelf = [
     "path": "courses/signals-and-systems/",
     "keywords": "信号与系统 信号与系统 signals-and-systems 学院专业课 【117】信息科学技术学院(软件学院) 信号分类与运算 LTI 系统与卷积 傅里叶级数 傅里叶变换 拉普拉斯变换 Z 变换 NWU.icu 复习资料 讲义 课件 试卷 自测 30分钟冲刺 信号与系统复习提纲.doc 信号与系统期末试题集合1.0.pdf 2007-2008年-信号与系统-期末考试-高宝建-A卷.pdf 2007-2008年-信号与系统-期末考试-高宝建-B卷.pdf 2016-2017年-信号与系统-期末考试-易黄建-A卷.pdf 2017-2018年-信号与系统-期末考试-高宝建.pdf 2018-2019年-信号与系统-期末考试-赵凤军.pdf 2020-2021-信号与系统-通信工程.pdf 2018-2019-信号与系统期末试卷.zip 信号与系统实验报告.zip 信号与系统课后习题答案.zip",
     "summary": "11 份 NWU.icu 原资料 · 【117】信息科学技术学院(软件学院)",
-    "plan": "知识框架 · 11 份资料 · 本机保存自测进度",
+    "plan": "精编课程 · 11 份资料 · 本机保存自测进度",
     "overview": "guide.html",
     "books": [
       {
         "file": "guide.html",
-        "label": "知识框架与 NWU.icu 原资料",
+        "label": "精编课程与 NWU.icu 原资料",
         "info": "11 份资料 · 30 分钟启动"
       },
       {
@@ -4774,12 +4774,12 @@ window.studyShelf = [
     "path": "courses/data-structures/",
     "keywords": "数据结构 数据结构 data-structures 学院专业课 【117】信息科学技术学院(软件学院) 线性表 栈与队列 串与数组 树与二叉树 图 查找 排序与复杂度 NWU.icu 复习资料 讲义 课件 试卷 自测 30分钟冲刺 [数据结构(C语言版)].严蔚敏_吴伟民.扫描版_有目录.pdf 数据结构2015上机实验合集.zip 数据结构2017第一次上机作业（约瑟夫环）.zip 数据结构2017第一次上机作业（约瑟夫环）_2.zip 数据结构2017第二三次上机作业（停车）.zip 数据结构2017第五次上机作业（图遍历）.zip 数据结构2017第六次上机作业（哈希表）.zip 数据结构2017第四次上机作业（二叉树）.zip 数据结构进阶.zip",
     "summary": "9 份 NWU.icu 原资料 · 【117】信息科学技术学院(软件学院)",
-    "plan": "知识框架 · 9 份资料 · 本机保存自测进度",
+    "plan": "精编课程 · 9 份资料 · 本机保存自测进度",
     "overview": "guide.html",
     "books": [
       {
         "file": "guide.html",
-        "label": "知识框架与 NWU.icu 原资料",
+        "label": "精编课程与 NWU.icu 原资料",
         "info": "9 份资料 · 30 分钟启动"
       },
       {
@@ -4939,12 +4939,12 @@ window.studyShelf = [
     "path": "courses/computer-networks/",
     "keywords": "计算机网络 计算机网络 computer-networks 学院专业课 【117】信息科学技术学院(软件学院) 网络体系结构 物理层与数据链路层 IP 与路由 TCP 与 UDP 应用层协议 网络安全 NWU.icu 复习资料 讲义 课件 试卷 自测 30分钟冲刺 计算机网络 重点复习资料.doc 计网复习重点.ppt 复习重点.ppt 计算机网络 往年复习重点.jpg 计算机网络 往年期末试题回忆.docx 计网补考2016级.pdf ASCII码表.doc 补充-802-11 MAC基础.doc 补充-信道带宽.doc 2019级-计算机网络实验实验报告（讲义）.zip 期中考试大作业.ppt 第1章：计算机网络概论.ppt 第2章：网络体系结构与网络协议.ppt 第3章：物理层.ppt 第4章：数据链路层.ppt 第5章：介质访问控制子层.ppt 第6章：网络层.ppt 第7章：传输层.ppt 第8章：应用层.ppt 第9章：网络安全.ppt",
     "summary": "56 份 NWU.icu 原资料 · 【117】信息科学技术学院(软件学院)",
-    "plan": "知识框架 · 56 份资料 · 本机保存自测进度",
+    "plan": "精编课程 · 56 份资料 · 本机保存自测进度",
     "overview": "guide.html",
     "books": [
       {
         "file": "guide.html",
-        "label": "知识框架与 NWU.icu 原资料",
+        "label": "精编课程与 NWU.icu 原资料",
         "info": "56 份资料 · 30 分钟启动"
       },
       {
@@ -4980,12 +4980,12 @@ window.studyShelf = [
     "path": "courses/software-engineering/",
     "keywords": "软件工程 软件工程 software-engineering 学院专业课 【117】信息科学技术学院(软件学院) 软件过程 需求分析 系统设计 UML 与建模 测试与质量 维护与项目管理 NWU.icu 复习资料 讲义 课件 试卷 自测 30分钟冲刺 软件工程期末复习要点归纳总结.docx 2014-2015学年第二学期软件工程A卷.docx 2018软件工程期末试卷.zip 19秋计科软工期末.zip 软件工程2016-2017(英文).zip",
     "summary": "5 份 NWU.icu 原资料 · 【117】信息科学技术学院(软件学院)",
-    "plan": "知识框架 · 5 份资料 · 本机保存自测进度",
+    "plan": "精编课程 · 5 份资料 · 本机保存自测进度",
     "overview": "guide.html",
     "books": [
       {
         "file": "guide.html",
-        "label": "知识框架与 NWU.icu 原资料",
+        "label": "精编课程与 NWU.icu 原资料",
         "info": "5 份资料 · 30 分钟启动"
       },
       {
@@ -5226,12 +5226,12 @@ window.studyShelf = [
     "path": "courses/advanced-operating-systems/",
     "keywords": "高级操作系统 高级操作系统 advanced-operating-systems 学院专业课 【117】信息科学技术学院(软件学院) NWU.icu 复习资料 讲义 课件 试卷 自测 30分钟冲刺 高级操作系统.zip",
     "summary": "1 份 NWU.icu 原资料 · 【117】信息科学技术学院(软件学院)",
-    "plan": "资料导读 · 1 份资料 · 本机保存自测进度",
+    "plan": "精编课程 · 1 份资料 · 本机保存自测进度",
     "overview": "guide.html",
     "books": [
       {
         "file": "guide.html",
-        "label": "资料导读与 NWU.icu 原资料",
+        "label": "精编课程与 NWU.icu 原资料",
         "info": "1 份资料 · 30 分钟启动"
       },
       {
@@ -5958,6 +5958,88 @@ window.studyShelf = [
     ]
   },
   {
+    "code": "AUTOMATIC CONTROL",
+    "title": "自动控制原理",
+    "shortTitle": "自控",
+    "category": "补充精编",
+    "path": "courses/automatic-control/",
+    "keywords": "自动控制原理 自控 automatic-control 补充精编 信息科学技术学院（软件学院） NWU.icu 复习资料 讲义 课件 试卷 自测 30分钟冲刺 2018-2019年第一学期-自控试卷-祝轩-电工.pdf",
+    "summary": "1 份 NWU.icu 原资料 · 信息科学技术学院（软件学院）",
+    "plan": "精编课程 · 1 份资料 · 本机保存自测进度",
+    "overview": "guide.html",
+    "books": [
+      {
+        "file": "guide.html",
+        "label": "精编课程与 NWU.icu 原资料",
+        "info": "1 份资料 · 30 分钟启动"
+      },
+      {
+        "file": "practice.html",
+        "label": "主动回忆自测",
+        "info": "按掌握程度自评 · 进度仅保存本机"
+      }
+    ],
+    "shortcuts": [
+      [
+        "复习框架",
+        "guide.html#framework"
+      ],
+      [
+        "30 分钟冲刺",
+        "guide.html#sprint"
+      ],
+      [
+        "NWU.icu 资料书架",
+        "guide.html#resources"
+      ],
+      [
+        "自测清单",
+        "practice.html"
+      ]
+    ]
+  },
+  {
+    "code": "GRADUATION THESIS",
+    "title": "毕业论文（设计）",
+    "shortTitle": "毕业论文",
+    "category": "补充精编",
+    "path": "courses/graduation-thesis/",
+    "keywords": "毕业论文（设计） 毕业论文 graduation-thesis 补充精编 公共学习资料 NWU.icu 复习资料 讲义 课件 试卷 自测 30分钟冲刺 西北大学本科毕业论文相关要求.pdf 物理学院本科生毕业论文检测处理标准.docx 毕业论文封面.doc 西北大学本科毕业论文相关表格与标准.zip",
+    "summary": "4 份 NWU.icu 原资料 · 公共学习资料",
+    "plan": "精编课程 · 4 份资料 · 本机保存自测进度",
+    "overview": "guide.html",
+    "books": [
+      {
+        "file": "guide.html",
+        "label": "精编课程与 NWU.icu 原资料",
+        "info": "4 份资料 · 30 分钟启动"
+      },
+      {
+        "file": "practice.html",
+        "label": "主动回忆自测",
+        "info": "按掌握程度自评 · 进度仅保存本机"
+      }
+    ],
+    "shortcuts": [
+      [
+        "复习框架",
+        "guide.html#framework"
+      ],
+      [
+        "30 分钟冲刺",
+        "guide.html#sprint"
+      ],
+      [
+        "NWU.icu 资料书架",
+        "guide.html#resources"
+      ],
+      [
+        "自测清单",
+        "practice.html"
+      ]
+    ]
+  },
+  {
     "code": "MIDDLE EASTERN RELIGIONS",
     "title": "中东宗教",
     "shortTitle": "中东宗教",
@@ -6047,12 +6129,12 @@ window.studyShelf = [
     "path": "courses/foreign-literature/",
     "keywords": "外国文学作品赏析 外国文学作品赏析 foreign-literature 通识选修课 通识选修课 NWU.icu 复习资料 讲义 课件 试卷 自测 30分钟冲刺 《外国文学作品赏析》复习资料.doc",
     "summary": "1 份 NWU.icu 原资料 · 通识选修课",
-    "plan": "资料导读 · 1 份资料 · 本机保存自测进度",
+    "plan": "精编课程 · 1 份资料 · 本机保存自测进度",
     "overview": "guide.html",
     "books": [
       {
         "file": "guide.html",
-        "label": "资料导读与 NWU.icu 原资料",
+        "label": "精编课程与 NWU.icu 原资料",
         "info": "1 份资料 · 30 分钟启动"
       },
       {

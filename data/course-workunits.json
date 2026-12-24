@@ -1,0 +1,1205 @@
+{
+  "total": 150,
+  "units": [
+    {
+      "ordinal": 1,
+      "slug": "college-chemistry",
+      "title": "大学化学",
+      "files": 3,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 2,
+      "slug": "college-physics",
+      "title": "大学物理",
+      "files": 6,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 3,
+      "slug": "college-english",
+      "title": "大学英语",
+      "files": 3,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 4,
+      "slug": "college-chinese",
+      "title": "大学语文",
+      "files": 17,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 5,
+      "slug": "engineering-drawing",
+      "title": "工图",
+      "files": 12,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 6,
+      "slug": "calculus",
+      "title": "微积分（高等数学）",
+      "files": 31,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 7,
+      "slug": "general-chemistry",
+      "title": "普通化学",
+      "files": 11,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 8,
+      "slug": "physics-experiment",
+      "title": "普通物理实验",
+      "files": 14,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 9,
+      "slug": "probability",
+      "title": "概率论",
+      "files": 6,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 10,
+      "slug": "discrete-mathematics",
+      "title": "离散数学",
+      "files": 3,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 11,
+      "slug": "linear-algebra",
+      "title": "线性代数",
+      "files": 8,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 12,
+      "slug": "computer-basics",
+      "title": "计算机基础",
+      "files": 10,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 13,
+      "slug": "c-language",
+      "title": "C 语言程序设计",
+      "files": 38,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 14,
+      "slug": "engineering-mathematics",
+      "title": "工程数学",
+      "files": 3,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 15,
+      "slug": "accounting",
+      "title": "会计学",
+      "files": 3,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 16,
+      "slug": "economics",
+      "title": "微观与宏观经济学",
+      "files": 7,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 17,
+      "slug": "microeconomics",
+      "title": "微观经济学",
+      "files": 4,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 18,
+      "slug": "economics-principles",
+      "title": "经济学原理",
+      "files": 7,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 19,
+      "slug": "public-administration",
+      "title": "公共管理",
+      "files": 2,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 20,
+      "slug": "management",
+      "title": "管理学",
+      "files": 2,
+      "dispatch": "dispatched",
+      "study_ready": false
+    },
+    {
+      "ordinal": 21,
+      "slug": "organizational-behavior",
+      "title": "组织行为学",
+      "files": 3,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 22,
+      "slug": "paleontology",
+      "title": "古生物",
+      "files": 1,
+      "dispatch": "dispatched",
+      "study_ready": false
+    },
+    {
+      "ordinal": 23,
+      "slug": "geochemistry",
+      "title": "地球化学",
+      "files": 1,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 24,
+      "slug": "geophysical-exploration",
+      "title": "地球物理勘探概论",
+      "files": 1,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 25,
+      "slug": "geological-surveying",
+      "title": "地质地形测量学",
+      "files": 1,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 26,
+      "slug": "mineralogy",
+      "title": "矿物学",
+      "files": 4,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 27,
+      "slug": "information-optics",
+      "title": "信息光学",
+      "files": 4,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 28,
+      "slug": "optics",
+      "title": "光学",
+      "files": 3,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 29,
+      "slug": "fiber-optic-communication",
+      "title": "光纤通信原理",
+      "files": 2,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 30,
+      "slug": "semiconductor-physics",
+      "title": "半导体物理",
+      "files": 2,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 31,
+      "slug": "atomic-physics",
+      "title": "原子物理学",
+      "files": 2,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 32,
+      "slug": "solid-state-physics",
+      "title": "固体物理学",
+      "files": 11,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 33,
+      "slug": "mathematical-methods-physics",
+      "title": "数学物理方法",
+      "files": 4,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 34,
+      "slug": "analog-digital-circuits",
+      "title": "模拟电路数字电路",
+      "files": 5,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 35,
+      "slug": "fluid-mechanics",
+      "title": "流体力学",
+      "files": 1,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 36,
+      "slug": "thermodynamics-statistical-physics",
+      "title": "热力学统计物理",
+      "files": 2,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 37,
+      "slug": "theoretical-mechanics",
+      "title": "理论力学",
+      "files": 4,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 38,
+      "slug": "theoretical-physics",
+      "title": "理论物理",
+      "files": 1,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 39,
+      "slug": "electrodynamics",
+      "title": "电动力学",
+      "files": 14,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 40,
+      "slug": "electromagnetism",
+      "title": "电磁学",
+      "files": 7,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 41,
+      "slug": "computational-physics",
+      "title": "计算物理",
+      "files": 1,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 42,
+      "slug": "modern-physics-experiment",
+      "title": "近物实验",
+      "files": 4,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 43,
+      "slug": "quantum-mechanics",
+      "title": "量子力学",
+      "files": 5,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 44,
+      "slug": "quantum-computing",
+      "title": "量子计算",
+      "files": 1,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 45,
+      "slug": "microcomputer-interface",
+      "title": "微机原理与接口技术",
+      "files": 13,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 46,
+      "slug": "circuit-analysis",
+      "title": "电路分析",
+      "files": 10,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 47,
+      "slug": "molecular-biology",
+      "title": "分子生物学",
+      "files": 6,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 48,
+      "slug": "zoology",
+      "title": "动物学",
+      "files": 1,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 49,
+      "slug": "modern-instrumental-analysis",
+      "title": "现代仪器分析",
+      "files": 1,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 50,
+      "slug": "ecology",
+      "title": "生态学",
+      "files": 2,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 51,
+      "slug": "biostatistics",
+      "title": "生物统计学",
+      "files": 1,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 52,
+      "slug": "cell-biology",
+      "title": "细胞生物学",
+      "files": 119,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 53,
+      "slug": "microbiology",
+      "title": "微生物学",
+      "files": 8,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 54,
+      "slug": "biochemistry",
+      "title": "生物化学",
+      "files": 5,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 55,
+      "slug": "complex-analysis",
+      "title": "复变函数",
+      "files": 7,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 56,
+      "slug": "mathematical-analysis",
+      "title": "数学分析",
+      "files": 4,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 57,
+      "slug": "advanced-algebra",
+      "title": "高等代数",
+      "files": 4,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 58,
+      "slug": "instrumental-analysis",
+      "title": "仪器分析",
+      "files": 6,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 59,
+      "slug": "catalysis",
+      "title": "催化",
+      "files": 12,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 60,
+      "slug": "pharmaceutical-engineering",
+      "title": "制药工程",
+      "files": 6,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 61,
+      "slug": "chemical-reaction-engineering",
+      "title": "化学反应工程",
+      "files": 5,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 62,
+      "slug": "chemical-process-control",
+      "title": "化工仪表及自动化",
+      "files": 17,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 63,
+      "slug": "chemical-transport-processes",
+      "title": "化工传递过程",
+      "files": 6,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 64,
+      "slug": "chemical-engineering-principles",
+      "title": "化工原理",
+      "files": 11,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 65,
+      "slug": "chemical-engineering-thermodynamics",
+      "title": "化工热力学",
+      "files": 7,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 66,
+      "slug": "chemical-safety-environment",
+      "title": "化工环保与安全",
+      "files": 8,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 67,
+      "slug": "chemical-design-computation",
+      "title": "化工设计与计算",
+      "files": 16,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 68,
+      "slug": "chemical-process-systems",
+      "title": "化工过程分析与合成-系统工程",
+      "files": 4,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 69,
+      "slug": "natural-medicinal-chemistry",
+      "title": "天然药物化学",
+      "files": 22,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 70,
+      "slug": "experimental-data-analysis",
+      "title": "实验数据处理",
+      "files": 15,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 71,
+      "slug": "engineering-thermodynamics",
+      "title": "工程热力学",
+      "files": 5,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 72,
+      "slug": "chemical-technology",
+      "title": "工艺化工工艺学",
+      "files": 2,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 73,
+      "slug": "applied-spectroscopy",
+      "title": "应用波谱分析",
+      "files": 14,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 74,
+      "slug": "xin-neng-yuan-yu-ke-zai-sheng-neng-yuan",
+      "title": "新能源与可再生能源",
+      "files": 3,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 75,
+      "slug": "organic-chemistry-lab",
+      "title": "有机实验",
+      "files": 2,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 76,
+      "slug": "mechanical-principles-design",
+      "title": "机械原理与设计",
+      "files": 21,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 77,
+      "slug": "physical-chemistry",
+      "title": "物理化学",
+      "files": 3,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 78,
+      "slug": "bioprocess-analysis",
+      "title": "生物过程分析检测",
+      "files": 1,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 79,
+      "slug": "electrical-electronic-engineering",
+      "title": "电工电子",
+      "files": 31,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 80,
+      "slug": "energy-chemistry-english",
+      "title": "能化专业英语",
+      "files": 1,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 81,
+      "slug": "energy-chemical-engineering-intro",
+      "title": "能源化学工程概论",
+      "files": 4,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 82,
+      "slug": "energy-chemical-technology",
+      "title": "能源化学工艺学",
+      "files": 16,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 83,
+      "slug": "pharmaceutics",
+      "title": "药剂学",
+      "files": 1,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 84,
+      "slug": "medicinal-chemistry",
+      "title": "药物化学",
+      "files": 2,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 85,
+      "slug": "pharmacology",
+      "title": "药理学",
+      "files": 2,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 86,
+      "slug": "pharmaceutical-polymers",
+      "title": "药用高分子材料学",
+      "files": 7,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 87,
+      "slug": "process-equipment-design",
+      "title": "过程设备设计",
+      "files": 14,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 88,
+      "slug": "organic-chemistry",
+      "title": "有机化学",
+      "files": 53,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 89,
+      "slug": "cpp",
+      "title": "C++",
+      "files": 20,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 90,
+      "slug": "erp",
+      "title": "ERP",
+      "files": 1,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 91,
+      "slug": "fpga",
+      "title": "FPGA",
+      "files": 1,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 92,
+      "slug": "it-project-management",
+      "title": "IT项目管理",
+      "files": 5,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 93,
+      "slug": "java",
+      "title": "Java",
+      "files": 7,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 94,
+      "slug": "uml",
+      "title": "UML",
+      "files": 2,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 95,
+      "slug": "unix",
+      "title": "Unix",
+      "files": 1,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 96,
+      "slug": "vb",
+      "title": "VB",
+      "files": 1,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 97,
+      "slug": "web-development",
+      "title": "Web",
+      "files": 1,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 98,
+      "slug": "csharp",
+      "title": "c#(c sharp)",
+      "files": 1,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 99,
+      "slug": "artificial-intelligence",
+      "title": "人工智能",
+      "files": 4,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 100,
+      "slug": "human-computer-interaction",
+      "title": "人机交互",
+      "files": 4,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 101,
+      "slug": "crowds-and-networks",
+      "title": "人群与网络",
+      "files": 3,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 102,
+      "slug": "low-frequency-analog-circuits",
+      "title": "低频模拟电路",
+      "files": 1,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 103,
+      "slug": "computer-architecture",
+      "title": "体系结构",
+      "files": 2,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 104,
+      "slug": "signals-and-systems",
+      "title": "信号与系统",
+      "files": 11,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 105,
+      "slug": "information-theory",
+      "title": "信息论",
+      "files": 13,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 106,
+      "slug": "microcontrollers",
+      "title": "单片机",
+      "files": 9,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 107,
+      "slug": "computer-graphics",
+      "title": "图形学",
+      "files": 3,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 108,
+      "slug": "multimedia-technology",
+      "title": "多媒体技术",
+      "files": 1,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 109,
+      "slug": "embedded-systems",
+      "title": "嵌入式",
+      "files": 4,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 110,
+      "slug": "operating-systems",
+      "title": "操作系统",
+      "files": 6,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 111,
+      "slug": "digital-image-processing",
+      "title": "数字图像处理",
+      "files": 3,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 112,
+      "slug": "digital-circuits",
+      "title": "数字电路(数电)",
+      "files": 25,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 113,
+      "slug": "digital-logic",
+      "title": "数字逻辑原理与应用",
+      "files": 1,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 114,
+      "slug": "database-systems",
+      "title": "数据库系统概论",
+      "files": 13,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 115,
+      "slug": "data-structures",
+      "title": "数据结构",
+      "files": 9,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 116,
+      "slug": "analog-electronics",
+      "title": "模拟电子电路",
+      "files": 35,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 117,
+      "slug": "compiler-principles",
+      "title": "编译原理",
+      "files": 6,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 118,
+      "slug": "computer-organization",
+      "title": "计算机组成原理",
+      "files": 9,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 119,
+      "slug": "computer-networks",
+      "title": "计算机网络",
+      "files": 56,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 120,
+      "slug": "software-engineering",
+      "title": "软件工程",
+      "files": 5,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 121,
+      "slug": "software-testing",
+      "title": "软件测试",
+      "files": 2,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 122,
+      "slug": "communication-principles",
+      "title": "通信原理",
+      "files": 13,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 123,
+      "slug": "communication-mathematics",
+      "title": "通信数学",
+      "files": 1,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 124,
+      "slug": "communication-circuits-systems",
+      "title": "通信电路与系统",
+      "files": 1,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 125,
+      "slug": "project-management",
+      "title": "项目管理",
+      "files": 2,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 126,
+      "slug": "advanced-operating-systems",
+      "title": "高级操作系统",
+      "files": 1,
+      "dispatch": "dispatched",
+      "study_ready": false
+    },
+    {
+      "ordinal": 127,
+      "slug": "advanced-network-management",
+      "title": "高级网络管理",
+      "files": 1,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 128,
+      "slug": "high-frequency-circuits",
+      "title": "高频电子线路",
+      "files": 7,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 129,
+      "slug": "immovable-heritage-conservation",
+      "title": "不可移动文物保护",
+      "files": 9,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 130,
+      "slug": "heritage-environment",
+      "title": "文物保存环境概论",
+      "files": 2,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 131,
+      "slug": "heritage-conservation-lab",
+      "title": "文物保护技术实验",
+      "files": 1,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 132,
+      "slug": "heritage-materials",
+      "title": "文物保护材料学",
+      "files": 2,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 133,
+      "slug": "heritage-chemistry",
+      "title": "文遗化学",
+      "files": 2,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 134,
+      "slug": "organic-heritage-conservation",
+      "title": "有机质文物保护",
+      "files": 2,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 135,
+      "slug": "heritage-disease-mapping",
+      "title": "病害图",
+      "files": 1,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 136,
+      "slug": "archaeology",
+      "title": "考古学通论",
+      "files": 6,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 137,
+      "slug": "modern-chinese-history",
+      "title": "中国近现代史纲要",
+      "files": 2,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 138,
+      "slug": "military-theory",
+      "title": "军事理论",
+      "files": 17,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 139,
+      "slug": "moral-cultivation",
+      "title": "思想道德与法治",
+      "files": 10,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 140,
+      "slug": "mao-gai",
+      "title": "毛概",
+      "files": 14,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 141,
+      "slug": "postgraduate-ideology",
+      "title": "研究生思政课",
+      "files": 2,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 142,
+      "slug": "marxism",
+      "title": "马克思主义基本原理",
+      "files": 6,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 143,
+      "slug": "cet",
+      "title": "大学英语四六级",
+      "files": 289,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 144,
+      "slug": "middle-eastern-religions",
+      "title": "中东宗教",
+      "files": 13,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 145,
+      "slug": "party-course",
+      "title": "党课",
+      "files": 1,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 146,
+      "slug": "foreign-literature",
+      "title": "外国文学作品赏析",
+      "files": 1,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 147,
+      "slug": "mathematical-culture",
+      "title": "数学文化",
+      "files": 1,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 148,
+      "slug": "general-electives",
+      "title": "智慧树通识课资料",
+      "files": 1,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 149,
+      "slug": "electromagnetic-fields-waves",
+      "title": "电磁场与电磁波",
+      "files": 2,
+      "dispatch": "pending",
+      "study_ready": false
+    },
+    {
+      "ordinal": 150,
+      "slug": "english-poetry",
+      "title": "英语诗歌",
+      "files": 1,
+      "dispatch": "pending",
+      "study_ready": false
+    }
+  ]
+}

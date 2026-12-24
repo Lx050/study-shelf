@@ -1,0 +1,62 @@
+{
+  "slug": "management",
+  "title": "管理学",
+  "expected": 2,
+  "downloaded": 2,
+  "processed": 2,
+  "bytes": 115402,
+  "text_chars": 16218,
+  "status_counts": {
+    "processed": 2
+  },
+  "complete": true,
+  "records": [
+    {
+      "id": "b59661bfa1525686",
+      "slug": "management",
+      "source_path": "/【3】学院课程/【104】公共管理学院/管理学/管理学复习资料.docx",
+      "name": "管理学复习资料.docx",
+      "source_page": "https://nwu.icu/disk/%E3%80%903%E3%80%91%E5%AD%A6%E9%99%A2%E8%AF%BE%E7%A8%8B/%E3%80%90104%E3%80%91%E5%85%AC%E5%85%B1%E7%AE%A1%E7%90%86%E5%AD%A6%E9%99%A2/%E7%AE%A1%E7%90%86%E5%AD%A6/%E7%AE%A1%E7%90%86%E5%AD%A6%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99.docx",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%903%E3%80%91%E5%AD%A6%E9%99%A2%E8%AF%BE%E7%A8%8B%2F%E3%80%90104%E3%80%91%E5%85%AC%E5%85%B1%E7%AE%A1%E7%90%86%E5%AD%A6%E9%99%A2%2F%E7%AE%A1%E7%90%86%E5%AD%A6%2F%E7%AE%A1%E7%90%86%E5%AD%A6%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99.docx",
+      "local_file": ".course-data/management/originals/b59661bfa1525686-管理学复习资料.docx",
+      "processed_text": ".course-data/management/processed/b59661bfa1525686.txt",
+      "download_status": "downloaded",
+      "process_status": "processed",
+      "size": 26314,
+      "sha256": "762bcd139af008ed4ae20b1e42f2237d96f4cde4c77bbb58018728e93ba932f9",
+      "content_type": "application/octet-stream",
+      "downloaded_at": "2026-12-24T03:45:36Z",
+      "extractor": "python-docx",
+      "paragraphs": 214,
+      "tables": 1,
+      "warnings": [],
+      "processed_at": "2026-12-24T03:45:36Z",
+      "text_chars": 5486,
+      "error": ""
+    },
+    {
+      "id": "3ab8e8537896f323",
+      "slug": "management",
+      "source_path": "/【3】学院课程/【104】公共管理学院/管理学/管理学复习重点.doc",
+      "name": "管理学复习重点.doc",
+      "source_page": "https://nwu.icu/disk/%E3%80%903%E3%80%91%E5%AD%A6%E9%99%A2%E8%AF%BE%E7%A8%8B/%E3%80%90104%E3%80%91%E5%85%AC%E5%85%B1%E7%AE%A1%E7%90%86%E5%AD%A6%E9%99%A2/%E7%AE%A1%E7%90%86%E5%AD%A6/%E7%AE%A1%E7%90%86%E5%AD%A6%E5%A4%8D%E4%B9%A0%E9%87%8D%E7%82%B9.doc",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%903%E3%80%91%E5%AD%A6%E9%99%A2%E8%AF%BE%E7%A8%8B%2F%E3%80%90104%E3%80%91%E5%85%AC%E5%85%B1%E7%AE%A1%E7%90%86%E5%AD%A6%E9%99%A2%2F%E7%AE%A1%E7%90%86%E5%AD%A6%2F%E7%AE%A1%E7%90%86%E5%AD%A6%E5%A4%8D%E4%B9%A0%E9%87%8D%E7%82%B9.doc",
+      "local_file": ".course-data/management/originals/3ab8e8537896f323-管理学复习重点.doc",
+      "processed_text": ".course-data/management/processed/3ab8e8537896f323.txt",
+      "download_status": "downloaded",
+      "process_status": "processed",
+      "size": 89088,
+      "sha256": "bbcd7d56b77cd3cae416b20523677b03a437ef6ac26ff761a51881713147cf2c",
+      "content_type": "application/msword",
+      "downloaded_at": "2026-12-24T03:45:36Z",
+      "pages": 11,
+      "ocr_pages": 0,
+      "extractor": "libreoffice+pymupdf+ocr",
+      "warnings": [],
+      "converted_pdf": ".course-data/management/processed/3ab8e8537896f323-parts/converted/3ab8e8537896f323-管理学复习重点.pdf",
+      "processed_at": "2026-12-24T03:45:49Z",
+      "text_chars": 10732,
+      "error": ""
+    }
+  ]
+}

@@ -1,0 +1,1536 @@
+{
+  "slug": "web-development",
+  "overview": "本科目为 Web 开发（ASP.NET WebForms 方向），资料基础是本轮从 NWU.icu 下载并解包处理的一份工程压缩包《web何路考题.rar》：内含一个登录/注册/用户列表管理的 ASP.NET WebForms 三层示例工程，分为表示层 WebApplication1、业务层 BusinessLibrary、数据层 DataLibrary，使用 C#、.NET Framework 4.5 与 ADO.NET 访问 SQL Server localdb。讲义围绕工程实际代码梳理 B/S 与页面模型、HTML 表单与 CSS 布局、JavaScript 表单校验、XMLHttpRequest 异步交互、服务器控件与回发、三层架构、ADO.NET 参数化存取、Cookie 状态管理与 GridView 数据绑定事件，共十个模块；压缩包未附标准答案，相关题目解析依据稳定 Web 开发知识补写，旧版 WebForms 与现行前端技术的差异以当学期课程要求为准。",
+  "modules": [
+    {
+      "id": "m01",
+      "title": "Web 基础与 ASP.NET WebForms 工程结构",
+      "summary": "本模块从压缩包内的解决方案目录出发，说明 B/S 访问模型、ASP.NET WebForms 代码隐藏模型、三层项目划分、运行框架与各项目间的引用依赖方向，是读懂后续页面、业务与数据代码的结构基础。",
+      "points": [
+        {
+          "title": "B/S 架构下的请求与响应",
+          "detail": "项目属于浏览器/服务器（B/S）模式：用户在浏览器打开 login.aspx、Welcome.aspx 等页面，浏览器向 Web 服务器发起请求，服务器执行页面代码后把渲染得到的 HTML 回传浏览器，页面之间通过跳转互访，而不是在本机直接运行桌面程序。",
+          "source_ids": [
+            "265af70fcc8a6622"
+          ]
+        },
+        {
+          "title": "解决方案与三层项目目录",
+          "detail": "压缩包内 WebApplication1 解决方案包含 WebApplication1 表示层、BusinessLibrary 业务层、DataLibrary 数据层三个项目；packages 目录存放 EntityFramework.6.0.0 等第三方依赖，.sln 为解决方案文件，各 .csproj 为项目文件，bin 与 obj 是编译产物目录。",
+          "source_ids": [
+            "265af70fcc8a6622"
+          ]
+        },
+        {
+          "title": "页面文件与代码隐藏模型",
+          "detail": "每个动态页面由 .aspx 标记文件和同名 .aspx.cs 代码隐藏文件组成，页头指令声明 Language=\"C#\"、AutoEventWireup=\"true\"、CodeBehind 与 Inherits；code-behind 是与页面同名的 partial 类，继承 System.Web.UI.Page，运行时由框架绑定。",
+          "source_ids": [
+            "265af70fcc8a6622"
+          ]
+        },
+        {
+          "title": "运行环境与技术栈",
+          "detail": "工程基于 .NET Framework 4.5、使用 C# 编写，页面继承 System.Web.UI.Page，服务器控件位于 System.Web.UI.WebControls，数据库为 SQL Server localdb；Web.config 中配置编译目标框架 4.5 与数据库连接字符串。",
+          "source_ids": [
+            "265af70fcc8a6622"
+          ]
+        },
+        {
+          "title": "项目引用与依赖方向",
+          "detail": "Web 页面文件 using BusinessLibrary，BusinessLibrary 再 using DataLibrary，依赖方向为表示层→业务层→数据层；页面事件方法只调用业务层静态方法，不直接持有数据库连接，这是分层能够成立的关键约束。",
+          "source_ids": [
+            "265af70fcc8a6622"
+          ]
+        }
+      ],
+      "pitfalls": [
+        "易错点：把 .aspx.cs 当成与页面无关的普通类文件；它通过页头 CodeBehind 与 Inherits 和 .aspx 绑定，是同名 partial 页面类，控件 ID 在 code-behind 中直接可见。",
+        "易错点：认为表示层可以直接写 SQL 访问数据库；本项目页面调用 BusinessLibrary.User 等业务门面，业务再调用 DataLibrary，页面代码中不直接出现 SqlConnection。"
+      ],
+      "worked_example": {
+        "prompt": "新增一个用户信息查询页面时，按三层结构应分别在哪个项目放置代码？一次查询的调用链如何组织？",
+        "solution": "表示层在 WebApplication1 新增 .aspx 页面与按钮事件；业务层在 BusinessLibrary 的 User 类增加查询方法；数据层在 DataLibrary 的 UsersDataLayer 写参数化查询并返回实体列表。页面事件调用业务层方法，业务层调用数据层，数据层完成 reader 映射后逐层返回，页面不直接拼接 SQL 或打开连接。",
+        "answer": "页面(WebApplication1)→业务(BusinessLibrary.User)→数据(DataLibrary.UsersDataLayer)；表示层只做交互与展示，业务规则在业务层，数据库存取在数据层，依赖方向单向向下。",
+        "source_ids": [
+          "265af70fcc8a6622"
+        ]
+      }
+    },
+    {
+      "id": "m02",
+      "title": "HTML 页面结构与表单元素",
+      "summary": "本模块对照 register.html、HtmlPage1.html 与各 .aspx 页面，梳理表单容器、输入控件、辅助属性、错误提示元素，以及传统整页提交与 JavaScript 异步提交两种表单交互方式的区别。",
+      "points": [
+        {
+          "title": "form 容器与输入控件",
+          "detail": "register.html 在 <form> 内放置姓名、年龄、口令、再次输入口令等 <input>：type 分别为 text、number、password；提交按钮显式写 type=\"button\"，页面用 <table> 的 tr/td 排版各字段标签与输入框。",
+          "source_ids": [
+            "265af70fcc8a6622"
+          ]
+        },
+        {
+          "title": "输入辅助属性与取值",
+          "detail": "输入框使用 placeholder 给出占位提示、autofocus 让页面加载后自动聚焦、number 控件用 min/max 限定范围；每个输入框通过 id（如 Name、Age、password1）供 JavaScript 按 getElementById 方式取用，错误提示用 <span> 承载。",
+          "source_ids": [
+            "265af70fcc8a6622"
+          ]
+        },
+        {
+          "title": "标签文本与错误提示元素",
+          "detail": "字段名以普通文本写在单元格内，错误提示 span 初始设置 display:none，校验失败时再显示对应文案（如“不可为空”“必须介于16~60之间”）；标题 <h1> 通过 letter-spacing 控制字间距。",
+          "source_ids": [
+            "265af70fcc8a6622"
+          ]
+        },
+        {
+          "title": "传统提交与异步提交",
+          "detail": "HTML 表单默认可由提交按钮整页提交；本项目 register.html 用 `<input type=\"button\">`，显式指定 button、不触发默认 submit，而是由 JavaScript 收集各字段值后通过 XMLHttpRequest 异步提交到 RegisterForm.aspx；WebForm1.aspx 则演示在服务端读取表单键值。注意 `<input>` 缺省 type 是 text，不会因缺省变成提交按钮。",
+          "source_ids": [
+            "265af70fcc8a6622"
+          ]
+        },
+        {
+          "title": "静态前端页与动态服务器页",
+          "detail": "register.html、HtmlPage1.html 是纯静态页面，脚本直接在浏览器执行；.aspx 页面内含 runat=\"server\" 的服务器控件，表单由服务器处理并在回发时触发后端事件，两类页面在本工程中并存。",
+          "source_ids": [
+            "265af70fcc8a6622"
+          ]
+        }
+      ],
+      "pitfalls": [
+        "易错点：混淆两种按钮元素的缺省类型。`<button>` 元素在 `<form>` 内缺省 type 才是 submit；而 `<input>` 缺省 type 是 text，不会变成提交按钮，只有 `<input type=\"submit\">` 才会触发表单提交。本例用的是 `<input type=\"button\">`，显式指定 button 并由 JS 绑定点击，因此不会触发浏览器默认整页提交。",
+        "易错点：以为 number 控件在所有浏览器都能强制只能输入数字；前端代码仍用 isNaN 兜底判断年龄是否为数值，控件类型不能替代脚本校验。"
+      ],
+      "worked_example": {
+        "prompt": "为“姓名 + 口令 + 再次输入口令”的静态注册页写出 HTML 表单骨架，说明每个输入框的类型、id 与错误提示占位元素。",
+        "solution": "一个 <form> 内用表格排版：姓名 <input id=\"Name\" type=\"text\" placeholder=\"请输入姓名\">；口令 <input id=\"password1\" type=\"password\" placeholder=\"长度6~20\">；确认口令 <input id=\"password2\" type=\"password\">；每行配 <span class=\"info\"> 错误提示，按钮 <input type=\"button\" id=\"button\" value=\"提交\">，提交动作由脚本绑定。",
+        "answer": "姓名 text/Name，口令 password/password1，确认 password/password2，提示用隐藏 span，按钮 type=button；字段值在脚本中按 id 读取并交给异步请求。",
+        "source_ids": [
+          "265af70fcc8a6622"
+        ]
+      }
+    },
+    {
+      "id": "m03",
+      "title": "CSS 样式、定位与页面布局",
+      "summary": "本模块依据 register.html 内联样式表，整理选择器写法、盒模型边框、定位与遮罩、浮动对齐以及显隐控制，解释弹窗遮罩和居中对话框在代码中是如何实现的。",
+      "points": [
+        {
+          "title": "样式表与选择器",
+          "detail": "页面在 <style type=\"text/css\"> 中写规则：既有元素选择器（body、h1、table、td），也有类选择器 .txt、.button、.info、.dialog 等；body 设置 background-color 与 text-align:center 作为全局基调。",
+          "source_ids": [
+            "265af70fcc8a6622"
+          ]
+        },
+        {
+          "title": "盒模型、边框与尺寸",
+          "detail": "输入框 .txt 用 border-bottom-width、border-style（none none solid none）、border-bottom-color 只保留下边线；表格用 padding 控制单元格间距，配合 width、height、font-size 统一外观。",
+          "source_ids": [
+            "265af70fcc8a6622"
+          ]
+        },
+        {
+          "title": "绝对定位与遮罩层",
+          "detail": ".dialogborder 用 position:absolute 对其定位包含块铺满 left/top/width/height，background-color:darkgray、opacity:0.8、display:none 作为半透明遮罩；.dialog 对话框同样绝对定位，宽度高度各 500px。",
+          "source_ids": [
+            "265af70fcc8a6622"
+          ]
+        },
+        {
+          "title": "居中与浮动对齐",
+          "detail": "对话框用 top:calc(50% - 250px)、left:calc(50% - 250px) 定位；这里的 50% 相对其定位包含块（通常是最近的已定位祖先元素）计算，不必然相对视口。只有当包含块为视口/初始包含块且定位滚动等条件合适时，才能称为在视口中水平垂直居中；页面表格 margin:auto 居中；Welcome 页用 float:right 把注销链接靠右，vertical-align 控制文本垂直对齐。",
+          "source_ids": [
+            "265af70fcc8a6622"
+          ]
+        },
+        {
+          "title": "显隐状态与轮廓",
+          "detail": "弹窗与错误提示通过 display:none/block 切换显示；聚焦时用 outline-style:none 去掉默认轮廓；opacity 调整遮罩透明度，背景色在聚焦、失焦与校验状态间切换。",
+          "source_ids": [
+            "265af70fcc8a6622"
+          ]
+        }
+      ],
+      "pitfalls": [
+        "易错点：把 position:absolute 与 float 混为一谈；绝对定位元素脱离常规文档流按坐标摆放，float 只做块级或文字环绕，二者用途不同，不能互相替代。",
+        "易错点：以为 opacity 只改变文字颜色；它作用于整个元素及其子元素的整体透明度，遮罩设 0.8 时内部内容也会一并变透明。"
+      ],
+      "worked_example": {
+        "prompt": "说明 register.html 中一个 500×500 的弹窗如何做到水平垂直居中，并配一层半透明灰色遮罩。",
+        "solution": "遮罩 .dialogborder 绝对定位铺满其定位包含块、深灰背景、opacity:0.8、初始 display:none；对话框 .dialog 绝对定位，宽高 500px，top 与 left 都用 calc(50% - 250px) 相对定位包含块居中；提交时脚本把两者 display 改为 block，请求结束后再隐藏。",
+        "answer": "遮罩 absolute 覆盖其包含块 + opacity 0.8；对话框 absolute 500px，相对包含块用 calc(50% - 250px) 居中；显隐由 display:none/block 控制，是否构成视口居中需先确认其包含块。",
+        "source_ids": [
+          "265af70fcc8a6622"
+        ]
+      }
+    },
+    {
+      "id": "m04",
+      "title": "客户端 JavaScript 与表单校验",
+      "summary": "本模块梳理注册页脚本中的事件绑定、聚焦失焦反馈、空值/年龄/口令/确认口令校验与通过标志位，说明即时校验如何在 blur 事件上累积状态并控制提交。",
+      "points": [
+        {
+          "title": "事件绑定与初始化",
+          "detail": "body 的 onload=\"init()\" 在页面加载后执行 init，init 内为各输入框 addEventListener 绑定 focus、blur、click 事件；处理函数通过 event.target 拿到当前触发事件的元素。",
+          "source_ids": [
+            "265af70fcc8a6622"
+          ]
+        },
+        {
+          "title": "聚焦与失焦反馈",
+          "detail": "txtGetFocus 在聚焦时把背景设为浅黄并去掉轮廓，txtLostFocus 在失焦时恢复浅蓝；失焦同时触发对应校验函数，使用户离开输入框即得到反馈。",
+          "source_ids": [
+            "265af70fcc8a6622"
+          ]
+        },
+        {
+          "title": "空值校验",
+          "detail": "checkNull 读取 event.target.value.length，等于 0 时把边框置红、显示“不可为空”并把标志 flag 置 false；非空时恢复边框颜色、隐藏提示并置 true。",
+          "source_ids": [
+            "265af70fcc8a6622"
+          ]
+        },
+        {
+          "title": "年龄与口令规则",
+          "detail": "checkAge 先用 isNaN 判断是否数值，非数值提示必须为数字；是数值再判断 16≤age≤60，区间内通过，区间外提示 16~60；口令校验长度在 6 到 20 之间，确认口令需与第一次输入一致。",
+          "source_ids": [
+            "265af70fcc8a6622"
+          ]
+        },
+        {
+          "title": "通过标志位与提交",
+          "detail": "旧工程用一个全局 flag 在各校验函数间传递通过状态：失焦校验时把 flag 置 true/false，提交函数 submitting 先显示遮罩再发起异步请求，回调结束后隐藏遮罩。需指出这是旧代码的缺陷：多个校验函数覆盖同一个 flag，最后编辑字段的结果会盖掉先前其他字段的 false，单个 true 不能证明整表全部通过。可靠做法是提交前重新执行一遍全部校验，或为每个字段保存独立状态后取逻辑与（&&），任一失败即阻止提交。",
+          "source_ids": [
+            "265af70fcc8a6622"
+          ]
+        }
+      ],
+      "pitfalls": [
+        "易错点：把旧工程的单一全局 flag 当成可靠的整表通过标志；每个字段校验都改写同一变量，后编辑字段的 true 会掩盖先前其他字段的 false。稳妥设计要么提交前重新执行所有校验，要么每字段独立状态再取逻辑与，任一失败阻止提交，不能只依赖一个会被覆盖的 flag。",
+        "易错点：比较两次口令时读取时机不对；确认口令校验应在第二个密码框 blur 时读取 password1、password2 的当前值再比较，不能在页面加载时取一次旧值。"
+      ],
+      "worked_example": {
+        "prompt": "补全 checkAge 的判断分支：先排除非数字，再区分区间内与区间外，分别给出边框颜色、提示文案与 flag 取值。",
+        "solution": "若 isNaN(value) 为真，边框变红、infoRange 显示“必须为数字”、flag=false；否则转 Number，16≤age≤60 时边框置黑、隐藏提示、flag=true；超出范围时边框变红、提示“必须介于16~60之间”、flag=false。",
+        "answer": "非数字→红框+必须为数字+false；16~60→黑框+隐藏提示+true；越界→红框+16~60 提示+false。",
+        "source_ids": [
+          "265af70fcc8a6622"
+        ]
+      }
+    },
+    {
+      "id": "m05",
+      "title": "Ajax 异步交互与 XMLHttpRequest",
+      "summary": "本模块对照两个静态页脚本，梳理 XMLHttpRequest 的创建与旧 IE 兼容、回调状态判断、GET/POST 发法、请求头与参数携带，以及回调中如何局部更新页面而不整页刷新。",
+      "points": [
+        {
+          "title": "请求对象创建与兼容",
+          "detail": "现代浏览器直接 new XMLHttpRequest()；脚本保留兼容分支，旧版 IE 通过 new ActiveXObject(\"Microsoft.XMLHTTP\") 创建对象，按浏览器能力选择对应构造方式。",
+          "source_ids": [
+            "265af70fcc8a6622"
+          ]
+        },
+        {
+          "title": "回调与完成状态判断",
+          "detail": "onreadystatechange 指定回调；回调中判断 xmlhttp.readyState==4 表示响应已接收完成，再判断 xmlhttp.status==200 表示 HTTP 成功，二者同时成立才读取 responseText。",
+          "source_ids": [
+            "265af70fcc8a6622"
+          ]
+        },
+        {
+          "title": "open、send 与请求方法",
+          "detail": "open(method, url, true) 中第三个参数 true 表示异步；示例 GET 把姓名、年龄、口令拼在查询串后调用 send()，POST 先 setRequestHeader 设 application/x-www-form-urlencoded，再在 send 中携带键值对。生产边界：口令等敏感信息不应出现在 GET 查询串（会进入浏览器历史、服务器日志和 Referer），应改走 POST body 并由 HTTPS 传输；本工程仅为旧版机制演示。",
+          "source_ids": [
+            "265af70fcc8a6622"
+          ]
+        },
+        {
+          "title": "响应处理与局部更新",
+          "detail": "成功时把 xmlhttp.responseText 写入 info 节点；失败时显示 status 与 statusText；请求结束后在回调中隐藏遮罩对话框，页面不发生整页跳转。",
+          "source_ids": [
+            "265af70fcc8a6622"
+          ]
+        },
+        {
+          "title": "与整页回发的区别",
+          "detail": "Ajax 由脚本在后台收发数据，页面保持现状、只局部更新文本；本项目 register.html 异步请求 RegisterForm.aspx，WebForm1.aspx 在服务端用 Request.Form 遍历提交的键值。",
+          "source_ids": [
+            "265af70fcc8a6622"
+          ]
+        }
+      ],
+      "pitfalls": [
+        "易错点：把 readyState==4 当作请求成功；4 只代表传输完成，还必须叠加 status==200 才是 HTTP 成功，404、500 等状态仍需走失败分支。",
+        "易错点：POST 漏设表单编码头，或把 POST 参数拼进 URL；Content-type 为 x-www-form-urlencoded 时，服务器 Request.Params 才能按表单键值解析 body。"
+      ],
+      "worked_example": {
+        "prompt": "写出一个 GET 方式异步请求 RegisterForm.aspx 的脚本骨架：含对象创建、open/send、回调中 readyState 与 status 判断并把响应文本写入页面节点。",
+        "solution": "new XMLHttpRequest()；onreadystatechange 回调内若 readyState==4 且 status==200，则 info.innerHTML=xmlhttp.responseText，否则显示状态码；演示用 open(\"GET\", \"RegisterForm.aspx?name=...&age=...&password=...\", true)，xmlhttp.send()。（边界：演示把口令放查询串仅为说明 GET 用法，真实系统口令应走 POST body、不进查询串，并经 HTTPS 传输。）",
+        "answer": "GET 拼查询串、send 无参；回调判 readyState==4 && status==200 后用 responseText 局部更新，失败展示 status/statusText。",
+        "source_ids": [
+          "265af70fcc8a6622"
+        ]
+      }
+    },
+    {
+      "id": "m06",
+      "title": "WebForms 服务器控件与页面交互",
+      "summary": "本模块梳理 .aspx 中的服务器控件、Page_Load 生命周期与 IsPostBack、Request 数据读取、Response 输出跳转与 Cookie 写入，以及控件可见性和页面错误事件处理。",
+      "points": [
+        {
+          "title": "服务器控件与 runat=server",
+          "detail": "页面内使用 asp:TextBox、asp:Label、asp:Button、asp:HyperLink、asp:LinkButton 等控件，均标记 runat=\"server\"，通过 ID 在 code-behind 中访问；Button 用 OnClick 绑定后端点击事件方法。",
+          "source_ids": [
+            "265af70fcc8a6622"
+          ]
+        },
+        {
+          "title": "Page_Load 与回发判断",
+          "detail": "页面事件入口为 Page_Load(object sender, EventArgs e)；IsPostBack 区分首次加载与回发，Welcome 页只在 !IsPostBack 时才绑定 GridView，避免回发时覆盖编辑状态。",
+          "source_ids": [
+            "265af70fcc8a6622"
+          ]
+        },
+        {
+          "title": "请求数据读取",
+          "detail": "Request.Params 可读取查询串与表单参数；WebForm1.aspx 用 Request.Form.AllKeys 遍历键名，Request.Form.GetValues(i) 取对应值，也可用 Request.Form[\"txtNum\"] 按名取单个值。",
+          "source_ids": [
+            "265af70fcc8a6622"
+          ]
+        },
+        {
+          "title": "响应输出与页面跳转",
+          "detail": "Response.Write 向页面输出文本；登录成功后 Response.Redirect(\"Welcome.aspx\") 跳转；Response.Cookies.Add 写入 HttpCookie；Details 场景使用 Server.Transfer 做服务器端转交。",
+          "source_ids": [
+            "265af70fcc8a6622"
+          ]
+        },
+        {
+          "title": "控件状态与错误事件",
+          "detail": "Label 通过 Visible 控制显隐、ForeColor 设颜色；LinkButton 的 OnClick 绑定注销；页面级 Page_Error 用 Server.GetLastError().Message 取错误信息显示，再 Server.ClearError() 清除。",
+          "source_ids": [
+            "265af70fcc8a6622"
+          ]
+        }
+      ],
+      "pitfalls": [
+        "易错点：在每次 Page_Load 都无条件重新绑定数据；这样会把正在编辑的 GridView 行覆盖回初始态，正确做法是判断 !IsPostBack 后首次绑定。",
+        "易错点：把 Response.Redirect 与 Server.Transfer 等同；Redirect 是让浏览器重新请求新页面，Transfer 是在当前服务器请求内把处理权转交给另一页面，二者客户端行为不同。"
+      ],
+      "worked_example": {
+        "prompt": "为登录按钮写出后端 OnClick 事件骨架：取两个文本框的值，校验失败显示错误 Label，成功则写 Cookie 并跳转欢迎页。",
+        "solution": "loginButton_Click 中调用业务层 ValidatingUser(nameTextBox.Text, passwordTextBox.Text)；失败时 infoLabel.Text=\"用户名或者密码错误！\"、Visible=true；成功则 new HttpCookie(\"UserName\", name)、Response.Cookies.Add、Response.Redirect(\"Welcome.aspx\")，并隐藏提示 Label。",
+        "answer": "事件取 TextBox.Text→业务层校验→失败 Label 显红可见；成功写 UserName Cookie 再 Redirect 到 Welcome.aspx。",
+        "source_ids": [
+          "265af70fcc8a6622"
+        ]
+      }
+    },
+    {
+      "id": "m07",
+      "title": "三层架构与业务、数据分层",
+      "summary": "本模块说明表示层、业务层、数据层各自职责，对照 BusinessLibrary 门面类与 DataLibrary 数据访问类、实体类字段和登录/列表/删除/修改的调用链，解释分层的维护价值。",
+      "points": [
+        {
+          "title": "三层各自职责",
+          "detail": "表示层 WebApplication1 负责控件呈现与交互；业务层 BusinessLibrary 封装校验与业务规则；数据层 DataLibrary 负责 ADO.NET 连接、命令与读取，三层分别对应页面、规则、存取。",
+          "source_ids": [
+            "265af70fcc8a6622"
+          ]
+        },
+        {
+          "title": "业务门面类",
+          "detail": "BusinessLibrary.User 提供静态方法 ValidatingUser、GetAllUsers、DeleteUserById、ModifyUser；BusinessLibrary.School 提供 GetSchoolNameById、GetSchoolList，作为页面访问业务能力的统一入口。",
+          "source_ids": [
+            "265af70fcc8a6622"
+          ]
+        },
+        {
+          "title": "数据访问类与实体",
+          "detail": "DataLibrary.UsersDataLayer、SchoolsDataLayer 封装 SqlCommand 与 reader 读取；实体类 User 含 Id、UserName、Age、Password、School，School 含 Id、SchoolName，reader 逐字段映射为强类型对象。",
+          "source_ids": [
+            "265af70fcc8a6622"
+          ]
+        },
+        {
+          "title": "典型调用链",
+          "detail": "登录页调用 User.ValidatingUser，内部 UsersDataLayer.GetUserByName 查询并映射 User，再比对密码；Welcome 调用 GetAllUsers 取用户列表绑定 GridView；删除、修改分别走 DeleteUserById、ModifyUser。",
+          "source_ids": [
+            "265af70fcc8a6622"
+          ]
+        },
+        {
+          "title": "分层价值",
+          "detail": "业务规则集中在业务层、数据访问集中在数据层，页面不直接写 SQL；更换数据库实现或调整规则时影响范围被限制在对应层，便于维护、复用与测试。",
+          "source_ids": [
+            "265af70fcc8a6622"
+          ]
+        }
+      ],
+      "pitfalls": [
+        "易错点：把校验和业务判断直接写进页面按钮事件；ValidatingUser 这类规则放在 BusinessLibrary，页面只依据返回布尔值决定跳转或提示。",
+        "易错点：数据层返回裸 DataTable 让页面自己解析；本项目用 SqlDataReader 逐列映射为强类型 User/School 列表，字段类型在数据层就固定下来。"
+      ],
+      "worked_example": {
+        "prompt": "说明删除一个用户时，表示层、业务层、数据层分别完成什么动作。",
+        "solution": "页面 Welcome 的 RowDeleting 事件取主键调用 UserListGridView 绑定的业务方法；BusinessLibrary.User.DeleteUserById 转发到 UsersDataLayer.DeleteUserById；数据层用参数化 delete 语句、ExecuteNonQuery 删除并返回受影响行数，之后重新绑定列表刷新页面。",
+        "answer": "页面取主键→业务门面转发→数据层参数化 delete/ExecuteNonQuery→逐层返回后重绑 GridView；删除规则与 SQL 都不写在页面。",
+        "source_ids": [
+          "265af70fcc8a6622"
+        ]
+      }
+    },
+    {
+      "id": "m08",
+      "title": "ADO.NET 数据访问与数据库安全",
+      "summary": "本模块对照数据层代码，梳理 SqlConnection/SqlCommand/SqlParameter/SqlDataReader/ExecuteNonQuery 的用法、参数化防注入、连接串配置、读取遍历、写操作返回值与异常和连接释放。",
+      "points": [
+        {
+          "title": "连接对象与命令对象",
+          "detail": "数据层用 SqlConnection(连接串) 建立连接，SqlCommand 接收 SQL 文本与连接对象；连接串来自 Web.config 的 ConnectionStrings，含 Data Source=(localdb)\\Projects、Initial Catalog=Teaching、Integrated Security=True。",
+          "source_ids": [
+            "265af70fcc8a6622"
+          ]
+        },
+        {
+          "title": "参数化查询防注入",
+          "detail": "SQL 文本用 @UserName、@id、@name 等占位，再 com.Parameters.Add(new SqlParameter(...)) 按名传值；用户输入不拼进 SQL 字符串，从机制上避免 SQL 注入。",
+          "source_ids": [
+            "265af70fcc8a6622"
+          ]
+        },
+        {
+          "title": "数据读取",
+          "detail": "ExecuteReader 得到 SqlDataReader，HasRows 判断是否有行，Read() 前移游标，GetString、GetInt32 按列取值；列表场景用 while(res.Read()) 把每行映射为实体加入集合。",
+          "source_ids": [
+            "265af70fcc8a6622"
+          ]
+        },
+        {
+          "title": "写操作与返回值",
+          "detail": "insert、update、delete 通过 ExecuteNonQuery 执行，返回受影响行数；注册插入、用户更新、按 Id 删除均走该方法，命令参数同样用 SqlParameter 提供。",
+          "source_ids": [
+            "265af70fcc8a6622"
+          ]
+        },
+        {
+          "title": "异常处理与连接释放",
+          "detail": "catch SqlException 取 sec.Message 显示给页面；连接放在 try/finally 中，finally 调用 con.Close() 释放连接，避免 reader 未读完或抛异常时连接泄漏。",
+          "source_ids": [
+            "265af70fcc8a6622"
+          ]
+        }
+      ],
+      "pitfalls": [
+        "易错点：用字符串拼接把用户输入拼进 SQL；防注入的关键是 SqlParameter 参数化，示例所有命令都通过 Parameters.Add 传值，不拼接用户名或口令。",
+        "易错点：忘记在 finally 关闭连接；即使读取中途抛异常，finally 中的 con.Close() 也会执行，否则连接被占用、后续请求可能打不开数据库。"
+      ],
+      "worked_example": {
+        "prompt": "写出“按用户名查询用户”的参数化查询片段，并说明 reader 如何把列映射到 User 实体。",
+        "solution": "SqlCommand(\"select * from Users where UserName=@UserName\", con)，Parameters.Add 传入用户名；con.Open() 后 ExecuteReader，HasRows 为真则 Read()，依次 GetInt32(0)、GetString(1)、GetInt32(2)、GetString(3)、GetInt32(4) 赋给 u.Id/UserName/Age/Password/School，finally 关闭连接。",
+        "answer": "占位 @UserName + SqlParameter；reader.HasRows→Read()→按列类型 GetInt32/GetString 映射实体；finally con.Close()。",
+        "source_ids": [
+          "265af70fcc8a6622"
+        ]
+      }
+    },
+    {
+      "id": "m09",
+      "title": "状态管理、Cookie 与页面导航",
+      "summary": "本模块梳理登录 Cookie 的写入与读取、欢迎页登录鉴权、注销时 Cookie 过期、PreviousPage 跨页传值，以及 Redirect 与 Transfer 两种导航方式的差别。",
+      "points": [
+        {
+          "title": "登录 Cookie 写入",
+          "detail": "登录校验通过后 new HttpCookie(\"UserName\", name)，再 Response.Cookies.Add(hc) 把 Cookie 加入响应，浏览器随后在后续请求中携带该 Cookie。",
+          "source_ids": [
+            "265af70fcc8a6622"
+          ]
+        },
+        {
+          "title": "Cookie 读取与鉴权",
+          "detail": "Welcome 页 Page_Load 先判断 Request.Cookies[\"UserName\"] 是否为 null，为空说明未登录，Response.Redirect 回 login.aspx；否则取 Cookie.Value 显示姓名。需注意这只是旧工程的机制演示：UserName 是可被客户端伪造、篡改的明文 Cookie，仅检查它不构成真正的身份认证。真实系统应在服务端保存会话（服务端 Session 或会话标识）或使用签名令牌，配合 HTTPS 以及 Cookie 的 HttpOnly、Secure、SameSite 等属性保护身份凭证。",
+          "source_ids": [
+            "265af70fcc8a6622"
+          ]
+        },
+        {
+          "title": "注销使 Cookie 过期",
+          "detail": "注销事件 Response.Cookies.Get(\"UserName\") 取回 Cookie，把 Expires 设为 DateTime.Now.AddDays(-1)（过去时间），浏览器据此清除 Cookie，再跳转登录页。",
+          "source_ids": [
+            "265af70fcc8a6622"
+          ]
+        },
+        {
+          "title": "跨页传值 PreviousPage",
+          "detail": "Details.aspx 页头用 PreviousPageType VirtualPath=\"~/Welcome.aspx\" 指定上一页；代码判断 PreviousPage 不为空时读 PreviousPage.UserId，否则重定向到登录页。",
+          "source_ids": [
+            "265af70fcc8a6622"
+          ]
+        },
+        {
+          "title": "两种服务器导航",
+          "detail": "Response.Redirect 通知浏览器重新请求目标页；Server.Transfer(\"Details.aspx\") 在当前服务器请求内转交，可通过 PreviousPage 访问上一页公开属性，二者保留的页面状态不同。",
+          "source_ids": [
+            "265af70fcc8a6622"
+          ]
+        }
+      ],
+      "pitfalls": [
+        "易错点：注销只把内存里的用户名变量清空；必须把 Cookie 过期时间设为过去时刻，浏览器才会删除它，否则下次请求仍携带旧 Cookie。",
+        "易错点：未判断 Cookie 是否为 null 就直接取 .Value；Welcome 先判 Request.Cookies[\"UserName\"]==null，再访问 Value，避免空引用异常。"
+      ],
+      "worked_example": {
+        "prompt": "写出欢迎页的登录鉴权判断：未登录跳转登录页，已登录才显示用户名。",
+        "solution": "Page_Load 中若 Request.Cookies[\"UserName\"]==null 则 Response.Redirect(\"login.aspx\")；否则 nameLabel.Text = Request.Cookies[\"UserName\"].Value；注销时取同名 Cookie、Expires=Now.AddDays(-1) 后再跳回登录页。",
+        "answer": "Cookie 为空→Redirect login；非空→显示 Value；注销把 Expires 设为过去时间使 Cookie 失效。",
+        "source_ids": [
+          "265af70fcc8a6622"
+        ]
+      }
+    },
+    {
+      "id": "m10",
+      "title": "GridView 数据绑定与行事件",
+      "summary": "本模块对照 Welcome.aspx 的 GridView，梳理数据源与 DataBind、模板列与绑定表达式、RowDataBound 行处理、编辑/取消/删除/更新事件以及命令名与客户端删除确认。",
+      "points": [
+        {
+          "title": "数据源与绑定",
+          "detail": "GridView 的 DataSource 赋值为用户列表，调用 DataBind() 触发渲染；DataKeyNames=\"Id\" 指定主键列，供删除、更新事件按主键取行。",
+          "source_ids": [
+            "265af70fcc8a6622"
+          ]
+        },
+        {
+          "title": "列类型与绑定表达式",
+          "detail": "TemplateField 在 ItemTemplate 与 EditItemTemplate 内放 Label/TextBox，用 Bind(\"UserName\") 等做双向绑定；BoundField 用 DataField 直接绑定列；CommandField 提供内置编辑按钮。",
+          "source_ids": [
+            "265af70fcc8a6622"
+          ]
+        },
+        {
+          "title": "RowDataBound 行处理",
+          "detail": "数据绑定后逐行触发 RowDataBound，按 RowType 区分数据行，用 FindControl 取模板内 Label 或 DropDownList；行状态区分 Normal、Alternate 与 Edit 行，编辑行再绑定学院下拉列表。",
+          "source_ids": [
+            "265af70fcc8a6622"
+          ]
+        },
+        {
+          "title": "编辑、取消、删除、更新",
+          "detail": "RowEditing 把 EditIndex 设为 NewEditIndex 后重新绑定；RowCancelingEdit 置 EditIndex=-1；RowDeleting 由 e.Keys[0] 取主键删除；RowUpdating 从 e.NewValues 取值组装实体并调用更新。",
+          "source_ids": [
+            "265af70fcc8a6622"
+          ]
+        },
+        {
+          "title": "命令名与客户端确认",
+          "detail": "RowCommand 按 e.CommandName 分支，detail 命令把 CommandArgument 绑定的 Id 存入属性后 Server.Transfer；删除 LinkButton 用 OnClientClick=\"return confirm('确定要删除该用户吗？')\" 做前端确认。",
+          "source_ids": [
+            "265af70fcc8a6622"
+          ]
+        }
+      ],
+      "pitfalls": [
+        "易错点：更新成功后忘记把 EditIndex 置回 -1 并重新绑定；界面会停留在编辑行，必须在更新后重置编辑索引并再次 DataBind。",
+        "易错点：在 RowDataBound 直接把单元格文本当主键解析；示例 FindControl 找到模板内 Label，再 int.Parse 其文本，避免按 Cells 下标硬取列导致错位。"
+      ],
+      "worked_example": {
+        "prompt": "说明点击某行“删除”按钮后，从前端确认到后端删库并刷新列表的完整链路。",
+        "solution": "LinkButton OnClientClick 弹 confirm 确认；确认后回发触发 RowDeleting，e.Keys[0] 取 Id 调用业务层 DeleteUserById；数据层参数化 delete 执行后，页面重新 GetAllUsers 绑定 GridView 刷新；编辑、更新、取消事件同样通过 EditIndex 与重新绑定维护行状态。",
+        "answer": "前端 confirm→RowDeleting 取 Keys 主键→业务/数据层参数化删除→重绑 GridView；命令名在 RowCommand 分支，主键经 DataKeyNames/CommandArgument 传递。",
+        "source_ids": [
+          "265af70fcc8a6622"
+        ]
+      }
+    }
+  ],
+  "glossary": [
+    {
+      "term": "B/S 架构",
+      "definition": "浏览器/服务器模式：浏览器作为客户端发起请求，服务器执行后端逻辑并回传 HTML，本工程各 .aspx 页面之间通过跳转互访。"
+    },
+    {
+      "term": "ASP.NET WebForms",
+      "definition": "微软 .NET Framework 下的服务器端 Web 开发模型，页面由 .aspx 标记与 code-behind 类组成，控件在服务器处理后再渲染为 HTML。"
+    },
+    {
+      "term": "code-behind（代码隐藏）",
+      "definition": "与 .aspx 同名的 partial 后端类，通过页头 CodeBehind、Inherits 绑定，承载 Page_Load 与按钮事件等后端逻辑。"
+    },
+    {
+      "term": "三层架构",
+      "definition": "表示层、业务层、数据层的划分：页面负责交互，业务层封装规则，数据层负责存取，依赖方向单向向下。"
+    },
+    {
+      "term": "回发（PostBack）",
+      "definition": "WebForms 中服务器控件把表单数据提交回当前 .aspx 页面并触发后端事件的过程，IsPostBack 用于区分首次加载与回发。"
+    },
+    {
+      "term": "runat=\"server\"",
+      "definition": "服务器控件标记，声明该控件由服务器端处理，其 ID 可在 code-behind 中直接访问，渲染后才输出到浏览器。"
+    },
+    {
+      "term": "TextBox 服务器控件",
+      "definition": "asp:TextBox 文本输入控件，runat=server，后端通过 ID 读取 Text 属性，对应浏览器文本框或密码框。"
+    },
+    {
+      "term": "GridView",
+      "definition": "ASP.NET 服务器端表格控件，通过 DataSource 与 DataBind 渲染列表，支持模板列、编辑、删除、更新等行事件。"
+    },
+    {
+      "term": "数据绑定（DataBind）",
+      "definition": "把控件 DataSource 赋为集合后调用 DataBind()，框架按列模板和绑定表达式把每条记录渲染成行的过程。"
+    },
+    {
+      "term": "ADO.NET",
+      "definition": ".NET 访问数据库的托管类库，本项目用 SqlConnection、SqlCommand、SqlParameter、SqlDataReader、ExecuteNonQuery 完成存取。"
+    },
+    {
+      "term": "SqlParameter 参数化",
+      "definition": "以 @占位符 + 参数对象传递输入值的机制，使用户输入不进入 SQL 文本，是防止 SQL 注入的关键手段。"
+    },
+    {
+      "term": "SqlDataReader",
+      "definition": "只读向前的数据流对象，ExecuteReader 获得，用 HasRows、Read() 与类型访问器逐行逐列读取查询结果。"
+    },
+    {
+      "term": "Cookie",
+      "definition": "服务器写入浏览器的小段状态数据；本项目用 UserName Cookie 记录登录身份，后续请求由浏览器自动携带。该 Cookie 为可被客户端篡改的明文标识，旧工程仅作机制演示，不构成安全认证。"
+    },
+    {
+      "term": "IsPostBack",
+      "definition": "Page_Load 中的布尔判断，true 表示本次是控件回发，false 表示首次打开页面；首次加载才需要绑定数据。"
+    },
+    {
+      "term": "Response.Redirect",
+      "definition": "服务器通过响应让浏览器重新请求目标页面的跳转方法，属于客户端导航，地址栏会变为新页面地址。"
+    },
+    {
+      "term": "Server.Transfer",
+      "definition": "在当前服务器请求内把处理权转交给另一页面的方法，可经 PreviousPage 读取上一页公开属性，不产生新的浏览器请求。"
+    },
+    {
+      "term": "XMLHttpRequest",
+      "definition": "浏览器脚本对象，用于在不刷新整页的情况下后台收发 HTTP 请求，配合回调读取 responseText 实现 Ajax。"
+    },
+    {
+      "term": "Ajax",
+      "definition": "异步 JavaScript 与 XML 技术的统称，本项目通过 XMLHttpRequest 局部更新页面文本，避免整页提交与跳转。"
+    },
+    {
+      "term": "SQL 注入",
+      "definition": "攻击者把恶意 SQL 拼入输入改变命令语义的风险；参数化查询使输入只作为参数值参与查询，不改变 SQL 结构。"
+    }
+  ],
+  "formulas": [
+    {
+      "name": "注册年龄合法区间",
+      "expression": "16 ≤ age ≤ 60 且 !isNaN(age)",
+      "meaning": "注册页年龄校验：必须为数值且落在 16 到 60 岁闭区间内，区间外或非数值均判为不通过。",
+      "conditions": "取自 register.html 的 checkAge 规则；前端 isNaN 先排除非数字，再做区间判断。"
+    },
+    {
+      "name": "口令长度合法范围",
+      "expression": "6 ≤ len(password) ≤ 20",
+      "meaning": "注册口令长度必须在 6 到 20 个字符之间；旧代码越界时边框置红并把共享 flag 置 false，该标志存在被覆盖缺陷，提交判断需重新复核。",
+      "conditions": "取自 register.html 的 checkPassword1；长度以字符串字符数计算。"
+    },
+    {
+      "name": "两次口令一致判定",
+      "expression": "password1 == password2",
+      "meaning": "确认口令框失焦时与第一次输入的口令比较，相等才通过，否则提示两次输入必须一致。",
+      "conditions": "在第二个密码框 blur 事件中读取两个输入框当前值比较，避免取到旧值。"
+    },
+    {
+      "name": "Ajax 成功判据",
+      "expression": "readyState == 4 且 status == 200",
+      "meaning": "XMLHttpRequest 回调中同时满足响应完成与 HTTP 200 才读取 responseText，否则进入失败分支显示状态码。",
+      "conditions": "readyState=4 仅表示传输完成，必须叠加 status=200 才是业务成功。"
+    },
+    {
+      "name": "注销 Cookie 过期时刻",
+      "expression": "Expires < DateTime.Now（Now.AddDays(-1)）",
+      "meaning": "把 Cookie 过期时间设为过去时刻，浏览器据此清除该 Cookie，完成注销；仅清空内存变量不会删除浏览器 Cookie。",
+      "conditions": "取自 Welcome.aspx.cs 注销事件；过期时间早于当前时间即被浏览器移除。"
+    }
+  ],
+  "plans": {
+    "rush": [
+      {
+        "title": "扫描框架与资料边界",
+        "minutes": 5,
+        "action": "浏览 overview 与十个模块标题，确认资料是一份 ASP.NET WebForms 三层工程压缩包，标记完全陌生和能够复述的主题。",
+        "module_ids": [
+          "m01",
+          "m02",
+          "m03",
+          "m04",
+          "m05",
+          "m06",
+          "m07",
+          "m08",
+          "m09",
+          "m10"
+        ]
+      },
+      {
+        "title": "梳理工程结构与页面模型",
+        "minutes": 7,
+        "action": "对照目录复习三层项目划分、.aspx 与 code-behind 绑定关系、.NET 4.5 与 Web.config 连接串配置。",
+        "module_ids": [
+          "m01",
+          "m06",
+          "m07"
+        ]
+      },
+      {
+        "title": "前端 HTML/CSS/JS/Ajax 主线",
+        "minutes": 10,
+        "action": "回看注册页表单元素、样式定位、focus/blur 校验规则和 XMLHttpRequest 完成判据，能口述各校验分支。",
+        "module_ids": [
+          "m02",
+          "m03",
+          "m04",
+          "m05"
+        ]
+      },
+      {
+        "title": "后端 WebForms、三层与数据访问",
+        "minutes": 6,
+        "action": "复习服务器控件与 IsPostBack、业务/数据分层调用链、参数化 ADO.NET 读取与写操作、Cookie 鉴权与 GridView 事件。",
+        "module_ids": [
+          "m06",
+          "m07",
+          "m08",
+          "m09",
+          "m10"
+        ]
+      },
+      {
+        "title": "自测回忆与缺口标记",
+        "minutes": 2,
+        "action": "合上资料写出能回忆的模块要点，对照题目标记三项下一轮必须补上的薄弱点。",
+        "module_ids": [
+          "m01",
+          "m02",
+          "m03",
+          "m04",
+          "m05",
+          "m06",
+          "m07",
+          "m08",
+          "m09",
+          "m10"
+        ]
+      }
+    ],
+    "six_hour": [
+      {
+        "title": "工程结构与运行环境",
+        "minutes": 30,
+        "action": "通读 m01：B/S 模型、三项目目录、code-behind 绑定、.NET 4.5 与 Web.config，能画解决方案依赖关系图。",
+        "module_ids": [
+          "m01"
+        ]
+      },
+      {
+        "title": "HTML 表单与控件属性",
+        "minutes": 30,
+        "action": "精读 m02：form、text/number/password 输入框、placeholder/autofocus/min/max、错误提示 span 与静态页/动态页区别。",
+        "module_ids": [
+          "m02"
+        ]
+      },
+      {
+        "title": "CSS 定位与布局实现",
+        "minutes": 30,
+        "action": "精读 m03：选择器、边框盒模型、绝对定位遮罩、calc 居中、浮动对齐与 display 显隐，复述弹窗实现。",
+        "module_ids": [
+          "m03"
+        ]
+      },
+      {
+        "title": "客户端事件与即时校验",
+        "minutes": 30,
+        "action": "精读 m04：init 绑定、event.target、空值/年龄/口令/确认口令校验、flag 标志位与提交控制。",
+        "module_ids": [
+          "m04"
+        ]
+      },
+      {
+        "title": "Ajax 异步请求机制",
+        "minutes": 30,
+        "action": "精读 m05：对象兼容、readyState/status 判断、GET/POST、请求头与 send、responseText 局部更新。",
+        "module_ids": [
+          "m05"
+        ]
+      },
+      {
+        "title": "WebForms 控件与页面生命周期",
+        "minutes": 30,
+        "action": "精读 m06：runat=server 控件、Page_Load、IsPostBack、Request 读取、Response 跳转与 Cookie 写入、页面错误事件。",
+        "module_ids": [
+          "m06"
+        ]
+      },
+      {
+        "title": "三层架构与调用链",
+        "minutes": 30,
+        "action": "精读 m07：各层职责、BusinessLibrary 门面、DataLibrary 实体与访问类、登录/列表/删除/修改调用链。",
+        "module_ids": [
+          "m07"
+        ]
+      },
+      {
+        "title": "ADO.NET 存取与防注入",
+        "minutes": 30,
+        "action": "精读 m08：连接/命令对象、SqlParameter、reader 读取遍历、ExecuteNonQuery、异常与 finally 关闭连接。",
+        "module_ids": [
+          "m08"
+        ]
+      },
+      {
+        "title": "Cookie 状态与页面导航",
+        "minutes": 30,
+        "action": "精读 m09：Cookie 写入读取、鉴权重定向、注销过期、PreviousPage 跨页传值与 Redirect/Transfer 区别。",
+        "module_ids": [
+          "m09"
+        ]
+      },
+      {
+        "title": "GridView 绑定与行事件",
+        "minutes": 30,
+        "action": "精读 m10：DataSource/DataBind、模板列与 Bind、RowDataBound、编辑/取消/删除/更新事件与命令名。",
+        "module_ids": [
+          "m10"
+        ]
+      },
+      {
+        "title": "跨模块串联与代码阅读",
+        "minutes": 30,
+        "action": "把注册、登录、列表管理串成完整流程，逐层标出页面、业务、数据各做的事，重做代码阅读题。",
+        "module_ids": [
+          "m07",
+          "m08",
+          "m09",
+          "m10"
+        ]
+      },
+      {
+        "title": "错题回顾与边界核对",
+        "minutes": 30,
+        "action": "回看全部易错点与错题，记录仍混淆的回发、Cookie、参数化和 GridView 状态问题，标注旧框架与现代前端的边界。",
+        "module_ids": [
+          "m01",
+          "m02",
+          "m03",
+          "m04",
+          "m05",
+          "m06",
+          "m07",
+          "m08",
+          "m09",
+          "m10"
+        ]
+      }
+    ],
+    "ten_hour": [
+      {
+        "title": "工程结构与目录通读",
+        "minutes": 40,
+        "action": "通览压缩包目录，画出 WebApplication1/BusinessLibrary/DataLibrary 与 packages、bin/obj 关系，写清各项目引用方向。",
+        "module_ids": [
+          "m01"
+        ]
+      },
+      {
+        "title": "B/S 与 WebForms 模型梳理",
+        "minutes": 35,
+        "action": "整理请求响应流程、code-behind 绑定、Page 指令属性和 AutoEventWireup，能向他人解释页面如何被服务器处理。",
+        "module_ids": [
+          "m01",
+          "m06"
+        ]
+      },
+      {
+        "title": "HTML 表单骨架练习",
+        "minutes": 40,
+        "action": "手写姓名/年龄/口令/确认口令注册表单，标注类型、id、辅助属性与提示元素，对照 register.html 查漏。",
+        "module_ids": [
+          "m02"
+        ]
+      },
+      {
+        "title": "CSS 布局与弹窗复现",
+        "minutes": 40,
+        "action": "复现遮罩+居中对话框样式，练习边框、定位、calc 居中、浮动、显隐与透明度规则。",
+        "module_ids": [
+          "m03"
+        ]
+      },
+      {
+        "title": "事件绑定与校验函数编写",
+        "minutes": 45,
+        "action": "逐个实现聚焦失焦、空值、年龄区间、口令长度、两次一致校验，维护 flag 并在提交前判断放行。",
+        "module_ids": [
+          "m04"
+        ]
+      },
+      {
+        "title": "Ajax 请求与回调处理",
+        "minutes": 40,
+        "action": "实现 GET/POST 异步请求，处理 readyState 与 status 分支、响应文本更新、失败状态显示和遮罩显隐。",
+        "module_ids": [
+          "m05"
+        ]
+      },
+      {
+        "title": "服务器控件与回发机制",
+        "minutes": 40,
+        "action": "梳理 TextBox/Label/Button/LinkButton/HyperLink 用法，写 Page_Load 与 IsPostBack 判断，练习 Request 读取和 Response 跳转。",
+        "module_ids": [
+          "m06"
+        ]
+      },
+      {
+        "title": "三层分层落地",
+        "minutes": 45,
+        "action": "为一个用户查询在三层分别放置代码，写清业务门面方法、数据访问方法和实体映射，确认页面不直接持有连接。",
+        "module_ids": [
+          "m07"
+        ]
+      },
+      {
+        "title": "ADO.NET 参数化存取",
+        "minutes": 45,
+        "action": "手写连接串读取、参数化查询、reader 映射实体、ExecuteNonQuery 增删改与 try/finally 关闭，总结注入与泄漏风险。",
+        "module_ids": [
+          "m08"
+        ]
+      },
+      {
+        "title": "Cookie 鉴权与导航",
+        "minutes": 35,
+        "action": "实现登录写 Cookie、欢迎页判空跳转、注销过期和 PreviousPage 跨页传值，对比 Redirect 与 Transfer。",
+        "module_ids": [
+          "m09"
+        ]
+      },
+      {
+        "title": "GridView 绑定与事件闭环",
+        "minutes": 45,
+        "action": "走完绑定、编辑、取消、删除、更新全流程，处理 RowDataBound、FindControl、EditIndex 重置与命令名分支。",
+        "module_ids": [
+          "m10"
+        ]
+      },
+      {
+        "title": "综合项目串联",
+        "minutes": 40,
+        "action": "按注册—登录—列表—编辑—删除—注销顺序写一份分层说明，标明每步涉及的控件、事件、方法和 SQL 类型。",
+        "module_ids": [
+          "m07",
+          "m08",
+          "m09",
+          "m10"
+        ]
+      },
+      {
+        "title": "概念辨析题专练",
+        "minutes": 35,
+        "action": "集中练习 B/S、三层、回发、Cookie、参数化、Ajax 等概念辨析，纠正把控件类型当校验、把 readyState 当成功等易错点。",
+        "module_ids": [
+          "m01",
+          "m02",
+          "m05",
+          "m06",
+          "m08",
+          "m09"
+        ]
+      },
+      {
+        "title": "代码阅读与补全题专练",
+        "minutes": 40,
+        "action": "重做全部代码阅读和编程补全题，先手写再对照工程源码，补全表单、校验、Ajax、登录跳转、参数化删除和 GridView 删除片段。",
+        "module_ids": [
+          "m02",
+          "m04",
+          "m05",
+          "m06",
+          "m08",
+          "m10"
+        ]
+      },
+      {
+        "title": "错题回看与限时自测",
+        "minutes": 35,
+        "action": "限时完成一套自测题，回看错题与薄弱模块，记录旧框架（.NET Framework WebForms）与现代前端技术的表述边界。",
+        "module_ids": [
+          "m01",
+          "m02",
+          "m03",
+          "m04",
+          "m05",
+          "m06",
+          "m07",
+          "m08",
+          "m09",
+          "m10"
+        ]
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "q01",
+      "type": "概念辨析",
+      "difficulty": "易",
+      "module_id": "m01",
+      "prompt": "本工程为什么属于 B/S 架构？浏览器和服务器各自承担什么职责？",
+      "answer": "浏览器作为客户端发起对 .aspx 页面的请求，服务器执行页面后端代码、查询数据库并把渲染后的 HTML 回传浏览器，页面之间在浏览器端跳转；程序不在本机以桌面程序形式运行。",
+      "explanation": "B/S 的核心是请求—响应与浏览器呈现：服务器负责业务和数据，浏览器只显示结果；压缩包内 login、Welcome、Details 等多页面互访正是通过服务器页面跳转完成。",
+      "origin": "self-authored",
+      "source_ids": [
+        "265af70fcc8a6622"
+      ]
+    },
+    {
+      "id": "q02",
+      "type": "概念辨析",
+      "difficulty": "易",
+      "module_id": "m01",
+      "prompt": "解决方案中 WebApplication1、BusinessLibrary、DataLibrary 三个项目分别承担什么角色？",
+      "answer": "WebApplication1 是表示层，放 .aspx 页面和交互事件；BusinessLibrary 是业务层，封装校验与业务规则；DataLibrary 是数据层，负责 ADO.NET 数据库存取。",
+      "explanation": "三层对应页面、规则、存取：页面调用业务门面，业务再调数据层，避免把 SQL 写进页面；这是读通整个压缩包代码的目录线索。",
+      "origin": "adapted",
+      "source_ids": [
+        "265af70fcc8a6622"
+      ]
+    },
+    {
+      "id": "q03",
+      "type": "代码阅读",
+      "difficulty": "中",
+      "module_id": "m01",
+      "prompt": ".aspx 页头指令中的 CodeBehind、Inherits 分别起什么作用？code-behind 类如何与页面关联？",
+      "answer": "CodeBehind 指明后端代码隐藏文件路径，Inherits 指明该页面对应的 partial 类名；code-behind 是继承 System.Web.UI.Page 的同名 partial 类，框架运行时按这两项把控件和事件与页面绑定。",
+      "explanation": "页头 Language=C#、AutoEventWireup=true 表示自动连接页面事件；缺少 CodeBehind/Inherits 绑定，code-behind 中的控件 ID 和事件方法就无法被页面识别。",
+      "origin": "adapted",
+      "source_ids": [
+        "265af70fcc8a6622"
+      ]
+    },
+    {
+      "id": "q04",
+      "type": "简答",
+      "difficulty": "易",
+      "module_id": "m01",
+      "prompt": "工程使用的 .NET 框架版本和数据库分别是什么？配置信息写在哪个文件里？",
+      "answer": "基于 .NET Framework 4.5、C#，数据库为 SQL Server localdb；编译目标框架与数据库连接字符串配置在 Web.config 的 compilation 和 connectionStrings 节点中。",
+      "explanation": "Web.config 中 connectionStrings 的 Data Source=(localdb)\\Projects、Initial Catalog=Teaching 与集成登录，是数据层 SqlConnection 连接串的来源。",
+      "origin": "adapted",
+      "source_ids": [
+        "265af70fcc8a6622"
+      ]
+    },
+    {
+      "id": "q05",
+      "type": "概念辨析",
+      "difficulty": "易",
+      "module_id": "m02",
+      "prompt": "register.html 中提交按钮为什么显式写成 type=\"button\"？`<input>` 不写 type 会变成提交按钮吗？",
+      "answer": "本例是 `<input type=\"button\">`，显式指定 button，点击动作由 JavaScript 绑定，不会触发默认 submit。需区分元素类型：`<input>` 缺省 type 是 text，不会变成提交按钮，只有 `<input type=\"submit\">` 才提交；`<button>` 元素在 `<form>` 内缺省 type 才是 submit。",
+      "explanation": "本例按钮配合 addEventListener click 调 submitting 发异步请求，需把提交时机交给脚本；type=button 正是为此。不能把 `<button>` 缺省 submit 的规则套用到 `<input>` 上：`<input>` 缺省为 text，只有显式 type=submit 才提交。",
+      "origin": "adapted",
+      "source_ids": [
+        "265af70fcc8a6622"
+      ]
+    },
+    {
+      "id": "q06",
+      "type": "代码阅读",
+      "difficulty": "易",
+      "module_id": "m02",
+      "prompt": "年龄输入框使用 type=\"number\"，为什么脚本里还要用 isNaN 判断？",
+      "answer": "number 控件只是界面输入约束，不同浏览器与输入法下仍可能出现非数值内容；脚本用 isNaN 兜底判断，非数值才提示“必须为数字”，不能把控件类型当成校验本身。",
+      "explanation": "checkAge 先 isNaN 排除非数字，再把值转 Number 做 16~60 区间判断；控件类型降低输入门槛，但不能替代脚本规则。",
+      "origin": "adapted",
+      "source_ids": [
+        "265af70fcc8a6622"
+      ]
+    },
+    {
+      "id": "q07",
+      "type": "编程补全",
+      "difficulty": "中",
+      "module_id": "m02",
+      "prompt": "写出“再次输入口令”输入框的 HTML：id 为 password2，类型 password，占位提示“两次输入必须一致”，并配一个错误提示 span。",
+      "answer": "<input id=\"password2\" type=\"password\" class=\"txt\" placeholder=\"两次输入必须一致\" /><span id=\"infoPwd2\" class=\"info\"></span>",
+      "explanation": "确认口令框与口令框同为 password 类型，值在脚本中按 id 读取；错误提示 span 初始隐藏，校验不通过时再显示文案。",
+      "origin": "self-authored",
+      "source_ids": [
+        "265af70fcc8a6622"
+      ]
+    },
+    {
+      "id": "q08",
+      "type": "概念辨析",
+      "difficulty": "中",
+      "module_id": "m02",
+      "prompt": "静态 HTML 页（register.html）与动态 .aspx 页面在处理方式上有何不同？",
+      "answer": "静态 HTML 页的脚本直接在浏览器执行，服务器只回传文件；.aspx 页面含 runat=server 控件，表单回发后由服务器执行 code-behind 事件，再把渲染 HTML 返回浏览器。",
+      "explanation": "压缩包内 register.html、HtmlPage1.html 是前端练习页，login/Welcome 等 .aspx 是服务器页；前者脚本在客户端，后者事件在后端。",
+      "origin": "self-authored",
+      "source_ids": [
+        "265af70fcc8a6622"
+      ]
+    },
+    {
+      "id": "q09",
+      "type": "概念辨析",
+      "difficulty": "中",
+      "module_id": "m03",
+      "prompt": "register.html 中遮罩层 .dialogborder 的 opacity 起什么作用？它会影响内部对话框吗？",
+      "answer": "opacity:0.8 让遮罩层整体半透明，透出底色；opacity 作用于整个元素及其子元素，因此对话框若放在遮罩内部也会被一并调透明，本例对话框作为独立层叠加在遮罩之上。",
+      "explanation": "遮罩配合 display:none/block 控制弹窗显隐；理解 opacity 的整体作用范围，能避免把它误解为只改文字颜色。",
+      "origin": "adapted",
+      "source_ids": [
+        "265af70fcc8a6622"
+      ]
+    },
+    {
+      "id": "q10",
+      "type": "代码阅读",
+      "difficulty": "中",
+      "module_id": "m03",
+      "prompt": "500px 对话框用 top/left:calc(50% - 250px) 居中，这里 250px 是怎么来的？定位参照是谁？",
+      "answer": "对话框宽高均为 500px，一半即 250px；calc(50% - 250px) 让元素左上角相对其定位包含块偏移半个自身尺寸。50% 相对最近的已定位祖先（包含块）计算，不必然是视口；只有包含块为视口/初始包含块且条件合适时，才称相对视口居中。",
+      "explanation": "居中公式本质是包含块一半减去元素自身一半；宽度或高度变化时，减数随之改为对应尺寸一半；判断是否“视口居中”还要先确认定位包含块是谁，不能默认参照视口。",
+      "origin": "self-authored",
+      "source_ids": [
+        "265af70fcc8a6622"
+      ]
+    },
+    {
+      "id": "q11",
+      "type": "概念辨析",
+      "difficulty": "易",
+      "module_id": "m03",
+      "prompt": "position:absolute 与 float:right 分别解决什么布局问题？能否互相替代？",
+      "answer": "absolute 让元素脱离常规流按坐标定位，用于遮罩和弹窗；float:right 让元素靠右并形成环绕，用于把注销链接放到头部右侧。二者机制和用途不同，不能互相替代。",
+      "explanation": "Welcome 头部用 float:right 靠右显示注销链接，弹窗用 absolute 定位；定位脱离流，浮动只做环绕，混用会造成位置错乱。",
+      "origin": "adapted",
+      "source_ids": [
+        "265af70fcc8a6622"
+      ]
+    },
+    {
+      "id": "q12",
+      "type": "简答",
+      "difficulty": "易",
+      "module_id": "m03",
+      "prompt": "错误提示和弹窗在 CSS 中初始如何隐藏？脚本又如何让它们出现？",
+      "answer": "样式表中提示 span 和遮罩对话框初始 display:none；校验失败或提交时脚本把对应元素 display 改为 block 显示，完成后再隐藏，背景色和边框随校验状态切换。",
+      "explanation": "display 控制显隐比直接删除元素更易恢复；聚焦/失焦/校验状态则通过背景色、边框颜色和 outline 样式反馈。",
+      "origin": "self-authored",
+      "source_ids": [
+        "265af70fcc8a6622"
+      ]
+    },
+    {
+      "id": "q13",
+      "type": "代码阅读",
+      "difficulty": "中",
+      "module_id": "m04",
+      "prompt": "init 函数里为什么要在绑定 focus/blur 的同时再单独绑一次 blur 做校验？",
+      "answer": "focus/blur 先负责背景色反馈，额外的 blur 监听再触发空值、年龄、口令等校验；同一失焦事件可叠加多个监听，反馈与校验分离，离开输入框即得到校验结果。",
+      "explanation": "init 为 Name、Age、password1、password2 分别绑聚焦失焦和校验监听；但旧工程把结果写入同一个全局 flag，存在被后编辑字段覆盖的缺陷，可靠的提交判断应在提交前重跑全部校验，或逐字段保存独立状态后再取与。",
+      "origin": "adapted",
+      "source_ids": [
+        "265af70fcc8a6622"
+      ]
+    },
+    {
+      "id": "q14",
+      "type": "编程补全",
+      "difficulty": "中",
+      "module_id": "m04",
+      "prompt": "补全空值校验：value.length==0 时边框变红、显示不可为空、flag=false；否则恢复并置 true。",
+      "answer": "if (event.target.value.length == 0) { event.target.style=\"border-color:red;\"; infoNN.style=\"display:initial;\"; flag=false; } else { event.target.style=\"border-color:black;\"; infoNN.style=\"display:none;\"; flag=true; }",
+      "explanation": "空值判断基于 value.length；提示元素通过 display 显隐；旧代码用 flag 记录该字段结果并参与汇总，注意该单一标志会被其他校验覆盖，提交时需重新复核全部字段，不能只看这一个 flag。",
+      "origin": "adapted",
+      "source_ids": [
+        "265af70fcc8a6622"
+      ]
+    },
+    {
+      "id": "q15",
+      "type": "概念辨析",
+      "difficulty": "中",
+      "module_id": "m04",
+      "prompt": "两次口令校验为什么要在第二个密码框失焦时读取两个输入框的值，而不是页面加载时取一次？",
+      "answer": "口令值在用户输入过程中不断变化，页面加载时 password1 还是空值；确认口令框 blur 时再读取 password1、password2 当前值比较，才能反映最新输入，否则会用旧值误判一致。",
+      "explanation": "checkPassword2 在失焦时取 password1.value 与 password2.value 比较，相等才在旧代码里把 flag 置 true；取值时机是关键，而这个共享 flag 本身存在被覆盖的缺陷，整表结论应在提交前重新汇总。",
+      "origin": "adapted",
+      "source_ids": [
+        "265af70fcc8a6622"
+      ]
+    },
+    {
+      "id": "q16",
+      "type": "简答",
+      "difficulty": "易",
+      "module_id": "m04",
+      "prompt": "脚本中的全局 flag 在旧工程里承担什么角色？这种做法有什么缺陷，可靠做法是什么？",
+      "answer": "旧工程用一个布尔 flag 在各校验函数间传递：某字段校验失败置 false、通过置 true，提交函数据此决定是否发起请求。缺陷是各函数覆盖同一变量，最后编辑字段的 true 会掩盖先前其他字段的 false，单一标志不能证明整表通过。可靠做法是提交前重新执行全部校验，或每字段独立状态后取逻辑与，任一失败即阻止提交。",
+      "explanation": "共享全局变量被多次覆写，校验结论只反映最后一次失焦字段；正确的表单校验应在提交动作处集中复核所有字段，或维护逐字段状态后汇总取与，不能只信一个会被覆盖的 flag。",
+      "origin": "self-authored",
+      "source_ids": [
+        "265af70fcc8a6622"
+      ]
+    },
+    {
+      "id": "q17",
+      "type": "概念辨析",
+      "difficulty": "中",
+      "module_id": "m05",
+      "prompt": "为什么 readyState==4 还不够，必须再判断 status==200？",
+      "answer": "readyState==4 只表示响应已接收完成，404、500 等错误状态同样会进入完成态；只有 status==200 才是 HTTP 成功，二者同时成立才读取 responseText，否则进入失败分支显示状态码。",
+      "explanation": "回调里先判 readyState 再判 status 是 Ajax 标准写法；把传输完成误当成请求成功会把错误页面文本当业务数据显示。",
+      "origin": "adapted",
+      "source_ids": [
+        "265af70fcc8a6622"
+      ]
+    },
+    {
+      "id": "q18",
+      "type": "代码阅读",
+      "difficulty": "中",
+      "module_id": "m05",
+      "prompt": "POST 请求为什么要 setRequestHeader(\"Content-type\", \"application/x-www-form-urlencoded\")？",
+      "answer": "该头声明请求体是表单键值对编码，服务器 Request.Params 才能按表单方式解析 send 携带的 name=value；缺少该头，body 可能无法被正确解析为表单字段。",
+      "explanation": "HtmlPage1 示例 POST 带 txtNum=123&txtStr=haha；GET 把参数拼查询串，POST 才需要该编码头和 body。",
+      "origin": "adapted",
+      "source_ids": [
+        "265af70fcc8a6622"
+      ]
+    },
+    {
+      "id": "q19",
+      "type": "编程补全",
+      "difficulty": "中",
+      "module_id": "m05",
+      "prompt": "写出兼容旧 IE 的 XMLHttpRequest 创建分支判断。",
+      "answer": "if (window.XMLHttpRequest) { xmlhttp = new XMLHttpRequest(); } else { xmlhttp = new ActiveXObject(\"Microsoft.XMLHTTP\"); }",
+      "explanation": "现代浏览器走 XMLHttpRequest，旧 IE 走 ActiveXObject；对象创建后再设 onreadystatechange、open 与 send。",
+      "origin": "adapted",
+      "source_ids": [
+        "265af70fcc8a6622"
+      ]
+    },
+    {
+      "id": "q20",
+      "type": "概念辨析",
+      "difficulty": "易",
+      "module_id": "m05",
+      "prompt": "Ajax 请求完成后页面为什么不需要跳转？响应文本显示在哪里？",
+      "answer": "Ajax 在后台收发数据，回调中把 responseText 写入页面已有的 info 节点做局部更新，整页保持现状；失败时把 status 与 statusText 显示出来，遮罩在回调结束后隐藏。",
+      "explanation": "对比整页提交会刷新并跳转，Ajax 只替换局部文本；WebForm1.aspx 演示服务端如何读取这些异步提交的表单键值。",
+      "origin": "self-authored",
+      "source_ids": [
+        "265af70fcc8a6622"
+      ]
+    },
+    {
+      "id": "q21",
+      "type": "概念辨析",
+      "difficulty": "中",
+      "module_id": "m06",
+      "prompt": "Page_Load 中为什么要判断 !IsPostBack 才绑定 GridView？",
+      "answer": "回发时页面会重新走 Page_Load，若每次都重新绑定，正在编辑的行状态会被初始数据覆盖；只在首次加载（!IsPostBack）绑定，回发期间保留控件状态，编辑、取消事件再各自重绑。",
+      "explanation": "Welcome 数据加载包在 if (!IsPostBack) 内；这是 WebForms 页面维护回发状态的常见约束，与 GridView 编辑事件配合使用。",
+      "origin": "adapted",
+      "source_ids": [
+        "265af70fcc8a6622"
+      ]
+    },
+    {
+      "id": "q22",
+      "type": "代码阅读",
+      "difficulty": "中",
+      "module_id": "m06",
+      "prompt": "WebForm1.aspx.cs 中 Request.Form.AllKeys 和 GetValues(i) 分别用来做什么？",
+      "answer": "AllKeys 给出表单所有键名数组，遍历下标 i 后 GetValues(i) 取该键对应的一个或多个值，再用 Response.Write 输出键=值；Request.Form[\"txtNum\"] 可按名直接取单值。",
+      "explanation": "这段代码演示服务端读取异步/表单提交的键值：先遍历键名，再按下标取值，最后按名访问单个字段。",
+      "origin": "adapted",
+      "source_ids": [
+        "265af70fcc8a6622"
+      ]
+    },
+    {
+      "id": "q23",
+      "type": "编程补全",
+      "difficulty": "中",
+      "module_id": "m06",
+      "prompt": "写出登录成功后的跳转与 Cookie 写入代码片段。",
+      "answer": "HttpCookie hc = new HttpCookie(\"UserName\", nameTextBox.Text); Response.Cookies.Add(hc); Response.Redirect(\"Welcome.aspx\");",
+      "explanation": "先构造 UserName Cookie 加入响应，再 Redirect 到欢迎页；校验失败则把错误 Label 文本设为“用户名或者密码错误！”并 Visible=true。",
+      "origin": "adapted",
+      "source_ids": [
+        "265af70fcc8a6622"
+      ]
+    },
+    {
+      "id": "q24",
+      "type": "概念辨析",
+      "difficulty": "中",
+      "module_id": "m06",
+      "prompt": "Response.Redirect 与 Server.Transfer 在客户端行为上有何区别？",
+      "answer": "Redirect 让浏览器重新请求新页面，地址栏改变，产生新的请求；Transfer 在当前服务器请求内转交处理权，可经 PreviousPage 访问上一页属性，不产生新的浏览器请求。",
+      "explanation": "Details 页用 PreviousPage 读 Welcome 的 UserId，对应 Server.Transfer 场景；二者保留的页面状态和请求次数不同。",
+      "origin": "adapted",
+      "source_ids": [
+        "265af70fcc8a6622"
+      ]
+    },
+    {
+      "id": "q25",
+      "type": "概念辨析",
+      "difficulty": "易",
+      "module_id": "m07",
+      "prompt": "为什么页面按钮事件里不直接写数据库查询，而要调用 BusinessLibrary.User 的方法？",
+      "answer": "校验规则和业务判断集中在业务层，页面只依据返回布尔值跳转或提示；数据访问又封装在 DataLibrary，这样规则集中、SQL 不散落页面，便于维护和替换数据实现。",
+      "explanation": "login 调 ValidatingUser，Welcome 调 GetAllUsers，删除/修改调 DeleteUserById/ModifyUser；页面不直接出现 SqlConnection。",
+      "origin": "adapted",
+      "source_ids": [
+        "265af70fcc8a6622"
+      ]
+    },
+    {
+      "id": "q26",
+      "type": "代码阅读",
+      "difficulty": "中",
+      "module_id": "m07",
+      "prompt": "User 实体类包含哪些字段？数据层 reader 如何把行映射到这些字段？",
+      "answer": "User 含 Id、UserName、Age、Password、School；reader 按列顺序 GetInt32(0)、GetString(1)、GetInt32(2)、GetString(3)、GetInt32(4) 逐列赋给实体属性，集合用 while(Read()) 遍历填充。",
+      "explanation": "School 实体含 Id、SchoolName；数据层把裸行映射为强类型对象，业务层和页面拿到的是实体而不是 DataTable。",
+      "origin": "adapted",
+      "source_ids": [
+        "265af70fcc8a6622"
+      ]
+    },
+    {
+      "id": "q27",
+      "type": "简答",
+      "difficulty": "中",
+      "module_id": "m07",
+      "prompt": "登录校验在三层之间的调用链是怎样的？",
+      "answer": "登录页按钮事件调用 BusinessLibrary.User.ValidatingUser(用户名, 口令)；业务层调用 DataLibrary.UsersDataLayer.GetUserByName 查出 User，比对密码后返回布尔；页面按结果写 Cookie 跳转或显示错误。",
+      "explanation": "表示层→业务层→数据层单向调用；reader 映射和密码比对都在下层完成，页面只处理结果。",
+      "origin": "adapted",
+      "source_ids": [
+        "265af70fcc8a6622"
+      ]
+    },
+    {
+      "id": "q28",
+      "type": "概念辨析",
+      "difficulty": "易",
+      "module_id": "m07",
+      "prompt": "把业务规则写进页面事件，相比放进 BusinessLibrary 有什么坏处？",
+      "answer": "规则散落在多个页面按钮事件中难以复用和统一修改，页面还会直接依赖数据访问细节；集中到业务门面后规则一处维护，数据层更换实现也不影响页面调用。",
+      "explanation": "ValidatingUser、GetAllUsers 等静态方法就是业务门面；分层让页面、规则、存取各自变化互不牵连。",
+      "origin": "self-authored",
+      "source_ids": [
+        "265af70fcc8a6622"
+      ]
+    },
+    {
+      "id": "q29",
+      "type": "概念辨析",
+      "difficulty": "中",
+      "module_id": "m08",
+      "prompt": "参数化查询为什么能防止 SQL 注入？示例中的占位符和参数如何对应？",
+      "answer": "SQL 文本用 @UserName、@id 等占位，用户输入经 SqlParameter 作为参数值传入，不拼接进 SQL 字符串；输入只参与取值，无法改变命令结构，从而避免注入。",
+      "explanation": "所有命令都 com.Parameters.Add(new SqlParameter(...)) 传值；拼接用户名/口令进 SQL 才是注入风险来源。",
+      "origin": "adapted",
+      "source_ids": [
+        "265af70fcc8a6622"
+      ]
+    },
+    {
+      "id": "q30",
+      "type": "代码阅读",
+      "difficulty": "中",
+      "module_id": "m08",
+      "prompt": "ExecuteReader 返回后，HasRows、Read()、GetString/GetInt32 各自起什么作用？",
+      "answer": "HasRows 判断结果是否有行；Read() 把游标前移到下一行；GetString/GetInt32 按列序号和类型取当前行字段值，列表场景用 while 循环逐行映射实体。",
+      "explanation": "读取顺序是打开连接→执行命令→reader 遍历→finally 关闭；类型访问器要与列实际类型一致。",
+      "origin": "adapted",
+      "source_ids": [
+        "265af70fcc8a6622"
+      ]
+    },
+    {
+      "id": "q31",
+      "type": "编程补全",
+      "difficulty": "中",
+      "module_id": "m08",
+      "prompt": "写出按 Id 删除用户的参数化命令片段（连接对象已就绪）。",
+      "answer": "SqlCommand com = new SqlCommand(\"delete Users where Id=@id\", con); com.Parameters.Add(new SqlParameter(\"id\", id)); con.Open(); int res = com.ExecuteNonQuery();",
+      "explanation": "删除走 ExecuteNonQuery 返回受影响行数；参数用 @id 占位，连接在 finally 中 Close，异常由 catch SqlException 捕获。",
+      "origin": "adapted",
+      "source_ids": [
+        "265af70fcc8a6622"
+      ]
+    },
+    {
+      "id": "q32",
+      "type": "概念辨析",
+      "difficulty": "中",
+      "module_id": "m08",
+      "prompt": "为什么连接要放在 try/finally 中关闭？不关闭会有什么后果？",
+      "answer": "finally 无论正常结束还是抛异常都会执行 con.Close()，保证连接被释放；若 reader 未读完或中途异常而连接未关，会造成连接占用泄漏，后续请求可能无法打开数据库。",
+      "explanation": "示例各数据访问方法都在 finally 关闭连接；SqlException 分支只取 Message 显示，不影响释放连接。",
+      "origin": "adapted",
+      "source_ids": [
+        "265af70fcc8a6622"
+      ]
+    },
+    {
+      "id": "q33",
+      "type": "代码阅读",
+      "difficulty": "中",
+      "module_id": "m09",
+      "prompt": "Welcome 页 Page_Load 如何判断用户是否已登录？未登录怎么处理？",
+      "answer": "先判断 Request.Cookies[\"UserName\"] 是否为 null，为空说明没有登录 Cookie，Response.Redirect 回 login.aspx；非空才把 Cookie.Value 显示到 nameLabel。注意该 UserName 为可伪造、篡改的明文 Cookie，这种检查只演示旧工程机制，不等于安全认证。",
+      "explanation": "判断必须在取 Value 之前，避免空引用；Cookie 由登录成功时 Response.Cookies.Add 写入，后续请求浏览器自动携带。真实系统应使用服务端会话或签名令牌，并加 HttpOnly/Secure/SameSite 等属性，不能仅凭客户端可改的 Cookie 鉴权。",
+      "origin": "adapted",
+      "source_ids": [
+        "265af70fcc8a6622"
+      ]
+    },
+    {
+      "id": "q34",
+      "type": "编程补全",
+      "difficulty": "中",
+      "module_id": "m09",
+      "prompt": "写出注销时使 UserName Cookie 失效的代码片段。",
+      "answer": "HttpCookie hc = Response.Cookies.Get(\"UserName\"); hc.Expires = DateTime.Now.AddDays(-1); Response.Redirect(\"login.aspx\");",
+      "explanation": "把过期时间设为过去时间，浏览器据此清除 Cookie；仅清空内存中的用户变量不会删除浏览器端 Cookie。",
+      "origin": "adapted",
+      "source_ids": [
+        "265af70fcc8a6622"
+      ]
+    },
+    {
+      "id": "q35",
+      "type": "概念辨析",
+      "difficulty": "中",
+      "module_id": "m09",
+      "prompt": "Details.aspx 如何拿到 Welcome 页的 UserId？前提条件是什么？",
+      "answer": "Details 页头 PreviousPageType VirtualPath=\"~/Welcome.aspx\" 指定上一页，代码判断 PreviousPage 不为空后读 PreviousPage.UserId；若 PreviousPage 为空（非经 Transfer 进入）则重定向登录页。",
+      "explanation": "跨页传值依赖 Server.Transfer 保留上一页引用；Redirect 产生新请求，无法经 PreviousPage 读到原页属性。",
+      "origin": "adapted",
+      "source_ids": [
+        "265af70fcc8a6622"
+      ]
+    },
+    {
+      "id": "q36",
+      "type": "简答",
+      "difficulty": "易",
+      "module_id": "m09",
+      "prompt": "注销时只把页面上的用户名文字清空，为什么仍可能保持登录状态？",
+      "answer": "浏览器中记录身份的是 Cookie，不清空 Cookie，下次请求仍会携带旧 UserName；必须把 Cookie 过期时间设为过去时刻让浏览器删除，再跳转登录页才算完成注销。",
+      "explanation": "Welcome 注销事件取同名 Cookie 设 Expires=Now.AddDays(-1)；清空界面文字不等于清除服务端认可的身份凭证。",
+      "origin": "self-authored",
+      "source_ids": [
+        "265af70fcc8a6622"
+      ]
+    },
+    {
+      "id": "q37",
+      "type": "代码阅读",
+      "difficulty": "中",
+      "module_id": "m10",
+      "prompt": "GridView 的 DataKeyNames=\"Id\" 有什么作用？删除/更新事件如何用到它？",
+      "answer": "DataKeyNames 指定主键列 Id，删除、更新事件通过 e.Keys[0] 取到该行主键，再调用业务层删除或更新；主键不依赖界面列下标，避免列顺序变化导致取错。",
+      "explanation": "RowDeleting 用 e.Keys[0] 删用户，RowUpdating 用 e.Keys[0] 定位记录；模板列的 Id 也可经 CommandArgument 传递。",
+      "origin": "adapted",
+      "source_ids": [
+        "265af70fcc8a6622"
+      ]
+    },
+    {
+      "id": "q38",
+      "type": "代码阅读",
+      "difficulty": "中",
+      "module_id": "m10",
+      "prompt": "RowDataBound 中为什么用 FindControl 而不是按 Cells 下标直接取文本？",
+      "answer": "模板列内的 Label、DropDownList 不是单元格直接文本，需要 FindControl 按控件 ID 找到后再取 Text；示例先取模板内 Label，int.Parse 其文本作为学院 Id，避免按 Cells 硬取下标错位。",
+      "explanation": "行状态还要区分 Normal/Alternate 与 Edit 行，编辑行才绑定学院下拉；FindControl 让取值与模板结构对应。",
+      "origin": "adapted",
+      "source_ids": [
+        "265af70fcc8a6622"
+      ]
+    },
+    {
+      "id": "q39",
+      "type": "编程补全",
+      "difficulty": "中",
+      "module_id": "m10",
+      "prompt": "写出删除 LinkButton 的前端确认标记和后端 RowDeleting 取主键删除的思路。",
+      "answer": "前端 OnClientClick=\"return confirm('确定要删除该用户吗？')\"；后端 RowDeleting 中取 e.Keys[0] 作为 Id 调业务层 DeleteUserById，完成后重新 GetAllUsers 绑定 GridView。",
+      "explanation": "confirm 返回 false 则不回发；删除经业务层到数据层参数化 delete，重绑后列表刷新，编辑索引状态由各事件维护。",
+      "origin": "adapted",
+      "source_ids": [
+        "265af70fcc8a6622"
+      ]
+    },
+    {
+      "id": "q40",
+      "type": "概念辨析",
+      "difficulty": "中",
+      "module_id": "m10",
+      "prompt": "更新用户后如果忘记把 EditIndex 置回 -1 并重新绑定，界面会出现什么问题？",
+      "answer": "GridView 会停留在该行的编辑状态，文本框和下拉列表不恢复为普通显示；必须在 RowUpdating 成功后把 EditIndex=-1 并再次 DataBind，界面才回到只读列表。",
+      "explanation": "RowEditing 设 NewEditIndex 进入编辑，RowCancelingEdit 置 -1 取消；更新与取消都要重置索引并重绑，状态才能正确回落。",
+      "origin": "adapted",
+      "source_ids": [
+        "265af70fcc8a6622"
+      ]
+    },
+    {
+      "id": "q41",
+      "type": "综合论述",
+      "difficulty": "难",
+      "module_id": "m10",
+      "prompt": "结合本项目说明 GridView 从绑定数据到完成一次编辑更新的完整事件流程。",
+      "answer": "首次加载 GetAllUsers 赋 DataSource 并 DataBind；点编辑触发 RowEditing 设 EditIndex 后重绑进入编辑行；RowDataBound 为编辑行绑定学院下拉；保存走 RowUpdating，从 e.NewValues 和下拉取值组装实体、调业务层 ModifyUser，成功后 EditIndex=-1 重绑；取消走 RowCancelingEdit 置 -1 重绑；删除经 RowDeleting 取主键删除后重绑。",
+      "explanation": "整条链路围绕 DataBind 与 EditIndex 展开：每次状态变化后都要重新绑定；命令名在 RowCommand 分支，主键经 DataKeyNames/CommandArgument 传递。",
+      "origin": "self-authored",
+      "source_ids": [
+        "265af70fcc8a6622"
+      ]
+    },
+    {
+      "id": "q42",
+      "type": "综合论述",
+      "difficulty": "难",
+      "module_id": "m07",
+      "prompt": "以用户注册—登录—列表管理为例，说明三层架构在各环节如何分工配合。",
+      "answer": "注册：RegisterForm.aspx 读取 Request.Params，数据层参数化 insert 写入 Users；登录：页面调业务层 ValidatingUser，数据层按用户名查 User 比对密码，成功写 Cookie；列表管理：Welcome 首次加载 GetAllUsers 绑定 GridView，行内编辑/删除/更新经业务门面转到数据层参数化 update/delete，页面只处理展示和事件。",
+      "explanation": "全程表示层不写 SQL、业务规则集中 BusinessLibrary、存取集中 DataLibrary；Cookie 鉴权和 GridView 状态事件都挂在表示层，下层提供实体和数据结果。",
+      "origin": "self-authored",
+      "source_ids": [
+        "265af70fcc8a6622"
+      ]
+    }
+  ],
+  "source_review": [
+    {
+      "id": "265af70fcc8a6622",
+      "note": "web何路考题.rar 为 ASP.NET WebForms 三层工程（WebApplication1/BusinessLibrary/DataLibrary，.NET 4.5、C#、SQL Server localdb），共解出 117 个条目；流水线仅对其中两个静态 HTML 与文本条目抽取正文，.aspx/.cs/.config 条目按文件类型记录大小，已直接读取解包后的源码核对。材料用于 m01 工程结构、m02 表单元素、m03 CSS 定位、m04 前端校验、m05 Ajax、m06 服务器控件与回发、m07 三层调用链、m08 ADO.NET 与参数化、m09 Cookie 鉴权导航、m10 GridView 事件；压缩包未附标准答案，题目解析为依据稳定学科知识补写，工程属旧版 WebForms 框架，与现代前端技术的差异需以当学期课程要求为准。"
+    }
+  ]
+}

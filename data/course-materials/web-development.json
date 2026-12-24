@@ -1,0 +1,37 @@
+{
+  "slug": "web-development",
+  "title": "Web",
+  "expected": 1,
+  "downloaded": 1,
+  "processed": 1,
+  "bytes": 12562969,
+  "text_chars": 17280,
+  "status_counts": {
+    "processed": 1
+  },
+  "complete": true,
+  "records": [
+    {
+      "id": "265af70fcc8a6622",
+      "slug": "web-development",
+      "source_path": "/【3】学院课程/【117】信息科学技术学院(软件学院)/Web/web何路考题.rar",
+      "name": "web何路考题.rar",
+      "source_page": "https://nwu.icu/disk/%E3%80%903%E3%80%91%E5%AD%A6%E9%99%A2%E8%AF%BE%E7%A8%8B/%E3%80%90117%E3%80%91%E4%BF%A1%E6%81%AF%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF%E5%AD%A6%E9%99%A2(%E8%BD%AF%E4%BB%B6%E5%AD%A6%E9%99%A2)/Web/web%E4%BD%95%E8%B7%AF%E8%80%83%E9%A2%98.rar",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%903%E3%80%91%E5%AD%A6%E9%99%A2%E8%AF%BE%E7%A8%8B%2F%E3%80%90117%E3%80%91%E4%BF%A1%E6%81%AF%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF%E5%AD%A6%E9%99%A2%28%E8%BD%AF%E4%BB%B6%E5%AD%A6%E9%99%A2%29%2FWeb%2Fweb%E4%BD%95%E8%B7%AF%E8%80%83%E9%A2%98.rar",
+      "local_file": ".course-data/web-development/originals/265af70fcc8a6622-web何路考题.rar",
+      "processed_text": ".course-data/web-development/processed/265af70fcc8a6622.txt",
+      "download_status": "downloaded",
+      "process_status": "processed",
+      "size": 12562969,
+      "sha256": "4f0ddc2ac9b2fbd72e1639e71623a48a16f5694a63c39c0c2cdb52267079b5e7",
+      "content_type": "application/octet-stream",
+      "downloaded_at": "2026-12-24T06:55:58Z",
+      "error": "",
+      "extractor": "unar+recursive-extract",
+      "archive_entries": 117,
+      "warnings": [],
+      "processed_at": "2026-12-24T06:59:00Z",
+      "text_chars": 17280
+    }
+  ]
+}

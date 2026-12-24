@@ -1,0 +1,38 @@
+{
+  "slug": "automatic-control",
+  "title": "自动控制原理",
+  "expected": 1,
+  "downloaded": 1,
+  "processed": 1,
+  "bytes": 167100,
+  "text_chars": 1077,
+  "status_counts": {
+    "processed": 1
+  },
+  "complete": true,
+  "records": [
+    {
+      "id": "37d75e8acf674c54",
+      "slug": "automatic-control",
+      "source_path": "/【3】学院课程/【117】信息科学技术学院(软件学院)/通信电工专业课资料/2018-2019年第一学期-自控试卷-祝轩-电工.pdf",
+      "name": "2018-2019年第一学期-自控试卷-祝轩-电工.pdf",
+      "source_page": "https://nwu.icu/disk/%E3%80%903%E3%80%91%E5%AD%A6%E9%99%A2%E8%AF%BE%E7%A8%8B/%E3%80%90117%E3%80%91%E4%BF%A1%E6%81%AF%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF%E5%AD%A6%E9%99%A2(%E8%BD%AF%E4%BB%B6%E5%AD%A6%E9%99%A2)/%E9%80%9A%E4%BF%A1%E7%94%B5%E5%B7%A5%E4%B8%93%E4%B8%9A%E8%AF%BE%E8%B5%84%E6%96%99/2018-2019%E5%B9%B4%E7%AC%AC%E4%B8%80%E5%AD%A6%E6%9C%9F-%E8%87%AA%E6%8E%A7%E8%AF%95%E5%8D%B7-%E7%A5%9D%E8%BD%A9-%E7%94%B5%E5%B7%A5.pdf",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%903%E3%80%91%E5%AD%A6%E9%99%A2%E8%AF%BE%E7%A8%8B%2F%E3%80%90117%E3%80%91%E4%BF%A1%E6%81%AF%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF%E5%AD%A6%E9%99%A2%28%E8%BD%AF%E4%BB%B6%E5%AD%A6%E9%99%A2%29%2F%E9%80%9A%E4%BF%A1%E7%94%B5%E5%B7%A5%E4%B8%93%E4%B8%9A%E8%AF%BE%E8%B5%84%E6%96%99%2F2018-2019%E5%B9%B4%E7%AC%AC%E4%B8%80%E5%AD%A6%E6%9C%9F-%E8%87%AA%E6%8E%A7%E8%AF%95%E5%8D%B7-%E7%A5%9D%E8%BD%A9-%E7%94%B5%E5%B7%A5.pdf",
+      "local_file": ".course-data/automatic-control/originals/37d75e8acf674c54-2018-2019年第一学期-自控试卷-祝轩-电工.pdf",
+      "processed_text": ".course-data/automatic-control/processed/37d75e8acf674c54.txt",
+      "download_status": "downloaded",
+      "process_status": "processed",
+      "size": 167100,
+      "sha256": "a2c126c805307c821d1dc9251fe49e4d2f529aaf4015be4cd8cb1e378eab8675",
+      "content_type": "application/pdf",
+      "downloaded_at": "2026-12-24T05:31:26Z",
+      "pages": 2,
+      "ocr_pages": 2,
+      "extractor": "pymupdf+ocr",
+      "warnings": [],
+      "processed_at": "2026-12-24T05:32:15Z",
+      "text_chars": 1077,
+      "error": ""
+    }
+  ]
+}

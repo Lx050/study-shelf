@@ -1,0 +1,1550 @@
+{
+  "slug": "college-english",
+  "title": "大学英语",
+  "overview": "本课程对应本科两个配套教材体系：一是《大学英语综合教程2》（秦秀白、张怀健版）课后练习答案，覆盖第一至第五单元的听力选择与填空、课文阅读问答、句意推断、词汇辨析、用词造句、语法情境、完形与翻译；二是《新世纪视听说教程》第一册（第三版）的听力 MP3 与配套视听说音视频，含八个生活场景单元的对白录音、50 段带官方字幕的视频片段及两套复习听力测试。讲义以本轮下载并转写后的实际资料为依据，课文主题、练习答案与听力场景均来自原资料；稳定的语言知识按通用大学英语教材补全，自编自测题不冒充历年真题，考核范围、分值与题型以任课教师当学期通知为准。",
+  "modules": [
+    {
+      "id": "m01",
+      "title": "陌生人善意与人际信任（综合教程第一单元）",
+      "summary": "本模块围绕综合教程第一单元两篇课文与一段听力录音，理解“在缺乏安全感的社会中人们是否仍可依赖陌生人善意”这一主旨，掌握课文叙事脉络、人物关系与关键表达，并能就信任、同情与助人行为进行问答和句意推断。",
+      "points": [
+        {
+          "title": "Text A 的缘起：跳过搭便车者",
+          "detail": "作者在沙漠中遇到一个手持汽油罐、竖起拇指搭便车的年轻人，他径直开过没有停下；事后让他不安的不是留下对方，而是自己多么轻易、不加思索地做出了这个决定，这成为他身无分文横穿美国旅行的动因。",
+          "source_ids": [
+            "b0287485c4c7f6c5"
+          ]
+        },
+        {
+          "title": "无钱横穿美国的行程与发现",
+          "detail": "作者 37 岁时决定不带一分钱从太平洋岸到大西洋岸旅行，只接受搭车、食物和住处；六周内搭车 82 次、行程 4223 英里、穿越 14 个州，发现其他人同样心存戒备，但人们总体上富有同情心，拥有最少的人往往给予最多。",
+          "source_ids": [
+            "b0287485c4c7f6c5"
+          ]
+        },
+        {
+          "title": "Text B：周日早班巴士上的无名情谊",
+          "detail": "作者与妻子多年乘坐周日早班巴士，与一群固定乘客虽不知姓名却形成默契协作：司机记得每人下车点，沉默女子每次给司机带咖啡，倒地乘客获得全车人陪伴等候救护车，墨西哥情侣、海地人等乘客构成温暖的社群。",
+          "source_ids": [
+            "b0287485c4c7f6c5"
+          ]
+        },
+        {
+          "title": "听力项目：对三人微笑与无条件接纳",
+          "detail": "听力录音讲一名三个孩子的母亲完成大学最后作业：去对三个人微笑并记录反应；她在麦当劳遇到两名无家可归者，出于同情为他们买了两份早餐，故事深深打动全班，她由此学到的一课是无条件接纳（unconditional acceptance）。",
+          "source_ids": [
+            "b0287485c4c7f6c5"
+          ]
+        },
+        {
+          "title": "核心短语与搭配",
+          "detail": "本单元重点表达包括 rely on（依靠）、run contrary to（与……相悖）、risk one's life（冒生命危险）、flag down（挥手拦车）、pull over（靠边停车）、pull away（驶离）、pick up（接人）、take a gamble on（在……上冒险一搏）、stand out（突出）、expose sb. to（使接触）、at knifepoint（持刀威胁下）。",
+          "source_ids": [
+            "b0287485c4c7f6c5"
+          ]
+        }
+      ],
+      "pitfalls": [
+        "搭便车情境中“汽油罐”既可被理解为求援工具，也可能被疑心为抢劫幌子，推断作者态度时须结合上下文，不能把谨慎直接等同于冷漠。",
+        "Text B 讲的是陌生人之间的公交车厢情谊，不要与 Text A 的公路搭车旅行混淆；两篇课文的人物、场景与结论各自独立。"
+      ],
+      "worked_example": {
+        "prompt": "根据 Text A，作者在旅行中得出的核心结论是什么？",
+        "solution": "先概括行程中观察到的普遍行为：尽管人们心存恐惧、担心风险，仍然持续帮助陌生人；再给出作者的落点结论。",
+        "answer": "作者发现人们总体上富有同情心，即使帮助陌生人看似与自身最大利益相悖，仍执意伸出援手；由此他重新确认：无论你是谁，仍然可以依赖陌生人的善意（depend on the kindness of strangers）。",
+        "source_ids": [
+          "b0287485c4c7f6c5"
+        ]
+      }
+    },
+    {
+      "id": "m02",
+      "title": "乐观心态与积极思维（综合教程第二单元）",
+      "summary": "本模块围绕“选择乐观”这一主旨，理解乐观与悲观作为两种强大力量如何塑造人的感受、表现与人际相处，掌握课文论证结构、加油站轶事的寓意，以及 Text B 课堂分享好事的教育实践与听力中“生活即选择”的观点。",
+      "points": [
+        {
+          "title": "乐观与悲观是可供选择的力量",
+          "detail": "作者认为乐观和悲观都具有强大力量，每个人生命中都有足够的幸与不幸，足以作为选择任一立场的理由；用什么眼光看待生活、积极还是沮丧，取决于自己，态度会决定人的感受、表现以及与他人相处的好坏。",
+          "source_ids": [
+            "b0287485c4c7f6c5"
+          ]
+        },
+        {
+          "title": "加油站轶事：消极话语的传染效应",
+          "detail": "作者心情不错时被加油站服务员说脸色发黄、气色不好，他回家后真的开始觉得不适、怀疑肝脏出问题；再次光顾才发现墙面被漆成难看的黄色，反光让人人面色像肝炎患者。一次简短的消极评价足以改变一整天的心情与行为。",
+          "source_ids": [
+            "b0287485c4c7f6c5"
+          ]
+        },
+        {
+          "title": "乐观不等于幼稚",
+          "detail": "作者强调乐观不需要天真盲目：保持乐观的同时仍能意识到问题存在，且有些问题并不容易解决；乐观带来的改变在于面对问题的态度，把注意力从否定抱怨转向建设性的思考与解决。",
+          "source_ids": [
+            "b0287485c4c7f6c5"
+          ]
+        },
+        {
+          "title": "Text B：课堂上的“庆祝今天”仪式",
+          "detail": "一位从教多年的老师每节课以“我们今天在庆祝什么”开场，让学生分享日常好事、感谢的人和事、夸赞同学或干净有趣的趣事；多年后他发现学生最大的收获是学会关注生活中的积极面并与他人分享，成年学员也把这种开场带入工作会议。",
+          "source_ids": [
+            "b0287485c4c7f6c5"
+          ]
+        },
+        {
+          "title": "听力与本单元重点词汇",
+          "detail": "听力中的 Michael 是个乐观的人：每天早上提醒自己选择积极一面，遇到坏事当作学习而非成为受害者；他认为生活就是一系列选择，选择如何回应处境、选择让别人怎样影响自己的情绪。重点词有 positive、negative、perspective、prior、response、confront、crisis、shape、address、incredible、conversely、visualize，搭配有 get the hang of、make a difference、be concerned with、run into、mull over。",
+          "source_ids": [
+            "b0287485c4c7f6c5"
+          ]
+        }
+      ],
+      "pitfalls": [
+        "“Optimism doesn't need to be naive”指乐观不必盲目天真，不要误读为乐观者回避或否认困难的存在。",
+        "service station 轶事说明的是他人消极评价对自身情绪与行为的暗示作用，不能概括为“作者身体很差”或“加油站光线正常”。"
+      ],
+      "worked_example": {
+        "prompt": "解释句子“An optimistic attitude is not a luxury; it's a necessity.”的含义。",
+        "solution": "先拆解 luxury（可有可无的奢侈品）与 necessity（生活必需品）的对比，再说明态度对感受、表现和人际的决定作用。",
+        "answer": "乐观态度不是供人享受、可有可无的奢侈品，而是生活中不可或缺的必需品；因为看待生活的方式会决定一个人的感受、表现以及与他人相处的好坏，消极态度则会形成自我实现的预言。",
+        "source_ids": [
+          "b0287485c4c7f6c5"
+        ]
+      }
+    },
+    {
+      "id": "m03",
+      "title": "追梦、坚持与求学奋进（综合教程第三单元）",
+      "summary": "本模块围绕“追求梦想需要牺牲与坚持”展开：Text A 为亚历克斯·哈利回忆自由撰稿初期的清贫与坚守，Text B 讲述青年辗转奔走争取入学机会的经历，听力为蒙蒂·罗伯茨坚持马场梦想的故事；模块要求掌握追梦语境下的词汇、构词前缀与叙事线索。",
+      "points": [
+        {
+          "title": "“当作家”与写作本身的区别",
+          "detail": "哈利提醒想当作家的年轻人：多数人渴望的是名利，而不是独自在打字机前度过漫长时间；写作是孤独、冷清、报酬微薄的事，成功者大多也经历过长期无人问津、穷困潦倒的阶段，必须渴望写作本身而不是渴望作家头衔。",
+          "source_ids": [
+            "b0287485c4c7f6c5"
+          ]
+        },
+        {
+          "title": "储藏室岁月与六千美元职位的诱惑",
+          "detail": "哈利离开海岸警备队后住在朋友帮忙找的冷储藏室，买下二手打字机勉强糊口；一年多没有起色时，老单位提供年薪六千美元的公共信息助理职位，足以买房买车还债。钞票在脑中舞动后，他仍从内心做出固执决定：坚持全职写作，拒绝了这份工作。",
+          "source_ids": [
+            "b0287485c4c7f6c5"
+          ]
+        },
+        {
+          "title": "沙丁鱼罐头与精神图腾",
+          "detail": "拒绝职位后他翻遍壁橱只剩两个沙丁鱼罐头和十八分钱，备感沮丧；后来他认识了苦熬的画家乔·德莱尼、歌手哈里·贝拉方特等奋斗者，懂得追梦就得做出牺牲、有创意地生活。《根》1976 年出版后，他把当年的沙丁鱼罐头和硬币镶框放在奖杯旁，提醒自己守住梦想所需的勇气与毅力。",
+          "source_ids": [
+            "b0287485c4c7f6c5"
+          ]
+        },
+        {
+          "title": "Text B：辗转争取入学机会",
+          "detail": "作者在煤矿做工时听矿工谈起一所为有色人种设立的学校，贫困而有志气的学生可以做工抵扣食宿并学习手艺；他徒步、搭便车赶到里士满时又累又饿、身无分文，夜里躺在人行道下，靠卸一船生猪铁赚得早饭钱，最终以打扫教室的出色表现证明自己值得录取。",
+          "source_ids": [
+            "b0287485c4c7f6c5"
+          ]
+        },
+        {
+          "title": "听力：蒙蒂·罗伯茨的马场梦",
+          "detail": "听力录音中罗伯茨是驯马师之子，梦想拥有大马场；他在作文里详细画出 200 英亩牧场，老师却因他没钱、梦想不现实给了红 F。父亲让他自己拿主意，一周后他交回同一篇作文：“你可以保留这个 F，我会守住我的梦想，无论发生什么，我跟随自己的心。”",
+          "source_ids": [
+            "b0287485c4c7f6c5"
+          ]
+        }
+      ],
+      "pitfalls": [
+        "Text A 中海莱拒绝的是海岸警备队的公共信息助理职位，不是拒绝写作；动机是坚守全职作家的梦想，而不是厌恶那份工作。",
+        "构词前缀题中 cross-、fore-、inter-、extra-、intra-、intro- 各有方位含义，做题时先判断前缀方向再匹配词义，不能凭中文印象乱选。"
+      ],
+      "worked_example": {
+        "prompt": "哈利为什么把多年前的沙丁鱼罐头和硬币保留下来？",
+        "solution": "先定位物品对应的穷困处境，再说明它与后来成名后奖杯之间的对照意义。",
+        "answer": "这两个沙丁鱼罐头和十八分钱是他自由撰稿初期一贫如洗的全部家当；镶框放在普利策奖、艾美奖照片和斯宾甘奖牌旁，是为了提醒自己：在梦想的阴影地带坚持方向需要怎样的勇气和毅力，不能在成功后忘记出发时的清贫与坚持。",
+        "source_ids": [
+          "b0287485c4c7f6c5"
+        ]
+      }
+    },
+    {
+      "id": "m04",
+      "title": "人生选择：热爱、连接与创造个性（综合教程第四单元）",
+      "summary": "本模块以乔布斯 2005 年斯坦福毕业典礼致辞节选为 Text A，理解“连点成线、爱与失去、死亡”三个故事的寓意；Text B 分析创造者的个性特征；听力讨论儿童创造力的培养。模块要求把握演讲主旨、关键例证与观点表达。",
+      "points": [
+        {
+          "title": "故事一：连点成线（connecting the dots）",
+          "detail": "乔布斯大学辍学后旁听了美术字课，学到衬线/无衬线字体与字间距；当时这些在生活中毫无实际用处，十年后设计第一台 Mac 时全部回到脑海，Mac 成为第一台拥有漂亮字体的电脑。他由此强调：向前看时无法把点串连起来，只有回顾时才能看清联系，所以必须相信这些点会在未来相连。",
+          "source_ids": [
+            "b0287485c4c7f6c5"
+          ]
+        },
+        {
+          "title": "故事二：爱与失去",
+          "detail": "乔布斯二十岁在车库创立苹果，三十岁却因与董事会意见分歧被自己创办的公司开除；他一度感到毁灭性打击，但发现自己仍热爱所做之事，于是从头再来，创立 Pixar 并制作出世界第一部电脑动画长片《玩具总动员》。他体会到：被开除是人生最好的事情之一，成功的负重被新手的轻快感取代，从而进入最有创造力的阶段。",
+          "source_ids": [
+            "b0287485c4c7f6c5"
+          ]
+        },
+        {
+          "title": "故事三：死亡与追随内心",
+          "detail": "乔布斯被诊断出罕见可手术治愈的胰腺癌，这是他最接近死亡的经历；他告诫听众时间有限，不要浪费在过别人的生活上，不要被教条束缚，不要让他人意见的嘈杂淹没自己内心的声音，要有勇气听从直觉和心灵的指示。结尾以“求知若饥，虚怀若愚（Stay Hungry. Stay Foolish.）”作结。",
+          "source_ids": [
+            "b0287485c4c7f6c5"
+          ]
+        },
+        {
+          "title": "Text B：创造者的复杂个性",
+          "detail": "课文用 complexity 概括创造者的个性：他们能长时间高度集中工作又保持精力，善于管理精力；既聪明又天真，既谦逊又骄傲；扎根现实又能想象另一个世界；同时使用聚合思维与发散思维；尊重前人成就（站在巨人肩上），不靠抛弃传统冒险求新；对工作充满热情，不能工作时会感到空虚失落，最可贵的品质是享受创造过程本身。",
+          "source_ids": [
+            "b0287485c4c7f6c5"
+          ]
+        },
+        {
+          "title": "听力：儿童创造力的培养",
+          "detail": "听力录音认为创造力是生命与自然的本质；婴儿在学走路、说话、唱歌、玩耍中都在创造，儿童天生具有创造力。成人可以用自由、不设条件的方式引导，必要时给予帮助，但不要用成人的“更好做法”打断或扼杀孩子正在进行的创造。",
+          "source_ids": [
+            "b0287485c4c7f6c5"
+          ]
+        }
+      ],
+      "pitfalls": [
+        "“Connecting the dots”指回顾经历时才能看清往事之间的联系，不能理解为提前规划人生路线或事先预知未来。",
+        "乔布斯被苹果开除并非失败故事的终点，课文落点是“失去之后反而获得解放与创造空间”，概括时不得写成他从此离开科技行业。"
+      ],
+      "worked_example": {
+        "prompt": "乔布斯为什么说“you've got to find what you love”？",
+        "solution": "结合工作与爱人两方面，说明热爱与做出伟大工作之间的因果关系。",
+        "answer": "乔布斯认为对待工作和爱人都要找到自己真正热爱的东西；只有相信自己所做的是伟大的工作，才能怡然自得，而做出伟大工作的唯一途径就是热爱自己所做的事；如果还没找到，就继续寻找，不要停顿。",
+        "source_ids": [
+          "b0287485c4c7f6c5"
+        ]
+      }
+    },
+    {
+      "id": "m05",
+      "title": "珍惜感官与生命优先级（综合教程第五单元）",
+      "summary": "本模块以海伦·凯勒《假如拥有三天光明》节选为 Text A，理解对生命与感官的珍惜态度；听力以“石头、卵石、沙子与啤酒”的罐子比喻说明人生优先级；模块掌握相关词汇、时态呼应语境下的完形填空与句意体会。",
+      "points": [
+        {
+          "title": "把每天当作最后一天来过",
+          "detail": "凯勒认为读过将不久于人世者的故事会促使我们思考：最后时日会放进哪些事件、经历与联想；若把每一天都当作生命最后一天度过，这种态度会凸显人生价值，人会带着柔情、活力与感激生活，而这些在来日方长时常被忽视。",
+          "source_ids": [
+            "b0287485c4c7f6c5"
+          ]
+        },
+        {
+          "title": "失去才懂得珍惜",
+          "detail": "多数人把生命视为理所当然，身体健康时几乎无法想象死亡，忙于琐事而态度冷漠；对待感官同样如此——只有聋者珍惜听力，只有盲者明白视力的幸运，从未失去视听的人却很少充分利用这些天赋，往往看得模糊、听得不经心。",
+          "source_ids": [
+            "b0287485c4c7f6c5"
+          ]
+        },
+        {
+          "title": "触摸世界中的丰富发现",
+          "detail": "凯勒看不见，却凭触摸发现树叶精巧对称、白桦光滑的树皮与松树粗糙的树干、春天树枝上的新芽、花朵的纹理褶皱，以及清凉溪水从指间冲过；在她看来，厚厚的松针或松软草坪比奢华波斯地毯更可爱，多彩季节像一场不会完结的戏剧从指尖流过。",
+          "source_ids": [
+            "b0287485c4c7f6c5"
+          ]
+        },
+        {
+          "title": "听力：罐子里的石头、卵石、沙子与啤酒",
+          "detail": "哲学教授先把大石头放进空罐，再加入卵石、沙子，最后倒入两罐啤酒。石头代表家庭、健康等最重要的东西，即使失去其他一切人生仍算充实；卵石是工作、房子等次要事务；沙子是琐事；啤酒说明即使生活看似已满，仍留有享受的空间。教训是先排好优先级，先照顾决定幸福的关键事物。",
+          "source_ids": [
+            "b0287485c4c7f6c5"
+          ]
+        },
+        {
+          "title": "本单元词汇与完形线索",
+          "detail": "重点表达包括 be appreciative of / be grateful for（感激）、take ... for granted（把……视为理所当然）、under ... circumstances（在……情况下）、stricken（患病、受灾的）、blessing（幸事）、vigor（活力）、panorama（全景）、petty（琐碎的）、faculty（官能、才能）；完形填空需根据首字母与课文原义填入。",
+          "source_ids": [
+            "b0287485c4c7f6c5"
+          ]
+        }
+      ],
+      "pitfalls": [
+        "凯勒主张的是“设想临终处境以唤醒珍惜”，不是主张悲观厌世或放弃日常琐事；态度落点是积极感激而非虚无。",
+        "罐子比喻中石头对应最重要的家庭与健康，卵石对应工作住房，沙子对应琐事；做题时不能把沙子与石头的优先级对调。"
+      ],
+      "worked_example": {
+        "prompt": "为什么凯勒说“Only the deaf appreciate hearing, only the blind realize the blessings that lie in sight”？",
+        "solution": "结合感官丧失与常人漠视的对比，说明珍惜往往来自失去之后。",
+        "answer": "这句话指只有失去听力的聋人才真正体会听力的可贵，只有失去视力的盲者才明白看见光明是怎样的福分；常人因从未遭受视听损失，反而很少充分利用这些天赋，对所见所闻漠然不经心，因此作者主张设想失明失聪的几天以学会感恩感官。",
+        "source_ids": [
+          "b0287485c4c7f6c5"
+        ]
+      }
+    },
+    {
+      "id": "m06",
+      "title": "视听说场景听力：八个生活主题",
+      "summary": "本模块基于《新世纪视听说教程》第一册第三版的 109 条听力 MP3、50 段带官方字幕视频及两套复习听力测试，归纳八个可直接用于听说训练的生活场景，覆盖自我介绍、天气出行、家庭爱好、决心目标、街区场所、居住住房、外貌与健康、职业工作，并训练短对话与长对话的听力理解。",
+      "points": [
+        {
+          "title": "场景一：笔友与个人介绍",
+          "detail": "录音与视频中说话人依次介绍姓名、年龄、来自国家或城市、所学专业、会说的语言与业余爱好，例如来自悉尼的 Fiona 19 岁、读计算机科学、喜欢看电影；来自墨西哥城的 Miguel 28 岁、数学老师、空闲时和朋友踢足球。听力任务为把说话人姓名与其兴趣、身份匹配。",
+          "source_ids": [
+            "d2b0151d54e831d6",
+            "93998617af89392c"
+          ]
+        },
+        {
+          "title": "场景二：天气、旅行与行李准备",
+          "detail": "对话围绕各地气候与季节展开：德州炎热多暴雨、巴西只有夏冬两季、牙买加全年温暖、温带四季分明；出行话题包括带泳衣防晒霜、办理登机牌、出示护照、确认行李件数、给家人挑纪念品和给侄女买礼物，常用 should 给出打包建议。",
+          "source_ids": [
+            "d2b0151d54e831d6",
+            "93998617af89392c"
+          ]
+        },
+        {
+          "title": "场景三：家庭物品与体育运动",
+          "detail": "录音通过 belong to 谈论奖杯、装备属于哪位家人：哥哥 Tim 打篮球很棒，姐姐在校游泳队、周末也训练；视频与对话中识别家庭成员、所属关系与常参加的运动队，重点掌握物主代词与名词所有格的听力辨识。",
+          "source_ids": [
+            "d2b0151d54e831d6",
+            "93998617af89392c"
+          ]
+        },
+        {
+          "title": "场景四：决心、目标与新年计划",
+          "detail": "对话谈论 New Year's resolutions：戒烟、开始去健身房锻炼、重返校园完成学业、换一个真正想做的行业；表达愿望用 would like to，给建议用 should，听力需捕捉计划内容、理由与说话人态度。",
+          "source_ids": [
+            "d2b0151d54e831d6",
+            "93998617af89392c"
+          ]
+        },
+        {
+          "title": "场景五：街区场所与便民服务",
+          "detail": "对话描述社区布局：披萨店隔壁是服装店，街对面是药房；住处附近有邮局、银行、超市、洗衣店；办理业务包括寄信到台北、确认营业时间、寻找最近的车站，重点听方位介词（next door to、across from、down the road、close to）。",
+          "source_ids": [
+            "d2b0151d54e831d6",
+            "93998617af89392c"
+          ]
+        },
+        {
+          "title": "场景六：住房与室友",
+          "detail": "录音中 Ethan 到 City Rentals 了解公寓，介绍一居室或独栋房屋的卧室、厨房、卫生间、客厅数量；视频讲述 Tara 与 Mike 成为室友的经过，话题包括租金、合租关系与居住设施，听力需辨识房间配置与合租人关系。",
+          "source_ids": [
+            "d2b0151d54e831d6",
+            "93998617af89392c"
+          ]
+        },
+        {
+          "title": "场景七：外貌描述与健康不适",
+          "detail": "视频中目击者向警官描述抢劫者：白人、二十岁出头、身高体型、发型发色等特征；健康话题则包括头痛、鼻塞、喉咙痛、眼睛流泪、身体酸痛等症状，以及喝柠檬茶、吃阿司匹林、多睡觉休息等家庭疗法，需区分症状描述与处置建议。",
+          "source_ids": [
+            "d2b0151d54e831d6",
+            "93998617af89392c"
+          ]
+        },
+        {
+          "title": "场景八：职业与工作伙伴",
+          "detail": "对话谈论兼职与全职工作：银行柜员、商场收银员、电脑技术员、日语教师等岗位；说话人描述工作内容与同事性格——勤奋、友好、风趣、外向或有时严肃，听力需抓住职业名称、岗位职责与对同事的评价。",
+          "source_ids": [
+            "d2b0151d54e831d6",
+            "93998617af89392c"
+          ]
+        },
+        {
+          "title": "复习听力测试：短对话与长对话",
+          "detail": "两套复习录音为 CET 式听力理解：Section A 含 10 段短对话和三段较长对话，每段结束后提问，要求判断说话人含义、细节事实与简单推断；例如判断女士为何称 Mike 为梦想家、接机安排的外貌与时间、资料室对本科生的开放条件等，须先看题预测、听时抓关键词与语气。",
+          "source_ids": [
+            "d2b0151d54e831d6"
+          ]
+        }
+      ],
+      "pitfalls": [
+        "听力场景七在视频中偏向健康症状与家庭疗法，在录音中偏向向警官描述嫌疑人外貌，两者不要混为一段对话。",
+        "方位与所属关系题只依据录音与字幕中的明确信息判断，不能根据常识自行补充说话人未提到的国籍、职业或物品归属。"
+      ],
+      "worked_example": {
+        "prompt": "听场景一笔友介绍类对话时，应优先捕捉哪些信息来完成姓名—兴趣匹配？",
+        "solution": "按自我介绍的信息分层列出，先身份定位再兴趣匹配。",
+        "answer": "先捕捉姓名、年龄、来自国家或城市、专业或职业等定位信息，再抓会说的语言和空闲爱好（如看电影、踢足球、滑雪、游泳、弹琴、徒步、球类运动）；把说话人与其明确陈述的兴趣对应，避免把他人的爱好错配到该说话人身上。",
+        "source_ids": [
+          "d2b0151d54e831d6",
+          "93998617af89392c"
+        ]
+      }
+    },
+    {
+      "id": "m07",
+      "title": "词汇：高频词、搭配、同义反义与构词",
+      "summary": "本模块基于综合教程各单元词汇练习，归纳词义匹配、同义词/反义词辨析、动词副词搭配、方位与数量前缀，以及 than 相关比较结构，为阅读、完形与写作积累可复用的词汇资源。",
+      "points": [
+        {
+          "title": "词义匹配（Word Detective）",
+          "detail": "练习要求从 B 栏选出与 A 栏斜体词最匹配的释义，考查在课文语境中理解词义；答题须回到原句判断褒贬与搭配范围，而不是仅凭词典常用义选择，例如 capacity、participate、symbol、appreciate、display、slip、conquer、figure 等词均以课文语境义为准。",
+          "source_ids": [
+            "b0287485c4c7f6c5"
+          ]
+        },
+        {
+          "title": "同义词与反义词辨析",
+          "detail": "课文给出的同义对包括 govern—control、signal—sign、participate—join、collapse—fall、establish—found、locate—situate；反义对包括 heave—lower、occasional—frequent。答题先判断两词方向是否一致，S 标同义、A 标反义，注意虚拟语气与句中语境不改变词义关系。",
+          "source_ids": [
+            "b0287485c4c7f6c5"
+          ]
+        },
+        {
+          "title": "动词副词搭配（短语动词）",
+          "detail": "重点短语动词包括 help out（帮忙）、run over（碾过）、look back on（回顾）、look down on（轻视）、pull over（靠边）、put up（留宿）、turn out（结果是）、go back on（背弃）、close down（倒闭）、stand out（突出）、give up（放弃）、check over（检查）、hang back（退缩）、watch out for（提防）、turn down（拒绝）、get over（克服、恢复）。",
+          "source_ids": [
+            "b0287485c4c7f6c5"
+          ]
+        },
+        {
+          "title": "方位与数量前缀",
+          "detail": "方位前缀 cross-（穿越）、fore-（前部、预先）、inter-（之间）、extra-（在外、超出）、intra-（内部）、intro-（向内）；数量前缀表示数目量化基础词含义。构词题先识别前缀方向，再匹配英文单词与中文释义，注意同一词基在不同前缀下词义相反。",
+          "source_ids": [
+            "b0287485c4c7f6c5"
+          ]
+        },
+        {
+          "title": "than 相关比较结构",
+          "detail": "than 可用于普通比较（louder than words、lower than 25 degrees）、rather than（而不是）、other than（除了）、would rather ... than（宁愿……也不愿）；rather than 连接平行并列成分，后接动词时与前面的动词形式保持平行（如 like to keep rather than throw，省略 to 的不定式用动词原形），翻译时按结构选择对应搭配，不要把 rather than 与 other than 混用。",
+          "source_ids": [
+            "b0287485c4c7f6c5"
+          ]
+        }
+      ],
+      "pitfalls": [
+        "同义词/反义词题只判断词义方向，不考虑句子褒贬色彩；heave 与 lower 是反义，occasional 与 frequent 是反义，不能因句子语境改写关系。",
+        "短语动词的副词小品词改变词义（pull over / pull away / pull up 各不相同），记忆时连同小品词一起记，不能只记动词原形。"
+      ],
+      "worked_example": {
+        "prompt": "辨析同义/反义：govern 与 control，heave 与 lower，应分别标 S 还是 A？",
+        "solution": "先判断词义方向是否一致，一致为 S（同义），相反为 A（反义）。",
+        "answer": "govern 与 control 词义相近、方向一致，标 S（同义）；heave（举起、抬起）与 lower（放下、降低）方向相反，标 A（反义）。",
+        "source_ids": [
+          "b0287485c4c7f6c5"
+        ]
+      }
+    },
+    {
+      "id": "m08",
+      "title": "语法：非谓语、as、从句、被动与时态呼应",
+      "summary": "本模块按综合教程五个单元的 Grammar in Context 归纳核心语法：不定式与 -ing 形式、as 的多义用法、名词从句与定语从句连接词、主被动语态、时态呼应，每条规则配课文例句与填空语境。",
+      "points": [
+        {
+          "title": "不定式与 -ing 形式",
+          "detail": "be busy doing、object to doing、risk doing、It's no use doing 后接 -ing；need repairing / to be repaired 表示被动含义；attempt/decision/last 后常接不定式。-ed 分词表被动或完成状态（fallen leaves、deeply moved、ignored for years），-ing 分词表主动或进行（escaped prisoner hiding behind the door、being university students）。",
+          "source_ids": [
+            "b0287485c4c7f6c5"
+          ]
+        },
+        {
+          "title": "as 作连词与关系代词",
+          "detail": "as 作连词可表 when/while（当……时）、though（尽管，倒装让步）、since（既然）、in the way that（按照……方式）及比较结构；作关系代词用于 such ... as、the same ... as 结构，以及 as is well known、as is reported、as we all can see 等非限定指代，翻译时按所表关系选择对应汉语。",
+          "source_ids": [
+            "b0287485c4c7f6c5"
+          ]
+        },
+        {
+          "title": "名词从句连接词",
+          "detail": "名词从句按语义选连接词：陈述事实用 that，是否用 whether，谁的用 whose，无论谁用 whoever，何地用 where，如何用 how，哪一个用 which，所……的事物用 what；注意 what 不作句中成分以外的重复连接，介词后 whether 不能换成 if。",
+          "source_ids": [
+            "b0287485c4c7f6c5"
+          ]
+        },
+        {
+          "title": "定语从句：介词 + 关系代词",
+          "detail": "介词后关系代词指物用 which、指人用 whom，如 the content of which、the goals for which、the accident in which、a chairman in whom everyone has confidence、the advice to which I owe success、the time at which；介词位置可前移到关系代词前，不能用 that 替换。",
+          "source_ids": [
+            "b0287485c4c7f6c5"
+          ]
+        },
+        {
+          "title": "主动与被动语态",
+          "detail": "被动结构为 be + 过去分词；进行被动 being erected、完成被动 having been ignored、介词后被动 being interviewed；短语动词变被动时介词不可丢。部分主动形式含被动意义，如 Your pen writes quite smoothly（笔写起来流畅）、Jack, you're wanted on the phone（有你的电话），翻译按汉语习惯处理。",
+          "source_ids": [
+            "b0287485c4c7f6c5"
+          ]
+        },
+        {
+          "title": "时态呼应",
+          "detail": "主句为过去时，从句时态相应后移：will → would、can → could、is → was、has done → had done；宾语从句中 would spend、should go 等呼应过去语境。完成将来时 By the end of April ... will have stayed；过去完成时 had been lying；现在完成进行时 have been enjoying；过去进行时 were climbing；had intended 表本打算未成。",
+          "source_ids": [
+            "b0287485c4c7f6c5"
+          ]
+        }
+      ],
+      "pitfalls": [
+        "as 表让步时须倒装（Try as she might / Terrible as was the storm），不要把它译成时间状语“当……时”。",
+        "定语从句中介词 + whom/which 不能换 that；主动形式表被动含义（write、wash、sell 等）不要硬译成被动句。"
+      ],
+      "worked_example": {
+        "prompt": "用括号动词的正确形式填空：When I saw John in his room, he was busy ______ (prepare) his lessons.",
+        "solution": "先识别 be busy doing 这一固定搭配，再给出 -ing 形式。",
+        "answer": "preparing。be busy 后接 -ing 形式，构成 be busy doing sth.（忙于做某事），句意为“我看到约翰时，他正忙着准备功课”。",
+        "source_ids": [
+          "b0287485c4c7f6c5"
+        ]
+      }
+    },
+    {
+      "id": "m09",
+      "title": "翻译、完形与综合阅读表达",
+      "summary": "本模块综合各单元翻译题、完形填空与句意推断练习，训练用指定词块完成汉译英、根据首字母与课文原义完成完形，并能解释课文中比喻、反讽与含蓄表达，为阅读简答与写作积累表达。",
+      "points": [
+        {
+          "title": "句子汉译英：指定词块",
+          "detail": "各单元翻译题要求用括号内词块完成句子，例如 set sb. doing（令某人开始做）、under ... circumstances（在……情况下）、be appreciative of / grateful for 与 take ... for granted、repay sb. for、it remains to sb. to do、right from the beginning、a ploy to do、take a gamble on、hoist ... to、watch out for、in the circumstances、the picture of、expose sb. to、have in mind、rack one's brains、break the news to sb.。",
+          "source_ids": [
+            "b0287485c4c7f6c5"
+          ]
+        },
+        {
+          "title": "完形填空：首字母与课文原义",
+          "detail": "完形短文取自课文，首字母已给，须结合主题与复现词填词：如 rely solely on、good will、intrigue、without a penny、head for、covered、treated、amazed、contrary、compassionate、whatever、invited、attentive、where；填词后检查时态、单复数与搭配是否与原文一致。",
+          "source_ids": [
+            "b0287485c4c7f6c5"
+          ]
+        },
+        {
+          "title": "句意推断：比喻与反讽",
+          "detail": "Read Between the Lines 要求解释斜体部分的意图：“almighty dollar”仿拟 Almighty God，调侃金钱至上的美国社会；“I didn't know whether to kiss them or scold them”表达受助后矛盾复杂的心情；“It would be a cashless journey through the land of the almighty dollar”突出不带钱在金钱社会旅行的反差。",
+          "source_ids": [
+            "b0287485c4c7f6c5"
+          ]
+        },
+        {
+          "title": "段落翻译与课文复述",
+          "detail": "综合教程课文配有整段汉译参考，如 Text A 沙漠搭车、横穿美国、陌生人相助的叙事；复述时按起因—决定—行程—发现—结论的脉络组织，翻译长句先切分主谓主干，再把定语、状语落到对应位置，保持原文语气与褒贬。",
+          "source_ids": [
+            "b0287485c4c7f6c5"
+          ]
+        },
+        {
+          "title": "阅读问答的答题口径",
+          "detail": "课后问答要求用课文信息作答：先定位题干对应的段落与人物，再摘取事实细节组织句子；观点题须区分作者经历、他人看法与作者结论，T/F 判断题要回到原文核对时间、人物与范围，不能凭印象或常识改写课文原意。",
+          "source_ids": [
+            "b0287485c4c7f6c5"
+          ]
+        }
+      ],
+      "pitfalls": [
+        "翻译题必须使用括号指定的词块，不能另换同义表达；词块中的介词、小品词和动词形式要随句子时态调整。",
+        "完形填空的答案以课文原词为准，不得凭首字母自造近义词；填完须回读检查词性、数与时态一致。"
+      ],
+      "worked_example": {
+        "prompt": "用 set sb. doing 结构翻译：这种情景总是令我感动，让我深思。",
+        "solution": "先搭主干“this sight moves me”，再用 set me thinking 表达“让我深思”。",
+        "answer": "Such a sight always moves me and sets me thinking.（或 This is a sight that never fails to move me and set me thinking.）set sb. doing 表示使某人开始做某事，thinking 作宾语补足语。",
+        "source_ids": [
+          "b0287485c4c7f6c5"
+        ]
+      }
+    }
+  ],
+  "glossary": [
+    {
+      "term": "compassion",
+      "definition": "同情、怜悯；对他人困境感同身受并愿意提供帮助的情感，课文中体现为陌生人主动给食物、搭车与住处。"
+    },
+    {
+      "term": "optimism",
+      "definition": "乐观；面对处境倾向于看到积极面并相信好事会发生的态度，与 pessimism 相对。"
+    },
+    {
+      "term": "pessimism",
+      "definition": "悲观；倾向于预期事情结局不妙、否定性看待处境的态度，课文认为它会成为自我实现的预言。"
+    },
+    {
+      "term": "self-fulfilling prophecy",
+      "definition": "自我实现的预言；消极或积极的预期本身促使人采取相应行为，最终使预期成真的现象。"
+    },
+    {
+      "term": "freelance writer",
+      "definition": "自由撰稿人；不隶属于固定机构、按稿件出售作品的写作者，哈利回忆期处于收入不稳定的状态。"
+    },
+    {
+      "term": "sacrifice",
+      "definition": "牺牲；为追求梦想或目标主动放弃即时收入、舒适或其他利益，课文中追梦须有创意地生活并承受清贫。"
+    },
+    {
+      "term": "intuition",
+      "definition": "直觉；不经由一步步推理而直接形成的内心判断，乔布斯强调要有勇气听从直觉与心灵的指示。"
+    },
+    {
+      "term": "commencement address",
+      "definition": "毕业典礼致辞；乔布斯 2005 年在斯坦福大学毕业典礼上的演讲，由连点成线、爱与失去、死亡三个故事构成。"
+    },
+    {
+      "term": "priority",
+      "definition": "优先事项；罐子比喻中石头代表家庭、健康等最重要事项，应先于琐事安排和照顾。"
+    },
+    {
+      "term": "appreciate",
+      "definition": "感激；珍惜并认识到他人或事物的价值，常与 be appreciative of / grateful for 搭配。"
+    },
+    {
+      "term": "take ... for granted",
+      "definition": "把……视为理所当然；因习以为常而不珍惜，课文批评常人对生命与感官的这种漠视态度。"
+    },
+    {
+      "term": "collocation",
+      "definition": "搭配；词与词按习惯的共现组合，如 rely on、expose to、watch out for，是词汇学习和完形考查的重点。"
+    },
+    {
+      "term": "synonym",
+      "definition": "同义词；意义相同或相近的词，如 govern 与 control、establish 与 found。"
+    },
+    {
+      "term": "antonym",
+      "definition": "反义词；意义相反的词，如 heave 与 lower、occasional 与 frequent。"
+    },
+    {
+      "term": "hitchhike",
+      "definition": "搭便车；在路边示意免费搭乘过往车辆，Text A 作者由此展开对陌生人善意的观察。"
+    },
+    {
+      "term": "sequence of tenses",
+      "definition": "时态呼应；主句为过去时时，宾语从句时态按规则后移，如 will 变 would、has done 变 had done。"
+    }
+  ],
+  "formulas": [
+    {
+      "name": "同义/反义判定",
+      "expression": "词义方向一致 → S（synonym）；词义方向相反 → A（antonym）",
+      "meaning": "判断两词是同义还是反义，只比较词义方向，不随句子褒贬改变。",
+      "conditions": "适用于课文词汇辨析题；需结合词典义与课文语境，排除形近干扰。"
+    },
+    {
+      "name": "-ed/-ing 分词区分",
+      "expression": "名词 + -ed 分词：被动/完成；名词 + -ing 分词：主动/进行",
+      "meaning": "如 deeply moved（被感动）、fallen leaves（落叶）表被动完成；hiding prisoner（躲藏的囚犯）、being students（作为学生）表主动或进行。",
+      "conditions": "适用于非谓语填空与定语修饰；先判断被修饰名词与动词的主被动关系。"
+    },
+    {
+      "name": "时态呼应规则",
+      "expression": "主句过去时 → 从句：will→would, can→could, is→was, has done→had done",
+      "meaning": "宾语从句时态随主句后移，保持叙述时间一致。",
+      "conditions": "用于过去语境下的宾语从句；客观真理等例外情况按惯例保留现在时。"
+    },
+    {
+      "name": "被动语态结构",
+      "expression": "be + 过去分词；进行被动 being done，完成被动 having been done",
+      "meaning": "主语是动作承受者时使用被动；短语动词变被动时介词保留。",
+      "conditions": "用于动作承受者作主语的句子；write、wash、sell 等主动形式可含被动意义。"
+    }
+  ],
+  "plans": {
+    "rush": [
+      {
+        "title": "五篇课文主旨速览",
+        "minutes": 6,
+        "action": "通读 m01–m05 各模块要点，复述每篇课文的起因、结论与核心情感。",
+        "module_ids": [
+          "m01",
+          "m02",
+          "m03",
+          "m04",
+          "m05"
+        ]
+      },
+      {
+        "title": "八场景听力话题回顾",
+        "minutes": 6,
+        "action": "按 m06 八个场景回忆可捕捉的个人信息、方位、物品归属与职业线索。",
+        "module_ids": [
+          "m06"
+        ]
+      },
+      {
+        "title": "高频搭配与同义反义",
+        "minutes": 6,
+        "action": "速记 m07 短语动词、同义对与反义对，遮住释义自测一遍。",
+        "module_ids": [
+          "m07"
+        ]
+      },
+      {
+        "title": "语法五条规则",
+        "minutes": 6,
+        "action": "回顾 m08 非谓语、as、从句连接词、被动与时态呼应规则及各一条例句。",
+        "module_ids": [
+          "m08"
+        ]
+      },
+      {
+        "title": "翻译表达与错题回顾",
+        "minutes": 6,
+        "action": "过一遍 m09 指定词块与完形线索，标记仍记不牢的搭配。",
+        "module_ids": [
+          "m09"
+        ]
+      }
+    ],
+    "six_hour": [
+      {
+        "title": "m01 课文精读与问答",
+        "minutes": 30,
+        "action": "梳理 Text A 搭车旅行的行程数据与 Text B 巴士情谊，完成课文问答复述。",
+        "module_ids": [
+          "m01"
+        ]
+      },
+      {
+        "title": "m01 听力与词汇",
+        "minutes": 30,
+        "action": "听写微笑助人录音要点，整理 rely on、run contrary to 等短语搭配。",
+        "module_ids": [
+          "m01"
+        ]
+      },
+      {
+        "title": "m02 课文精读",
+        "minutes": 30,
+        "action": "分析乐观选择的论证结构与加油站轶事寓意，写出每段主旨。",
+        "module_ids": [
+          "m02"
+        ]
+      },
+      {
+        "title": "m02 听力与词汇",
+        "minutes": 30,
+        "action": "复述 Michael“生活即选择”的观点，整理 positive/perspective 等词与搭配。",
+        "module_ids": [
+          "m02"
+        ]
+      },
+      {
+        "title": "m03 课文精读",
+        "minutes": 30,
+        "action": "梳理哈利写作坚守与 Text B 求学经历两条线索，标出牺牲与坚持的细节。",
+        "module_ids": [
+          "m03"
+        ]
+      },
+      {
+        "title": "m03 听力与词汇",
+        "minutes": 30,
+        "action": "复述罗伯茨守梦故事，整理数量/方位前缀与追梦语境词汇。",
+        "module_ids": [
+          "m03"
+        ]
+      },
+      {
+        "title": "m04 课文精读",
+        "minutes": 30,
+        "action": "拆解乔布斯三个故事的例证与结论，整理热爱、连接与死亡的关键句。",
+        "module_ids": [
+          "m04"
+        ]
+      },
+      {
+        "title": "m04 Text B 与听力",
+        "minutes": 30,
+        "action": "归纳创造者个性特征，复述儿童创造力听力要点。",
+        "module_ids": [
+          "m04"
+        ]
+      },
+      {
+        "title": "m05 课文与听力",
+        "minutes": 30,
+        "action": "精读海伦·凯勒节选，讲解罐子比喻中石头、卵石、沙子与啤酒的优先级。",
+        "module_ids": [
+          "m05"
+        ]
+      },
+      {
+        "title": "m06 八场景精听",
+        "minutes": 30,
+        "action": "按场景逐段精听 MP3 与视频字幕，记录身份、方位、物品归属与职业线索。",
+        "module_ids": [
+          "m06"
+        ]
+      },
+      {
+        "title": "m07 词汇搭配与构词",
+        "minutes": 30,
+        "action": "完成词义匹配、同义反义与短语动词自测，归纳前缀含义。",
+        "module_ids": [
+          "m07"
+        ]
+      },
+      {
+        "title": "m08 与 m09 语法翻译完形",
+        "minutes": 30,
+        "action": "过五类语法规则，做指定词块汉译英与首字母完形各一组。",
+        "module_ids": [
+          "m08",
+          "m09"
+        ]
+      }
+    ],
+    "ten_hour": [
+      {
+        "title": "m01 课文与问题",
+        "minutes": 30,
+        "action": "精读 Text A，按起因—行程—发现—结论复述，完成课后问答。",
+        "module_ids": [
+          "m01"
+        ]
+      },
+      {
+        "title": "m01 听力与词汇",
+        "minutes": 30,
+        "action": "听写微笑助人录音，整理第一单元短语搭配并造句。",
+        "module_ids": [
+          "m01"
+        ]
+      },
+      {
+        "title": "m02 课文精读",
+        "minutes": 30,
+        "action": "分析乐观与悲观论证，写加油站轶事寓意与课堂仪式的影响。",
+        "module_ids": [
+          "m02"
+        ]
+      },
+      {
+        "title": "m02 听力词汇",
+        "minutes": 30,
+        "action": "复述 Michael 选择观，整理 positive/prior/confront 等词与 make a difference。",
+        "module_ids": [
+          "m02"
+        ]
+      },
+      {
+        "title": "m03 课文精读",
+        "minutes": 30,
+        "action": "梳理哈利清贫坚守与 Text B 入学经历，标注关键细节与情感变化。",
+        "module_ids": [
+          "m03"
+        ]
+      },
+      {
+        "title": "m03 听力词汇",
+        "minutes": 30,
+        "action": "复述马场梦故事，整理前缀构词与追梦词汇搭配。",
+        "module_ids": [
+          "m03"
+        ]
+      },
+      {
+        "title": "m04 课文精读",
+        "minutes": 30,
+        "action": "拆解乔布斯三故事的例证、结论与金句，做句意推断。",
+        "module_ids": [
+          "m04"
+        ]
+      },
+      {
+        "title": "m04 Text B",
+        "minutes": 30,
+        "action": "归纳创造者复杂个性，对比聚合/发散思维与热情、过程享受。",
+        "module_ids": [
+          "m04"
+        ]
+      },
+      {
+        "title": "m05 课文精读",
+        "minutes": 30,
+        "action": "精读凯勒节选，理解珍惜感官与触摸世界的细节描写。",
+        "module_ids": [
+          "m05"
+        ]
+      },
+      {
+        "title": "m05 听力主旨",
+        "minutes": 30,
+        "action": "复述罐子比喻，对应人生优先级，整理 appreciative/granted 等词。",
+        "module_ids": [
+          "m05"
+        ]
+      },
+      {
+        "title": "m06 场景一、二精听",
+        "minutes": 30,
+        "action": "精听笔友介绍与天气出行场景，完成姓名—兴趣、行李—建议匹配。",
+        "module_ids": [
+          "m06"
+        ]
+      },
+      {
+        "title": "m06 场景三、四精听",
+        "minutes": 30,
+        "action": "精听家庭爱好与决心目标场景，抓所属关系与 would like/should 表达。",
+        "module_ids": [
+          "m06"
+        ]
+      },
+      {
+        "title": "m06 场景五、六精听",
+        "minutes": 30,
+        "action": "精听街区场所与住房场景，记牢方位介词与房间配置。",
+        "module_ids": [
+          "m06"
+        ]
+      },
+      {
+        "title": "m06 场景七、八精听",
+        "minutes": 30,
+        "action": "精听外貌/健康与职业场景，区分症状描述、建议与岗位职责。",
+        "module_ids": [
+          "m06"
+        ]
+      },
+      {
+        "title": "m06 复习听力测试",
+        "minutes": 30,
+        "action": "完成两套复习录音的短对话与长对话，核对细节与推断题。",
+        "module_ids": [
+          "m06"
+        ]
+      },
+      {
+        "title": "m07 同义反义与词义",
+        "minutes": 30,
+        "action": "做词义匹配与同义/反义辨析题，整理易错词表。",
+        "module_ids": [
+          "m07"
+        ]
+      },
+      {
+        "title": "m07 搭配与构词",
+        "minutes": 30,
+        "action": "背记短语动词与前缀，用 than 结构完成比较句翻译。",
+        "module_ids": [
+          "m07"
+        ]
+      },
+      {
+        "title": "m08 语法前半",
+        "minutes": 30,
+        "action": "练习非谓语与 as 用法，整理课文例句。",
+        "module_ids": [
+          "m08"
+        ]
+      },
+      {
+        "title": "m08 语法后半",
+        "minutes": 30,
+        "action": "练习从句连接词、介词+关系代词、被动与时态呼应。",
+        "module_ids": [
+          "m08"
+        ]
+      },
+      {
+        "title": "m09 翻译完形与复盘自测",
+        "minutes": 30,
+        "action": "完成指定词块汉译英与首字母完形，全课要点主动回忆自测。",
+        "module_ids": [
+          "m09"
+        ]
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "q01",
+      "type": "阅读简答",
+      "difficulty": "基础",
+      "module_id": "m01",
+      "origin": "adapted",
+      "source_ids": [
+        "b0287485c4c7f6c5"
+      ],
+      "prompt": "Text A 作者为什么决定做一次身无分文横穿美国的旅行？",
+      "answer": "他想验证在如今这个社会，一个人是否还能完全依靠同胞的善意；此前他轻易跳过了沙漠中搭便车的年轻人，这件事让他不安，也促使他用这次观念跨越来寻找答案。",
+      "explanation": "课后问答围绕跳过搭车者的经历与验证陌生人善意的动机展开，须同时答出不安的缘由与旅行目的，不能只说他想旅行。"
+    },
+    {
+      "id": "q02",
+      "type": "阅读判断",
+      "difficulty": "基础",
+      "module_id": "m01",
+      "origin": "adapted",
+      "source_ids": [
+        "b0287485c4c7f6c5"
+      ],
+      "prompt": "判断：Text A 中作者六周搭车 82 次、行程 4223 英里、穿越 14 个州。",
+      "answer": "T（正确）。",
+      "explanation": "该数据来自课文行程叙述：六周内搭车 82 次、覆盖 4223 英里、经过 14 个州，是作者观察陌生人善意的事实依据。"
+    },
+    {
+      "id": "q03",
+      "type": "阅读简答",
+      "difficulty": "中等",
+      "module_id": "m01",
+      "origin": "adapted",
+      "source_ids": [
+        "b0287485c4c7f6c5"
+      ],
+      "prompt": "Text B 中沉默女子为什么每次乘车都给司机带一杯咖啡？",
+      "answer": "她自己不善言辞、生活并不宽裕，但体贴周到，用咖啡表达对司机的感谢与关照；司机也记得每位固定乘客的下车点，两人在不知姓名的情况下形成了互助默契。",
+      "explanation": "课文细节题：带咖啡是沉默女子的体贴行为，不能写成她经济宽裕或与司机相识多年，姓名互不知晓正是 Text B 情谊的特点。"
+    },
+    {
+      "id": "q04",
+      "type": "听力选择",
+      "difficulty": "中等",
+      "module_id": "m01",
+      "origin": "adapted",
+      "source_ids": [
+        "b0287485c4c7f6c5"
+      ],
+      "prompt": "听力中作者在麦当劳为两名无家可归者做了什么？",
+      "answer": "她出于同情为他们买了两份早餐。",
+      "explanation": "听力填空与选择对应：两人只买得起咖啡取暖，作者微笑后为他们点了两份早餐 meals，这件事打动全班，她学到无条件接纳。"
+    },
+    {
+      "id": "q05",
+      "type": "短语填空",
+      "difficulty": "中等",
+      "module_id": "m01",
+      "origin": "adapted",
+      "source_ids": [
+        "b0287485c4c7f6c5"
+      ],
+      "prompt": "用本单元短语填空：If you are attacked or robbed ______ ______（持刀威胁下），how would you react?",
+      "answer": "at knifepoint。",
+      "explanation": "at knifepoint 是本单元短语搭配，表示在持刀威胁下；句意为若在持刀威胁下遇袭或被抢，你会作何反应。"
+    },
+    {
+      "id": "q06",
+      "type": "阅读简答",
+      "difficulty": "基础",
+      "module_id": "m02",
+      "origin": "adapted",
+      "source_ids": [
+        "b0287485c4c7f6c5"
+      ],
+      "prompt": "DeVos 认为乐观与悲观之间是什么关系？",
+      "answer": "两者都是强大的力量，每个人生命中都有足够的幸与不幸可供选择；用什么眼光看生活、积极还是沮丧，取决于自己，态度会决定感受、表现和人际相处。",
+      "explanation": "课文开篇即把乐观、悲观并列为可选择的力量，答题须点明“选择”与态度对感受、表现、人际的决定作用。"
+    },
+    {
+      "id": "q07",
+      "type": "阅读简答",
+      "difficulty": "中等",
+      "module_id": "m02",
+      "origin": "adapted",
+      "source_ids": [
+        "b0287485c4c7f6c5"
+      ],
+      "prompt": "加油站轶事最终说明什么道理？",
+      "answer": "他人一句消极评价会强烈影响自己的心情与行为；作者本无不适，被说脸色发黄后真的觉得难受，再次光顾才发现是黄色墙面反光造成的错觉。",
+      "explanation": "轶事寓意是消极话语的暗示与传染效应，不能概括为作者身体差或加油站光线正常；墙面颜色是后揭晓的客观原因。"
+    },
+    {
+      "id": "q08",
+      "type": "句意推断",
+      "difficulty": "中等",
+      "module_id": "m02",
+      "origin": "adapted",
+      "source_ids": [
+        "b0287485c4c7f6c5"
+      ],
+      "prompt": "解释“Optimism doesn't need to be naive”的含义。",
+      "answer": "乐观不必盲目天真：保持乐观的同时仍能承认问题存在、有些问题并不容易解决；乐观改变的是面对问题的态度，把注意力引向建设性思考。",
+      "explanation": "该句针对“乐观=幼稚”的误解，须答出乐观不否认困难，只是态度更积极、更偏向解决问题。"
+    },
+    {
+      "id": "q09",
+      "type": "阅读简答",
+      "difficulty": "中等",
+      "module_id": "m02",
+      "origin": "adapted",
+      "source_ids": [
+        "b0287485c4c7f6c5"
+      ],
+      "prompt": "Text B 老师的课堂仪式给学生留下的长远影响是什么？",
+      "answer": "学生学会关注日常生活中的积极面，并把好事与他人分享；成年学员也把这种开场带入工作会议，先肯定和庆祝身边的好事。",
+      "explanation": "课后问答指向长远影响：不是记住某个新闻，而是形成关注积极面、与他人分享好事的习惯。"
+    },
+    {
+      "id": "q10",
+      "type": "听力选择",
+      "difficulty": "中等",
+      "module_id": "m02",
+      "origin": "adapted",
+      "source_ids": [
+        "b0287485c4c7f6c5"
+      ],
+      "prompt": "按听力中 Michael 的观点，人如何面对处境？",
+      "answer": "生活就是一系列选择：选择如何回应处境、选择让别人怎样影响自己的情绪；遇到坏事当作学习，而不是成为受害者。",
+      "explanation": "听力填空对应 life is all about choices 与 choose the positive side，须抓住主动选择反应、不做受害者的核心。"
+    },
+    {
+      "id": "q11",
+      "type": "阅读简答",
+      "difficulty": "基础",
+      "module_id": "m03",
+      "origin": "adapted",
+      "source_ids": [
+        "b0287485c4c7f6c5"
+      ],
+      "prompt": "哈利为什么说要“渴望写作，而不是渴望当作家”？",
+      "answer": "多数人追求的是作家头衔带来的名利，而写作本身是孤独、冷清、报酬微薄的长期工作；只有热爱写作本身，才能在无人问津、清贫潦倒时坚持下去。",
+      "explanation": "课文开篇区分 being a writer 与 writing，答题须点明名利诱惑与写作现实之间的对比。"
+    },
+    {
+      "id": "q12",
+      "type": "阅读判断",
+      "difficulty": "中等",
+      "module_id": "m03",
+      "origin": "adapted",
+      "source_ids": [
+        "b0287485c4c7f6c5"
+      ],
+      "prompt": "判断：哈利接受了海岸警备队年薪六千美元的公共信息助理职位。",
+      "answer": "F（错误）。他拒绝了这份工作，从内心做出固执决定坚持全职写作；当时他全部家当只剩两个沙丁鱼罐头和十八分钱。",
+      "explanation": "课后判断题对应拒绝职位的情节：六千美元在当时足以买房买车还债，但他仍选择守住写作梦想。"
+    },
+    {
+      "id": "q13",
+      "type": "阅读简答",
+      "difficulty": "中等",
+      "module_id": "m03",
+      "origin": "adapted",
+      "source_ids": [
+        "b0287485c4c7f6c5"
+      ],
+      "prompt": "哈利为什么把沙丁鱼罐头和硬币镶框放在奖杯旁边？",
+      "answer": "它们代表自由撰稿初期一贫如洗的全部家当；放在普利策奖、艾美奖照片和斯宾甘奖牌旁，是提醒自己守住梦想所需的勇气与毅力，不忘出发时的清贫。",
+      "explanation": "物品象征题须答出对照意义：成名后不能忘记追梦过程中的牺牲与坚持，不能只写成纪念品。"
+    },
+    {
+      "id": "q14",
+      "type": "阅读简答",
+      "difficulty": "中等",
+      "module_id": "m03",
+      "origin": "adapted",
+      "source_ids": [
+        "b0287485c4c7f6c5"
+      ],
+      "prompt": "Text B 作者靠什么表现赢得学校录取？",
+      "answer": "他又累又饿、身无分文赶到学校，因外表不佳起初未被录取；随后按要求把隔壁教室打扫得非常干净，以出色表现证明自己值得就读。",
+      "explanation": "Text B 问答对应卸生猪铁赚早饭、打扫教室证明 worthiness 的情节，录取理由是打扫表现，不是出身或推荐信。"
+    },
+    {
+      "id": "q15",
+      "type": "听力选择",
+      "difficulty": "中等",
+      "module_id": "m03",
+      "origin": "adapted",
+      "source_ids": [
+        "b0287485c4c7f6c5"
+      ],
+      "prompt": "蒙蒂·罗伯茨拿到红 F 后最终怎样做？",
+      "answer": "他交回同一篇作文，告诉老师可以保留 F，自己会守住梦想、跟随内心，无论发生什么。",
+      "explanation": "听力填空对应 You can keep the F and I'll keep my dream，父亲让他自己拿主意，一周后他坚持了马场梦想。"
+    },
+    {
+      "id": "q16",
+      "type": "阅读简答",
+      "difficulty": "基础",
+      "module_id": "m04",
+      "origin": "adapted",
+      "source_ids": [
+        "b0287485c4c7f6c5"
+      ],
+      "prompt": "乔布斯所说“connecting the dots”是什么意思？",
+      "answer": "向前看时无法把人生点串连起来，只有回顾时才能看清经历之间的联系；因此要相信这些点会在未来相连，敢于追随内心感受。",
+      "explanation": "连点成线由美术字课与 Mac 字体的例证引出，核心是回顾性理解，不能理解为提前规划或预知未来。"
+    },
+    {
+      "id": "q17",
+      "type": "阅读简答",
+      "difficulty": "中等",
+      "module_id": "m04",
+      "origin": "adapted",
+      "source_ids": [
+        "b0287485c4c7f6c5"
+      ],
+      "prompt": "乔布斯为什么认为被苹果开除是最好的事情之一？",
+      "answer": "成功的负重感被新手的轻快感取代，他不再那么肯定自己，反而获得解放，进入最有创造力的阶段；随后创立 Pixar 并制作出《玩具总动员》。",
+      "explanation": "Text A 爱与失去一段的结论：开除看似毁灭性，却清出重新开始的空间，答题不能写成他离开科技行业。"
+    },
+    {
+      "id": "q18",
+      "type": "阅读简答",
+      "difficulty": "中等",
+      "module_id": "m04",
+      "origin": "adapted",
+      "source_ids": [
+        "b0287485c4c7f6c5"
+      ],
+      "prompt": "乔布斯关于死亡给听众的告诫是什么？",
+      "answer": "时间有限，不要浪费在过别人的生活上；不要被教条束缚，不要让他人意见的嘈杂淹没内心声音，要有勇气听从直觉和心灵。",
+      "explanation": "死亡故事对应 stay hungry, stay foolish 的落点，须答出不活在他人设定里、追随内心与直觉。"
+    },
+    {
+      "id": "q19",
+      "type": "阅读判断",
+      "difficulty": "中等",
+      "module_id": "m04",
+      "origin": "adapted",
+      "source_ids": [
+        "b0287485c4c7f6c5"
+      ],
+      "prompt": "判断：Text B 认为创造者既聪明又天真、既谦逊又骄傲，个性可用 complexity 概括。",
+      "answer": "T（正确）。",
+      "explanation": "Text B 问答明确用 complexity 概括创造者个性，并列举 smart yet naive、humble and proud 等并存特征。"
+    },
+    {
+      "id": "q20",
+      "type": "听力选择",
+      "difficulty": "中等",
+      "module_id": "m04",
+      "origin": "adapted",
+      "source_ids": [
+        "b0287485c4c7f6c5"
+      ],
+      "prompt": "听力认为应怎样对待儿童的创造力？",
+      "answer": "儿童天生具有创造力，应以自由、不设条件的方式引导；必要时给予帮助，但不要用成人的更好做法打断或扼杀正在进行的创造。",
+      "explanation": "听力填空对应 free and unconditioned way 与 help 而非 stop creativity，核心是保护而非打断。"
+    },
+    {
+      "id": "q21",
+      "type": "阅读简答",
+      "difficulty": "基础",
+      "module_id": "m05",
+      "origin": "adapted",
+      "source_ids": [
+        "b0287485c4c7f6c5"
+      ],
+      "prompt": "凯勒为什么主张把每天当作生命最后一天来过？",
+      "answer": "这种态度会凸显人生价值，让人带着柔情、活力和感激生活；而这些在来日方长时常被忽视，把每日视为最后一天能唤醒对生命与感官的珍惜。",
+      "explanation": "Text A 开篇的态度题，落点是积极感激与珍惜，不能写成悲观厌世或放弃日常。"
+    },
+    {
+      "id": "q22",
+      "type": "阅读简答",
+      "difficulty": "中等",
+      "module_id": "m05",
+      "origin": "adapted",
+      "source_ids": [
+        "b0287485c4c7f6c5"
+      ],
+      "prompt": "“Only the deaf appreciate hearing, only the blind realize the blessings that lie in sight”说明什么？",
+      "answer": "失去感官的人才懂得其可贵；常人因从未失去视听，反而很少充分利用这些天赋，对所见所闻漠然不经心。",
+      "explanation": "句意推断题强调失去才懂得珍惜，须对比聋者/盲者与常人的不同态度，不能只翻译字面。"
+    },
+    {
+      "id": "q23",
+      "type": "听力选择",
+      "difficulty": "中等",
+      "module_id": "m05",
+      "origin": "adapted",
+      "source_ids": [
+        "b0287485c4c7f6c5"
+      ],
+      "prompt": "罐子比喻中石头、卵石、沙子分别代表什么？",
+      "answer": "石头代表家庭、健康等最重要的东西；卵石代表工作、房子等次要事务；沙子代表琐事；啤酒说明生活看似已满仍留有享受空间。",
+      "explanation": "听力填空对应 rocks/pebbles/sand 的优先级，顺序不可调换；先安排关键事物，再处理琐事。"
+    },
+    {
+      "id": "q24",
+      "type": "词汇填空",
+      "difficulty": "中等",
+      "module_id": "m05",
+      "origin": "adapted",
+      "source_ids": [
+        "b0287485c4c7f6c5"
+      ],
+      "prompt": "用短语填空：We should be ______ ______（感激）what we have instead of taking everything for granted.",
+      "answer": "appreciative of / grateful for。",
+      "explanation": "be appreciative of 与 be grateful for 均表示感激；take ... for granted 与句中并列，形成珍惜而非漠视的对比。"
+    },
+    {
+      "id": "q25",
+      "type": "听力匹配",
+      "difficulty": "基础",
+      "module_id": "m06",
+      "origin": "adapted",
+      "source_ids": [
+        "d2b0151d54e831d6",
+        "93998617af89392c"
+      ],
+      "prompt": "笔友场景：Fiona 来自悉尼、19 岁、读计算机科学，她的业余爱好最可能是什么？",
+      "answer": "看电影（going to the movies）。",
+      "explanation": "录音自我介绍中 Fiona 陈述专业为 computer science、空闲喜欢看电影；匹配题只依据说话人明确陈述的爱好，不能把他人的足球或滑雪爱好错配给她。"
+    },
+    {
+      "id": "q26",
+      "type": "听力选择",
+      "difficulty": "基础",
+      "module_id": "m06",
+      "origin": "adapted",
+      "source_ids": [
+        "d2b0151d54e831d6",
+        "93998617af89392c"
+      ],
+      "prompt": "天气出行场景中，去巴西海滨旅行通常应建议带什么？",
+      "answer": "泳衣、防晒霜（sun lotion / sun block）和海滩毛巾，并参观美丽海滩。",
+      "explanation": "视频对话按各地气候给打包建议，巴西海滨对应泳衣防晒；德克萨斯历史遗迹、佛罗里达短吻鳄等地名干扰项须按对话排除。"
+    },
+    {
+      "id": "q27",
+      "type": "听力选择",
+      "difficulty": "中等",
+      "module_id": "m06",
+      "origin": "adapted",
+      "source_ids": [
+        "d2b0151d54e831d6",
+        "93998617af89392c"
+      ],
+      "prompt": "家庭爱好场景中，姐姐的体育运动情况是怎样的？",
+      "answer": "她在校游泳队，即使周末也经常训练；哥哥 Tim 打篮球打得很好。",
+      "explanation": "录音通过 belong to 与运动队描述所属关系，须分清哥哥篮球、姐姐游泳，避免人物与项目错配。"
+    },
+    {
+      "id": "q28",
+      "type": "听力选择",
+      "difficulty": "中等",
+      "module_id": "m06",
+      "origin": "adapted",
+      "source_ids": [
+        "d2b0151d54e831d6",
+        "93998617af89392c"
+      ],
+      "prompt": "决心目标场景谈论 New Year's resolutions 时，常用哪些表达谈愿望与建议？",
+      "answer": "愿望用 would like to（戒烟、去健身房、重返校园），建议用 should；听力需捕捉计划内容与理由。",
+      "explanation": "场景四录音围绕新年计划展开，would like to 表愿望、should 表建议，是该场景高频句型。"
+    },
+    {
+      "id": "q29",
+      "type": "听力方位",
+      "difficulty": "中等",
+      "module_id": "m06",
+      "origin": "adapted",
+      "source_ids": [
+        "d2b0151d54e831d6",
+        "93998617af89392c"
+      ],
+      "prompt": "街区场所场景中，服装店相对于披萨店、药房相对于服装店的位置如何？",
+      "answer": "服装店就在披萨店隔壁（next door to），药房在服装店街对面（across the street from）。",
+      "explanation": "方位题靠 next door to、across from、down the road、close to 等介词短语定位，不能凭街区常识补位置。"
+    },
+    {
+      "id": "q30",
+      "type": "听力选择",
+      "difficulty": "中等",
+      "module_id": "m06",
+      "origin": "adapted",
+      "source_ids": [
+        "d2b0151d54e831d6",
+        "93998617af89392c"
+      ],
+      "prompt": "住房场景中了解公寓时需要确认哪些信息？",
+      "answer": "卧室、厨房、卫生间、客厅数量，租金与合租关系；视频还讲述室友如何相识。",
+      "explanation": "场景六围绕房间配置与合租关系展开，听力须辨识各房间数量和是否与他人合租。"
+    },
+    {
+      "id": "q31",
+      "type": "听力选择",
+      "difficulty": "中等",
+      "module_id": "m06",
+      "origin": "adapted",
+      "source_ids": [
+        "d2b0151d54e831d6",
+        "93998617af89392c"
+      ],
+      "prompt": "向警官描述嫌疑人时，应提供哪类信息？",
+      "answer": "种族、年龄段、身高体型、发型发色、衣着等外貌特征；视频健康话题则另含头痛、鼻塞、喉咙痛等症状描述。",
+      "explanation": "场景七在录音中是证人外貌描述，在视频中含健康症状，两类信息不要混到同一段对话里。"
+    },
+    {
+      "id": "q32",
+      "type": "听力选择",
+      "difficulty": "中等",
+      "module_id": "m06",
+      "origin": "adapted",
+      "source_ids": [
+        "d2b0151d54e831d6",
+        "93998617af89392c"
+      ],
+      "prompt": "职业场景中说话人如何评价工作伙伴？",
+      "answer": "按对话描述同事勤奋、友好、风趣、外向，有时严肃；岗位包括银行柜员、商场收银员、电脑技术员、日语教师等。",
+      "explanation": "场景八需区分职业名称、岗位职责与同事性格评价，评价词不能安到岗位职责上。"
+    },
+    {
+      "id": "q33",
+      "type": "听力推断",
+      "difficulty": "较难",
+      "module_id": "m06",
+      "origin": "adapted",
+      "source_ids": [
+        "d2b0151d54e831d6"
+      ],
+      "prompt": "复习听力中，女士说“you call Mike a dreamer, but I think he's got a lot of good ideas”，她对 Mike 的态度更接近什么？",
+      "answer": "她并不认同把 Mike 只当作空想家，认为他有不少好点子；态度偏肯定与辩护。",
+      "explanation": "短对话题需抓转折 but 后的态度：dreamer 是对方说法，but 后才是女士立场，不能按 dreamer 一词判断她否定 Mike。"
+    },
+    {
+      "id": "q34",
+      "type": "同义反义",
+      "difficulty": "基础",
+      "module_id": "m07",
+      "origin": "adapted",
+      "source_ids": [
+        "b0287485c4c7f6c5"
+      ],
+      "prompt": "判断 govern 与 control、heave 与 lower 分别是同义还是反义。",
+      "answer": "govern—control 同义（S）；heave—lower 反义（A）。",
+      "explanation": "同义反义题只比较词义方向：govern 与 control 都含掌管义，heave 举起与 lower 放下方向相反。"
+    },
+    {
+      "id": "q35",
+      "type": "短语动词",
+      "difficulty": "中等",
+      "module_id": "m07",
+      "origin": "adapted",
+      "source_ids": [
+        "b0287485c4c7f6c5"
+      ],
+      "prompt": "填小品词：Don't worry. Everything will turn ______ well.（结果会很好）",
+      "answer": "out。",
+      "explanation": "turn out 表示结果是、证明为；turn out well 即结果顺利，小品词 out 不可缺。"
+    },
+    {
+      "id": "q36",
+      "type": "词义匹配",
+      "difficulty": "中等",
+      "module_id": "m07",
+      "origin": "adapted",
+      "source_ids": [
+        "b0287485c4c7f6c5"
+      ],
+      "prompt": "选择与 capacity 在课文语境中最匹配的释义：A) 容量/能力 B) 会议 C) 首都 D) 帽子。",
+      "answer": "A) 容量/能力。",
+      "explanation": "Word Detective 以课文语境义为准，capacity 在本单元指学习语言的能力或容纳容量，其余为干扰形近义。"
+    },
+    {
+      "id": "q37",
+      "type": "结构翻译",
+      "difficulty": "中等",
+      "module_id": "m07",
+      "origin": "adapted",
+      "source_ids": [
+        "b0287485c4c7f6c5"
+      ],
+      "prompt": "用 rather than 翻译：我喜欢保存东西而不是把它们扔掉。",
+      "answer": "I like to keep things rather than throw them away.",
+      "explanation": "rather than 连接平行并列成分；本句在 like to 之后连接 keep 与 throw，二者同为省略 to 的不定式（动词原形），结构保持平行；注意与 other than（除了）区分。"
+    },
+    {
+      "id": "q38",
+      "type": "语法填空",
+      "difficulty": "基础",
+      "module_id": "m08",
+      "origin": "adapted",
+      "source_ids": [
+        "b0287485c4c7f6c5"
+      ],
+      "prompt": "填空：I am used to ______ (study) with Mr. Jones and therefore prefer not to change.",
+      "answer": "studying。",
+      "explanation": "be used to 中 to 为介词，后接 -ing；be used to doing 表示习惯于做某事，区别于 used to do（过去常常）。"
+    },
+    {
+      "id": "q39",
+      "type": "语法填空",
+      "difficulty": "中等",
+      "module_id": "m08",
+      "origin": "adapted",
+      "source_ids": [
+        "b0287485c4c7f6c5"
+      ],
+      "prompt": "填空：Such conservative people ______ you describe are rare nowadays.（as 关系代词）",
+      "answer": "as。",
+      "explanation": "such ... as 结构中 as 作关系代词指代 people，意为像你所描述的那样保守的人；不能用 who/that 替换该结构中的 as。"
+    },
+    {
+      "id": "q40",
+      "type": "从句连接词",
+      "difficulty": "中等",
+      "module_id": "m08",
+      "origin": "adapted",
+      "source_ids": [
+        "b0287485c4c7f6c5"
+      ],
+      "prompt": "填空：The students here will give their used books to ______ (whoever/whomever) need them in the countryside schools.",
+      "answer": "whoever。",
+      "explanation": "从句中 need 缺主语，whoever 作主语等于 anyone who；whomever 只能作宾语，不符合本句成分。"
+    },
+    {
+      "id": "q41",
+      "type": "被动语态",
+      "difficulty": "中等",
+      "module_id": "m08",
+      "origin": "adapted",
+      "source_ids": [
+        "b0287485c4c7f6c5"
+      ],
+      "prompt": "把 The ancient Egyptians are supposed to have sent rockets to the moon 中的被动结构标出并说明时态。",
+      "answer": "被动结构 are supposed to have sent；be supposed to 为被动，完成不定式 have sent 表示先于谓语发生的动作。",
+      "explanation": "被动由 be + 过去分词构成；本句 be supposed to 表被认为，完成不定式体现 send 发生在 suppose 之前。"
+    },
+    {
+      "id": "q42",
+      "type": "时态呼应",
+      "difficulty": "较难",
+      "module_id": "m08",
+      "origin": "adapted",
+      "source_ids": [
+        "b0287485c4c7f6c5"
+      ],
+      "prompt": "填空：When I was back I promised myself that I ______ (spend) more time with Mom.",
+      "answer": "would spend。",
+      "explanation": "主句 promised 为过去时，宾语从句将来义后移为 would + 动词原形，是时态呼应规则的典型用法。"
+    },
+    {
+      "id": "q43",
+      "type": "汉译英",
+      "difficulty": "中等",
+      "module_id": "m09",
+      "origin": "adapted",
+      "source_ids": [
+        "b0287485c4c7f6c5"
+      ],
+      "prompt": "用 set sb. doing 翻译：这种情景总是令我感动，让我深思。",
+      "answer": "Such a sight always moves me and sets me thinking.",
+      "explanation": "set sb. doing 表示使某人开始做某事，thinking 作宾补；另一种可接受译法为 a sight that never fails to move me and set me thinking。"
+    },
+    {
+      "id": "q44",
+      "type": "完形填空",
+      "difficulty": "中等",
+      "module_id": "m09",
+      "origin": "adapted",
+      "source_ids": [
+        "b0287485c4c7f6c5"
+      ],
+      "prompt": "完形：One way to test this would be to journey without any money, relying ______ on the good will of his fellow Americans.",
+      "answer": "solely。",
+      "explanation": "rely solely on 意为完全依靠，solely 修饰 relying；该空取自 Text A 完形原文，须用课文原词，不写近义词。"
+    },
+    {
+      "id": "q45",
+      "type": "句意推断",
+      "difficulty": "较难",
+      "module_id": "m09",
+      "origin": "adapted",
+      "source_ids": [
+        "b0287485c4c7f6c5"
+      ],
+      "prompt": "解释“I didn't know whether to kiss them or scold them for stopping”中的复杂心情。",
+      "answer": "两位瘦小老妇人停车捎他一程，他既感激想亲吻她们，又想责备她们不该冒险轻信陌生人；句子表达受助后矛盾、复杂的心情。",
+      "explanation": "Read Between the Lines 题须答出矛盾两面：感激与担心她们安全，不能只译成亲吻或责备其中一面。"
+    }
+  ],
+  "source_review": [
+    {
+      "id": "b0287485c4c7f6c5",
+      "name": "大学英语综合教程2(秦秀白、张怀健版)课后练习答案.docx",
+      "note": "153494 字节、提取正文约 11.6 万字符，覆盖第一至第五单元的 Listen and Respond 选择与填空、Read and Explore 问答与句意推断、Checking Your Vocabulary 词义匹配与同义反义、Checking Your Comprehension 问答与 T/F、Working with Words and Expressions 造句与搭配、Grammar in Context、Cloze 与 Translation。讲义 m01–m05 课文主旨与问答、m07 词汇搭配构词、m08 五类语法、m09 翻译完形均以该资料实际答案与课文译文为依据；答案按原练习口径保留，不另编真题。边界说明：教材完形与课文译文把《根》(Roots) 出版年份印作 1970 年，经核史实为 1976 年 8 月出版（1977 年获普利策奖并改编迷你剧），讲义按史实采用 1976 年。"
+    },
+    {
+      "id": "d2b0151d54e831d6",
+      "name": "新世纪视听说教程第一册（第三版）听力MP3资料下载.zip",
+      "note": "58.18 MB，解压 109 条听力 MP3（约 136 分钟），另含两套 Review Units 1–4、5–8 听力测试录音（各约 20 分钟）。已按 asr-subtitles 流程对全部 111 条音轨做英文语音转写，逐轨文本存 processed/asr-transcripts/，聚合为 mp3-asr-transcripts.txt。m06 八个场景与复习听力推断题、m05 罐子比喻听力要点均来自转写文本；录音与视频同名音频为不同编码副本，内容以转写核对为准。"
+    },
+    {
+      "id": "93998617af89392c",
+      "name": "视听说音视频.zip",
+      "note": "454.98 MB，解压含 50 段 AVI 视频及配套官方 SRT 字幕、109 条重编码音频副本与 2 套复习测试音频。50 段 SRT 已聚合为 93998617af89392c-srt-transcripts.txt（约 3.4 万字符），覆盖人物介绍、天气出行、家庭爱好、决心目标、街区场所、住房、外貌与健康、职业八类对白；m06 场景一至八的视频例证与字幕对白取自该资料，音频副本与听力 zip 重复，未重复转写。"
+    }
+  ]
+}

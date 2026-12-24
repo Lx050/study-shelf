@@ -1,0 +1,30 @@
+STUDY SHELF 单课程工作单元合同
+
+工作目录固定为 /home/user/Doubao/chats/38461857486754562/study-shelf。
+你只处理任务消息指定的一个 slug，不处理其他课程，不创建 subagent，不使用 TaskCreate/TaskUpdate/TaskList，不修改共享脚本，不运行 build_library.py，不执行 git commit/push。
+
+一、下载并处理全部资料
+1. 执行 python scripts/course_pipeline.py --slug <slug> --workers 3。
+2. 大课程下载/提取可能超过单次命令时限，可用 Bash 的 run_in_background=true，再用 TaskOutput 等待真实完成，不能把进程提交后台就当作完成。
+3. 必须使 data/course-materials/<slug>.json 中 complete=true，expected=downloaded=processed，不得保留 failed/blocked/pending。
+4. 原始文件位于 .course-data/<slug>/originals/，逐文件记录位于 records/，提取文本位于 processed/，总语料为 corpus.txt。不得只凭文件名编写讲义。
+5. 阅读全部资料的提取结果。语料很大时按 records 逐份读取、用 Grep 定位主题，再读取相关页段；至少抽查每份资料的实际提取内容，并在 source_review 写明它用于什么。OCR 乱码可结合稳定课程知识纠正，但不得声称乱码为清晰原文。
+6. 对音频/视频，元数据不等于内容理解；若存在语音，需按 byted-mediakit-video 的 asr-subtitles 流程转写并把转写文本保存到本科目 processed 区，才可声称完成内容处理。
+7. 流水线若有共享缺陷或远端持续失败，先重试可恢复错误；仍失败时向 parent agent o_0002rtPPzAK 发消息说明 slug、资料 id 和原始错误，不要伪造完成状态，不要改共享脚本。
+
+二、编写 courses/<slug>/study.json
+先读 scripts/validate_study.py，严格按它检查的结构写合法 JSON。全部正文用中文，技术术语可保留英文。
+- slug 与任务一致，overview 至少40字，准确说明课程内容和资料基础。
+- 至少8个模块。每模块至少5个有实质内容的要点、2个易错点、1道完整例题。每点包含 title、至少20字 detail 和真实 source_ids；例题含 prompt、solution、answer、source_ids。
+- 全课至少40个核心要点、12条术语。公式/关系按课程实际添加，含名称、表达式、含义、适用条件，不为了凑数写错误公式。
+- questions 至少40道，每题有唯一id、type、difficulty、module_id、prompt、answer、至少20字 explanation、origin 和 source_ids。origin 只能是 adapted 或 self-authored；adapted 必须引用实际资料，self-authored 不得冒充真题。题目覆盖概念辨析、计算/应用、综合论述或编程等本科目真实考核能力，不能仅改几个名词批量复制。
+- plans.rush、six_hour、ten_hour 分别精确合计30、360、600分钟。每一步有 title、minutes、action、module_ids，动作具体可执行，时长自行复算。
+- source_review 必须恰好覆盖资料台账中的每一个 id，无缺失、无额外项；note 至少8字，写明该资料处理后实际用于哪些模块、题目或边界核对，不能只写“已处理”。
+- 资料少时可以依据稳定的学科知识扩写，但必须区分原资料内容与自编讲解，不虚构任课教师、官方范围、年份、分值、页码或原题答案。旧教材与现行要求可能不同处应注明边界。
+- 允许复用现有课程知识框架，但最终讲义必须来自本轮下载后的实际资料处理，不得只复制旧 guide.html 的提纲。
+
+三、验收与交接
+1. 执行 python scripts/validate_study.py --slug <slug>，必须输出 status=ok。
+2. 再检查 JSON 可解析、source_ids 都存在于本科目台账、题目答案解析一一对应、计划分钟合计准确。
+3. 只能写 courses/<slug>/study.json、.course-data/<slug>/ 和 data/course-materials/<slug>.json。不得改其他课程、catalog.js、首页或共享文件。
+4. 返回：slug、下载/处理数量、模块/要点/题目数量、验证器原始结果、study.json 与台账绝对路径；若未完成，明确失败资料和错误，不能宣称达标。

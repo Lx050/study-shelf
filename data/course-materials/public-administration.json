@@ -1,0 +1,63 @@
+{
+  "slug": "public-administration",
+  "title": "公共管理",
+  "expected": 2,
+  "downloaded": 2,
+  "processed": 2,
+  "bytes": 181760,
+  "text_chars": 18118,
+  "status_counts": {
+    "processed": 2
+  },
+  "complete": true,
+  "records": [
+    {
+      "id": "c1e88fdea9add9ed",
+      "slug": "public-administration",
+      "source_path": "/【3】学院课程/【104】公共管理学院/公共管理/公共管理导论-复习提纲.doc",
+      "name": "公共管理导论-复习提纲.doc",
+      "source_page": "https://nwu.icu/disk/%E3%80%903%E3%80%91%E5%AD%A6%E9%99%A2%E8%AF%BE%E7%A8%8B/%E3%80%90104%E3%80%91%E5%85%AC%E5%85%B1%E7%AE%A1%E7%90%86%E5%AD%A6%E9%99%A2/%E5%85%AC%E5%85%B1%E7%AE%A1%E7%90%86/%E5%85%AC%E5%85%B1%E7%AE%A1%E7%90%86%E5%AF%BC%E8%AE%BA-%E5%A4%8D%E4%B9%A0%E6%8F%90%E7%BA%B2.doc",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%903%E3%80%91%E5%AD%A6%E9%99%A2%E8%AF%BE%E7%A8%8B%2F%E3%80%90104%E3%80%91%E5%85%AC%E5%85%B1%E7%AE%A1%E7%90%86%E5%AD%A6%E9%99%A2%2F%E5%85%AC%E5%85%B1%E7%AE%A1%E7%90%86%2F%E5%85%AC%E5%85%B1%E7%AE%A1%E7%90%86%E5%AF%BC%E8%AE%BA-%E5%A4%8D%E4%B9%A0%E6%8F%90%E7%BA%B2.doc",
+      "local_file": ".course-data/public-administration/originals/c1e88fdea9add9ed-公共管理导论-复习提纲.doc",
+      "processed_text": ".course-data/public-administration/processed/c1e88fdea9add9ed.txt",
+      "download_status": "downloaded",
+      "process_status": "processed",
+      "size": 133632,
+      "sha256": "495827282c6a12cd6de28a3bfb229ab3f8d42cb1b94077135f67d8b3f60db890",
+      "content_type": "application/msword",
+      "downloaded_at": "2026-12-24T07:12:57Z",
+      "pages": 17,
+      "ocr_pages": 0,
+      "extractor": "libreoffice+pymupdf+ocr",
+      "warnings": [],
+      "converted_pdf": ".course-data/public-administration/processed/c1e88fdea9add9ed-parts/converted/c1e88fdea9add9ed-公共管理导论-复习提纲.pdf",
+      "processed_at": "2026-12-24T07:13:17Z",
+      "text_chars": 8086,
+      "error": ""
+    },
+    {
+      "id": "5d54d0479f038cb7",
+      "slug": "public-administration",
+      "source_path": "/【3】学院课程/【104】公共管理学院/公共管理/公共管理导论重点总结.doc",
+      "name": "公共管理导论重点总结.doc",
+      "source_page": "https://nwu.icu/disk/%E3%80%903%E3%80%91%E5%AD%A6%E9%99%A2%E8%AF%BE%E7%A8%8B/%E3%80%90104%E3%80%91%E5%85%AC%E5%85%B1%E7%AE%A1%E7%90%86%E5%AD%A6%E9%99%A2/%E5%85%AC%E5%85%B1%E7%AE%A1%E7%90%86/%E5%85%AC%E5%85%B1%E7%AE%A1%E7%90%86%E5%AF%BC%E8%AE%BA%E9%87%8D%E7%82%B9%E6%80%BB%E7%BB%93.doc",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%903%E3%80%91%E5%AD%A6%E9%99%A2%E8%AF%BE%E7%A8%8B%2F%E3%80%90104%E3%80%91%E5%85%AC%E5%85%B1%E7%AE%A1%E7%90%86%E5%AD%A6%E9%99%A2%2F%E5%85%AC%E5%85%B1%E7%AE%A1%E7%90%86%2F%E5%85%AC%E5%85%B1%E7%AE%A1%E7%90%86%E5%AF%BC%E8%AE%BA%E9%87%8D%E7%82%B9%E6%80%BB%E7%BB%93.doc",
+      "local_file": ".course-data/public-administration/originals/5d54d0479f038cb7-公共管理导论重点总结.doc",
+      "processed_text": ".course-data/public-administration/processed/5d54d0479f038cb7.txt",
+      "download_status": "downloaded",
+      "process_status": "processed",
+      "size": 48128,
+      "sha256": "03c9047e04581543853d9f85d21b57d8595c49639d06e5accbbc80fc7df584d0",
+      "content_type": "application/msword",
+      "downloaded_at": "2026-12-24T07:12:57Z",
+      "pages": 7,
+      "ocr_pages": 0,
+      "extractor": "libreoffice+pymupdf+ocr",
+      "warnings": [],
+      "converted_pdf": ".course-data/public-administration/processed/5d54d0479f038cb7-parts/converted/5d54d0479f038cb7-公共管理导论重点总结.pdf",
+      "processed_at": "2026-12-24T07:13:37Z",
+      "text_chars": 10032,
+      "error": ""
+    }
+  ]
+}

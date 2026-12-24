@@ -1,0 +1,37 @@
+{
+  "slug": "advanced-operating-systems",
+  "title": "高级操作系统",
+  "expected": 1,
+  "downloaded": 1,
+  "processed": 1,
+  "bytes": 146690,
+  "text_chars": 1033,
+  "status_counts": {
+    "processed": 1
+  },
+  "complete": true,
+  "records": [
+    {
+      "id": "28be723f165ddb21",
+      "slug": "advanced-operating-systems",
+      "source_path": "/【3】学院课程/【117】信息科学技术学院(软件学院)/高级操作系统/高级操作系统.zip",
+      "name": "高级操作系统.zip",
+      "source_page": "https://nwu.icu/disk/%E3%80%903%E3%80%91%E5%AD%A6%E9%99%A2%E8%AF%BE%E7%A8%8B/%E3%80%90117%E3%80%91%E4%BF%A1%E6%81%AF%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF%E5%AD%A6%E9%99%A2(%E8%BD%AF%E4%BB%B6%E5%AD%A6%E9%99%A2)/%E9%AB%98%E7%BA%A7%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/%E9%AB%98%E7%BA%A7%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F.zip",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%903%E3%80%91%E5%AD%A6%E9%99%A2%E8%AF%BE%E7%A8%8B%2F%E3%80%90117%E3%80%91%E4%BF%A1%E6%81%AF%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF%E5%AD%A6%E9%99%A2%28%E8%BD%AF%E4%BB%B6%E5%AD%A6%E9%99%A2%29%2F%E9%AB%98%E7%BA%A7%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%2F%E9%AB%98%E7%BA%A7%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F.zip",
+      "local_file": ".course-data/advanced-operating-systems/originals/28be723f165ddb21-高级操作系统.zip",
+      "processed_text": ".course-data/advanced-operating-systems/processed/28be723f165ddb21.txt",
+      "download_status": "downloaded",
+      "process_status": "processed",
+      "size": 146690,
+      "sha256": "4c2c02014492a2b2498500afce59ecd49d4488dfc3117f9f5c3b72de8de74191",
+      "content_type": "application/zip",
+      "downloaded_at": "2026-12-24T03:46:00Z",
+      "extractor": "unar+recursive-extract",
+      "archive_entries": 1,
+      "warnings": [],
+      "processed_at": "2026-12-24T03:46:24Z",
+      "text_chars": 1033,
+      "error": ""
+    }
+  ]
+}

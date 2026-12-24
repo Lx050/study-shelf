@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import argparse
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -48,11 +49,23 @@ def inspect(path: Path) -> Inspector:
 
 
 def main() -> int:
+    cli = argparse.ArgumentParser()
+    cli.add_argument('--require-study', action='store_true')
+    args = cli.parse_args()
     errors = []
     pages = {}
     for course in MANIFEST['courses']:
         slug = course['slug']
         base = ROOT / 'courses' / slug
+        study_path = base / 'study.json'
+        if args.require_study and not study_path.is_file():
+            errors.append(f'{slug}: missing study.json')
+        if study_path.is_file():
+            from validate_study import validate
+            errors.extend(validate(slug))
+            study = json.loads(study_path.read_text())
+        else:
+            study = None
         for name in ('index.html', 'guide.html', 'practice.html'):
             path = base / name
             if not path.is_file():
@@ -65,8 +78,15 @@ def main() -> int:
             errors.append(f'{slug}: resource count {guide.resources} != {course["files"]}')
         if practice and practice.checks < 3:
             errors.append(f'{slug}: only {practice.checks} practice checks')
+        if study and practice and practice.checks != len(study['questions']):
+            errors.append(f'{slug}: rendered question count {practice.checks} != {len(study["questions"])}')
     sources = ROOT / 'library-sources.html'
     pages[sources.resolve()] = inspect(sources)
+    home = ROOT / 'index.html'
+    pages[home.resolve()] = inspect(home)
+    expected_home_stats = f'{MANIFEST["total_courses"]} 门学科 · {MANIFEST["generated_resource_links"]:,} 份 NWU.icu 原资料'
+    if expected_home_stats not in home.read_text():
+        errors.append(f'index.html: stale course/resource totals; expected {expected_home_stats}')
 
     for path, parser in pages.items():
         relative = path.relative_to(ROOT.resolve())

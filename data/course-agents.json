@@ -1,0 +1,156 @@
+{
+  "paleontology": {
+    "agent_id": "s_0002rV0GQ22",
+    "status": "completed"
+  },
+  "management": {
+    "agent_id": "s_0002rV0Twhn",
+    "status": "completed"
+  },
+  "advanced-operating-systems": {
+    "agent_id": "s_0002rV0TYhN",
+    "status": "completed"
+  },
+  "college-chemistry": {
+    "agent_id": "s_0002rV0IqTT",
+    "status": "completed"
+  },
+  "college-physics": {
+    "agent_id": "s_0002rV0IqLO",
+    "status": "completed"
+  },
+  "college-english": {
+    "agent_id": "s_0002rV0ISCf",
+    "status": "completed"
+  },
+  "college-chinese": {
+    "agent_id": "s_0002rV0IfBb",
+    "status": "completed"
+  },
+  "engineering-drawing": {
+    "agent_id": "s_0002rV0IH2s",
+    "status": "completed"
+  },
+  "calculus": {
+    "agent_id": "s_0002rV0I6L0",
+    "status": "stopped",
+    "stop_reason": "用户指定仅保留组织行为学收尾；本课程未形成完整study.json，不计入完成。"
+  },
+  "general-chemistry": {
+    "agent_id": "s_0002rV0IuIf",
+    "status": "completed"
+  },
+  "physics-experiment": {
+    "agent_id": "s_0002rV0I8SK",
+    "status": "completed"
+  },
+  "probability": {
+    "agent_id": "s_0002rV0Iw0a",
+    "status": "stopped",
+    "stop_reason": "用户指定仅保留组织行为学收尾；本课程未形成完整study.json，不计入完成。"
+  },
+  "discrete-mathematics": {
+    "agent_id": "s_0002rV0IAiX",
+    "status": "completed"
+  },
+  "linear-algebra": {
+    "agent_id": "s_0002rV0Vfd0",
+    "status": "completed"
+  },
+  "complex-analysis": {
+    "agent_id": "s_0002TqRyQGS",
+    "status": "completed"
+  },
+  "c-language": {
+    "agent_id": "s_0002Tq300EG",
+    "status": "stopped",
+    "stop_reason": "用户指定仅保留组织行为学收尾；本课程未形成完整study.json，不计入完成。"
+  },
+  "digital-electronics": {
+    "agent_id": "s_0002Tq355hG",
+    "status": "stopped",
+    "stop_reason": "用户指定仅保留组织行为学收尾；本课程未形成完整study.json，不计入完成。"
+  },
+  "analog-electronics": {
+    "agent_id": "s_0002gMRsKTJ",
+    "status": "stopped",
+    "stop_reason": "用户指定仅保留组织行为学收尾；本课程未形成完整study.json，不计入完成。"
+  },
+  "electromagnetic-fields": {
+    "agent_id": "s_0002TUTWO2k",
+    "status": "stopped",
+    "stop_reason": "用户指定仅保留组织行为学收尾；本课程未形成完整study.json，不计入完成。"
+  },
+  "automatic-control": {
+    "agent_id": "s_0002TUTaY2c",
+    "status": "completed"
+  },
+  "data-structures": {
+    "agent_id": "s_0002TU50nzn",
+    "status": "completed"
+  },
+  "software-engineering": {
+    "agent_id": "s_0002TU5REJs",
+    "status": "completed"
+  },
+  "computer-networks": {
+    "agent_id": "s_0002tfZcWrX",
+    "status": "completed"
+  },
+  "signals-and-systems": {
+    "agent_id": "s_0002TUTNjQn",
+    "status": "completed"
+  },
+  "microcomputer-interface": {
+    "agent_id": "s_0002tfZp96k",
+    "status": "completed"
+  },
+  "computer-basics": {
+    "agent_id": "s_0002tfZG5z0",
+    "status": "completed"
+  },
+  "engineering-mathematics": {
+    "agent_id": "s_0002tfZkEdO",
+    "status": "completed"
+  },
+  "accounting": {
+    "agent_id": "s_0002VctgGo2",
+    "status": "completed"
+  },
+  "graduation-thesis": {
+    "agent_id": "s_0002VctiXef",
+    "status": "completed"
+  },
+  "foreign-literature": {
+    "agent_id": "s_0002VctBsPp",
+    "status": "completed"
+  },
+  "web-development": {
+    "agent_id": "s_0002VctoyWb",
+    "status": "completed"
+  },
+  "economics": {
+    "agent_id": "s_0002KrlmUCX",
+    "status": "stopped",
+    "stop_reason": "用户指定仅保留组织行为学收尾；本课程未形成完整study.json，不计入完成。"
+  },
+  "public-administration": {
+    "agent_id": "s_0002KrlOFtb",
+    "status": "stopped",
+    "stop_reason": "用户指定仅保留组织行为学收尾；本课程未形成完整study.json，不计入完成。"
+  },
+  "microeconomics": {
+    "agent_id": "s_0002KrloTQg",
+    "status": "stopped",
+    "stop_reason": "用户指定仅保留组织行为学收尾；本课程未形成完整study.json，不计入完成。"
+  },
+  "economics-principles": {
+    "agent_id": "s_0002Krlo5XJ",
+    "status": "stopped",
+    "stop_reason": "用户指定仅保留组织行为学收尾；本课程未形成完整study.json，不计入完成。"
+  },
+  "organizational-behavior": {
+    "agent_id": "s_0002Krlog0c",
+    "status": "completed"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "slug": "foreign-literature",
+  "title": "外国文学作品赏析",
+  "expected": 1,
+  "downloaded": 1,
+  "processed": 1,
+  "bytes": 40960,
+  "text_chars": 7438,
+  "status_counts": {
+    "processed": 1
+  },
+  "complete": true,
+  "records": [
+    {
+      "id": "9e65b157acaa6d58",
+      "slug": "foreign-literature",
+      "source_path": "/【5】通识选修/外国文学作品赏析/《外国文学作品赏析》复习资料.doc",
+      "name": "《外国文学作品赏析》复习资料.doc",
+      "source_page": "https://nwu.icu/disk/%E3%80%905%E3%80%91%E9%80%9A%E8%AF%86%E9%80%89%E4%BF%AE/%E5%A4%96%E5%9B%BD%E6%96%87%E5%AD%A6%E4%BD%9C%E5%93%81%E8%B5%8F%E6%9E%90/%E3%80%8A%E5%A4%96%E5%9B%BD%E6%96%87%E5%AD%A6%E4%BD%9C%E5%93%81%E8%B5%8F%E6%9E%90%E3%80%8B%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99.doc",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%905%E3%80%91%E9%80%9A%E8%AF%86%E9%80%89%E4%BF%AE%2F%E5%A4%96%E5%9B%BD%E6%96%87%E5%AD%A6%E4%BD%9C%E5%93%81%E8%B5%8F%E6%9E%90%2F%E3%80%8A%E5%A4%96%E5%9B%BD%E6%96%87%E5%AD%A6%E4%BD%9C%E5%93%81%E8%B5%8F%E6%9E%90%E3%80%8B%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99.doc",
+      "local_file": ".course-data/foreign-literature/originals/9e65b157acaa6d58-《外国文学作品赏析》复习资料.doc",
+      "processed_text": ".course-data/foreign-literature/processed/9e65b157acaa6d58.txt",
+      "download_status": "downloaded",
+      "process_status": "processed",
+      "size": 40960,
+      "sha256": "841aab7e204ec6137df2cdefc4544c33292175e0ee810a739d68c0c1020f7bc7",
+      "content_type": "application/msword",
+      "downloaded_at": "2026-12-24T06:59:57Z",
+      "pages": 11,
+      "ocr_pages": 0,
+      "extractor": "libreoffice+pymupdf+ocr",
+      "warnings": [],
+      "converted_pdf": ".course-data/foreign-literature/processed/9e65b157acaa6d58-parts/converted/9e65b157acaa6d58-《外国文学作品赏析》复习资料.pdf",
+      "processed_at": "2026-12-24T07:00:17Z",
+      "text_chars": 7438,
+      "error": ""
+    }
+  ]
+}

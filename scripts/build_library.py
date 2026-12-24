@@ -47,6 +47,19 @@ EXISTING = [
     },
 ]
 
+# Completed study units sourced outside the 150 NWU course directories. They remain
+# visible as supplements rather than being mislabeled as members of those 150 courses.
+SUPPLEMENTAL = [
+    {
+        'slug': 'automatic-control', 'title': '自动控制原理', 'short': '自控',
+        'category': '补充精编', 'college': '信息科学技术学院（软件学院）',
+    },
+    {
+        'slug': 'graduation-thesis', 'title': '毕业论文（设计）', 'short': '毕业论文',
+        'category': '补充精编', 'college': '公共学习资料',
+    },
+]
+
 
 def is_file(path: str) -> bool:
     return PurePosixPath(path).suffix.lower() in FILE_EXTENSIONS
@@ -128,10 +141,33 @@ def build_courses(paths: list[str]) -> list[dict]:
             course['topics'] = ['词汇与语法', '听力', '阅读', '写作', '翻译', '真题复盘']
         course['deep_notes'] = DEEP_NOTES.get(course['slug'], [])
         course['external'] = EXTERNAL.get(course['slug'], [])
-        course['status'] = 'full-guide' if course['deep_notes'] else ('guided' if course['topics'] else 'resource-guide')
-        course['minutes'] = min(120, 25 + len(course['files']) * 2)
+        study_path = ROOT / 'courses' / course['slug'] / 'study.json'
+        course['study'] = json.loads(study_path.read_text()) if study_path.is_file() else None
+        course['status'] = 'full-guide' if course['study'] or course['deep_notes'] else ('guided' if course['topics'] else 'resource-guide')
+        course['minutes'] = 600 if course['study'] else min(120, 25 + len(course['files']) * 2)
         result.append(course)
     return sorted(result, key=lambda c: (c['category'], c['college'], c['title']))
+
+
+def build_supplemental_courses() -> list[dict]:
+    result = []
+    for item in SUPPLEMENTAL:
+        slug = item['slug']
+        study_path = ROOT / 'courses' / slug / 'study.json'
+        ledger_path = ROOT / 'data' / 'course-materials' / f'{slug}.json'
+        if not study_path.is_file() or not ledger_path.is_file():
+            raise FileNotFoundError(f'Supplemental course is incomplete: {slug}')
+        ledger = json.loads(ledger_path.read_text())
+        files = [record['source_path'] for record in ledger['records']]
+        source_paths = sorted({str(PurePosixPath(path).parent) for path in files})
+        course = {
+            **item, 'source_paths': source_paths, 'files': files,
+            'topics': list(TOPICS.get(slug, [])), 'deep_notes': DEEP_NOTES.get(slug, []),
+            'external': EXTERNAL.get(slug, []), 'study': json.loads(study_path.read_text()),
+            'status': 'full-guide', 'minutes': 600,
+        }
+        result.append(course)
+    return result
 
 
 def resource_url(path: str) -> str:
@@ -208,6 +244,9 @@ def shell(*, title: str, description: str, content: str, course_slug: str = '', 
 def guide(course: dict) -> str:
     slug = course['slug']
     files = course['files']
+    if course.get('study'):
+        from study_render import render_guide
+        return render_guide(course, shell, resource_row, score_resource)
     deep = course['deep_notes']
     topics = course['topics']
     featured = sorted(files, key=score_resource)[:8]
@@ -262,6 +301,9 @@ def guide(course: dict) -> str:
 
 
 def practice(course: dict) -> str:
+    if course.get('study'):
+        from study_render import render_practice
+        return render_practice(course, shell)
     slug = course['slug']
     items = []
     deep = course['deep_notes']
@@ -311,7 +353,7 @@ def index_redirect(course: dict) -> str:
 def write_catalog(courses: list[dict]) -> None:
     generated = []
     for c in courses:
-        kind = '精编提纲' if c['deep_notes'] else '知识框架' if c['topics'] else '资料导读'
+        kind = '精编课程' if c.get('study') else '精编提纲' if c['deep_notes'] else '知识框架' if c['topics'] else '资料导读'
         keywords = ' '.join([
             c['title'], c['short'], c['slug'], c['category'], c['college'], *c['topics'],
             'NWU.icu 复习资料 讲义 课件 试卷 自测 30分钟冲刺',
@@ -375,12 +417,29 @@ def write_sources(courses: list[dict]) -> None:
     (ROOT / 'library-sources.html').write_text(shell(title='全站资料来源 · Study Shelf', description=description, content=content))
 
 
+def sync_homepage(courses: list[dict]) -> None:
+    total_courses = len(courses) + len(EXISTING)
+    total_resources = len({path for course in courses for path in course['files']})
+    path = ROOT / 'index.html'
+    text = path.read_text()
+    text = re.sub(
+        r'(<p class="collection-note"><span>)[^<]+(</span>)',
+        rf'\g<1>{total_courses} 门学科 · {total_resources:,} 份 NWU.icu 原资料\g<2>',
+        text,
+    )
+    text = re.sub(r'catalog\.js\?v=all-subjects-\d+', f'catalog.js?v=all-subjects-{total_courses}', text)
+    path.write_text(text)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument('--sitemap', type=Path, default=DEFAULT_SITEMAP)
     args = parser.parse_args()
     paths = source_paths(args.sitemap)
     courses = build_courses(paths)
+    sitemap_course_count = len(courses)
+    courses.extend(build_supplemental_courses())
+    courses.sort(key=lambda c: (c['category'], c['college'], c['title']))
     if not courses:
         raise SystemExit('No courses generated')
     for course in courses:
@@ -391,13 +450,17 @@ def main() -> int:
         (target / 'index.html').write_text(index_redirect(course))
     write_catalog(courses)
     write_sources(courses)
+    sync_homepage(courses)
     manifest = {
         'source': 'https://nwu.icu/sitemap.xml', 'source_entries': len(paths),
         'source_file_entries': sum(is_file(p) for p in paths), 'existing_courses': len(EXISTING),
+        'sitemap_courses': sitemap_course_count,
+        'supplemental_courses': len(courses) - sitemap_course_count,
         'generated_courses': len(courses), 'total_courses': len(courses) + len(EXISTING),
-        'generated_resource_links': sum(len(c['files']) for c in courses),
-        'deep_courses': [c['slug'] for c in courses if c['deep_notes']],
-        'guided_courses': [c['slug'] for c in courses if c['topics'] and not c['deep_notes']],
+        'resource_entries': sum(len(c['files']) for c in courses),
+        'generated_resource_links': len({path for c in courses for path in c['files']}),
+        'deep_courses': [c['slug'] for c in courses if c.get('study') or c['deep_notes']],
+        'guided_courses': [c['slug'] for c in courses if not c.get('study') and c['topics'] and not c['deep_notes']],
         'courses': [{'slug': c['slug'], 'title': c['title'], 'files': len(c['files']), 'sources': c['source_paths']} for c in courses],
     }
     (ROOT / 'data' / 'library-manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n')
