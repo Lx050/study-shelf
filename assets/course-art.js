@@ -102,6 +102,14 @@
     return grid()+loop(13,i=>line(path(74,t=>[33+220*t,107-86*exp(-(((t-.55)*4)**2))+i*3.3]),i===0?gold:ice,.85-i*.05))
       +line('M30 107H240M154 18V111',white,.73)+point(154,21);
   }
+  function response() {
+    // Unit-step response of a lightly damped second-order system.
+    const y=t=>53+56*exp(-4*t)*(cos(18*t)+4/18*sin(18*t));
+    return grid()+line('M20 109H245 M40 14V120',ink,.5)
+      +line('M20 109H40V53H245',gold,.72,1.25)
+      +line(path(125,t=>[40+205*t,y(t)]),ink,1,1.8)
+      +loop(5,i=>point(40+205*(i+1)*PI/18,y((i+1)*PI/18)));
+  }
   function cube() {
     const block=(x,y)=>'<g transform="translate('+x+' '+y+')">'+line('M0 -29L29 -14V17L0 32L-29 17V-14ZM-29 -14L0 1L29 -14M0 1V32',ice,.92,1.1)
       +loop(9,i=>line('M'+(i*3+1)+' '+(2-i*1.5)+'v28',ink,.36,1.1))+'</g>';
@@ -124,7 +132,7 @@
     engineering:cube,chemistry:molecule,earth:ridges,politics:ridges,heritage:columns,
     languages:book,general:book,business:chart};
   const special = {probability:plot,'data-structures':tree,'computer-organization':cube,
-    'computer-architecture':cube,'database-systems':tree,'automatic-control':plot,
+    'computer-architecture':cube,'database-systems':tree,'automatic-control':response,
     'computer-basics':cube,'engineering-mathematics':surface,'quantum-computing':atom};
   window.paintShelfCover = (card,c,draw) => {
     const key=c.groups[0], [deep,mid]=palette[key]||palette.electronics;

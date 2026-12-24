@@ -117,7 +117,7 @@
         const rows=window.shelfSearch[key];
         if (!rows) return reject(new Error(key));
         for (const [id,row] of Object.entries(rows)) {
-          const files=row.files.map(([name,folder])=>({name,folder,term:normal(name+' '+folder)}));
+          const files=row.files.map(([name,folder])=>({name,folder,term:normal(name),parent:normal(folder)}));
           const topics=row.topics.map(t=>{
             const [name,route]=Array.isArray(t)?t:[t,null];
             return {name,route,term:normal(name)};
@@ -142,6 +142,16 @@
   function matches(fields,term) {
     return fields.some(field=>!(field.includes('学院') && term.endsWith('学')) && contains(field,term));
   }
+  function fileMatches(file,word) {
+    if(contains(file.term,word)) return true;
+    if(!contains(file.parent,word)) return false;
+    // A mixed folder is not evidence that a particular paper is a midterm or a final.
+    if(word==='期中'||word==='期末') {
+      const opposite=word==='期中'?'期末':'期中';
+      return !file.parent.includes(opposite) && !file.term.includes(opposite);
+    }
+    return true;
+  }
   function search(candidates,words) {
     const rows=[], files=[];
     for (const c of candidates) {
@@ -157,22 +167,27 @@
         else if(matches(c.tags,word)) score+=30;
         else remaining.push(word);
       }
-      const fileMatches=detail?.files.filter(file=>remaining.every(w=>contains(file.term,w)))||[];
-      for(const file of fileMatches) files.push({c,file,score:score+words.filter(w=>contains(file.term,w)).length});
+      let bestFile, bestRank=-1;
+      for(const file of detail?.files||[]) {
+        if(!remaining.every(w=>fileMatches(file,w))) continue;
+        const rank=words.reduce((total,w)=>total+(file.term===w?100:contains(file.term,w)?6:0),0);
+        if(rank>bestRank) { bestFile=file; bestRank=rank; }
+        files.push({c,file,score:score+rank});
+      }
       let hit;
       if(remaining.length) {
         const topics=detail?.topics||[];
         const related=topics.filter(t=>remaining.every(w=>contains(t.term,w)));
         hit=related.find(t=>t.route)||related[0];
         if(hit) score+=20;
-        else if(fileMatches.length) { hit=fileMatches[0]; score+=5; }
+        else if(bestFile) { hit=bestFile; score+=bestRank>0?10:5; }
         else if(!remaining.every(w=>topics.some(t=>contains(t.term,w)))) continue;
       }
       rows.push({c,score,hit});
     }
     function compare(a,b) {
       switch ($('sort').value) {
-        case 'name': return byName(a.c,b.c);
+        case 'name': return byName(a.c,b.c) || b.score-a.score;
         case 'files': return b.c.count-a.c.count || b.score-a.score || byName(a.c,b.c);
         case 'recent': {
           const diff=(recent.indexOf(a.c.id)+1||Infinity)-(recent.indexOf(b.c.id)+1||Infinity);
@@ -269,7 +284,8 @@
       $('hint').hidden=!!query.value;
       $('title').textContent=options[subject];
       $('total').textContent=shown.length+(filesMode?' 份':' 门');
-      $('live').textContent=loading?'正在搜索':('找到 '+rows.length+' 门课程，'+files.length+' 份资料');
+      const resourceCount=words.length ? files.length : candidates.reduce((n,c)=>n+c.count,0);
+      $('live').textContent=loading?'正在搜索':('找到 '+rows.length+' 门课程，'+resourceCount+' 份资料');
       $('sort').options[0].textContent=words.length?'相关优先':'默认排序';
       $('result-tools').hidden=!words.length;
       $('matches').textContent='课程 '+rows.length;

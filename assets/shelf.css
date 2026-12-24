@@ -69,8 +69,8 @@ h1 { font-size:1.5rem; font-weight:710; line-height:1.4; letter-spacing:.015em }
 #notice { margin:0 0 12px; font-size:.9rem; color:#925021 }
 #notice button { text-decoration:underline; padding-left:10px }
 #courses { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px 18px }
-.card { display:flex; flex-direction:column; border-radius:15px; overflow:hidden; background:white; box-shadow:0 2px 4px #203d3110,0 0 0 1px #1538290d; transition:box-shadow .2s,transform .2s }
-.face { position:relative; display:flex; flex:1; isolation:isolate; align-items:center; color:white; min-height:clamp(112px,8.9vw,130px); background:linear-gradient(108deg,var(--deep),var(--mid)); overflow:hidden }
+.card { position:relative; isolation:isolate; display:flex; flex-direction:column; border-radius:15px; overflow:hidden; background:white; box-shadow:0 2px 4px #203d3110,0 0 0 1px #1538290d; transition:box-shadow .2s,transform .2s }
+.face { position:relative; display:flex; flex:1; isolation:isolate; align-items:center; color:white; min-height:clamp(112px,8.9vw,130px); background:linear-gradient(108deg,var(--deep,#124f44),var(--mid,#166357)); overflow:hidden }
 .art { position:absolute; inset:0 0 0 auto; width:68%; z-index:-1; pointer-events:none; mask-image:linear-gradient(90deg,transparent 0%,#000 45%); transition:transform .32s }
 .art svg,.art img { display:block; width:100%; height:100%; object-fit:cover; object-position:right center }
 .art.photo { width:88%; mask-image:linear-gradient(90deg,transparent 5%,#000 61%) }
@@ -81,15 +81,17 @@ h1 { font-size:1.5rem; font-weight:710; line-height:1.4; letter-spacing:.015em }
 .caption p { color:#fff; opacity:.83; font-size:.77rem; line-height:1.6; font-weight:470; margin-bottom:8px; letter-spacing:.035em }
 .card h2 { font-size:clamp(1.16rem,1.55vw,1.38rem); line-height:1.38; font-weight:670; letter-spacing:.022em; overflow-wrap:anywhere; text-wrap:balance }
 .card.long .art { opacity:.55 }
-.actions { display:grid; grid-template-columns:1.14fr 1fr; position:relative; min-height:53px }
-.actions::before { content:''; position:absolute; left:53.25%; height:19px; top:50%; transform:translateY(-50%); width:1px; background:var(--edge) }
+.actions { display:grid; grid-template-columns:1.14fr 1fr; min-height:53px }
+/* The original cover and the course action share one keyboard stop. */
+.enter::after { content:''; position:absolute; inset:0; z-index:1 }
+.rush,.match { position:relative; z-index:2 }
+.rush::after { content:''; position:absolute; right:0; height:19px; top:50%; transform:translateY(-50%); width:1px; background:var(--edge) }
 .actions a { justify-content:center; gap:7px; padding:8px 2px; font-size:.91rem; font-weight:600; white-space:nowrap }
 .card a:focus-visible { outline-offset:-4px }
 .rush { color:var(--warm) }
 .enter { color:var(--green) }
 .match { gap:8px; padding:11px 17px; color:var(--muted); border-bottom:1px solid var(--edge); font-size:.84rem; min-height:44px }
 .match span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
-.match i:last-child { margin-left:auto }
 .match+.actions { margin-top:auto }
 #courses.list,#courses.files { grid-template-columns:1fr; gap:10px }
 .list .card { display:grid; grid-template-columns:minmax(0,1fr) 290px; align-items:center; border-left:5px solid var(--mid); border-radius:10px; padding-right:5px }
@@ -103,7 +105,7 @@ h1 { font-size:1.5rem; font-weight:710; line-height:1.4; letter-spacing:.015em }
 .doc div { flex:1; min-width:0; overflow-wrap:anywhere }
 .doc b { font-weight:620 }
 .doc span { display:block; margin-top:3px; font-size:.8rem; color:var(--muted) }
-.doc i { color:var(--green) }
+.doc > svg { color:var(--green) }
 #pages { gap:6px; justify-content:center; margin-top:28px }
 #pages:empty { display:none }
 #pages button,#pages span { height:38px; min-width:36px; border-radius:8px; display:grid; place-items:center; font-size:.9rem; color:var(--muted) }
@@ -189,7 +191,7 @@ footer a,.message a { color:var(--green); white-space:nowrap }
   .list .actions a { font-size:.86rem }
   .list h2 { font-size:1.02rem }
   .doc { padding:13px; gap:10px; font-size:.93rem }
-  .doc i:first-child { display:none }
+  .doc > svg:first-child { display:none }
   #pages { gap:4px; margin-top:19px }
   #pages button { min-width:33px; height:40px }
   #pages span { min-width:15px }
@@ -209,8 +211,5 @@ footer a,.message a { color:var(--green); white-space:nowrap }
 @media(prefers-reduced-motion:reduce) {
   .card,.art { transition:none }
 }
-.face { --fallback:#124f44; background-color:var(--deep,var(--fallback)) }
-.doc > svg { color:var(--green) }
 .doc > svg:first-child { opacity:.75 }
 .match > svg { color:var(--green) }
-@media(max-width:665px) { .doc > svg:first-child { display:none } }

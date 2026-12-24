@@ -83,6 +83,10 @@ async function run(){
   await search('高数 期中');
   el('documents').click();
   verify(all('.doc').some(n=>n.dataset.course==='calculus' && n.hash==='#resources' && n.search.includes('resource=')),'多关键词匹配并定位资料');
+  verify(all('.doc b').every(n=>!n.textContent.includes('期末')),'混合文件夹不把期末卷当作期中卷');
+  el('reset').click();
+  await search('OS');
+  verify(all('.enter')[0]?.dataset.course==='operating-systems','短英文简称不会误中长单词');
   el('reset').click();
   await search('no-such-course-0123456789');
   verify(!el('empty').hidden,'空结果可恢复');
