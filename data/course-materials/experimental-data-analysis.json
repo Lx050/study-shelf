@@ -1,0 +1,265 @@
+{
+  "slug": "experimental-data-analysis",
+  "title": "实验数据处理",
+  "expected": 15,
+  "downloaded": 15,
+  "processed": 15,
+  "bytes": 21958473,
+  "text_chars": 26715,
+  "status_counts": {
+    "processed": 3,
+    "processed_with_warning": 12
+  },
+  "complete": true,
+  "records": [
+    {
+      "id": "8b8900e9fb1ecaf4",
+      "slug": "experimental-data-analysis",
+      "source_path": "/【3】学院课程/【115】化工学院/实验数据处理/工艺/2019数据处理考试B答案及评分标准.docx",
+      "name": "2019数据处理考试B答案及评分标准.docx",
+      "local_file": ".course-data/experimental-data-analysis/originals/8b8900e9fb1ecaf4-2019数据处理考试B答案及评分标准.docx",
+      "processed_text": ".course-data/experimental-data-analysis/processed/8b8900e9fb1ecaf4.txt",
+      "download_status": "downloaded",
+      "size": 66909,
+      "sha256": "e2204b25ee1325e80cd3c394e5d480b11acf0a9ea4406f617f6f03120efaf0eb",
+      "extractor": "Word正文及表格XML：只核题型和统计方法，嵌入公式不据空文本还原。",
+      "process_status": "processed",
+      "text_chars": 3187,
+      "warnings": []
+    },
+    {
+      "id": "0e85bd097d5fefcc",
+      "slug": "experimental-data-analysis",
+      "source_path": "/【3】学院课程/【115】化工学院/实验数据处理/工艺/2019数据处理考试B终.docx",
+      "name": "2019数据处理考试B终.docx",
+      "local_file": ".course-data/experimental-data-analysis/originals/0e85bd097d5fefcc-2019数据处理考试B终.docx",
+      "processed_text": ".course-data/experimental-data-analysis/processed/0e85bd097d5fefcc.txt",
+      "download_status": "downloaded",
+      "size": 42710,
+      "sha256": "eab7494964c6b21473ef9be124bd625f9b9711bcd9c4f3af6104068be654ad9f",
+      "extractor": "Word正文及表格XML：只核题型和统计方法，嵌入公式不据空文本还原。",
+      "process_status": "processed",
+      "text_chars": 1919,
+      "warnings": []
+    },
+    {
+      "id": "d28ed461caa5e0f7",
+      "slug": "experimental-data-analysis",
+      "source_path": "/【3】学院课程/【115】化工学院/实验数据处理/工艺/2020.1.6工艺实验数据处理考题/-1bf6a2752ae8ecd8.jpg",
+      "name": "-1bf6a2752ae8ecd8.jpg",
+      "local_file": ".course-data/experimental-data-analysis/originals/d28ed461caa5e0f7--1bf6a2752ae8ecd8.jpg",
+      "processed_text": ".course-data/experimental-data-analysis/processed/d28ed461caa5e0f7.txt",
+      "download_status": "downloaded",
+      "size": 161009,
+      "sha256": "01ca808243ac2ff5ca1b72a119148f4b91c1e7e1851a0b5fa0cb443b704bf469",
+      "extractor": "逐页图像与中文OCR，照片或手写不逐字辨认；只核可辨结构与题型。",
+      "process_status": "processed_with_warning",
+      "text_chars": 192,
+      "warnings": [
+        "公式和手写体仅供识别主题，不作原题誊录。"
+      ]
+    },
+    {
+      "id": "96febd8554cdf6e8",
+      "slug": "experimental-data-analysis",
+      "source_path": "/【3】学院课程/【115】化工学院/实验数据处理/工艺/2020.1.6工艺实验数据处理考题/-34bcfe39a97e1641.jpg",
+      "name": "-34bcfe39a97e1641.jpg",
+      "local_file": ".course-data/experimental-data-analysis/originals/96febd8554cdf6e8--34bcfe39a97e1641.jpg",
+      "processed_text": ".course-data/experimental-data-analysis/processed/96febd8554cdf6e8.txt",
+      "download_status": "downloaded",
+      "size": 195478,
+      "sha256": "3a38404d45dd0aeb2a69be2bed987c8c0d577ce0e24d95a8e921e619e6c29f52",
+      "extractor": "逐页图像与中文OCR，照片或手写不逐字辨认；只核可辨结构与题型。",
+      "process_status": "processed_with_warning",
+      "text_chars": 368,
+      "warnings": [
+        "公式和手写体仅供识别主题，不作原题誊录。"
+      ]
+    },
+    {
+      "id": "dda5cd038938e465",
+      "slug": "experimental-data-analysis",
+      "source_path": "/【3】学院课程/【115】化工学院/实验数据处理/工艺/2020.1.6工艺实验数据处理考题/-375ed06fa92997f.jpg",
+      "name": "-375ed06fa92997f.jpg",
+      "local_file": ".course-data/experimental-data-analysis/originals/dda5cd038938e465--375ed06fa92997f.jpg",
+      "processed_text": ".course-data/experimental-data-analysis/processed/dda5cd038938e465.txt",
+      "download_status": "downloaded",
+      "size": 194920,
+      "sha256": "59b2479013b90d3906278e78c031395e27632ea5c2a4ede4ffcf9a86a20e4927",
+      "extractor": "逐页图像与中文OCR，照片或手写不逐字辨认；只核可辨结构与题型。",
+      "process_status": "processed_with_warning",
+      "text_chars": 412,
+      "warnings": [
+        "公式和手写体仅供识别主题，不作原题誊录。"
+      ]
+    },
+    {
+      "id": "eae31f44f7492558",
+      "slug": "experimental-data-analysis",
+      "source_path": "/【3】学院课程/【115】化工学院/实验数据处理/工艺/2020.1.6工艺实验数据处理考题/-420553c09c0e8b1a.jpg",
+      "name": "-420553c09c0e8b1a.jpg",
+      "local_file": ".course-data/experimental-data-analysis/originals/eae31f44f7492558--420553c09c0e8b1a.jpg",
+      "processed_text": ".course-data/experimental-data-analysis/processed/eae31f44f7492558.txt",
+      "download_status": "downloaded",
+      "size": 129938,
+      "sha256": "e4ca8bf4c07a7f2127da201fd672ef4dd178db2f9c565ce2d279ea0afe4e6d08",
+      "extractor": "逐页图像与中文OCR，照片或手写不逐字辨认；只核可辨结构与题型。",
+      "process_status": "processed_with_warning",
+      "text_chars": 301,
+      "warnings": [
+        "公式和手写体仅供识别主题，不作原题誊录。"
+      ]
+    },
+    {
+      "id": "6acb2697cd8adf33",
+      "slug": "experimental-data-analysis",
+      "source_path": "/【3】学院课程/【115】化工学院/实验数据处理/工艺/2020.1.6工艺实验数据处理考题/-74fd96321feb203d.jpg",
+      "name": "-74fd96321feb203d.jpg",
+      "local_file": ".course-data/experimental-data-analysis/originals/6acb2697cd8adf33--74fd96321feb203d.jpg",
+      "processed_text": ".course-data/experimental-data-analysis/processed/6acb2697cd8adf33.txt",
+      "download_status": "downloaded",
+      "size": 239704,
+      "sha256": "fe4c8361c3bc4e9dfb89c87cb433d708bb16ea1d799f16b68527695c0028a49d",
+      "extractor": "逐页图像与中文OCR，照片或手写不逐字辨认；只核可辨结构与题型。",
+      "process_status": "processed_with_warning",
+      "text_chars": 695,
+      "warnings": [
+        "公式和手写体仅供识别主题，不作原题誊录。"
+      ]
+    },
+    {
+      "id": "894cd11cc65023a7",
+      "slug": "experimental-data-analysis",
+      "source_path": "/【3】学院课程/【115】化工学院/实验数据处理/工艺/2020.1.6工艺实验数据处理考题/25880ecc392a2f92.jpg",
+      "name": "25880ecc392a2f92.jpg",
+      "local_file": ".course-data/experimental-data-analysis/originals/894cd11cc65023a7-25880ecc392a2f92.jpg",
+      "processed_text": ".course-data/experimental-data-analysis/processed/894cd11cc65023a7.txt",
+      "download_status": "downloaded",
+      "size": 217240,
+      "sha256": "a04af3a1d7d0b221aac6080e190b0a95ced099727b1d401dc21e359d0184e13a",
+      "extractor": "逐页图像与中文OCR，照片或手写不逐字辨认；只核可辨结构与题型。",
+      "process_status": "processed_with_warning",
+      "text_chars": 1291,
+      "warnings": [
+        "公式和手写体仅供识别主题，不作原题誊录。"
+      ]
+    },
+    {
+      "id": "73ccea89403afb6c",
+      "slug": "experimental-data-analysis",
+      "source_path": "/【3】学院课程/【115】化工学院/实验数据处理/工艺/2020.1.6工艺实验数据处理考题/672c45f6f09288d0.jpg",
+      "name": "672c45f6f09288d0.jpg",
+      "local_file": ".course-data/experimental-data-analysis/originals/73ccea89403afb6c-672c45f6f09288d0.jpg",
+      "processed_text": ".course-data/experimental-data-analysis/processed/73ccea89403afb6c.txt",
+      "download_status": "downloaded",
+      "size": 257792,
+      "sha256": "fda9b91121d9ae5088a431abfab2bebe97a24c07fb2e06c01416257b047994a5",
+      "extractor": "逐页图像与中文OCR，照片或手写不逐字辨认；只核可辨结构与题型。",
+      "process_status": "processed_with_warning",
+      "text_chars": 989,
+      "warnings": [
+        "公式和手写体仅供识别主题，不作原题誊录。"
+      ]
+    },
+    {
+      "id": "19a10859325e97b0",
+      "slug": "experimental-data-analysis",
+      "source_path": "/【3】学院课程/【115】化工学院/实验数据处理/工艺/数据处理考题1.jpg",
+      "name": "数据处理考题1.jpg",
+      "local_file": ".course-data/experimental-data-analysis/originals/19a10859325e97b0-数据处理考题1.jpg",
+      "processed_text": ".course-data/experimental-data-analysis/processed/19a10859325e97b0.txt",
+      "download_status": "downloaded",
+      "size": 492779,
+      "sha256": "4d2036901d60794da52dcf436f3fa40bba85d0d5fcb89249b1ffd19327f38036",
+      "extractor": "逐页图像与中文OCR，照片或手写不逐字辨认；只核可辨结构与题型。",
+      "process_status": "processed_with_warning",
+      "text_chars": 1541,
+      "warnings": [
+        "公式和手写体仅供识别主题，不作原题誊录。"
+      ]
+    },
+    {
+      "id": "d8c1e632e646b5e6",
+      "slug": "experimental-data-analysis",
+      "source_path": "/【3】学院课程/【115】化工学院/实验数据处理/工艺/数据处理考题2.jpg",
+      "name": "数据处理考题2.jpg",
+      "local_file": ".course-data/experimental-data-analysis/originals/d8c1e632e646b5e6-数据处理考题2.jpg",
+      "processed_text": ".course-data/experimental-data-analysis/processed/d8c1e632e646b5e6.txt",
+      "download_status": "downloaded",
+      "size": 412268,
+      "sha256": "fd9de15b395aadf233012ebe8730a827b26d147d6d59af31dcd6565056fa3d0b",
+      "extractor": "逐页图像与中文OCR，照片或手写不逐字辨认；只核可辨结构与题型。",
+      "process_status": "processed_with_warning",
+      "text_chars": 452,
+      "warnings": [
+        "公式和手写体仅供识别主题，不作原题誊录。"
+      ]
+    },
+    {
+      "id": "a97d4ee4683e401d",
+      "slug": "experimental-data-analysis",
+      "source_path": "/【3】学院课程/【115】化工学院/实验数据处理/工艺/数据处理题目.jpg",
+      "name": "数据处理题目.jpg",
+      "local_file": ".course-data/experimental-data-analysis/originals/a97d4ee4683e401d-数据处理题目.jpg",
+      "processed_text": ".course-data/experimental-data-analysis/processed/a97d4ee4683e401d.txt",
+      "download_status": "downloaded",
+      "size": 1716488,
+      "sha256": "1013605ef910c8ca751b4fb9b9abc528fac6238de021c6f1112378412133b00d",
+      "extractor": "逐页图像与中文OCR，照片或手写不逐字辨认；只核可辨结构与题型。",
+      "process_status": "processed_with_warning",
+      "text_chars": 2606,
+      "warnings": [
+        "公式和手写体仅供识别主题，不作原题誊录。"
+      ]
+    },
+    {
+      "id": "6f97e2844a2cc403",
+      "slug": "experimental-data-analysis",
+      "source_path": "/【3】学院课程/【115】化工学院/实验数据处理/能化/2019-2020学年实验数据处理期末考试题.pdf",
+      "name": "2019-2020学年实验数据处理期末考试题.pdf",
+      "local_file": ".course-data/experimental-data-analysis/originals/6f97e2844a2cc403-2019-2020学年实验数据处理期末考试题.pdf",
+      "processed_text": ".course-data/experimental-data-analysis/processed/6f97e2844a2cc403.txt",
+      "download_status": "downloaded",
+      "size": 5919440,
+      "sha256": "01a80f87a21503fa63ccbe3ad937783cca2e590b9c7c90c348c1386a644f546b",
+      "extractor": "逐页图像与中文OCR，照片或手写不逐字辨认；只核可辨结构与题型。",
+      "process_status": "processed_with_warning",
+      "text_chars": 1380,
+      "warnings": [
+        "公式和手写体仅供识别主题，不作原题誊录。"
+      ]
+    },
+    {
+      "id": "efded90f585061db",
+      "slug": "experimental-data-analysis",
+      "source_path": "/【3】学院课程/【115】化工学院/实验数据处理/能化/2020-2021学年实验数据处理期末考试题(2021.1.8).pdf",
+      "name": "2020-2021学年实验数据处理期末考试题(2021.1.8).pdf",
+      "local_file": ".course-data/experimental-data-analysis/originals/efded90f585061db-2020-2021学年实验数据处理期末考试题(2021.1.8).pdf",
+      "processed_text": ".course-data/experimental-data-analysis/processed/efded90f585061db.txt",
+      "download_status": "downloaded",
+      "size": 11875438,
+      "sha256": "4e3a3e6970e197d32b9fdb6ab3082286bedcf83ad1d325e2bed9e770568647b4",
+      "extractor": "逐页图像与中文OCR，照片或手写不逐字辨认；只核可辨结构与题型。",
+      "process_status": "processed_with_warning",
+      "text_chars": 2926,
+      "warnings": [
+        "公式和手写体仅供识别主题，不作原题誊录。"
+      ]
+    },
+    {
+      "id": "68d56894a4744886",
+      "slug": "experimental-data-analysis",
+      "source_path": "/【3】学院课程/【115】化工学院/实验数据处理/能化/2021.1.8实验数据处理计算题实例.xlsx",
+      "name": "2021.1.8实验数据处理计算题实例.xlsx",
+      "local_file": ".course-data/experimental-data-analysis/originals/68d56894a4744886-2021.1.8实验数据处理计算题实例.xlsx",
+      "processed_text": ".course-data/experimental-data-analysis/processed/68d56894a4744886.txt",
+      "download_status": "downloaded",
+      "size": 36360,
+      "sha256": "18a8d9730a17677f0879f15349b21c8d52ebf05b4081d99903d444c1d7d60039",
+      "extractor": "Excel工作表XML、单元格与缓存公式；未执行任何宏或公式。",
+      "process_status": "processed",
+      "text_chars": 8456,
+      "warnings": []
+    }
+  ]
+}

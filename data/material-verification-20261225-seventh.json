@@ -1,0 +1,41 @@
+{
+  "scope": "selected-courses",
+  "courses": 5,
+  "files": 27,
+  "bytes": 94282379,
+  "text_chars": 333650,
+  "sha256_verified": true,
+  "errors": [],
+  "course_summaries": [
+    {
+      "slug": "mathematical-analysis",
+      "files": 4,
+      "bytes": 11779515,
+      "text_chars": 88734
+    },
+    {
+      "slug": "experimental-data-analysis",
+      "files": 15,
+      "bytes": 21958473,
+      "text_chars": 26715
+    },
+    {
+      "slug": "computer-graphics",
+      "files": 3,
+      "bytes": 21993973,
+      "text_chars": 189119
+    },
+    {
+      "slug": "digital-image-processing",
+      "files": 3,
+      "bytes": 6787083,
+      "text_chars": 16625
+    },
+    {
+      "slug": "software-testing",
+      "files": 2,
+      "bytes": 31763335,
+      "text_chars": 12457
+    }
+  ]
+}

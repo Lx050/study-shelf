@@ -1,0 +1,53 @@
+{
+  "slug": "software-testing",
+  "title": "软件测试",
+  "expected": 2,
+  "downloaded": 2,
+  "processed": 2,
+  "bytes": 31763335,
+  "text_chars": 12457,
+  "complete": true,
+  "status_counts": {
+    "processed_with_warning": 2
+  },
+  "records": [
+    {
+      "id": "1d6c4677d2b4b7ab",
+      "slug": "software-testing",
+      "name": "软件测试课件.7z",
+      "source_path": "/【3】学院课程/【117】信息科学技术学院(软件学院)/软件测试/软件测试课件.7z",
+      "source_page": "",
+      "download_url": "",
+      "local_file": ".course-data/software-testing/originals/1d6c4677d2b4b7ab-软件测试课件.7z",
+      "processed_text": ".course-data/software-testing/processed/1d6c4677d2b4b7ab.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 11088498,
+      "sha256": "d276b9d0a97dd495c743bf89fddc7a0fc3efde5b8949d8113941627e44acf98b",
+      "text_chars": 10487,
+      "extractor": "selective PDF text and topic index",
+      "warnings": [
+        "23 个成员中有 22 份 PDF 和 1 份 PPT；选择 11 份相关 PDF 提取文本并抽读，未核读其余成员或整套课件每一页。"
+      ]
+    },
+    {
+      "id": "858b2c69a648a80e",
+      "slug": "software-testing",
+      "name": "软件测试.zip",
+      "source_path": "/【3】学院课程/【117】信息科学技术学院(软件学院)/软件测试/软件测试.zip",
+      "source_page": "",
+      "download_url": "",
+      "local_file": ".course-data/software-testing/originals/858b2c69a648a80e-软件测试.zip",
+      "processed_text": ".course-data/software-testing/processed/858b2c69a648a80e.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 20674837,
+      "sha256": "6d3213af5fadd0f77a951d92a310062f0a56afce8f3842c8dafd9cde0aeccc54",
+      "text_chars": 1970,
+      "extractor": "selected OOXML glossary text",
+      "warnings": [
+        "10 个文件成员，仅阅读《软件测试-名词解释.docx》术语段落。其余 9 项含试卷、照片或其他复习文档，不据此转录或推断考试范围。"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "slug": "computer-graphics",
+  "title": "图形学",
+  "expected": 3,
+  "downloaded": 3,
+  "processed": 3,
+  "complete": true,
+  "status_counts": {
+    "processed_with_warning": 3
+  },
+  "bytes": 21993973,
+  "text_chars": 189119,
+  "records": [
+    {
+      "id": "a5f5de5fd84e0a2e",
+      "slug": "computer-graphics",
+      "name": "2012及2013图形学期末试卷.zip",
+      "source_path": "/【3】学院课程/【117】信息科学技术学院(软件学院)/图形学/2012及2013图形学期末试卷.zip",
+      "source_page": "",
+      "download_url": "",
+      "local_file": ".course-data/computer-graphics/originals/a5f5de5fd84e0a2e-2012及2013图形学期末试卷.zip",
+      "processed_text": ".course-data/computer-graphics/processed/a5f5de5fd84e0a2e.txt",
+      "size": 360002,
+      "sha256": "624c3cd47fda9dbefcafc47bc271caa55854774d34107f273703b3d7483580f1",
+      "text_chars": 854,
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "extractor": "ZIP membership/CRC and per-member SHA-256; visual reading of each exam photo; handwritten material is not an answer key",
+      "members": 6,
+      "warnings": [
+        "六张照片逐张看过：两张手写复习页和四张印刷卷照片。可辨主题含缓冲容量、区域编码、连通填充、变换与曲线。手写标记不是标准答案；不再发布原图。"
+      ],
+      "error": null
+    },
+    {
+      "id": "295198c9c8a2440c",
+      "slug": "computer-graphics",
+      "name": "2018图形学期末试卷.zip",
+      "source_path": "/【3】学院课程/【117】信息科学技术学院(软件学院)/图形学/2018图形学期末试卷.zip",
+      "source_page": "",
+      "download_url": "",
+      "local_file": ".course-data/computer-graphics/originals/295198c9c8a2440c-2018图形学期末试卷.zip",
+      "processed_text": ".course-data/computer-graphics/processed/295198c9c8a2440c.txt",
+      "size": 9172272,
+      "sha256": "53b6a3183019ca56cfbc6736ecab2598d83c68b31715b56e8047981cd9374626",
+      "text_chars": 366,
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "extractor": "ZIP membership/CRC and per-member SHA-256; visual reading of each exam photo; handwritten material is not an answer key",
+      "members": 2,
+      "warnings": [
+        "两张照片是同一张卷面的左右部分，不是两套试卷。可辨题型涉及坐标系、Bresenham、边表、编码裁剪、de Casteljau 与 B 样条。只据此选题型，不使用原题数值；签名栏不展示。"
+      ],
+      "error": null
+    },
+    {
+      "id": "74540e96a24e80ae",
+      "slug": "computer-graphics",
+      "name": "图形学-计科课件.zip",
+      "source_path": "/【3】学院课程/【117】信息科学技术学院(软件学院)/图形学/图形学-计科课件.zip",
+      "source_page": "",
+      "download_url": "",
+      "local_file": ".course-data/computer-graphics/originals/74540e96a24e80ae-图形学-计科课件.zip",
+      "processed_text": ".course-data/computer-graphics/processed/74540e96a24e80ae.txt",
+      "size": 12461699,
+      "sha256": "caf9e4eeeee3149bf10e205260d71698a6d2a973646759a89e7aca43e72d1776",
+      "text_chars": 187899,
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "extractor": "ZIP membership/CRC and per-member SHA-256; PPT TextCharsAtom/TextBytesAtom; template not read",
+      "members": 13,
+      "warnings": [
+        "核对 12 份旧版 PPT 的可提取文字：绪论，光栅三部分，几何变换，曲线、曲面、实体，消隐与光照，以及两个附录。公式若是图片可能未提取；DOC 仅为报告模板，未作为授课依据。"
+      ],
+      "error": null
+    }
+  ]
+}

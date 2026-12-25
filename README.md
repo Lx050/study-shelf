@@ -8,7 +8,7 @@
 
 ## 全学科资料库
 
-2026 年 12 月 24 日收录 **155 门课程**，原有 3 门精编课程、NWU.icu 课程目录中的 150 门课程，以及 2 门补充精编课程。截至 12 月 25 日，已有 **56 门正文精编**（53 门目录原件课程 + 1 门公开一手来源原创课 + 2 门补充课程），连同 3 门独立课程，共 59 门精编，其余目录课程保留知识框架或资料导读；合计整理 **1,453 个 NWU.icu 原资料入口**，覆盖思想政治、公共基础、英语四六级、经管、地质、物理、生科、数学、化工、信息、文遗和通识选修。
+2026 年 12 月 24 日收录 **155 门课程**，原有 3 门精编课程、NWU.icu 课程目录中的 150 门课程，以及 2 门补充精编课程。截至 12 月 25 日，已有 **61 门正文精编**（58 门目录原件课程 + 1 门公开一手来源原创课 + 2 门补充课程），连同 3 门独立课程，共 64 门精编，其余目录课程保留知识框架或资料导读；合计整理 **1,453 个 NWU.icu 原资料入口**，覆盖思想政治、公共基础、英语四六级、经管、地质、物理、生科、数学、化工、信息、文遗和通识选修。
 
 - `guide.html`：复习框架、30 分钟启动路径、原资料书架与开放教材补充。
 - `practice.html`：主动回忆和原资料练习提示；勾选进度只保存在当前浏览器。
@@ -19,7 +19,7 @@
 
 ### 精编验收范围
 
-56 门正文精编课程共 520 个模块、2,793 个核心要点、2,484 道带答案解析的题，均有 30 分钟、6 小时和 10 小时路线。原先 26 门、208 份资料的[核验记录](data/material-verification.json)保留；其后分别留下[第一批五门](data/material-verification-20261224-five.json)、[第二批五门](data/material-verification-20261224-second-five.json)、[第三批五门](data/material-verification-20261224-third-five.json)、[第四批五门](data/material-verification-20261225-fourth-five.json)和[第五批](data/material-verification-20261225-fifth.json)的核验记录。前六次合计 531 条原资料记录，含重复；[第六批四科原件与一科公开来源专题](data/material-verification-20261225-sixth.json)另列，未将人机交互原目录计入原件核验数量。
+61 门正文精编课程共 561 个模块、2,998 个核心要点、2,689 道带答案解析的题，均有 30 分钟、6 小时和 10 小时路线。原先 26 门、208 份资料的[核验记录](data/material-verification.json)保留；其后分别留下[第一批五门](data/material-verification-20261224-five.json)、[第二批五门](data/material-verification-20261224-second-five.json)、[第三批五门](data/material-verification-20261224-third-five.json)、[第四批五门](data/material-verification-20261225-fourth-five.json)和[第五批](data/material-verification-20261225-fifth.json)的核验记录。前六次合计 531 条原资料记录，含重复；[第六批四科原件与一科公开来源专题](data/material-verification-20261225-sixth.json)另列，未将人机交互原目录计入原件核验数量。
 
 第一批五门包括[模拟电子电路](courses/analog-electronics/)、[C 语言](courses/c-language/)、[概率论](courses/probability/)、[电磁场与电磁波](courses/electromagnetic-fields-waves/)和[微观经济学](courses/microeconomics/)。这五门增补 46 个模块、247 个要点、233 道题；点击「30 分钟急救」可直接跳到站内讲义，自测附推导与答案，实验页用按钮操作，无须下载原件。旧的急救及章节书签仍可用。
 
@@ -87,6 +87,20 @@
 | [经济学原理](courses/economics-principles/guide.html#rush) | [订单与交换](courses/economics-principles/lab.html)：资源有限时多接一份订单，会放弃哪种产出？ |
 
 五门课合计 41 讲、205 个要点、205 道原创详解题。编译、Java、文保、经济学原理共 29 项原资料复算文件 SHA-256；阅读范围见各科使用说明。人机交互则是以 10 篇公开一手资料独立编写的课程，原来的四项目录只对过名称，未下载、未读取，不作考题依据。两种来源不混算。维护人机交互专题时，同步更新 study.json 的一手来源与引用、脚本 hci_web_reader.py 和目录专用台账；重建时仍用同一个 build_library.py。
+
+### 第七批：把图形、误差和测试变成可操作的例子
+
+五门课新增 41 讲、205 个要点、205 道原创解析题和 93 个术语。所有操作都在站内；每门课保留 30 分钟、6 小时、10 小时路线。
+
+| 从 30 分钟路线开始 | 在实验里检验什么 |
+| --- | --- |
+| [计算机图形学](courses/computer-graphics/guide.html#rush) | [纸剧场](courses/computer-graphics/lab.html)：逐格画斜线，扫过凹多边形，再改变 Bézier 手柄看曲线点如何移动。 |
+| [数字图像处理](courses/digital-image-processing/guide.html#rush) | [五格暗房](courses/digital-image-processing/lab.html)：同一像素的水平相关响应为 60，翻转卷积核后为 −60。可逐格验证边界补法和滤波窗口。 |
+| [实验数据处理](courses/experimental-data-analysis/guide.html#rush) | [纸卡测量](courses/experimental-data-analysis/lab.html)：读数相同只说明样本标准差为零；仪器分辨力仍贡献不确定度。切换数据看残差、退化拟合与交互作用。 |
+| [数学分析](courses/mathematical-analysis/guide.html#rush) | [误差带实验室](courses/mathematical-analysis/lab.html)：找满足严格小于 ε 的序号，比较两条趋近路线，再看正项尾和。与另设的高等数学课分别保留。 |
+| [软件测试](courses/software-testing/guide.html#rush) | [版画工坊](courses/software-testing/lab.html)：两版程序都通过三次代表值测试，换六个边界用例，便能区分 5/6 和 6/6。 |
+
+[本批原件核验](data/material-verification-20261225-seventh.json)记录 27 份、94,282,379 字节，均重新计算 SHA-256。阅读范围按课程逐项标明：软件测试课件包仅抽读 11 份 PDF，另一包只读术语文档；Word 转换稿页码不是原书页码；题纸与评分稿也不是自动互为标准答案。25 项原资料不挂外链，原件、整卷扫描和签名不随站点发布。
 
 
 ```bash

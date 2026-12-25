@@ -1,0 +1,88 @@
+{
+  "slug": "mathematical-analysis",
+  "title": "数学分析",
+  "expected": 4,
+  "downloaded": 4,
+  "processed": 4,
+  "bytes": 11779515,
+  "text_chars": 88734,
+  "status_counts": {
+    "processed": 1,
+    "processed_with_warning": 3
+  },
+  "complete": true,
+  "records": [
+    {
+      "id": "f76eaba18a89a31d",
+      "slug": "mathematical-analysis",
+      "name": "1_2020级数学分析期中考试 含解析.pdf",
+      "source_path": "/【3】学院课程/【114】数学学院/数学分析/1_2020级数学分析期中考试 含解析.pdf",
+      "local_file": ".course-data/mathematical-analysis/originals/f76eaba18a89a31d-1_2020级数学分析期中考试 含解析.pdf",
+      "processed_text": ".course-data/mathematical-analysis/processed/f76eaba18a89a31d.txt",
+      "download_status": "downloaded",
+      "process_status": "processed",
+      "sha256": "c569ffd8c3940a56ae57fef8595a889528160c721a0715957f7d81a53c84d049",
+      "size": 94586,
+      "pages": 5,
+      "text_chars": 13545,
+      "extractor": "pdftotext",
+      "warnings": []
+    },
+    {
+      "id": "197d1ec38d1cae1f",
+      "slug": "mathematical-analysis",
+      "name": "2022级数学分析期中考试题.pdf",
+      "source_path": "/【3】学院课程/【114】数学学院/数学分析/2022级数学分析期中考试题.pdf",
+      "local_file": ".course-data/mathematical-analysis/originals/197d1ec38d1cae1f-2022级数学分析期中考试题.pdf",
+      "processed_text": ".course-data/mathematical-analysis/processed/197d1ec38d1cae1f.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "sha256": "f6e3837a517ebe8a23bdc7c91822aeea52275b165a3556d5c1b003ffa8f0efce",
+      "size": 143148,
+      "pages": 1,
+      "text_chars": 79,
+      "extractor": "visual-page-read / original topic notes",
+      "warnings": [
+        "原始扫描或手写的文本层不可靠，保留逐页辨读笔记而非OCR猜测。"
+      ]
+    },
+    {
+      "id": "f387d69ed4d0e2e9",
+      "slug": "mathematical-analysis",
+      "name": "数学分析_某年拔尖班半期考试.pdf",
+      "source_path": "/【3】学院课程/【114】数学学院/数学分析/数学分析_某年拔尖班半期考试.pdf",
+      "local_file": ".course-data/mathematical-analysis/originals/f387d69ed4d0e2e9-数学分析_某年拔尖班半期考试.pdf",
+      "processed_text": ".course-data/mathematical-analysis/processed/f387d69ed4d0e2e9.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "sha256": "ef560dca226c90b7d6038df1ef8893394690ee4ac91f9e99406e5a7aa7d8b0ea",
+      "size": 7234325,
+      "pages": 6,
+      "text_chars": 147,
+      "extractor": "visual-page-read / original topic notes",
+      "warnings": [
+        "原始扫描或手写的文本层不可靠，保留逐页辨读笔记而非OCR猜测。"
+      ]
+    },
+    {
+      "id": "6db82c0d6c82ae49",
+      "slug": "mathematical-analysis",
+      "name": "数学分析知识点总结.doc",
+      "source_path": "/【3】学院课程/【114】数学学院/数学分析/数学分析知识点总结.doc",
+      "local_file": ".course-data/mathematical-analysis/originals/6db82c0d6c82ae49-数学分析知识点总结.doc",
+      "processed_text": ".course-data/mathematical-analysis/processed/6db82c0d6c82ae49.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "sha256": "c5d4bdc22f2b14ac8f754d4e9d7c5aea3ac4f972e932e4728ce2abce598d7a15",
+      "size": 4307456,
+      "pages": 70,
+      "text_chars": 74963,
+      "extractor": "soffice-headless conversion + pdftotext",
+      "warnings": [
+        "旧版Word内嵌公式文本层不全，按可读标题与选段核对，不作全文转录。"
+      ],
+      "source_page": "https://nwu.icu/disk/%E3%80%903%E3%80%91%E5%AD%A6%E9%99%A2%E8%AF%BE%E7%A8%8B/%E3%80%90114%E3%80%91%E6%95%B0%E5%AD%A6%E5%AD%A6%E9%99%A2/%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90/%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90%E7%9F%A5%E8%AF%86%E7%82%B9%E6%80%BB%E7%BB%93.doc",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%903%E3%80%91%E5%AD%A6%E9%99%A2%E8%AF%BE%E7%A8%8B%2F%E3%80%90114%E3%80%91%E6%95%B0%E5%AD%A6%E5%AD%A6%E9%99%A2%2F%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90%2F%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90%E7%9F%A5%E8%AF%86%E7%82%B9%E6%80%BB%E7%BB%93.doc"
+    }
+  ]
+}

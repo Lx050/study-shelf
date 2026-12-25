@@ -1,0 +1,87 @@
+{
+  "slug": "digital-image-processing",
+  "title": "数字图像处理",
+  "expected": 3,
+  "downloaded": 3,
+  "processed": 3,
+  "bytes": 6787083,
+  "text_chars": 16625,
+  "status_counts": {
+    "processed_with_warning": 3
+  },
+  "complete": true,
+  "records": [
+    {
+      "id": "95971c09f0b4b4a8",
+      "slug": "digital-image-processing",
+      "source_path": "/【3】学院课程/【117】信息科学技术学院(软件学院)/数字图像处理/2012图像处理期末试卷.zip",
+      "name": "2012图像处理期末试卷.zip",
+      "source_page": "",
+      "download_url": "",
+      "local_file": ".course-data/digital-image-processing/originals/95971c09f0b4b4a8-2012图像处理期末试卷.zip",
+      "processed_text": ".course-data/digital-image-processing/processed/95971c09f0b4b4a8.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 480748,
+      "sha256": "13c3945eb8488820a7ee29093d0901f4fb68b9ce2730813b05f6f99176426eb1",
+      "content_type": "application/zip",
+      "downloaded_at": "2026-12-25T06:50:12Z",
+      "extractor": "zipfile CRC + manual visual review; notes only, not full OCR",
+      "warnings": [
+        "照片逐张目读主题，小字、手写作答、页边和署名不做逐字转写。"
+      ],
+      "archive_entries": 2,
+      "text_chars": 104,
+      "processed_at": "2026-12-25T06:55:05Z",
+      "error": ""
+    },
+    {
+      "id": "c3a9b1b049403974",
+      "slug": "digital-image-processing",
+      "source_path": "/【3】学院课程/【117】信息科学技术学院(软件学院)/数字图像处理/2018图像处理期末复习合集.zip",
+      "name": "2018图像处理期末复习合集.zip",
+      "source_page": "https://nwu.icu/disk/%E3%80%903%E3%80%91%E5%AD%A6%E9%99%A2%E8%AF%BE%E7%A8%8B/%E3%80%90117%E3%80%91%E4%BF%A1%E6%81%AF%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF%E5%AD%A6%E9%99%A2(%E8%BD%AF%E4%BB%B6%E5%AD%A6%E9%99%A2)/%E6%95%B0%E5%AD%97%E5%9B%BE%E5%83%8F%E5%A4%84%E7%90%86/2018%E5%9B%BE%E5%83%8F%E5%A4%84%E7%90%86%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0%E5%90%88%E9%9B%86.zip",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%903%E3%80%91%E5%AD%A6%E9%99%A2%E8%AF%BE%E7%A8%8B%2F%E3%80%90117%E3%80%91%E4%BF%A1%E6%81%AF%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF%E5%AD%A6%E9%99%A2%28%E8%BD%AF%E4%BB%B6%E5%AD%A6%E9%99%A2%29%2F%E6%95%B0%E5%AD%97%E5%9B%BE%E5%83%8F%E5%A4%84%E7%90%86%2F2018%E5%9B%BE%E5%83%8F%E5%A4%84%E7%90%86%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0%E5%90%88%E9%9B%86.zip",
+      "local_file": ".course-data/digital-image-processing/originals/c3a9b1b049403974-2018图像处理期末复习合集.zip",
+      "processed_text": ".course-data/digital-image-processing/processed/c3a9b1b049403974.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 990841,
+      "sha256": "519f02c8e256ad01642e7dc7665ce7c545b510dcd27d3a6a052edef26651f272",
+      "content_type": "application/zip",
+      "downloaded_at": "2026-12-25T06:50:11Z",
+      "extractor": "zipfile CRC + LibreOffice TXT + topical sampling across 3 DOCs",
+      "warnings": [
+        "文字层提取，分篇抽读；旧文档公式、图和版式未逐一核准。"
+      ],
+      "archive_entries": 3,
+      "text_chars": 16401,
+      "processed_at": "2026-12-25T06:55:05Z",
+      "error": ""
+    },
+    {
+      "id": "e1064373a7db8ec8",
+      "slug": "digital-image-processing",
+      "source_path": "/【3】学院课程/【117】信息科学技术学院(软件学院)/数字图像处理/2019图像处理期末试卷.zip",
+      "name": "2019图像处理期末试卷.zip",
+      "source_page": "",
+      "download_url": "",
+      "local_file": ".course-data/digital-image-processing/originals/e1064373a7db8ec8-2019图像处理期末试卷.zip",
+      "processed_text": ".course-data/digital-image-processing/processed/e1064373a7db8ec8.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 5315494,
+      "sha256": "13a72aa5052ef70a250c8d9f1945558c1a097a65fddd198e3665db050396279f",
+      "content_type": "application/zip",
+      "downloaded_at": "2026-12-25T06:50:11Z",
+      "extractor": "zipfile CRC + manual visual review; notes only, not full OCR",
+      "warnings": [
+        "照片逐张目读主题，小字、手写作答、页边和署名不做逐字转写。"
+      ],
+      "archive_entries": 3,
+      "text_chars": 120,
+      "processed_at": "2026-12-25T06:55:05Z",
+      "error": ""
+    }
+  ]
+}

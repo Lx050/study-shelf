@@ -14,7 +14,32 @@ def exercise_lab(page,slug):
     """Check the teaching result, not just whether an HTML page opened."""
     hit=lambda css: page.locator(css).click()
     read=lambda css: page.locator(css).inner_text()
-    if slug=='compiler-principles':
+    if slug=='computer-graphics':
+        page.select_option('#height','3'); hit('#next')
+        assert '当前 (1,1)' in read('#rline')
+        page.select_option('#scan','2'); assert '填入列号：0、1、6、7' in read('#rfill')
+        page.select_option('#handle','8'); assert '=(2.5,4)' in read('#rcurve')
+    elif slug=='digital-image-processing':
+        for operation,result in [('corr','60'),('conv','-60'),('sobel','240')]:
+            page.select_option('#op',operation); assert read('#outgrid .sel')==result
+        page.select_option('#preset','dot'); page.select_option('#op','median')
+        assert read('#outgrid .sel')=='40'
+    elif slug=='experimental-data-analysis':
+        assert 'uA=s/√n=0.5774' in read('#repeatOut')
+        hit('#equal'); assert 's=0.0000' in read('#repeatOut') and 'uc=0.0289' in read('#repeatOut')
+        page.select_option('#resolution','1'); assert 'uc=0.2887' in read('#repeatOut')
+        assert 'R²=0.9231' in read('#fitOut')
+    elif slug=='mathematical-analysis':
+        assert 'N=21' in read('#reading').replace(' ','')
+        hit('[data-action=p0]'); assert '小于边界，合格' in read('#reading')
+        hit('[data-mode=routes]'); hit('[data-action=k5]'); assert 'n=5 时' in read('#reading')
+        hit('[data-mode=tail]'); hit('[data-action=n4]'); hit('[data-action=m2]')
+        assert 'n=4，m=8' in read('#reading')
+    elif slug=='software-testing':
+        hit('#rep'); assert 'A 通过 3/3，B 通过 3/3' in read('#suite-out')
+        hit('#bounds'); assert 'A 通过 5/6，B 通过 6/6' in read('#suite-out')
+        hit('#book'); hit('#pick'); assert '已领 1 次' in read('#state-out')
+    elif slug=='compiler-principles':
         for expression, result in [('2+3*4','14'),('(2+3)*4','20')]:
             hit(f'[data-demo="{expression}"]'); hit('#end'); assert result in read('#result')
         hit('[data-demo="2+*4"]'); hit('#end'); assert '3' in read('#status')
