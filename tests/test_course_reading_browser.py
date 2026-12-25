@@ -46,6 +46,35 @@ def exercise_lab(page,slug):
         hit('[data-pair="2007,2012"]'); assert '写入党章' in read('#output')
         hit('#boundary'); assert '行动指南' in read('#output')
         hit('[data-pair="1978,1992"]'); assert '市场经济体制' in read('#output')
+    elif slug=='archaeology':
+        hit('[data-stage="2"]'); assert '第2步' in read('#stage')
+        hit('[data-answer="depth"]'); assert '单靠深度' in read('#feedback1')
+        hit('[data-answer="cut"]'); assert read('#feedback1').startswith('正确')
+        hit('[data-sample="bean"]'); assert '校正结果仍是范围' in read('#feedback2')
+        hit('[data-sample="wood"]'); assert '显著早于' in read('#feedback2')
+    elif slug=='advanced-algebra':
+        for preset,answer in [('2,4','唯一解：交点 (2, 1)'),('1,4','无解'),('1,3','无穷多解')]:
+            hit(f'[data-preset="{preset}"]'); hit('#nextA'); hit('#nextA'); assert answer in read('#Astatus')
+        hit('#switchB'); page.select_option('#a','2')
+        for _ in range(4):hit('#nextB')
+        assert '余数为 8' in read('#Bstatus')
+    elif slug=='biochemistry':
+        hit('[data-s="2"]')
+        for mode,expect in [('base',('30','60','2 mM')),('comp',('15','60','6 mM')),('double',('60','120','2 mM'))]:
+            hit(f'[data-mode="{mode}"]'); assert (read('#vel'),read('#vmax'),read('#km'))==expect
+    elif slug=='artificial-intelligence':
+        for alg,answer in [('bfs','2 段，9 分钟'),('ucs','3 段，6 分钟'),('astar','3 段，6 分钟')]:
+            hit('#'+alg)
+            for _ in range(12):
+                if page.locator('#next').is_disabled():break
+                hit('#next')
+            assert answer in read('#answer'),(alg,read('#answer'))
+        page.locator('#zero').check()
+        assert '从门厅开始' in read('#answer')
+    elif slug=='public-administration':
+        hit('#even'); assert (read('#total'),read('#min'),read('#gap'))==('42 人','50%','0 个百分点')
+        hit('#east');hit('#east');hit('#east')
+        assert (read('#total'),read('#min'))==('60 人','0%')
     elif slug=='economics':
         hit('#machine'); assert 'GDP +0 万元' in read('#gdp strong')
         hit('#tax'); hit('#b75'); assert '均衡产出 +30 万元' in read('#multiplier strong')
@@ -143,6 +172,14 @@ def main():
             for slug,term in wanted.items():
                 stud=json.loads((root/'courses'/slug/'study.json').read_text()); lab=stud['local_tools'][0]['href']
                 course_url=url+'/courses/'+slug+'/'
+                # Test a deep-link result from the real subject search shard, not only the course name.
+                module=stud['modules'][0]
+                page.goto(url+'/')
+                page.locator('#query').fill(module['points'][0]['title'])
+                match=page.locator(f'a.match[data-course="{slug}"][href$="guide.html#{module["id"]}"]')
+                match.wait_for()
+                match.click()
+                assert page.locator(':target').get_attribute('id')==module['id'],(slug,'knowledge search jump')
                 page.goto(url+'/');page.locator('#query').fill(term)
                 enter=page.locator(f'a.enter[data-course="{slug}"]'); enter.wait_for()
                 card=enter.locator('xpath=ancestor::*[contains(concat(" ",normalize-space(@class)," ")," card ")][1]')

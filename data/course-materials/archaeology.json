@@ -1,0 +1,125 @@
+{
+  "slug": "archaeology",
+  "title": "考古学通论",
+  "expected": 6,
+  "downloaded": 6,
+  "processed": 6,
+  "bytes": 996792,
+  "text_chars": 31514,
+  "status_counts": {
+    "processed_with_warning": 6
+  },
+  "complete": true,
+  "records": [
+    {
+      "id": "72851a31543c1bce",
+      "slug": "archaeology",
+      "source_path": "/【3】学院课程/【119】文化遗产学院/考古学概论/考古学概论笔记.pdf",
+      "name": "考古学概论笔记.pdf",
+      "local_file": ".course-data/archaeology/originals/72851a31543c1bce-考古学概论笔记.pdf",
+      "processed_text": ".course-data/archaeology/processed/72851a31543c1bce.txt",
+      "download_status": "downloaded",
+      "size": 267300,
+      "sha256": "b7702d5148fce97c33d4ac5c7a6fa48a6fccb2098446fed264c6fcc69b667611",
+      "extractor": "PyMuPDF / seven text-layer pages",
+      "process_status": "processed_with_warning",
+      "text_chars": 8021,
+      "warnings": [
+        "原件标明内部使用，不提供公开链接。"
+      ],
+      "error": "",
+      "pages": 7
+    },
+    {
+      "id": "1c88ddf5f189f792",
+      "slug": "archaeology",
+      "source_path": "/【3】学院课程/【119】文化遗产学院/考古学概论/考古学概论考试备忘录.doc",
+      "name": "考古学概论考试备忘录.doc",
+      "local_file": ".course-data/archaeology/originals/1c88ddf5f189f792-考古学概论考试备忘录.doc",
+      "processed_text": ".course-data/archaeology/processed/1c88ddf5f189f792.txt",
+      "download_status": "downloaded",
+      "size": 80384,
+      "sha256": "362075a20e07ac52a61aab2c7781d87d01de14995d2199d4e698fb768b6335be",
+      "extractor": "UTF-16LE contiguous body extraction, heading and end checked; not original layout",
+      "process_status": "processed_with_warning",
+      "text_chars": 7701,
+      "warnings": [
+        "只核读正文；未还原旧版文档排版、页码或修订记录。"
+      ],
+      "error": ""
+    },
+    {
+      "id": "8e16393dbe136d69",
+      "slug": "archaeology",
+      "source_path": "/【3】学院课程/【119】文化遗产学院/考古学概论/24考概.jpeg",
+      "name": "24考概.jpeg",
+      "local_file": ".course-data/archaeology/originals/8e16393dbe136d69-24考概.jpeg",
+      "processed_text": ".course-data/archaeology/processed/8e16393dbe136d69.txt",
+      "download_status": "downloaded",
+      "size": 170899,
+      "sha256": "ca1a06bd661c03e006fa9426870c35afa4e75ebb73bd21840dbd34b5addbfdcf",
+      "extractor": "Pillow full decode + visual reading, manual topic index",
+      "process_status": "processed_with_warning",
+      "text_chars": 34,
+      "warnings": [
+        "个人回忆性质的截图，不是教务部门公布的试卷；不发布全文、截图、截图时间或链接。"
+      ],
+      "error": ""
+    },
+    {
+      "id": "ff276d409a18cefd",
+      "slug": "archaeology",
+      "source_path": "/【3】学院课程/【119】文化遗产学院/考古学通论/24考通.jpeg",
+      "name": "24考通.jpeg",
+      "local_file": ".course-data/archaeology/originals/ff276d409a18cefd-24考通.jpeg",
+      "processed_text": ".course-data/archaeology/processed/ff276d409a18cefd.txt",
+      "download_status": "downloaded",
+      "size": 130525,
+      "sha256": "d7eb2341f28dbd7a3606941b3ae41deab5e852e87381867b96e947bbb9c50103",
+      "extractor": "Pillow full decode + visual reading, manual topic index",
+      "process_status": "processed_with_warning",
+      "text_chars": 36,
+      "warnings": [
+        "个人回忆性质的截图，不是教务部门公布的试卷；不发布全文、截图、截图时间或链接。"
+      ],
+      "error": ""
+    },
+    {
+      "id": "2e0f6c5d3f9b0c75",
+      "slug": "archaeology",
+      "source_path": "/【3】学院课程/【119】文化遗产学院/考古学/考古学概论笔记.pdf",
+      "name": "考古学概论笔记.pdf",
+      "local_file": ".course-data/archaeology/originals/2e0f6c5d3f9b0c75-考古学概论笔记.pdf",
+      "processed_text": ".course-data/archaeology/processed/2e0f6c5d3f9b0c75.txt",
+      "download_status": "downloaded",
+      "size": 267300,
+      "sha256": "b7702d5148fce97c33d4ac5c7a6fa48a6fccb2098446fed264c6fcc69b667611",
+      "extractor": "PyMuPDF / seven text-layer pages",
+      "process_status": "processed_with_warning",
+      "text_chars": 8021,
+      "warnings": [
+        "原件标明内部使用，不提供公开链接。"
+      ],
+      "error": "",
+      "pages": 7
+    },
+    {
+      "id": "1137755a02539145",
+      "slug": "archaeology",
+      "source_path": "/【3】学院课程/【119】文化遗产学院/考古学/考古学概论考试备忘录.doc",
+      "name": "考古学概论考试备忘录.doc",
+      "local_file": ".course-data/archaeology/originals/1137755a02539145-考古学概论考试备忘录.doc",
+      "processed_text": ".course-data/archaeology/processed/1137755a02539145.txt",
+      "download_status": "downloaded",
+      "size": 80384,
+      "sha256": "362075a20e07ac52a61aab2c7781d87d01de14995d2199d4e698fb768b6335be",
+      "extractor": "UTF-16LE contiguous body extraction, heading and end checked; not original layout",
+      "process_status": "processed_with_warning",
+      "text_chars": 7701,
+      "warnings": [
+        "只核读正文；未还原旧版文档排版、页码或修订记录。"
+      ],
+      "error": ""
+    }
+  ]
+}

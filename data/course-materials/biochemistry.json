@@ -1,0 +1,131 @@
+{
+  "slug": "biochemistry",
+  "title": "生物化学",
+  "expected": 5,
+  "downloaded": 5,
+  "processed": 5,
+  "bytes": 32201786,
+  "text_chars": 52411,
+  "status_counts": {
+    "processed_with_warning": 5
+  },
+  "complete": true,
+  "records": [
+    {
+      "id": "2a9203622b6c9bb4",
+      "slug": "biochemistry",
+      "source_path": "/【3】学院课程/【113】生科院/生物化学/生化重点问答.doc",
+      "name": "生化重点问答.doc",
+      "local_file": ".course-data/biochemistry/originals/2a9203622b6c9bb4-生化重点问答.doc",
+      "processed_text": ".course-data/biochemistry/processed/2a9203622b6c9bb4.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 205312,
+      "sha256": "6a6f21ec43cb453ac80293825e3c26ad4700ae3bef19dea27a554a606bc0bb42",
+      "downloaded_at": "2026-12-25T04:50:25Z",
+      "extractor": "Antiword UTF-8 text (text layer only)",
+      "text_chars": 11519,
+      "warnings": [
+        "仅抽核正文段落，内嵌图、旧文件元数据不作依据。"
+      ],
+      "error": "",
+      "processed_at": "2026-12-25T04:53:12Z"
+    },
+    {
+      "id": "4e5d6bdf0b5f47e7",
+      "slug": "biochemistry",
+      "source_path": "/【3】学院课程/【113】生科院/生物化学/生化下 课后题.zip",
+      "name": "生化下 课后题.zip",
+      "local_file": ".course-data/biochemistry/originals/4e5d6bdf0b5f47e7-生化下 课后题.zip",
+      "processed_text": ".course-data/biochemistry/processed/4e5d6bdf0b5f47e7.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 3757766,
+      "sha256": "bb1d749bf370b047bf5f78c62fa92a191fd6781ed54faa8b7cc9e5bef6906332",
+      "downloaded_at": "2026-12-25T04:50:25Z",
+      "image_count": 19,
+      "folders": 12,
+      "extractor": "ZIP manifest + Tesseract chi_sim/eng on PNGs",
+      "text_chars": 4194,
+      "warnings": [
+        "检查全部 PNG 的章节与提问主题；OCR 仅作定位，不转载书页、题干或标准答案。"
+      ],
+      "error": "",
+      "processed_at": "2026-12-25T04:53:26Z"
+    },
+    {
+      "id": "7ad3440a8cc5eba2",
+      "slug": "biochemistry",
+      "source_path": "/【3】学院课程/【115】化工学院/生物化学/生化简答题答案.doc",
+      "name": "生化简答题答案.doc",
+      "local_file": ".course-data/biochemistry/originals/7ad3440a8cc5eba2-生化简答题答案.doc",
+      "processed_text": ".course-data/biochemistry/processed/7ad3440a8cc5eba2.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 196096,
+      "sha256": "19fa8462ea851907bdf143857b9569156841bb6e95f9fba2ba1bde6e6210cf8b",
+      "downloaded_at": "2026-12-25T04:50:37Z",
+      "extractor": "Antiword UTF-8 text (text layer only)",
+      "text_chars": 13113,
+      "warnings": [
+        "仅抽核正文段落，内嵌图、旧文件元数据不作依据。"
+      ],
+      "error": "",
+      "processed_at": "2026-12-25T04:53:12Z"
+    },
+    {
+      "id": "bcbdb71797ff054a",
+      "slug": "biochemistry",
+      "source_path": "/【3】学院课程/【113】生科院/生物化学/西北大学生物化学期末试题（一堆）.pdf",
+      "name": "西北大学生物化学期末试题（一堆）.pdf",
+      "local_file": ".course-data/biochemistry/originals/bcbdb71797ff054a-西北大学生物化学期末试题（一堆）.pdf",
+      "processed_text": ".course-data/biochemistry/processed/bcbdb71797ff054a.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 25706875,
+      "sha256": "00d055622c91f9aee35971013546aea9170bc5f1675ecedbb84c704e4a189e64",
+      "downloaded_at": "2026-12-25T04:50:43Z",
+      "pages": 49,
+      "sample_pages": [
+        1,
+        7,
+        13,
+        19,
+        25,
+        31,
+        37,
+        43,
+        49
+      ],
+      "extractor": "PyMuPDF + Tesseract chi_sim/eng, 9 sampled pages rotated to reading orientation",
+      "text_chars": 19067,
+      "warnings": [
+        "49 页扫描，按序等间隔抽 9 页；少数表格及手写处识别不清，不据此转录或确定标准答案。"
+      ],
+      "error": "",
+      "processed_at": "2026-12-25T04:53:42Z"
+    },
+    {
+      "id": "dea732597981d961",
+      "slug": "biochemistry",
+      "source_path": "/【3】学院课程/【113】生科院/生物化学/生化期末速成.docx",
+      "name": "生化期末速成.docx",
+      "local_file": ".course-data/biochemistry/originals/dea732597981d961-生化期末速成.docx",
+      "processed_text": ".course-data/biochemistry/processed/dea732597981d961.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 2335737,
+      "sha256": "c3985cb24bdefcbcb41da9d13db5420965f23d6ced049bd69cca9a1cbc1c6871",
+      "downloaded_at": "2026-12-25T04:50:25Z",
+      "paragraphs": 123,
+      "tables": 1,
+      "extractor": "python-docx paragraphs and table cells",
+      "text_chars": 4518,
+      "warnings": [
+        "提取正文与表格；未把嵌入图像和文档作者属性作证据。"
+      ],
+      "error": "",
+      "processed_at": "2026-12-25T04:53:12Z"
+    }
+  ]
+}

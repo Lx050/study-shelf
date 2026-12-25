@@ -1,0 +1,87 @@
+{
+  "slug": "artificial-intelligence",
+  "title": "人工智能",
+  "expected": 4,
+  "downloaded": 4,
+  "processed": 4,
+  "complete": true,
+  "status_counts": {
+    "processed_with_warning": 4
+  },
+  "records": [
+    {
+      "id": "73aa1d14528cbb4f",
+      "slug": "artificial-intelligence",
+      "source_path": "/【3】学院课程/【117】信息科学技术学院(软件学院)/人工智能/人工智能.zip",
+      "name": "人工智能.zip",
+      "local_file": ".course-data/artificial-intelligence/originals/73aa1d14528cbb4f-人工智能.zip",
+      "processed_text": ".course-data/artificial-intelligence/processed/73aa1d14528cbb4f.txt",
+      "size": 332286,
+      "sha256": "cf3821ef084ea5611b2eac826cd94e4d53923c5acaca9dbdf6525a46678386c9",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "error": "",
+      "extractor": "JPEG archive: both photos opened, visual topic notes only",
+      "text_chars": 99,
+      "warnings": [
+        "打开两幅历史试卷照片逐幅目视抽核：可辨识分词、隐状态、决策树、朴素贝叶斯、分类评估及 K 均值题型。两图有接页、缺边与重叠，不是两份卷子；仅用作第六至九讲主题线索，不复原原题或答案。"
+      ]
+    },
+    {
+      "id": "8e9e577b3de46d3a",
+      "slug": "artificial-intelligence",
+      "source_path": "/【3】学院课程/【117】信息科学技术学院(软件学院)/人工智能/2019人工智能期末试卷.zip",
+      "name": "2019人工智能期末试卷.zip",
+      "local_file": ".course-data/artificial-intelligence/originals/8e9e577b3de46d3a-2019人工智能期末试卷.zip",
+      "processed_text": ".course-data/artificial-intelligence/processed/8e9e577b3de46d3a.txt",
+      "size": 131669,
+      "sha256": "8feae19266e45d076adb2f4ac1ec704da3ec746b4352f5e6b60715fca2935813",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "error": "",
+      "extractor": "JPEG archive: four photos opened, visual topic notes only",
+      "text_chars": 126,
+      "warnings": [
+        "打开四张历史卷照片，逐张核对：可辨识替换、马尔可夫转移、极小极大剪枝、谓词、合一、动作前提和产生式规则。照片有倒置、局部遮挡及署名栏；仅核第三至六讲主题，不发布照片、不推断现在考什么。"
+      ]
+    },
+    {
+      "id": "9ea971ab2e31c5e9",
+      "slug": "artificial-intelligence",
+      "source_path": "/【3】学院课程/【117】信息科学技术学院(软件学院)/人工智能/2018人工智能期末复习合集.zip",
+      "name": "2018人工智能期末复习合集.zip",
+      "local_file": ".course-data/artificial-intelligence/originals/9ea971ab2e31c5e9-2018人工智能期末复习合集.zip",
+      "processed_text": ".course-data/artificial-intelligence/processed/9ea971ab2e31c5e9.txt",
+      "size": 82096,
+      "sha256": "8c210cbc329036de72caf75c7a394a33f54c340dfc87a4acd8f598c26d4666af",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "error": "",
+      "extractor": "ZIP inventory and selected source text, no student code executed",
+      "text_chars": 81840,
+      "warnings": [
+        "检查压缩包目录，静读所选 Lisp、C++ 可辨识文本中的合一、规则条件、滑块状态与搜索队列。多份为重复副本，内嵌包及旧版 Word 未逐项另解，历史作业未运行；不公开人员信息、文件清单、代码或作答。用于一至四讲的主题核对。"
+      ]
+    },
+    {
+      "id": "c79fb632f61f7938",
+      "slug": "artificial-intelligence",
+      "source_path": "/【3】学院课程/【117】信息科学技术学院(软件学院)/人工智能/人工智能BFS上机实验.rar",
+      "name": "人工智能BFS上机实验.rar",
+      "local_file": ".course-data/artificial-intelligence/originals/c79fb632f61f7938-人工智能BFS上机实验.rar",
+      "processed_text": ".course-data/artificial-intelligence/processed/c79fb632f61f7938.txt",
+      "size": 4449,
+      "sha256": "b9ceae95c7afdddfaf85cb4e052eac7e319eb9a62b86a264eed880cae9362649",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "error": "",
+      "extractor": "libarchive RAR / three Lisp files inspected statically, no execution",
+      "text_chars": 20238,
+      "warnings": [
+        "用只读方式解包，逐份静读三份 Lisp 文本的取点、后继生成与路径逻辑。不能只看包名：其中一份按 g+h 排候选，其余使用 breadth-first-search。未运行历史程序；站内实验完全另写，不等同实测这些代码。"
+      ]
+    }
+  ],
+  "bytes": 550500,
+  "text_chars": 102303
+}

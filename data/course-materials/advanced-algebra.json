@@ -1,0 +1,108 @@
+{
+  "slug": "advanced-algebra",
+  "title": "高等代数",
+  "expected": 4,
+  "downloaded": 4,
+  "processed": 4,
+  "bytes": 404632,
+  "text_chars": 6765,
+  "status_counts": {
+    "processed": 1,
+    "processed_with_warning": 3
+  },
+  "complete": true,
+  "records": [
+    {
+      "id": "06998097f19e8004",
+      "slug": "advanced-algebra",
+      "source_path": "/【3】学院课程/【114】数学学院/高等代数/2019-2020第一学期高等代数.pdf",
+      "name": "2019-2020第一学期高等代数.pdf",
+      "local_file": ".course-data/advanced-algebra/originals/06998097f19e8004-2019-2020第一学期高等代数.pdf",
+      "processed_text": ".course-data/advanced-algebra/processed/06998097f19e8004.txt",
+      "download_status": "downloaded",
+      "process_status": "processed",
+      "size": 107752,
+      "sha256": "a51a048d44464b4b8791d536c3a4a5a88667915b34ae5719c138231b651f4d7c",
+      "content_type": "application/pdf",
+      "downloaded_at": "2026-12-25T04:50:35Z",
+      "pages": 1,
+      "ocr_pages": 0,
+      "extractor": "pymupdf+ocr",
+      "warnings": [],
+      "processed_at": "2026-12-25T04:50:41Z",
+      "text_chars": 5123,
+      "error": "",
+      "visual_review": "单页、整页核看。用于核对域上可约性、行列式、方阵恒等式、含参数线性方程、非齐次通解和秩证明等主题。含命题栏，本站不提供原件直达。"
+    },
+    {
+      "id": "60a949c3c6be9bc4",
+      "slug": "advanced-algebra",
+      "source_path": "/【3】学院课程/【114】数学学院/高等代数/2021年大一高等代数期中考试题.pdf",
+      "name": "2021年大一高等代数期中考试题.pdf",
+      "source_page": "https://nwu.icu/disk/%E3%80%903%E3%80%91%E5%AD%A6%E9%99%A2%E8%AF%BE%E7%A8%8B/%E3%80%90114%E3%80%91%E6%95%B0%E5%AD%A6%E5%AD%A6%E9%99%A2/%E9%AB%98%E7%AD%89%E4%BB%A3%E6%95%B0/2021%E5%B9%B4%E5%A4%A7%E4%B8%80%E9%AB%98%E7%AD%89%E4%BB%A3%E6%95%B0%E6%9C%9F%E4%B8%AD%E8%80%83%E8%AF%95%E9%A2%98.pdf",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%903%E3%80%91%E5%AD%A6%E9%99%A2%E8%AF%BE%E7%A8%8B%2F%E3%80%90114%E3%80%91%E6%95%B0%E5%AD%A6%E5%AD%A6%E9%99%A2%2F%E9%AB%98%E7%AD%89%E4%BB%A3%E6%95%B0%2F2021%E5%B9%B4%E5%A4%A7%E4%B8%80%E9%AB%98%E7%AD%89%E4%BB%A3%E6%95%B0%E6%9C%9F%E4%B8%AD%E8%80%83%E8%AF%95%E9%A2%98.pdf",
+      "local_file": ".course-data/advanced-algebra/originals/60a949c3c6be9bc4-2021年大一高等代数期中考试题.pdf",
+      "processed_text": ".course-data/advanced-algebra/processed/60a949c3c6be9bc4.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 92627,
+      "sha256": "7c08c82cac25e9151cdfd1175aa06bdaf0727b57062c00f1b74d86e27af8f14b",
+      "content_type": "application/pdf",
+      "downloaded_at": "2026-12-25T04:50:35Z",
+      "pages": 1,
+      "ocr_pages": 1,
+      "extractor": "pymupdf+ocr",
+      "warnings": [
+        "扫描页的算式不能依靠英文 OCR；全页目视复核题型。"
+      ],
+      "processed_at": "2026-12-25T04:50:41Z",
+      "text_chars": 466,
+      "error": "",
+      "visual_review": "单页扫描，逐区目视核对。含移位展开、公因式、一次因子与余数、排列逆序数和行列式。识别文本不适合还原公式，讲义重新选数推演。"
+    },
+    {
+      "id": "4c35efbc369ab20d",
+      "slug": "advanced-algebra",
+      "source_path": "/【3】学院课程/【114】数学学院/高等代数/mmexport1626582630126.jpg",
+      "name": "mmexport1626582630126.jpg",
+      "local_file": ".course-data/advanced-algebra/originals/4c35efbc369ab20d-mmexport1626582630126.jpg",
+      "processed_text": ".course-data/advanced-algebra/processed/4c35efbc369ab20d.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 170923,
+      "sha256": "5abc797748802000329393626b5f4265923881c239917954da4f3aba301b9ada",
+      "content_type": "image/jpeg",
+      "downloaded_at": "2026-12-25T04:50:35Z",
+      "error": "",
+      "extractor": "pillow+tesseract",
+      "text_chars": 913,
+      "warnings": [
+        "目录错收《数学分析 II》，已排除。"
+      ],
+      "processed_at": "2026-12-25T04:51:03Z",
+      "visual_review": "逐图核看卷头为《数学分析 II》，内容是级数、多元微分等；虽列在高等代数目录，完全不参与本课程的知识点或命题依据。照片不提供直达。"
+    },
+    {
+      "id": "b4c53203e2b49a51",
+      "slug": "advanced-algebra",
+      "source_path": "/【3】学院课程/【114】数学学院/高等代数/mmexport1626582677850.jpg",
+      "name": "mmexport1626582677850.jpg",
+      "local_file": ".course-data/advanced-algebra/originals/b4c53203e2b49a51-mmexport1626582677850.jpg",
+      "processed_text": ".course-data/advanced-algebra/processed/b4c53203e2b49a51.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 33330,
+      "sha256": "2fb0c675a44efc36ef7552e7a87c77eecef12ea34277cdd8014338be6fe9476f",
+      "content_type": "image/jpeg",
+      "downloaded_at": "2026-12-25T04:50:41Z",
+      "error": "",
+      "extractor": "pillow+tesseract",
+      "text_chars": 263,
+      "warnings": [
+        "低分辨率照片，仅使用能辨认的题型，不转写细小元素。"
+      ],
+      "processed_at": "2026-12-25T04:51:03Z",
+      "visual_review": "低清整页照片，能辨识高等代数、子空间直和、矩阵幂、线性变换、正交化等题目类别。细小矩阵元素不可靠，不转录、不据此给原题答案或公开照片。"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "scope": "selected-courses",
+  "courses": 5,
+  "files": 21,
+  "bytes": 34335470,
+  "text_chars": 210017,
+  "sha256_verified": true,
+  "errors": [],
+  "course_summaries": [
+    {
+      "slug": "public-administration",
+      "files": 2,
+      "bytes": 181760,
+      "text_chars": 17024
+    },
+    {
+      "slug": "biochemistry",
+      "files": 5,
+      "bytes": 32201786,
+      "text_chars": 52411
+    },
+    {
+      "slug": "advanced-algebra",
+      "files": 4,
+      "bytes": 404632,
+      "text_chars": 6765
+    },
+    {
+      "slug": "artificial-intelligence",
+      "files": 4,
+      "bytes": 550500,
+      "text_chars": 102303
+    },
+    {
+      "slug": "archaeology",
+      "files": 6,
+      "bytes": 996792,
+      "text_chars": 31514
+    }
+  ]
+}
