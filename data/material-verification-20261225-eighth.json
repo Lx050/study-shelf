@@ -1,0 +1,41 @@
+{
+  "scope": "selected-courses",
+  "courses": 5,
+  "files": 16,
+  "bytes": 223204247,
+  "text_chars": 162178,
+  "sha256_verified": true,
+  "errors": [],
+  "course_summaries": [
+    {
+      "slug": "mineralogy",
+      "files": 4,
+      "bytes": 41500024,
+      "text_chars": 16337
+    },
+    {
+      "slug": "it-project-management",
+      "files": 5,
+      "bytes": 74681860,
+      "text_chars": 111083
+    },
+    {
+      "slug": "crowds-and-networks",
+      "files": 3,
+      "bytes": 13893369,
+      "text_chars": 27097
+    },
+    {
+      "slug": "heritage-environment",
+      "files": 2,
+      "bytes": 93082741,
+      "text_chars": 284
+    },
+    {
+      "slug": "modern-chinese-history",
+      "files": 2,
+      "bytes": 46253,
+      "text_chars": 7377
+    }
+  ]
+}

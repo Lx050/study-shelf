@@ -14,7 +14,31 @@ def exercise_lab(page,slug):
     """Check the teaching result, not just whether an HTML page opened."""
     hit=lambda css: page.locator(css).click()
     read=lambda css: page.locator(css).inner_text()
-    if slug=='computer-graphics':
+    if slug=='it-project-management':
+        hit('[data-x="4"]'); assert '两条均是' in read('#pathOut')
+        hit('[data-e="even"]'); assert 'SV=EV−PV=0元' in read('#evOut')
+        hit('[data-r="few"]'); assert '样本不足' in read('#goOut')
+    elif slug=='crowds-and-networks':
+        hit('#reset'); hit('#step'); assert '新灯 A、B。' in read('#status')
+        page.select_option('#tie','no'); hit('#step')
+        assert '新灯 A。' in read('#status') and page.locator('#step').is_disabled()
+    elif slug=='mineralogy':
+        page.locator('#samples button').nth(5).click()
+        for i in (1,0,2,3): page.locator('#reveal button').nth(i).click()
+        assert page.locator('#candidates>.tag').count()==2
+        page.select_option('#choice','5'); hit('#judge'); assert '完成：' in read('#feedback')
+    elif slug=='heritage-environment':
+        page.locator('#wb button').nth(1).click(); assert '55.6%' in read('#wetread')
+        page.locator('#wb button').nth(3).click(); assert '停止换算' in read('#wetread')
+        page.locator('#lx button').nth(2).click(); assert read('#lxread strong').startswith('292.5 ')
+    elif slug=='modern-chinese-history':
+        hit('#timelinecheck'); assert '逆序' in read('#timeout')
+        for k in (1,3,2):
+            page.locator('#deckitems .event').nth(k).get_by_role('button',name='上移',exact=False).click()
+        hit('#timelinecheck'); assert '顺序正确' in read('#timeout')
+        page.select_option('#cardpick','0'); page.locator('#choices button').nth(1).click()
+        assert '判断正确' in read('#eout')
+    elif slug=='computer-graphics':
         page.select_option('#height','3'); hit('#next')
         assert '当前 (1,1)' in read('#rline')
         page.select_option('#scan','2'); assert '填入列号：0、1、6、7' in read('#rfill')

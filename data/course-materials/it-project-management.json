@@ -1,0 +1,120 @@
+{
+  "slug": "it-project-management",
+  "title": "IT项目管理",
+  "expected": 5,
+  "downloaded": 5,
+  "processed": 5,
+  "complete": true,
+  "bytes": 74681860,
+  "text_chars": 111083,
+  "status_counts": {
+    "processed_with_warning": 5
+  },
+  "records": [
+    {
+      "id": "00cd0129c38aba1e",
+      "slug": "it-project-management",
+      "source_path": "/【3】学院课程/【117】信息科学技术学院(软件学院)/IT项目管理/2013-2015IT项目管理考题.docx",
+      "name": "2013-2015IT项目管理考题.docx",
+      "source_page": "",
+      "download_url": "",
+      "local_file": ".course-data/it-project-management/originals/00cd0129c38aba1e-2013-2015IT项目管理考题.docx",
+      "processed_text": ".course-data/it-project-management/processed/00cd0129c38aba1e.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 15854,
+      "sha256": "1e9db459dbf46c5bd16d84f78780e9d187d4780d340c05894373b51d0473086a",
+      "content_type": "application/octet-stream",
+      "downloaded_at": "2026-12-25T07:50:59Z",
+      "text_chars": 66,
+      "extractor": "selective offline review",
+      "warnings": [
+        "仅对文档正文检查“范围、WBS、成本、质量”四个术语是否出现，不保存题干和作答、不用作本课题源，不据此推断考查频率。"
+      ]
+    },
+    {
+      "id": "05253c0040f689b8",
+      "slug": "it-project-management",
+      "source_path": "/【3】学院课程/【117】信息科学技术学院(软件学院)/IT项目管理/IT项目管理.7z",
+      "name": "IT项目管理.7z",
+      "source_page": "",
+      "download_url": "",
+      "local_file": ".course-data/it-project-management/originals/05253c0040f689b8-IT项目管理.7z",
+      "processed_text": ".course-data/it-project-management/processed/05253c0040f689b8.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 63548865,
+      "sha256": "59dfd181e97f967a605fe8f39c83bc729e236784c544b5fe2b72dcbb13bc65ce",
+      "content_type": "application/octet-stream",
+      "downloaded_at": "2026-12-25T07:51:43Z",
+      "text_chars": 99316,
+      "extractor": "selective offline review",
+      "warnings": [
+        "23个文件成员，抽取01、05、06、07、11、12六份PPT文本记录并抽读约束权衡、范围验证、依赖与关键路径、挣值、风险和外购段落；未完整阅读全部幻灯片，未使用同包试卷或答案。"
+      ]
+    },
+    {
+      "id": "3118607a3749c0b3",
+      "slug": "it-project-management",
+      "source_path": "/【3】学院课程/【117】信息科学技术学院(软件学院)/IT项目管理/2019IT项目管理期末试卷.zip",
+      "name": "2019IT项目管理期末试卷.zip",
+      "source_page": "",
+      "download_url": "",
+      "local_file": ".course-data/it-project-management/originals/3118607a3749c0b3-2019IT项目管理期末试卷.zip",
+      "processed_text": ".course-data/it-project-management/processed/3118607a3749c0b3.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 6036782,
+      "sha256": "cfb8b85183b25096555de4fb65cbf1d0d7666549332ef5aa52caffa1302a630a",
+      "content_type": "application/zip",
+      "downloaded_at": "2026-12-25T07:51:04Z",
+      "text_chars": 41,
+      "extractor": "selective offline review",
+      "warnings": [
+        "仅核对文件指纹和容器内三张图片的类型、大小；没有打开图像或识别文字，不判断考点，不提供试卷或答案。"
+      ]
+    },
+    {
+      "id": "52408e4f6ab03529",
+      "slug": "it-project-management",
+      "source_path": "/【3】学院课程/【117】信息科学技术学院(软件学院)/IT项目管理/IT项目管理.zip",
+      "name": "IT项目管理.zip",
+      "source_page": "",
+      "download_url": "",
+      "local_file": ".course-data/it-project-management/originals/52408e4f6ab03529-IT项目管理.zip",
+      "processed_text": ".course-data/it-project-management/processed/52408e4f6ab03529.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 4560923,
+      "sha256": "24eee1e0040607a23fe10f1a1cf4a0695ed7001e3bca436ae08a53e4bbecbfc0",
+      "content_type": "application/zip",
+      "downloaded_at": "2026-12-25T07:52:19Z",
+      "text_chars": 1756,
+      "extractor": "selective offline review",
+      "warnings": [
+        "20个文件成员，仅抽读《项目管理复习.docx》中WBS、风险排序、沟通与整体变更控制的条目。试卷、图片和答案均不采用；其中旧版知识地图不作为本课现行标准。"
+      ]
+    },
+    {
+      "id": "566406c17bf2b97e",
+      "slug": "it-project-management",
+      "source_path": "/【3】学院课程/【117】信息科学技术学院(软件学院)/IT项目管理/IT项目管理知识总结.pdf",
+      "name": "IT项目管理知识总结.pdf",
+      "source_page": "",
+      "download_url": "",
+      "local_file": ".course-data/it-project-management/originals/566406c17bf2b97e-IT项目管理知识总结.pdf",
+      "processed_text": ".course-data/it-project-management/processed/566406c17bf2b97e.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 519436,
+      "sha256": "fccf065f86c87613d070fadb70a99a5ff0d8ed7405cd0a914d8ac74dee0db3b9",
+      "content_type": "application/pdf",
+      "downloaded_at": "2026-12-25T07:51:22Z",
+      "text_chars": 9904,
+      "extractor": "selective offline review",
+      "warnings": [
+        "共17页，抽取第1、5–12、15–17页，阅读临时项目与运营、范围/WBS、依赖与成本、沟通风险及采购相关段落。第9–10页挣值的时间解释另用 NASA 核对：以金额计的 SV 不是天数。未将旧版过程数当现行考试口径。"
+      ]
+    }
+  ]
+}

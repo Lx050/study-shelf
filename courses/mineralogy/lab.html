@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#153d3a"><title>标本观察台 · 矿物学</title>
+<style>
+:root{font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif;color:#193731;background:#f2f1e8;--teal:#124c45;--line:#c7cfc4;--card:#fbfbf5}*{box-sizing:border-box}body{margin:0}a{color:#16564c;text-underline-offset:3px}main,nav{max-width:1100px;margin:auto;padding:0 clamp(14px,3.5vw,44px)}nav{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:54px}nav a{padding:9px 0}header{background:#173b36;color:#f3f0df;padding:clamp(20px,4vw,46px) 0 24px} header>div{max-width:1100px;padding:0 clamp(14px,3.5vw,44px);margin:auto} small,.k{font-weight:700;letter-spacing:.07em;color:#446156}header small{color:#c5d8bf}h1{font-family:serif;margin:5px 0;font-size:clamp(1.9rem,5vw,3.2rem)}h2{font-size:1.17rem;margin:0 0 8px}p{margin:.45rem 0}.lede{max-width:46em}.strip,.pick{display:flex;flex-wrap:wrap;gap:7px}.strip{margin:18px 0}button,select{font:inherit;color:#163d35;min-height:44px;touch-action:manipulation;border-radius:7px;border:1px solid #829a88;background:#f9fbf4;padding:6px 11px;cursor:pointer}button:hover,select:hover{border-color:#123e36;background:#e8eee2}button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #bb621b;outline-offset:3px}button[aria-pressed=true],button.primary{background:#184f48;color:white;border-color:#184f48}.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:16px}.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(13px,2.3vw,24px);min-width:0}.stage{background:#103a35;border-radius:12px;position:relative;color:#d1e2ce;overflow:hidden;margin:10px 0}.stage svg{width:100%;display:block;max-height:230px}.stage figcaption{padding:0 13px 10px;font-size:.84rem}.record{border-top:1px solid var(--line);padding:8px 0}.record b{display:block}.labels{color:#20564b;font-size:.92rem}.tag{background:#e0e8d9;display:inline-flex;padding:3px 8px;border-radius:5px;margin:2px 4px 2px 0}.result{background:#e9ede1;border-left:4px solid #688773;border-radius:3px;padding:10px 12px;margin:10px 0;min-height:44px}details{background:#f9faf3;border:1px solid var(--line);border-radius:10px;margin:12px 0;padding:10px 15px}summary{font-weight:650;cursor:pointer}dl{margin:8px 0}dt{font-weight:bold}dd{margin:0 0 8px}.foot{margin:12px 0 25px;color:#415e53}.key{display:flex;align-items:end;gap:8px;flex-wrap:wrap}label{display:grid;gap:2px}figure{margin:0} @media(max-width:720px){.cols{grid-template-columns:1fr}.stage svg{max-height:170px}.strip{gap:5px}.strip button{flex:1 1 28%}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style></head><body><nav><a href="./guide.html">← 矿物学讲义</a><a href="./practice.html">闭卷自测 →</a></nav><header><div><small>FIELD NOTES　/　MINERALOGY</small><h1>标本观察台</h1><p class="lede">一颗透明晶体可能有好几个名字。轮流翻开检测卡，看哪一条记录真的排除了候选，然后给出能被证据支持的结论。</p></div></header><main>
+<p class="foot">这里的六件标本是教学设定，不是真实样品照片。所有“测量”均为查看预设记录；不需刻划、尝味或处理实物。候选只限下方五张参考卡，现实样品还需独立复核。</p>
+<div id="samples" class="strip" role="group" aria-label="选择虚拟标本"></div><div class="cols"><section class="panel"><small id="serial"></small><h2 id="title">标本记录</h2><figure class="stage"><svg viewBox="0 0 470 210" role="img" aria-labelledby="geom"><title id="geom">标本证据模式图</title><defs><pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="#b6cdb2" opacity=".13"/></pattern></defs><rect width="470" height="210" fill="url(#grid)"/><g id="diagram"></g></svg><figcaption id="cap"></figcaption></figure>
+<h2>① 翻开观测卡</h2><div id="reveal" class="pick" role="group" aria-label="开启不同性质的记录"></div><div id="records" aria-live="polite"></div></section>
+<section class="panel"><small>DIFFERENTIAL　/　证据筛选</small><h2>② 看候选如何变化</h2><p>筛选器只排除与已揭示记录冲突的参考卡，不给概率。没有记录≠性质不存在。</p><p class="labels" id="count" aria-live="polite"></p><div id="candidates"></div>
+<h2 style="margin-top:1.4em">③ 提交你的判断</h2><p>先选一个答案，再写出能支持它的证据。单条强证据也可以唯一排除，但本站要求再找一类记录交叉核对。</p><div class="key"><label>当前判断<select id="choice"></select></label><button id="judge" class="primary" type="button">核对判断</button></div>
+<p id="feedback" class="result" aria-live="polite">尚未提交。先翻开一条观测记录。</p><div class="pick"><button id="restart" type="button">重看本标本</button><button id="next" type="button">下一标本 →</button></div><p id="progress" class="labels"></p></section></div>
+<details><summary>五张候选参考卡 · 为什么能排除？</summary><dl><dt>石盐 NaCl</dt><dd>常见透明或半透明、玻璃光泽；硬度约 2–2.5，三组直角解理。Na 与 Cl 是元素符号。</dd><dt>萤石 CaF₂</dt><dd>玻璃光泽，多色；硬度 4，四组八面体方向的完全解理。外形方正不等于只有三组解理。</dd><dt>方解石 CaCO₃</dt><dd>常见浅色、玻璃光泽；硬度 3，三组明显解理不按直角相交。CO₃ 是碳酸根。</dd><dt>石英 SiO₂</dt><dd>可呈多色、玻璃光泽；硬度 7，无明显解理，常见贝壳状断口。在本台不靠颜色单独认矿。</dd><dt>石墨 C</dt><dd>典型深灰至黑、不透明；硬度约 1–2，明显层状解理。这里用性质组合识别，不把任意黑色物质叫石墨。</dd></dl></details>
+<details><summary>给教师与自学者：如何读这个模型</summary><p>观测卡是对同一编号、同一矿物颗粒的理想记录。“未测”不排除任何候选；已知硬度区间时，只排除不相容者。F 的原始记录故意不足，正确完成方式不是猜一个矿名。本次进度只在当前页面内保存。</p></details><p class="foot"><a href="./guide.html#m04">回到第 4 讲：解理与硬度</a> · <a href="./guide.html#m08">第 8 讲：证据与时间线</a></p></main>
+<script>
+'use strict';
+const names=['石盐','萤石','方解石','石英','石墨'], keys=['光学','硬度','破面','化学组成'],all=[0,1,2,3,4],glass=[0,1,2,3],s=x=>[x];
+const specimens=[
+[ ['透明，玻璃光泽，颜色很浅。',glass],['约 2–2.5；卡片确认它能被方解石刻伤。',[0,4]],['三组平整破裂面，互相近直角。',s(0)],['NaCl：钠与氯的理想比例为 1∶1。',s(0)] ],
+[ ['浅紫透明、玻璃光泽。单凭色调不排除其他非金属参考卡。',glass],['硬度为 4，在本参考表中只对应一项。',s(1)],['可重复辨认四组解理，对应八面体的四对平行面。',s(1)],['CaF₂：钙与氟的理想比例为 1∶2。',s(1)] ],
+[ ['透明、玻璃光泽，不以颜色断定。',glass],['硬度约 7，可刻伤硬度 6 的正长石。',s(3)],['破面呈弯曲的贝壳状，未见明确解理。',s(3)],['SiO₂：硅与氧的理想比例为 1∶2。',s(3)] ],
+[ ['白色半透明、玻璃光泽。',glass],['硬度为 3，在本参考表中只对应一项。',s(2)],['三组明显平面，但组间不成直角。',s(2)],['CaCO₃：含碳酸根，不是卤化物。',s(2)] ],
+[ ['暗灰色、不透明、有金属至亚金属光泽。',s(4)],['硬度约 1–2。考虑区间边界，也保留了硬度可能接近 2 的石盐。',[0,4]],['薄片沿一组平行面分离。',s(4)],['仅见元素 C。只在本五张参考卡中筛选；放到开放集合仍可能有其他碳的结构。',s(4)] ],
+[ ['带浅紫色、透明、玻璃光泽；颜色不单独作为排除依据。',glass],['只确认高于方解石（H>3），没有上界。',[1,3]],['破面未记录，旧卡无此项，不能推定“没有解理”。',all],['没有成分数据。未知不等于不含某种元素。',all] ]
+];
+const $=id=>document.getElementById(id),letters='ABCDEF';let at=0;const states=specimens.map(()=>({open:[],done:false,feedback:''}));
+function button(t,fn){const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=fn;return b}
+function att(b,on){b.setAttribute('aria-pressed',String(on))}
+function options(){const sel=$('choice');[...names,'证据不足，暂不定名'].forEach((n,i)=>{const o=document.createElement('option');o.value=i;o.textContent=n;sel.append(o)});sel.value=5}
+const arts=[
+'<g stroke="#dcebdc" stroke-width="2"><path fill="#84b8a8" d="M147 65l87-35 86 36-86 37z"/><path fill="#3f8076" d="M147 65l87 38v85l-87-41z"/><path fill="#60978b" d="M234 103l86-37v80l-86 42z"/></g>',
+'<g fill="#a19ac1" stroke="#e2ddec" stroke-width="2"><path d="M232 18l-99 92 97 78 104-79z"/><path fill="#716e9d" d="M232 18l0 100 102-9z"/><path fill="#544e77" d="M232 118l-2 70 104-79z"/><path fill="#b9b3d1" d="M133 110l99 8V18z"/></g>',
+'<g fill="none" stroke="#b8dfd1" stroke-width="3"><path d="M117 147Q126 44 239 42q61 0 105 61"/><path d="M135 151Q156 59 243 61q51 1 87 52"/><path d="M158 154q20-79 88-77 39 0 64 45"/><path d="M182 153q17-59 63-58 28 0 47 34"/></g>',
+'<g stroke="#f0e7cb" stroke-width="2"><path fill="#cab388" d="M112 80l100-36 127 23-103 37z"/><path fill="#9d9b71" d="M112 80l124 24 44 69-124-23z"/><path fill="#74815f" d="M236 104l103-37 44 68-103 38z"/></g>',
+'<g fill="#425858" stroke="#afc4b6" stroke-width="2">'+Array.from({length:5},(_,i)=>'<path d="M130 '+(91+i*14)+'l100-43 104 28-104 45z"/>').join('')+'</g>'];
+const before='<g fill="none" stroke="#b3cebd" stroke-width="2" stroke-dasharray="5 6"><ellipse cx="235" cy="104" rx="103" ry="71"/><path d="M115 104h240M235 29v150"/></g><text x="235" y="111" text-anchor="middle" fill="#e8f0d8" font-size="21">破面记录未展开</text>';
+function render(){
+ const st=states[at],ds=specimens[at]; $('serial').textContent='CABINET '+letters[at]+' / 06';$('title').textContent='标本 '+letters[at]+' · 匿名卡';
+ [...$('samples').children].forEach((b,i)=>{att(b,i===at);b.textContent=(states[i].done?'✓ ':'')+'标本 '+letters[i]});
+ [...$('reveal').children].forEach((b,i)=>{att(b,st.open.includes(i));b.textContent=(st.open.includes(i)?'✓ ':'＋ ')+keys[i]});
+ $('records').replaceChildren();for(const i of st.open){const row=document.createElement('div');row.className='record';const strong=document.createElement('b');strong.textContent=keys[i];row.append(strong,ds[i][0]);$('records').append(row)}
+ const has=st.open.includes(2),fig=has&&at<5;$('diagram').innerHTML=fig?arts[at]:before;$('geom').textContent=fig?'破面模式图：'+ds[2][0]:'破面暂无可用模式图';if(has&&!fig)$('diagram').querySelector('text').textContent='此标本缺破面记录';
+ $('cap').textContent=fig?'按已开记录画的破面示意，非外部晶形或实物照片。':'翻开破面卡后，有可用取向才显示模式图。';
+ const remaining=all.filter(n=>st.open.every(i=>ds[i][1].includes(n)));$('candidates').replaceChildren();for(const i of remaining){const span=document.createElement('span');span.className='tag';span.textContent=names[i];$('candidates').append(span)}
+ $('count').textContent='已翻 '+st.open.length+' / 4 类记录 · 仍相容 '+remaining.length+' / 5 个候选';$('feedback').textContent=st.feedback||'尚未提交。先翻开一条观测记录。';$('progress').textContent='已完成 '+states.filter(x=>x.done).length+' / 6 件。';
+ return remaining}
+function change(i){at=i;$('choice').value=5;render()}function grade(){const r=render(),st=states[at],guess=Number($('choice').value),distinct=st.open.filter(i=>specimens[at][i][1].length<5).length;
+ if(!st.open.length)st.feedback='还没有观察依据。请先开启一条记录。';
+ else if(guess===5&&r.length>1){if(at===5&&st.open.length===4){st.done=true;st.feedback='完成：萤石与石英都能解释现有证据。最有用的补充是硬度上界或解理记录，不可替残缺档案补答案。'}else st.feedback='目前不定名是合理的。下一步找能区分剩余候选的记录，再决定能否结案。'}
+ else if(r.length===1&&guess===r[0]){if(distinct>=2){st.done=true;st.feedback='完成：在五个候选内支持'+names[guess]+'，已核对至少两类有效记录。'}else st.feedback='这个候选相容且已唯一。请再翻一类有效性质，检查结论是否自洽。'}
+ else if(guess<5&&!r.includes(guess))st.feedback='与记录冲突：'+keys[st.open.find(i=>!specimens[at][i][1].includes(guess))]+'这一项已经排除了'+names[guess]+'。';
+ else st.feedback=r.length>1?'仍有多个候选相容；猜中一种可能也不等于唯一确定。':'五张参考卡里只剩一项相容，请检查候选和原始观测。';render()}
+for(let i=0;i<6;i++)$('samples').append(button('标本 '+letters[i],()=>change(i)));keys.forEach((k,i)=>$('reveal').append(button(k,()=>{const st=states[at];if(!st.open.includes(i)){st.open.push(i);st.feedback='新记录已列出，先看候选是否减少。'}render()})));
+$('judge').onclick=grade;$('next').onclick=()=>change((at+1)%6);$('restart').onclick=()=>{states[at]={open:[],done:false,feedback:''};change(at)};options();render();
+</script></body></html>

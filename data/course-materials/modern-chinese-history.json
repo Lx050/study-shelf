@@ -1,0 +1,61 @@
+{
+  "slug": "modern-chinese-history",
+  "title": "中国近现代史纲要",
+  "expected": 2,
+  "downloaded": 2,
+  "processed": 2,
+  "bytes": 46253,
+  "text_chars": 7377,
+  "status_counts": {
+    "processed": 2
+  },
+  "complete": true,
+  "records": [
+    {
+      "id": "3e36023386e45570",
+      "slug": "modern-chinese-history",
+      "source_path": "/【1】中国特色课程(毛概马原)/近代史/名词解释.docx",
+      "name": "名词解释.docx",
+      "source_page": "",
+      "download_url": "",
+      "local_file": ".course-data/modern-chinese-history/originals/3e36023386e45570-名词解释.docx",
+      "processed_text": ".course-data/modern-chinese-history/processed/3e36023386e45570.txt",
+      "download_status": "downloaded",
+      "process_status": "processed",
+      "size": 18922,
+      "sha256": "b0f60aae56e48dbd9d362140363724b7f6712e1e52de75135d33d5645a408d74",
+      "content_type": "application/octet-stream",
+      "downloaded_at": "2026-12-25T07:50:29Z",
+      "error": "",
+      "extractor": "python-docx",
+      "paragraphs": 23,
+      "tables": 0,
+      "warnings": [],
+      "processed_at": "2026-12-25T07:51:08Z",
+      "text_chars": 2393
+    },
+    {
+      "id": "0d6f371ae181996b",
+      "slug": "modern-chinese-history",
+      "source_path": "/【1】中国特色课程(毛概马原)/近代史/课后题.docx",
+      "name": "课后题.docx",
+      "source_page": "",
+      "download_url": "",
+      "local_file": ".course-data/modern-chinese-history/originals/0d6f371ae181996b-课后题.docx",
+      "processed_text": ".course-data/modern-chinese-history/processed/0d6f371ae181996b.txt",
+      "download_status": "downloaded",
+      "process_status": "processed",
+      "size": 27331,
+      "sha256": "7431d6837b358833d9aa6cfe80efba44a632b196862a702182aa248de9903db4",
+      "content_type": "application/octet-stream",
+      "downloaded_at": "2026-12-25T07:50:29Z",
+      "error": "",
+      "extractor": "python-docx",
+      "paragraphs": 96,
+      "tables": 0,
+      "warnings": [],
+      "processed_at": "2026-12-25T07:51:08Z",
+      "text_chars": 4984
+    }
+  ]
+}

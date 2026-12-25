@@ -1,0 +1,92 @@
+{
+  "slug": "crowds-and-networks",
+  "title": "人群与网络",
+  "expected": 3,
+  "downloaded": 3,
+  "processed": 3,
+  "complete": true,
+  "status_counts": {
+    "processed_with_warning": 3
+  },
+  "bytes": 13893369,
+  "text_chars": 27097,
+  "records": [
+    {
+      "id": "d5adaf13e58cd3ee",
+      "slug": "crowds-and-networks",
+      "name": "2018人群与网络期末考试要点（某学姐回忆）.docx",
+      "source_path": "/【3】学院课程/【117】信息科学技术学院(软件学院)/人群与网络/2018人群与网络期末考试要点（某学姐回忆）.docx",
+      "source_page": "",
+      "download_url": "",
+      "local_file": ".course-data/crowds-and-networks/originals/d5adaf13e58cd3ee-2018人群与网络期末考试要点（某学姐回忆）.docx",
+      "processed_text": ".course-data/crowds-and-networks/processed/d5adaf13e58cd3ee.txt",
+      "size": 13812,
+      "sha256": "1d7db8209068742d6dff3ead2c71f9ba4de30709f531a599c2b41a485ca12245",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "warnings": [
+        "通读可提取的简短回忆，只用于比对聚集、同质、拍卖、投票和级联等主题；它不是教师公布的范围或答案，不提供下载。"
+      ],
+      "extractor": "OOXML paragraph text; student recollections are non-authoritative",
+      "text_chars": 205
+    },
+    {
+      "id": "2a53466da239b150",
+      "slug": "crowds-and-networks",
+      "name": "2019人群与网络期末试卷.zip",
+      "source_path": "/【3】学院课程/【117】信息科学技术学院(软件学院)/人群与网络/2019人群与网络期末试卷.zip",
+      "source_page": "",
+      "download_url": "",
+      "local_file": ".course-data/crowds-and-networks/originals/2a53466da239b150-2019人群与网络期末试卷.zip",
+      "processed_text": ".course-data/crowds-and-networks/processed/2a53466da239b150.txt",
+      "size": 8567331,
+      "sha256": "7eb0f5920b840e938dffb856780ec75b935381f875b7e973d4417387514451e5",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "warnings": [
+        "压缩包核出四张 PNG，逐一记录文件摘要和尺寸。只核归档结构，未逐题辨读，更不以照片推定官方答案；不在练习中引用，不公开原件。"
+      ],
+      "members": 4,
+      "extractor": "ZIP manifest, member hashes and PNG dimensions only; no exam questions read",
+      "text_chars": 403,
+      "image_dimensions": [
+        [
+          4032,
+          3024
+        ],
+        [
+          4032,
+          3024
+        ],
+        [
+          4032,
+          3024
+        ],
+        [
+          4032,
+          3024
+        ]
+      ]
+    },
+    {
+      "id": "23d7e827a8c07248",
+      "slug": "crowds-and-networks",
+      "name": "计科-《人群与网络》总复习.pptx",
+      "source_path": "/【3】学院课程/【117】信息科学技术学院(软件学院)/人群与网络/计科-《人群与网络》总复习.pptx",
+      "source_page": "",
+      "download_url": "",
+      "local_file": ".course-data/crowds-and-networks/originals/23d7e827a8c07248-计科-《人群与网络》总复习.pptx",
+      "processed_text": ".course-data/crowds-and-networks/processed/23d7e827a8c07248.txt",
+      "size": 5312226,
+      "sha256": "bcacfaa2f8ee2309d4878205ffd6dfad90303c0015dd1c35d11978cbc1297eb3",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "warnings": [
+        "188 页幻灯片提取可读文字；重点抽读第 4、9、12、16、20、23、25、54、59、63至67、88、117、138、141、185、187 页。用于概念和题型，图像与公式未逐页核验，非整门课程逐页转录。"
+      ],
+      "pages": 188,
+      "extractor": "OOXML slide text; chapter coverage and selected explanations read",
+      "text_chars": 26489
+    }
+  ]
+}

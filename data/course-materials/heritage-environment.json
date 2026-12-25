@@ -1,0 +1,78 @@
+{
+  "slug": "heritage-environment",
+  "title": "文物保存环境概论",
+  "expected": 2,
+  "downloaded": 2,
+  "processed": 2,
+  "complete": true,
+  "status_counts": {
+    "processed_with_warning": 2
+  },
+  "bytes": 93082741,
+  "text_chars": 284,
+  "records": [
+    {
+      "id": "bca8000a74bd2d5d",
+      "slug": "heritage-environment",
+      "name": "24环境.jpeg",
+      "source_path": "/【3】学院课程/【119】文化遗产学院/文物保存环境概论/24环境.jpeg",
+      "source_page": "",
+      "download_url": "",
+      "local_file": ".course-data/heritage-environment/originals/bca8000a74bd2d5d.jpeg",
+      "processed_text": ".course-data/heritage-environment/processed/bca8000a74bd2d5d.txt",
+      "size": 150380,
+      "sha256": "696b7f9b62b01f9d8a5e2c2bb18af259e6993a886d11ea2c9e34e09166aea270",
+      "text_chars": 107,
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "extractor": "逐图目视检查与主题记录；非标准答案",
+      "warnings": [
+        "逐张看过 1 张个人复习关键词截图，只用于线索，如干湿球、盐结晶、辐射、缓冲和 Oddy。没有正式卷面、阅卷口径或完整解答，不能推断考试年份和分值。方法另与大都会艺术博物馆的材料筛查说明核对，不转载其原题或图片。"
+      ],
+      "error": null
+    },
+    {
+      "id": "5cd605ddeffbd805",
+      "slug": "heritage-environment",
+      "name": "文物保存环境基础_--_杨璐，黄建华著_--_2015_--_北京：科学出版社_1721317482261_0.pdf",
+      "source_path": "/【3】学院课程/【119】文化遗产学院/文物保存环境概论/文物保存环境基础_--_杨璐，黄建华著_--_2015_--_北京：科学出版社_1721317482261_0.pdf",
+      "source_page": "",
+      "download_url": "",
+      "local_file": ".course-data/heritage-environment/originals/5cd605ddeffbd805.pdf",
+      "processed_text": ".course-data/heritage-environment/processed/5cd605ddeffbd805.txt",
+      "size": 92932361,
+      "sha256": "0cc90d9e20024cccfe5d8c535ae0a7b279814c8f84214bf1d6d63c0558a13c3b",
+      "text_chars": 177,
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "extractor": "人工视觉抽读与原创核验摘要；非全文 OCR",
+      "warnings": [
+        "2015 年《文物保存环境基础》为 213 页影印 PDF，无全书通读之意。视觉核对 PDF 第 3–10 页（题名、前言、目录及绪论开头）和第 28、72、85、92、103、140、163、176、180、185、194、201 页；对应温度、湿胀、湿度表征、干湿球、缓冲、光敏与测光、颗粒及气体、采样和污染防控。扫描页题图和原文不重发，数值另设。"
+      ],
+      "error": null,
+      "pages": 213,
+      "reviewed_pdf_pages": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        28,
+        72,
+        85,
+        92,
+        103,
+        140,
+        163,
+        176,
+        180,
+        185,
+        194,
+        201
+      ]
+    }
+  ]
+}
