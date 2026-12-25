@@ -14,7 +14,26 @@ def exercise_lab(page,slug):
     """Check the teaching result, not just whether an HTML page opened."""
     hit=lambda css: page.locator(css).click()
     read=lambda css: page.locator(css).inner_text()
-    if slug=='cpp':
+    if slug=='compiler-principles':
+        for expression, result in [('2+3*4','14'),('(2+3)*4','20')]:
+            hit(f'[data-demo="{expression}"]'); hit('#end'); assert result in read('#result')
+        hit('[data-demo="2+*4"]'); hit('#end'); assert '3' in read('#status')
+    elif slug=='java':
+        page.locator('#den').fill('0'); hit('#calc')
+        assert 'ArithmeticException' in read('#math') and 'Infinity' in read('#math')
+        page.locator('#den').fill('2'); hit('#calc'); assert 'ArithmeticException' not in read('#math')
+    elif slug=='human-computer-interaction':
+        assert '280.0' in read('#modelOut'); hit('#small'); assert '380.0' in read('#modelOut')
+        page.select_option('#case','lostYes'); hit('#submit'); page.locator('#resolve').wait_for()
+        assert '结果未知' in read('#state'); hit('#resolve'); assert '5月18日' in read('#state')
+    elif slug=='immovable-heritage-conservation':
+        assert '各期可见区' in read('#grData'); hit('#common')
+        assert '共同可见区' in read('#grData') and page.locator('#common').get_attribute('aria-pressed')=='true'
+    elif slug=='economics-principles':
+        hit('#reset'); hit('#ap'); hit('#ap'); hit('#bp'); hit('#bp')
+        assert '累计 17 元' in read('#pr') and page.locator('#ap').is_disabled()
+        hit('#t1'); assert page.locator('#tr').is_visible()
+    elif slug=='cpp':
         hit('#next'); hit('#next')
         assert read('#orig')=='3' and read('#param')=='5'
         hit('[data-ref="1"]'); hit('#next'); hit('#next')
@@ -187,12 +206,12 @@ def main():
                 assert page.url.endswith('/guide.html#rush')
                 assert page.locator('section#rush').is_visible()
                 # The final shelf links arrive at a plan with real module jumps, not a file list.
-                link=page.locator('#rush tbody a').first
+                link=page.locator('#rush a[href^="#m"]').first
                 link.click();mod=page.url.rsplit('#',1)[1]
                 assert page.locator(f'article[id="{mod}"]').count()==1,mod
                 page.locator(f'article[id="{mod}"] summary').first.click()
                 assert page.locator(f'article[id="{mod}"] details[open]').count()>=1
-                cite=page.locator(f'article[id="{mod}"] .source-cite').first;cite.click()
+                cite=page.locator(f'article[id="{mod}"] a[href^="#src-"]').first;cite.click()
                 assert page.url.startswith(course_url+'guide.html#src-'),page.url
                 assert page.locator(':target').is_visible()
                 page.goto(url+'/');page.locator('#query').fill(term)
@@ -200,7 +219,8 @@ def main():
                 assert page.url==course_url+'guide.html'
                 assert term in page.locator('h1').inner_text()
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(w,slug,'guide')
-                page.get_by_role('link',name='互动练习').click()
+                if stud.get('source_mode') != 'primary-web-original':
+                    page.get_by_role('link',name='互动练习').click()
                 page.locator('#local-tools a[href="%s"]'%lab).click()
                 assert page.url==course_url+lab and page.locator('h1').is_visible()
                 assert page.locator('button').count()>0,(slug,'no actionable lab controls')

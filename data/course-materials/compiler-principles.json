@@ -1,0 +1,276 @@
+{
+  "slug": "compiler-principles",
+  "title": "编译原理",
+  "expected": 6,
+  "downloaded": 6,
+  "processed": 6,
+  "bytes": 41439529,
+  "text_chars": 61599,
+  "status_counts": {
+    "processed": 2,
+    "processed_with_warning": 4
+  },
+  "complete": true,
+  "records": [
+    {
+      "id": "7f9a1025396f5a87",
+      "slug": "compiler-principles",
+      "source_path": "/【3】学院课程/【117】信息科学技术学院(软件学院)/编译原理/最全的编译原理知识点--完美总结.pdf",
+      "name": "最全的编译原理知识点--完美总结.pdf",
+      "local_file": ".course-data/compiler-principles/originals/7f9a1025396f5a87-最全的编译原理知识点--完美总结.pdf",
+      "processed_text": ".course-data/compiler-principles/processed/7f9a1025396f5a87.txt",
+      "download_status": "downloaded",
+      "size": 560210,
+      "sha256": "6b98e072f197a7f74f01ae345df5bf1bf4c5514a4c0476020d8253387ae0ac80",
+      "downloaded_at": "2026-12-25T05:50:42.911294+00:00",
+      "extractor": "PyMuPDF text",
+      "warnings": [],
+      "error": "",
+      "process_status": "processed",
+      "text_chars": 30644,
+      "processed_at": "2026-12-25T05:56:45.509790+00:00",
+      "pages": 22
+    },
+    {
+      "id": "f323efb946da6e2a",
+      "slug": "compiler-principles",
+      "source_path": "/【3】学院课程/【117】信息科学技术学院(软件学院)/编译原理/编译原理-引论.pptx",
+      "name": "编译原理-引论.pptx",
+      "local_file": ".course-data/compiler-principles/originals/f323efb946da6e2a-编译原理-引论.pptx",
+      "processed_text": ".course-data/compiler-principles/processed/f323efb946da6e2a.txt",
+      "download_status": "downloaded",
+      "size": 1830895,
+      "sha256": "95c4ba66a6edfbdea3b7dde7d29b8c4aaa6b92a3004f05f86fa15bbd2b919f58",
+      "downloaded_at": "2026-12-25T05:50:41.845161+00:00",
+      "extractor": "OOXML 顺序读取 slide 文本",
+      "warnings": [],
+      "error": "",
+      "process_status": "processed",
+      "text_chars": 10504,
+      "processed_at": "2026-12-25T05:56:45.509926+00:00",
+      "pages": 82
+    },
+    {
+      "id": "47cbc939aaca0a8c",
+      "slug": "compiler-principles",
+      "source_path": "/【3】学院课程/【117】信息科学技术学院(软件学院)/编译原理/19秋计科编译原理期中.jpg",
+      "name": "19秋计科编译原理期中.jpg",
+      "local_file": ".course-data/compiler-principles/originals/47cbc939aaca0a8c-19秋计科编译原理期中.jpg",
+      "processed_text": ".course-data/compiler-principles/processed/47cbc939aaca0a8c.txt",
+      "download_status": "downloaded",
+      "size": 50573,
+      "sha256": "00b675e99cd2001dc09068dd604737e960564a0b7a1cafc3ac0022cca785f318",
+      "downloaded_at": "2026-12-25T05:50:41.415204+00:00",
+      "extractor": "逐图人工核读，保留不含个人信息的题型记录",
+      "warnings": [
+        "图像不做逐字转录；不核验手写答案。"
+      ],
+      "error": "",
+      "process_status": "processed_with_warning",
+      "text_chars": 85,
+      "processed_at": "2026-12-25T05:56:45.510002+00:00",
+      "images_reviewed": 1
+    },
+    {
+      "id": "ae3072f52e452247",
+      "slug": "compiler-principles",
+      "source_path": "/【3】学院课程/【117】信息科学技术学院(软件学院)/编译技术/2019编译技术期末试卷.zip",
+      "name": "2019编译技术期末试卷.zip",
+      "local_file": ".course-data/compiler-principles/originals/ae3072f52e452247-2019编译技术期末试卷.zip",
+      "processed_text": ".course-data/compiler-principles/processed/ae3072f52e452247.txt",
+      "download_status": "downloaded",
+      "size": 3677975,
+      "sha256": "6d032c1659f549f86000dae6647505e7fd03a81961b1824fef5baea6ee3e49fb",
+      "downloaded_at": "2026-12-25T05:50:42.054889+00:00",
+      "extractor": "逐图人工核读，保留不含个人信息的题型记录",
+      "warnings": [
+        "图像不做逐字转录；不核验手写答案。"
+      ],
+      "error": "",
+      "process_status": "processed_with_warning",
+      "text_chars": 103,
+      "processed_at": "2026-12-25T05:56:45.510053+00:00",
+      "images_reviewed": 2
+    },
+    {
+      "id": "f3c449719fd422c8",
+      "slug": "compiler-principles",
+      "source_path": "/【3】学院课程/【117】信息科学技术学院(软件学院)/编译原理/19秋计科编译原理期末.zip",
+      "name": "19秋计科编译原理期末.zip",
+      "local_file": ".course-data/compiler-principles/originals/f3c449719fd422c8-19秋计科编译原理期末.zip",
+      "processed_text": ".course-data/compiler-principles/processed/f3c449719fd422c8.txt",
+      "download_status": "downloaded",
+      "size": 93313,
+      "sha256": "33ceb6a696889ecf66d4483983b774b031e72037c3e174f654b349b8d023c4e2",
+      "downloaded_at": "2026-12-25T05:50:42.677060+00:00",
+      "extractor": "逐图人工核读，保留不含个人信息的题型记录",
+      "warnings": [
+        "图像不做逐字转录；不核验手写答案。"
+      ],
+      "error": "",
+      "process_status": "processed_with_warning",
+      "text_chars": 92,
+      "processed_at": "2026-12-25T05:56:45.510097+00:00",
+      "images_reviewed": 2
+    },
+    {
+      "id": "7f2a4f0cb8aa0444",
+      "slug": "compiler-principles",
+      "source_path": "/【3】学院课程/【117】信息科学技术学院(软件学院)/编译原理/编译原理课后习题.rar",
+      "name": "编译原理课后习题.rar",
+      "local_file": ".course-data/compiler-principles/originals/7f2a4f0cb8aa0444-编译原理课后习题.rar",
+      "processed_text": ".course-data/compiler-principles/processed/7f2a4f0cb8aa0444.txt",
+      "download_status": "downloaded",
+      "size": 35226563,
+      "sha256": "7262ae7be009482ba08e4295967b5f17162d8dd9da927905f1d223c5ac59fac5",
+      "downloaded_at": "2026-12-25T05:51:07.127123+00:00",
+      "extractor": "libarchive 静态列解；PyMuPDF 抽页文本及扫描教材视觉抽查",
+      "warnings": [
+        "13 件均检查，扫描教材 12/648 页目视抽查；未阅读全文或复核全部解答。"
+      ],
+      "error": "",
+      "process_status": "processed_with_warning",
+      "text_chars": 20171,
+      "processed_at": "2026-12-25T05:56:45.706210+00:00",
+      "archive_members": [
+        {
+          "member_index": 1,
+          "pages": 11,
+          "sampled_pdf_pages": [
+            1,
+            2,
+            6,
+            11
+          ]
+        },
+        {
+          "member_index": 2,
+          "pages": 648,
+          "sampled_pdf_pages": [
+            1,
+            10,
+            15,
+            18,
+            21,
+            25,
+            30,
+            35,
+            42,
+            65,
+            76,
+            101
+          ]
+        },
+        {
+          "member_index": 3,
+          "pages": 7,
+          "sampled_pdf_pages": [
+            1,
+            2,
+            4,
+            7
+          ]
+        },
+        {
+          "member_index": 4,
+          "pages": 15,
+          "sampled_pdf_pages": [
+            1,
+            2,
+            8,
+            15
+          ]
+        },
+        {
+          "member_index": 5,
+          "pages": 9,
+          "sampled_pdf_pages": [
+            1,
+            2,
+            5,
+            9
+          ]
+        },
+        {
+          "member_index": 6,
+          "pages": 6,
+          "sampled_pdf_pages": [
+            1,
+            2,
+            4,
+            6
+          ]
+        },
+        {
+          "member_index": 7,
+          "pages": 14,
+          "sampled_pdf_pages": [
+            1,
+            2,
+            8,
+            14
+          ]
+        },
+        {
+          "member_index": 8,
+          "pages": 14,
+          "sampled_pdf_pages": [
+            1,
+            2,
+            8,
+            14
+          ]
+        },
+        {
+          "member_index": 9,
+          "pages": 11,
+          "sampled_pdf_pages": [
+            1,
+            2,
+            6,
+            11
+          ]
+        },
+        {
+          "member_index": 10,
+          "pages": 8,
+          "sampled_pdf_pages": [
+            1,
+            2,
+            5,
+            8
+          ]
+        },
+        {
+          "member_index": 11,
+          "pages": 13,
+          "sampled_pdf_pages": [
+            1,
+            2,
+            7,
+            13
+          ]
+        },
+        {
+          "member_index": 12,
+          "pages": 82,
+          "sampled_pdf_pages": [
+            1,
+            2,
+            42,
+            82
+          ]
+        },
+        {
+          "member_index": 13,
+          "pages": 3,
+          "sampled_pdf_pages": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    }
+  ]
+}

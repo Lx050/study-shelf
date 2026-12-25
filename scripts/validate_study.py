@@ -32,9 +32,13 @@ def validate(slug, *, check_files=True):
     except ValueError as exc:
         errors.append(f'{slug}: {exc}')
     ledger = load(ledger_path)
-    if not ledger.get('complete'):
+    from primary_sources import use_web_reader, check_web_sources
+    web = use_web_reader(slug, study)
+    if web:
+        errors.extend(check_web_sources(slug, study, ledger))
+    if not web and not ledger.get('complete'):
         errors.append(f'{slug}: material ledger is incomplete: {ledger.get("status_counts")}')
-    for record in (ledger.get("records", []) if check_files else []):
+    for record in (ledger.get("records", []) if check_files and not web else []):
         raw = ROOT / record.get('local_file', '')
         text = ROOT / record.get('processed_text', '')
         if not raw.is_file():
@@ -51,7 +55,7 @@ def validate(slug, *, check_files=True):
     if len(modules) < 8:
         errors.append(f'{slug}: only {len(modules)} modules, need at least 8')
     module_ids = set()
-    valid_sources = {r['id'] for r in ledger.get('records', [])}
+    valid_sources = {r['id'] for r in (study['primary_sources'] if web else ledger.get('records', []))}
     used_sources = set()
     point_total = 0
     for mi, module in enumerate(modules, 1):

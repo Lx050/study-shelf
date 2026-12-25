@@ -1,0 +1,249 @@
+{
+  "slug": "immovable-heritage-conservation",
+  "title": "不可移动文物保护",
+  "expected": 9,
+  "downloaded": 9,
+  "processed": 9,
+  "bytes": 309858649,
+  "text_chars": 30534,
+  "status_counts": {
+    "processed": 3,
+    "processed_with_warning": 6
+  },
+  "complete": true,
+  "records": [
+    {
+      "id": "179ef3a16df9afd7",
+      "slug": "immovable-heritage-conservation",
+      "source_path": "/【3】学院课程/【119】文化遗产学院/不可移动文物保护/20不可.jpg",
+      "name": "20不可.jpg",
+      "source_page": "",
+      "download_url": "",
+      "local_file": ".course-data/immovable-heritage-conservation/originals/179ef3a16df9afd7.jpg",
+      "processed_text": ".course-data/immovable-heritage-conservation/processed/179ef3a16df9afd7.txt",
+      "size": 81356,
+      "sha256": "b39474008f957cc5b40ed462660b8aa876f75fe24aef1324485e66ec6381fc14",
+      "download_status": "downloaded",
+      "process_status": "processed",
+      "warnings": [
+        "个人复习笔记，未验证正式考卷来源。"
+      ],
+      "extractor": "Pillow decode + visual topic review",
+      "text_chars": 78,
+      "review_scope": "备忘录截屏，目视核对：把矿物与木材水分概念、保护原则、日常保养、土遗址病害、调查利用列为复习主题。用于选题，不是官方试卷或答案；不展示原图。"
+    },
+    {
+      "id": "1b77c088fbfab742",
+      "slug": "immovable-heritage-conservation",
+      "source_path": "/【3】学院课程/【119】文化遗产学院/不可移动文物保护/21不可.jpg",
+      "name": "21不可.jpg",
+      "source_page": "",
+      "download_url": "",
+      "local_file": ".course-data/immovable-heritage-conservation/originals/1b77c088fbfab742.jpg",
+      "processed_text": ".course-data/immovable-heritage-conservation/processed/1b77c088fbfab742.txt",
+      "size": 138808,
+      "sha256": "a89688f3451f7362a4eb6493c33bbdb3278cd618791c8814df36719b718d1602",
+      "download_status": "downloaded",
+      "process_status": "processed",
+      "warnings": [
+        "个人复习笔记，未验证正式考卷来源。"
+      ],
+      "extractor": "Pillow decode + visual topic review",
+      "text_chars": 76,
+      "review_scope": "备忘录截屏，目视核对：复习主题包括夯土、边坡、榫卯、屋顶、石窟受水及壁画层次。用于第3至7讲的考查角度；标题所写学年不独立证实考试来源。"
+    },
+    {
+      "id": "8beb52f7ce314e60",
+      "slug": "immovable-heritage-conservation",
+      "source_path": "/【3】学院课程/【119】文化遗产学院/不可移动文物保护/25不可.jpeg",
+      "name": "25不可.jpeg",
+      "source_page": "",
+      "download_url": "",
+      "local_file": ".course-data/immovable-heritage-conservation/originals/8beb52f7ce314e60.jpeg",
+      "processed_text": ".course-data/immovable-heritage-conservation/processed/8beb52f7ce314e60.txt",
+      "size": 153641,
+      "sha256": "d463d866b74782dff222c0ef06c49d5d72b101a0debef1fa04d0916551b33388",
+      "download_status": "downloaded",
+      "process_status": "processed",
+      "warnings": [
+        "个人复习笔记，未验证正式考卷来源。"
+      ],
+      "extractor": "Pillow decode + visual topic review",
+      "text_chars": 70,
+      "review_scope": "备忘录截屏，目视核对：涉及风化、彩画、土的界限、裂隙、木构及壁画。用于区分术语与记录方法，不把文件名当年份证据，不展示原图。"
+    },
+    {
+      "id": "e2c5d2ee27eb8286",
+      "slug": "immovable-heritage-conservation",
+      "source_path": "/【3】学院课程/【119】文化遗产学院/不可移动文物保护/中国传统建筑构造 (李合群主编, zhu bian Li Hequn, 主编李合群, 李合群, 李合群主编 etc.) (Z-Library).pdf",
+      "name": "中国传统建筑构造 (李合群主编, zhu bian Li Hequn, 主编李合群, 李合群, 李合群主编 etc.) (Z-Library).pdf",
+      "source_page": "",
+      "download_url": "",
+      "local_file": ".course-data/immovable-heritage-conservation/originals/e2c5d2ee27eb8286.pdf",
+      "processed_text": ".course-data/immovable-heritage-conservation/processed/e2c5d2ee27eb8286.txt",
+      "size": 76716086,
+      "sha256": "5ea99edf91efe7156d3e0696e704bae19fe0e296230512f0d38999b403187bcc",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "warnings": [
+        "抽查题图或书页，不等于读完全书或认证考试来源。"
+      ],
+      "pages": 244,
+      "extractor": "PyMuPDF text-layer extraction + visual page sampling",
+      "text_pages": 1,
+      "text_chars": 1052,
+      "review_scope": "全244个PDF文件页。检查开篇目录与示图，正文重点抽看PDF第147、168页：斗栱的构件形状与方向、柱与榫卯关系。仅用于解释构件关系，不给施工参数。",
+      "visual_sample_pdf_pages": [
+        6,
+        7,
+        8,
+        9,
+        11,
+        147,
+        168
+      ]
+    },
+    {
+      "id": "ae6ed854c2876f24",
+      "slug": "immovable-heritage-conservation",
+      "source_path": "/【3】学院课程/【119】文化遗产学院/不可移动文物保护/中国古代建筑历史图说 (侯幼彬,李婉贞) (Z-Library).pdf",
+      "name": "中国古代建筑历史图说 (侯幼彬,李婉贞) (Z-Library).pdf",
+      "source_page": "",
+      "download_url": "",
+      "local_file": ".course-data/immovable-heritage-conservation/originals/ae6ed854c2876f24.pdf",
+      "processed_text": ".course-data/immovable-heritage-conservation/processed/ae6ed854c2876f24.txt",
+      "size": 13595683,
+      "sha256": "8002a1d8cf024b295efad288b16b59c34398e3c95010ebd14c226a582929a5b1",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "warnings": [
+        "抽查题图或书页，不等于读完全书或认证考试来源。"
+      ],
+      "pages": 220,
+      "extractor": "PyMuPDF text-layer extraction + visual page sampling",
+      "text_pages": 0,
+      "text_chars": 87,
+      "review_scope": "全220个PDF文件页。无有效文本层；目视抽看PDF第11、216页，核对复原平面、剖面和透视表达的区别，并看到西南干阑的不同视图。用于第1、2讲的证据边界。",
+      "visual_sample_pdf_pages": [
+        4,
+        5,
+        6,
+        11,
+        216
+      ]
+    },
+    {
+      "id": "9b8a9cc433cd196f",
+      "slug": "immovable-heritage-conservation",
+      "source_path": "/【3】学院课程/【119】文化遗产学院/不可移动文物保护/中国古代建筑史 (刘敦桢) (Z-Library).pdf",
+      "name": "中国古代建筑史 (刘敦桢) (Z-Library).pdf",
+      "source_page": "",
+      "download_url": "",
+      "local_file": ".course-data/immovable-heritage-conservation/originals/9b8a9cc433cd196f.pdf",
+      "processed_text": ".course-data/immovable-heritage-conservation/processed/9b8a9cc433cd196f.txt",
+      "size": 49822034,
+      "sha256": "d820c2728778d697e37169ad383618c6197c66037ec931900050b1039f37cd6d",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "warnings": [
+        "抽查题图或书页，不等于读完全书或认证考试来源。"
+      ],
+      "pages": 426,
+      "extractor": "PyMuPDF text-layer extraction + visual page sampling",
+      "text_pages": 426,
+      "text_chars": 25966,
+      "review_scope": "全426个PDF文件页。文本层有反复页脚，不以“有文字”冒充全文精读。重点目视抽查PDF第11、12页，木架结构与斗栱图用于第6讲；一般构造示意不能当某建筑实测。",
+      "visual_sample_pdf_pages": [
+        6,
+        7,
+        11,
+        12
+      ]
+    },
+    {
+      "id": "173fa04459e82e25",
+      "slug": "immovable-heritage-conservation",
+      "source_path": "/【3】学院课程/【119】文化遗产学院/不可移动文物保护/中国石窟岩体病害治理技术 (李文军，王逢睿著, 李文军, 王逢睿编著, 李文军, 王逢睿) (Z-Library).pdf",
+      "name": "中国石窟岩体病害治理技术 (李文军，王逢睿著, 李文军, 王逢睿编著, 李文军, 王逢睿) (Z-Library).pdf",
+      "source_page": "",
+      "download_url": "",
+      "local_file": ".course-data/immovable-heritage-conservation/originals/173fa04459e82e25.pdf",
+      "processed_text": ".course-data/immovable-heritage-conservation/processed/173fa04459e82e25.txt",
+      "size": 58908634,
+      "sha256": "5adfa2606d050fb62f01d6096b49596328516962524e6b1521f30ec0b0d8e168",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "warnings": [
+        "抽查题图或书页，不等于读完全书或认证考试来源。"
+      ],
+      "pages": 226,
+      "extractor": "PyMuPDF text-layer extraction + visual page sampling",
+      "text_pages": 1,
+      "text_chars": 1094,
+      "review_scope": "全226个PDF文件页。抽查目录及PDF第27、48页：差异风化和构造面、渗水补给与路径。用于第3、4讲辨析表面与岩体尺度，不复刻书中处治施工流程。",
+      "visual_sample_pdf_pages": [
+        11,
+        12,
+        27,
+        48
+      ]
+    },
+    {
+      "id": "c99ac98e0c60151e",
+      "slug": "immovable-heritage-conservation",
+      "source_path": "/【3】学院课程/【119】文化遗产学院/不可移动文物保护/古建筑木结构与木质文物保护 (陈允适主编, Chen Yunshi zhu bian, 陈允适主编, 陈允适) (Z-Library).pdf",
+      "name": "古建筑木结构与木质文物保护 (陈允适主编, Chen Yunshi zhu bian, 陈允适主编, 陈允适) (Z-Library).pdf",
+      "source_page": "",
+      "download_url": "",
+      "local_file": ".course-data/immovable-heritage-conservation/originals/c99ac98e0c60151e.pdf",
+      "processed_text": ".course-data/immovable-heritage-conservation/processed/c99ac98e0c60151e.txt",
+      "size": 85472338,
+      "sha256": "db1e717befcdb802810db7d84818c4d440dac342fea1bfe739778aa2a0a712c7",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "warnings": [
+        "抽查题图或书页，不等于读完全书或认证考试来源。"
+      ],
+      "pages": 190,
+      "extractor": "PyMuPDF text-layer extraction + visual page sampling",
+      "text_pages": 1,
+      "text_chars": 947,
+      "review_scope": "全190个PDF文件页。抽查目录及PDF第52、89页：木质材料受生物作用、环境与病害辨识。用于第6讲区分“痕迹存在”和“当前活跃”，不改写灭虫工艺为操作指南。",
+      "visual_sample_pdf_pages": [
+        7,
+        8,
+        52,
+        89
+      ]
+    },
+    {
+      "id": "9f894fc737bbfd66",
+      "slug": "immovable-heritage-conservation",
+      "source_path": "/【3】学院课程/【119】文化遗产学院/不可移动文物保护/土遗址保护初论 (孙满利，王旭东，李最雄著, 孙满利, author) (Z-Library).pdf",
+      "name": "土遗址保护初论 (孙满利，王旭东，李最雄著, 孙满利, author) (Z-Library).pdf",
+      "source_page": "",
+      "download_url": "",
+      "local_file": ".course-data/immovable-heritage-conservation/originals/9f894fc737bbfd66.pdf",
+      "processed_text": ".course-data/immovable-heritage-conservation/processed/9f894fc737bbfd66.txt",
+      "size": 24970069,
+      "sha256": "283dbe1af88827c21ba838177afad3d8baa08a660ad9596baf8dbcda55e93989",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "warnings": [
+        "抽查题图或书页，不等于读完全书或认证考试来源。"
+      ],
+      "pages": 232,
+      "extractor": "PyMuPDF text-layer extraction + visual page sampling",
+      "text_pages": 1,
+      "text_chars": 1164,
+      "review_scope": "全232个PDF文件页。抽查目录及PDF第105、116页：规划布局与工艺的科学价值，以及降雨、表壳、干燥和片状剥离的一种联系。用于第5、8讲，不将一例机制当唯一解释。",
+      "visual_sample_pdf_pages": [
+        8,
+        9,
+        10,
+        105,
+        116
+      ]
+    }
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "slug": "java",
+  "title": "Java",
+  "expected": 7,
+  "downloaded": 7,
+  "processed": 7,
+  "bytes": 128820796,
+  "text_chars": 51480,
+  "status_counts": {
+    "processed_with_warning": 7
+  },
+  "complete": true,
+  "records": [
+    {
+      "id": "039a95e90df8ac61",
+      "slug": "java",
+      "source_path": "/【3】学院课程/【117】信息科学技术学院(软件学院)/Java/2018Java作业5ATM.zip",
+      "name": "2018Java作业5ATM.zip",
+      "local_file": ".course-data/java/originals/039a95e90df8ac61-2018Java作业5ATM.zip",
+      "processed_text": ".course-data/java/processed/039a95e90df8ac61.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 5556,
+      "sha256": "d47950d134542ff48b5edade8abe2586de3b240fedcb0d780eb717e0a60a005d",
+      "content_type": "application/zip",
+      "downloaded_at": "2026-12-25T05:50:40Z",
+      "processed_at": "2026-12-25T05:56:07.691856+00:00",
+      "archive_entries": 8,
+      "reviewed_members": 3,
+      "extractor": "zip-central-directory + selected static source / document reading",
+      "text_chars": 5346,
+      "warnings": [
+        "ATM 作业：静态读账户、交易、菜单三个 Java 源文件，核对状态记录、集合与循环边界。改用虚构的借阅柜；不执行编译产物，不设计金融系统。"
+      ],
+      "error": ""
+    },
+    {
+      "id": "5187ff24abab7dac",
+      "slug": "java",
+      "source_path": "/【3】学院课程/【117】信息科学技术学院(软件学院)/Java/2018Java作业4字谜游戏.zip",
+      "name": "2018Java作业4字谜游戏.zip",
+      "local_file": ".course-data/java/originals/5187ff24abab7dac-2018Java作业4字谜游戏.zip",
+      "processed_text": ".course-data/java/processed/5187ff24abab7dac.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 41510,
+      "sha256": "ef52873620454b95558610a8814bfed60fb6ea0e39f4ff35be45962b3908c1f3",
+      "content_type": "application/zip",
+      "downloaded_at": "2026-12-25T05:50:40Z",
+      "processed_at": "2026-12-25T05:56:07.693130+00:00",
+      "archive_entries": 42,
+      "reviewed_members": 3,
+      "extractor": "zip-central-directory + selected static source / document reading",
+      "text_chars": 10444,
+      "warnings": [
+        "字谜：读 Generator、简单窗口和启动类的读行、选择、字符串核验、事件回调。混入的另一工程及编译产物不展开，不作为字谜考点。"
+      ],
+      "error": ""
+    },
+    {
+      "id": "93596308ba874ce5",
+      "slug": "java",
+      "source_path": "/【3】学院课程/【117】信息科学技术学院(软件学院)/Java/2018Java期末试卷.zip",
+      "name": "2018Java期末试卷.zip",
+      "local_file": ".course-data/java/originals/93596308ba874ce5-2018Java期末试卷.zip",
+      "processed_text": ".course-data/java/processed/93596308ba874ce5.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 41382772,
+      "sha256": "25bfc376e6d336f43ecf86499f7218bf47ebd3a4a9f13c285f89e755e9e2b238",
+      "content_type": "application/zip",
+      "downloaded_at": "2026-12-25T05:51:05Z",
+      "processed_at": "2026-12-25T05:56:08.008102+00:00",
+      "archive_entries": 8,
+      "reviewed_members": 7,
+      "extractor": "zip-central-directory + seven photo visual review (topic notes only)",
+      "text_chars": 230,
+      "warnings": [
+        "试卷包 7 张照片，逐图核看题型：类型与输出、数组、继承和异常路径、集合栈、GUI 等；照片有重叠取景、卷头与署名区。只保留主题，不复制卷面、不公布原答。"
+      ],
+      "error": ""
+    },
+    {
+      "id": "978cbc80367ee57b",
+      "slug": "java",
+      "source_path": "/【3】学院课程/【117】信息科学技术学院(软件学院)/Java/2018Java作业2电话本.zip",
+      "name": "2018Java作业2电话本.zip",
+      "local_file": ".course-data/java/originals/978cbc80367ee57b-2018Java作业2电话本.zip",
+      "processed_text": ".course-data/java/processed/978cbc80367ee57b.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 3743,
+      "sha256": "4bb49c4aa91f060bba5cdc70d10f2adbc628d0d534dfeca89d9c083dacc8b114",
+      "content_type": "application/zip",
+      "downloaded_at": "2026-12-25T05:50:24Z",
+      "processed_at": "2026-12-25T05:56:08.008950+00:00",
+      "archive_entries": 4,
+      "reviewed_members": 2,
+      "extractor": "zip-central-directory + selected static source / document reading",
+      "text_chars": 12383,
+      "warnings": [
+        "电话本：读两个 Java 源文件的窗口入口、字符校验、数组及保存和查找代码；不展示联系人或原作业，本站改为虚构的书架编号。"
+      ],
+      "error": ""
+    },
+    {
+      "id": "97a4c5820307ad57",
+      "slug": "java",
+      "source_path": "/【3】学院课程/【117】信息科学技术学院(软件学院)/Java/2018Java作业1计算器.zip",
+      "name": "2018Java作业1计算器.zip",
+      "local_file": ".course-data/java/originals/97a4c5820307ad57-2018Java作业1计算器.zip",
+      "processed_text": ".course-data/java/processed/97a4c5820307ad57.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 14502,
+      "sha256": "e88badff2bf626a70a07c688a72a8c646711dc97dea425490ed50d8ba7f7491f",
+      "content_type": "application/zip",
+      "downloaded_at": "2026-12-25T05:50:24Z",
+      "processed_at": "2026-12-25T05:56:08.010980+00:00",
+      "archive_entries": 4,
+      "reviewed_members": 2,
+      "extractor": "zip-central-directory + selected static source / document reading",
+      "text_chars": 9250,
+      "warnings": [
+        "计算器：读作业要求 DOCX 的正文和唯一 Java 源码的运算符、输入判别、监听器；未运行学生实现。用来设计类型、运算和按钮回调的原创例子。"
+      ],
+      "error": ""
+    },
+    {
+      "id": "bb8a761a2d12b97d",
+      "slug": "java",
+      "source_path": "/【3】学院课程/【117】信息科学技术学院(软件学院)/Java/2018Java作业324点.zip",
+      "name": "2018Java作业324点.zip",
+      "local_file": ".course-data/java/originals/bb8a761a2d12b97d-2018Java作业324点.zip",
+      "processed_text": ".course-data/java/processed/bb8a761a2d12b97d.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 64022,
+      "sha256": "69a14722d641df3492edb86ee59e991a3dec6cf6d925647d0acb393d2f7c90b5",
+      "content_type": "application/zip",
+      "downloaded_at": "2026-12-25T05:50:24Z",
+      "processed_at": "2026-12-25T05:56:08.012024+00:00",
+      "archive_entries": 60,
+      "reviewed_members": 4,
+      "extractor": "zip-central-directory + selected static source / document reading",
+      "text_chars": 8186,
+      "warnings": [
+        "牌类作业：目录写“24点”，源码的玩家、牌组、窗口按牌分累计并判定胜负。只用到循环、类和状态；不是四则算式求 24，也不复刻游戏。"
+      ],
+      "error": ""
+    },
+    {
+      "id": "be290e8e8fe94a0f",
+      "slug": "java",
+      "source_path": "/【3】学院课程/【117】信息科学技术学院(软件学院)/Java/java2017上机实验合集.zip",
+      "name": "java2017上机实验合集.zip",
+      "local_file": ".course-data/java/originals/be290e8e8fe94a0f-java2017上机实验合集.zip",
+      "processed_text": ".course-data/java/processed/be290e8e8fe94a0f.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 87308691,
+      "sha256": "a8bb274208408a9997ad0a3f7bc18eebb163b7b8d3b451838b911bca3a0750eb",
+      "content_type": "application/zip",
+      "downloaded_at": "2026-12-25T05:51:24Z",
+      "processed_at": "2026-12-25T05:56:08.675964+00:00",
+      "archive_entries": 2639,
+      "reviewed_members": 6,
+      "extractor": "zip-central-directory + selected static source / document reading",
+      "text_chars": 5641,
+      "warnings": [
+        "2017 合集外层有 2639 条含目录；抽读课后习题中 6 个 Java 文件（抽象图形、集合遍历、解析整数、输入不匹配、数组越界、进制文本）。未打开 IDE 历史、日志、网站项目与嵌套包。抽读不代表全文审阅。"
+      ],
+      "error": ""
+    }
+  ]
+}

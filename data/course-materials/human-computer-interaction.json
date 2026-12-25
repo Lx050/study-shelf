@@ -1,0 +1,58 @@
+{
+  "slug": "human-computer-interaction",
+  "title": "人机交互",
+  "mode": "catalog-only-with-separate-web-references",
+  "catalog_commit": "6d13af17bc2b5a90d2332cbde9b41850577cf656",
+  "catalog_location": "data/download-size-census.json",
+  "expected": 4,
+  "downloaded": 0,
+  "processed": 0,
+  "bytes": 0,
+  "text_chars": 0,
+  "complete": false,
+  "status_counts": {
+    "catalog_only": 4
+  },
+  "records": [
+    {
+      "id": "d5b659689e594c59",
+      "slug": "human-computer-interaction",
+      "source_path": "/【3】学院课程/【117】信息科学技术学院(软件学院)/人机交互/2016人机交互期末试卷.pdf",
+      "name": "2016人机交互期末试卷.pdf",
+      "catalog_bytes": 288544,
+      "download_status": "not_downloaded",
+      "process_status": "catalog_only",
+      "note": "只核目录名称，未打开原件，非讲义内容依据，不提供下载。"
+    },
+    {
+      "id": "baf500341c6fb286",
+      "slug": "human-computer-interaction",
+      "source_path": "/【3】学院课程/【117】信息科学技术学院(软件学院)/人机交互/2019人机交互期末试卷.zip",
+      "name": "2019人机交互期末试卷.zip",
+      "catalog_bytes": 4412428,
+      "download_status": "not_downloaded",
+      "process_status": "catalog_only",
+      "note": "只核目录名称，未打开原件，非讲义内容依据，不提供下载。"
+    },
+    {
+      "id": "564924f48b8d678e",
+      "slug": "human-computer-interaction",
+      "source_path": "/【3】学院课程/【117】信息科学技术学院(软件学院)/人机交互/交互设计：超越人机交互_11123904.pdf",
+      "name": "交互设计：超越人机交互_11123904.pdf",
+      "catalog_bytes": 103414345,
+      "download_status": "not_downloaded",
+      "process_status": "catalog_only",
+      "note": "只核目录名称，未打开原件，非讲义内容依据，不提供下载。"
+    },
+    {
+      "id": "7a14acdbb4227087",
+      "slug": "human-computer-interaction",
+      "source_path": "/【3】学院课程/【117】信息科学技术学院(软件学院)/人机交互/人机交互知识总结.pdf",
+      "name": "人机交互知识总结.pdf",
+      "catalog_bytes": 387663,
+      "download_status": "not_downloaded",
+      "process_status": "catalog_only",
+      "note": "只核目录名称，未打开原件，非讲义内容依据，不提供下载。"
+    }
+  ]
+}

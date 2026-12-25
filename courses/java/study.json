@@ -1,0 +1,1422 @@
+{
+  "slug": "java",
+  "overview": "从一台虚构的图书架出发，学会预测一行 Java 的输出、用纸追踪数组的两个引用，再判断一次按钮点击到底改没改状态。无需安装软件：讲义、四十道闭卷题和三座调试台都在本站。",
+  "source_notice": "核对 7 个 ZIP 外层文件的大小和 SHA-256。5 份作业读相关源代码或要求，试卷包 7 张照片逐图核看（不是 7 套试卷），大型合集只抽读 6 个课后示例。所有案例和题目重新编写，代码片段按 Java 17 语义；不复刻学生程序或历年试题，不展示署名、作业原件或日志。编号指向主题依据，不表示该行文字出自原卷。",
+  "legacy_anchors": {
+    "sprint": "rush"
+  },
+  "practice_revision": "java-guide-v1",
+  "withheld_source_ids": [
+    "039a95e90df8ac61",
+    "5187ff24abab7dac",
+    "93596308ba874ce5",
+    "978cbc80367ee57b",
+    "97a4c5820307ad57",
+    "bb8a761a2d12b97d",
+    "be290e8e8fe94a0f"
+  ],
+  "modules": [
+    {
+      "id": "m01",
+      "title": "读懂第一行输出",
+      "summary": "把程序当作一本只能按指定顺序读的食谱。先圈出数据类型，再从括号最里面算起；能说明打印出的每个字符从哪里来，比背标准答案有用。",
+      "points": [
+        {
+          "title": "入口长什么样",
+          "detail": "在本课用 Java 17 的传统写法：class Demo 包住类，public static void main(String[] args) 是启动入口。main 后的括号装参数；花括号包住要做的事；每条简单语句以分号结束。",
+          "source_ids": [
+            "97a4c5820307ad57",
+            "93596308ba874ce5"
+          ]
+        },
+        {
+          "title": "等号是存入",
+          "detail": "int n = 7; 先为整数取名 n，再存入 7。n = n + 1; 是先读旧值 7、加 1、写回 8；比较两个整数相不相等用 ==，不是一个等号。",
+          "source_ids": [
+            "97a4c5820307ad57",
+            "93596308ba874ce5"
+          ]
+        },
+        {
+          "title": "小数什么时候出现",
+          "detail": "7 / 2 两边都是整数，商向零截断得 3；7 / 2.0 先按浮点数相除得 3.5。double x = 7 / 2; 右边先算完，因此 x 只是 3.0。",
+          "source_ids": [
+            "97a4c5820307ad57",
+            "93596308ba874ce5"
+          ]
+        },
+        {
+          "title": "加号的两副面孔",
+          "detail": "从左到右读连续的加号。2 + 3 + \"本\" 先做数的加法，得 \"5本\"；\"本\" + 2 + 3 已经是字符串拼接，得 \"本23\"。双引号只是表示字符串，不印出来。",
+          "source_ids": [
+            "97a4c5820307ad57",
+            "93596308ba874ce5"
+          ]
+        },
+        {
+          "title": "编译与执行",
+          "detail": "按传统两步走，javac Demo.java 检查类型并产生字节码；java Demo 启动类。int x = \"7\"; 在第一步就不合法；把合法程序喂进不合适的输入，则可能运行中才出问题。",
+          "source_ids": [
+            "97a4c5820307ad57",
+            "93596308ba874ce5"
+          ]
+        }
+      ],
+      "pitfalls": [
+        "4+3 与 \"4\"+\"3\" 的外观看似相近，一个得到整数 7，另一个得到字符串 \"43\"。",
+        "不要把 ^ 当作数学幂；对整数它进行按位异或，3 的平方可以写作 3 * 3。"
+      ],
+      "worked_example": {
+        "prompt": "打印 System.out.println(\"均值=\" + (5+4)/2); 会看见什么？如何得到小数？",
+        "solution": "①括号先合成整数 9。②两个整数相除得 4。③最后拼到文字后面；想保留半个单位，应在除法发生前把 2 换成 2.0。",
+        "answer": "第一次显示均值=4；改后显示均值=4.5。",
+        "source_ids": [
+          "97a4c5820307ad57",
+          "93596308ba874ce5"
+        ]
+      }
+    },
+    {
+      "id": "m02",
+      "title": "逐步走过条件和循环",
+      "summary": "用三栏草稿追踪一个小车经过的站点：当前编号、条件是否成立、处理完的总数。最后一次条件为假也要单画一行，才能知道程序在哪里停。",
+      "points": [
+        {
+          "title": "先验范围再取值",
+          "detail": "编号从 0 起，若一共有 n 格，可用条件是 i >= 0 && i < n。&& 表示两边都要真；左边为假时不再算右边，这个顺序可帮你挡住危险的数组访问。",
+          "source_ids": [
+            "039a95e90df8ac61",
+            "bb8a761a2d12b97d"
+          ]
+        },
+        {
+          "title": "两条路只走一条",
+          "detail": "if (score >= 6) { ... } else { ... } 的条件要产生布尔值。若把 >= 改成 >，恰好 6 的格子会从第一条路移去第二条；先试门槛两边和门槛本身。",
+          "source_ids": [
+            "039a95e90df8ac61",
+            "bb8a761a2d12b97d"
+          ]
+        },
+        {
+          "title": "for 的真实次序",
+          "detail": "for(int i=0; i<3; i++) 先初始化一次，再检查、执行循环体、最后 i 加 1，接着回到检查。循环体见到的是 0、1、2，看不到终止时的 3。",
+          "source_ids": [
+            "039a95e90df8ac61",
+            "bb8a761a2d12b97d"
+          ]
+        },
+        {
+          "title": "把累计和放在圈外",
+          "detail": "int sum=0; 在循环之前声明，好让所有轮次共享它。每次 sum += x; 用新读的 x 更新旧和；如果把 sum=0 放进循环体，每轮都会忘掉前一轮。",
+          "source_ids": [
+            "039a95e90df8ac61",
+            "bb8a761a2d12b97d"
+          ]
+        },
+        {
+          "title": "提前离开与跳过",
+          "detail": "break 退出当前循环；continue 跳过本轮剩余语句。对普通 for，continue 后仍会执行更新段再检查。画表时把被跳过的操作划掉，不要照常加和。",
+          "source_ids": [
+            "039a95e90df8ac61",
+            "bb8a761a2d12b97d"
+          ]
+        }
+      ],
+      "pitfalls": [
+        "索引边界写 <= n，会允许第 n 格，而长度 n 的最后一格编号是 n−1。",
+        "条件一开始就不满足，循环体可能一次也不执行；不能先假设至少一轮。"
+      ],
+      "worked_example": {
+        "prompt": "从 2、5、4 三个架位数中只累计偶数，最后的 sum 是多少？",
+        "solution": "①初始化 sum=0。②2 % 2 是 0，加入后为 2。③5 有余数，跳过，仍为 2。④4 无余数，加入变 6；下一格不存在，循环结束。",
+        "answer": "一共取到两个偶数，累计为 6。",
+        "source_ids": [
+          "039a95e90df8ac61",
+          "bb8a761a2d12b97d"
+        ]
+      }
+    },
+    {
+      "id": "m03",
+      "title": "区分数组、字符和文字",
+      "summary": "把数组画成一排小抽屉，把字符看成抽屉里的一个单元。检查“抽屉有几个”和“最后一格编号”是不是同一个数，然后学会区分文字内容与对象身份。",
+      "points": [
+        {
+          "title": "数组的合法位置",
+          "detail": "int[] a={4,7,9}; 方括号表明这是一排整数。a.length 是格子数 3，a[0] 为 4，a[2] 为 9。a[3] 越界，编译可能通过，执行到这句才抛异常。",
+          "source_ids": [
+            "978cbc80367ee57b",
+            "93596308ba874ce5"
+          ]
+        },
+        {
+          "title": "默认值与局部变量",
+          "detail": "new int[2] 建好两个默认装 0 的格子；new String[2] 初始两格是 null，并非空字符串。方法内只写 int k; 并没有可读的初值，读前必须赋值。",
+          "source_ids": [
+            "978cbc80367ee57b",
+            "93596308ba874ce5"
+          ]
+        },
+        {
+          "title": "字符串取字符",
+          "detail": "String tag=\"B07\"; tag.length() 得 3，tag.charAt(0) 得字符 'B'。数组长度不用括号，字符串长度要加括号；charAt 按 UTF-16 单元索引，本课编号只用 ASCII。",
+          "source_ids": [
+            "978cbc80367ee57b",
+            "93596308ba874ce5"
+          ]
+        },
+        {
+          "title": "内容还是同一对象",
+          "detail": "两份不同纸条可以写同一句。new String(\"A\") 与另一个同样创建的对象不是同一引用；== 比这两个引用是否相同，equals 比 String 的内容。左侧写常量 \"A\".equals(s) 可兼容 s 为 null。",
+          "source_ids": [
+            "978cbc80367ee57b",
+            "93596308ba874ce5"
+          ]
+        },
+        {
+          "title": "原有文字不会被改",
+          "detail": "String s=\"ab\"; s.toUpperCase() 会给出新的结果，不会把 s 里的内容改掉。若要后来读到大写，必须接住结果，例如 s=s.toUpperCase(java.util.Locale.ROOT)。",
+          "source_ids": [
+            "978cbc80367ee57b",
+            "93596308ba874ce5"
+          ]
+        }
+      ],
+      "pitfalls": [
+        "字符 '2' 不是整数 2，也不是字符串 \"2\"；单引号和双引号不是装饰。",
+        "数字形式的编号不一定是数值，\"007\" 转为整数再转回，会丢掉前面的 0。"
+      ],
+      "worked_example": {
+        "prompt": "String[] a={\"A01\",\"A02\"}; String s=new String(\"A02\"); 如何判断第二格与 s 的内容相同？",
+        "solution": "①数组从 0 数起，因此第二格写作 a[1]。②用 equals 比文字而非用 == 比引用。③本例该格的文字已知非空；如果可能为 null，可用 java.util.Objects.equals(a[1],s)。",
+        "answer": "a[1].equals(s) 得 true。",
+        "source_ids": [
+          "978cbc80367ee57b",
+          "93596308ba874ce5"
+        ]
+      }
+    },
+    {
+      "id": "m04",
+      "title": "把动作写成方法，把状态放进对象",
+      "summary": "借阅柜可以拥有剩余格数，也可以响应“取一格”的请求。把动作改写为有输入、有返回值的方法，再分清是在改变别名指向的对象，还是只改变一个局部变量。",
+      "points": [
+        {
+          "title": "方法的合同",
+          "detail": "static int left(int total,int used){ return total-used; } 中前一个 int 表示交回整数，后两个 int 是参数类型。调用 left(8,3) 将 8 给 total、3 给 used，返回 5。",
+          "source_ids": [
+            "039a95e90df8ac61",
+            "bb8a761a2d12b97d"
+          ]
+        },
+        {
+          "title": "类与实例",
+          "detail": "class Rack 像图纸，new Rack() 做出一个实际架子。若 Rack 内定义非 static 字段 int free=3;，两次 new 会各自得到一份 free；改变甲的格数不自动改变乙。",
+          "source_ids": [
+            "039a95e90df8ac61",
+            "bb8a761a2d12b97d"
+          ]
+        },
+        {
+          "title": "构造与 this",
+          "detail": "Rack(int free){this.free=free;} 名字与类相同，没有返回类型。点左边 this 表示正在初始化的那个对象；右边不加 this 的 free 是同名参数，只有赋值才把参数留下。",
+          "source_ids": [
+            "039a95e90df8ac61",
+            "bb8a761a2d12b97d"
+          ]
+        },
+        {
+          "title": "引用是可复制的值",
+          "detail": "Rack b=a; 给 b 的是指向同一架子的引用，而不是复制一个架子。b.free=1 后看 a.free 也为 1；随后 b=new Rack(9) 只是把 b 指向另一个对象。",
+          "source_ids": [
+            "039a95e90df8ac61",
+            "bb8a761a2d12b97d"
+          ]
+        },
+        {
+          "title": "参数一律按值传递",
+          "detail": "传 int 时方法收到一份整数副本；传数组或对象时收到一份引用副本。可通过这份引用改共同对象的内容，但给参数本身重新赋值不会把调用者的变量改指向。",
+          "source_ids": [
+            "039a95e90df8ac61",
+            "bb8a761a2d12b97d"
+          ]
+        }
+      ],
+      "pitfalls": [
+        "void 表示没有返回值，不能把 void 方法调用当右侧的计算结果存进变量。",
+        "定义了有参构造器后，编译器不会再自动补无参构造器；要用就显式定义。"
+      ],
+      "worked_example": {
+        "prompt": "方法 static void tune(int[] p){p[0]=6; p=new int[]{9};} 调用前 a={2}，调用后 a[0] 是多少？",
+        "solution": "①传入的是指向原数组的引用副本。②第一句改的是原数组的格子，2 变为 6。③第二句让局部的 p 指向新数组，不会让调用方的 a 改指向。",
+        "answer": "原数组的 a[0] 是 6。",
+        "source_ids": [
+          "039a95e90df8ac61",
+          "bb8a761a2d12b97d"
+        ]
+      }
+    },
+    {
+      "id": "m05",
+      "title": "用一种接口调用不同对象",
+      "summary": "同一个“读标签”按钮，按在纸盒上显示纸盒编号，按在书架上显示书架编号。题目若有继承关系，就先写变量允许做什么，再写运行时到底叫到谁。",
+      "points": [
+        {
+          "title": "继承的方向",
+          "detail": "class Box extends Item 表示 Box 是一种 Item；Item x=new Box(); 可用父类型变量接住子对象。倒过来让 Box 接任意 Item 不安全，因为普通 Item 未必就是 Box。",
+          "source_ids": [
+            "93596308ba874ce5",
+            "be290e8e8fe94a0f"
+          ]
+        },
+        {
+          "title": "重写看运行时对象",
+          "detail": "若父类有非 static 的 label()，子类以相容返回类型重写，x.label() 的实际版本根据 x 指向的对象选。@Override 让编译器帮助发现拼错名字或参数的问题。",
+          "source_ids": [
+            "93596308ba874ce5",
+            "be290e8e8fe94a0f"
+          ]
+        },
+        {
+          "title": "重载先看参数",
+          "detail": "同一名字若参数列表不同，例如 mark(int) 与 mark(String)，这是重载，编译时根据可见方法和参数类型选择。仅换返回类型而参数列表不变，不能作为两个重载并存。",
+          "source_ids": [
+            "93596308ba874ce5",
+            "be290e8e8fe94a0f"
+          ]
+        },
+        {
+          "title": "抽象与接口",
+          "detail": "抽象类可以有字段、构造器和已实现的方法，但不能直接 new。interface Tag{String label();} 在这里约定一个动作；非抽象实现类必须提供 public 的相应实现。",
+          "source_ids": [
+            "93596308ba874ce5",
+            "be290e8e8fe94a0f"
+          ]
+        },
+        {
+          "title": "构造顺序",
+          "detail": "创建子对象时先完成父类的对应构造，再执行子类构造器自身的后续语句。若父类只有 Item(int n)，子构造器必须在 Java 17 中先写合适的 super(n) 或委托给另一个构造器。",
+          "source_ids": [
+            "93596308ba874ce5",
+            "be290e8e8fe94a0f"
+          ]
+        }
+      ],
+      "pitfalls": [
+        "动态派发这里说的是重写的实例方法；字段访问与 static 方法不能直接套这条口诀。",
+        "子类增加的方法不自动出现在父类型可见的接口上，先看引用变量声明的类型。"
+      ],
+      "worked_example": {
+        "prompt": "父类 Item 的 tag() 返回 \"I\"，子类 Box 重写返回 \"B\"。Item a=new Box(); 打印 a.tag() 得什么？",
+        "solution": "①编译时查 Item，确认有可访问的 tag()。②执行时 a 指向 Box 对象。③tag 是被重写的实例方法，所以调用 Box 的版本而非父类默认版本。",
+        "answer": "输出 B，不是 I。",
+        "source_ids": [
+          "93596308ba874ce5",
+          "be290e8e8fe94a0f"
+        ]
+      }
+    },
+    {
+      "id": "m06",
+      "title": "用列表做一个能撤销的栈",
+      "summary": "草稿本只允许从顶部撤销最后一步。把每次操作写在一张纸条上，新增贴到末尾，撤销拿走末尾；用这个小规则区分位置、元素和对象类型。",
+      "points": [
+        {
+          "title": "长度可变",
+          "detail": "数组长度建好就不变，ArrayList<String> 可用 add(\"蓝\") 增加文字、用 size() 看当前元素数。内部容量可能大于元素数，不能拿内部容量当作可读索引上限。",
+          "source_ids": [
+            "039a95e90df8ac61",
+            "93596308ba874ce5"
+          ]
+        },
+        {
+          "title": "泛型装什么",
+          "detail": "ArrayList<Integer> 约定放整数的包装对象；不能写 ArrayList<int>。添加 7 时会自动装箱为 Integer，取出给 int 时可拆箱；若取到 null 再拆箱则会出错。",
+          "source_ids": [
+            "039a95e90df8ac61",
+            "93596308ba874ce5"
+          ]
+        },
+        {
+          "title": "索引与取走",
+          "detail": "get(i) 只看，不改变列表。remove(i) 在 i 为 int 时拿走该位置，右侧元素向左补位；例如 [甲,乙,丙] 删除下标 1 后变为 [甲,丙]，新下标 1 是丙。",
+          "source_ids": [
+            "039a95e90df8ac61",
+            "93596308ba874ce5"
+          ]
+        },
+        {
+          "title": "后进先出",
+          "detail": "本课把列表末尾当栈顶：push 是 add，pop 是 remove(size()-1)，peek 是 get(size()-1)。先用 isEmpty() 判断空栈；若空则显式提示，而不是计算下标 −1。",
+          "source_ids": [
+            "039a95e90df8ac61",
+            "93596308ba874ce5"
+          ]
+        },
+        {
+          "title": "重复与删除值",
+          "detail": "列表允许有两个相等元素。对 List<Integer>，remove(1) 删下标 1，remove(Integer.valueOf(1)) 删首次出现的值 1；必须先问“数字在这里是位置还是内容”。",
+          "source_ids": [
+            "039a95e90df8ac61",
+            "93596308ba874ce5"
+          ]
+        }
+      ],
+      "pitfalls": [
+        "ArrayList 没有自动定义的“满栈”业务条件；若规定最多三步，需在 add 前自己检查。",
+        "pop 的效果包括删除；在栈顶读取同一项两次不代表能连续弹出同一项两次。"
+      ],
+      "worked_example": {
+        "prompt": "依次 push(\"借\")、push(\"还\")、pop()、push(\"查\")；被拿走的纸条和现栈顶是什么？",
+        "solution": "①前两次从底到顶为 [借,还]。②pop 取走“还”，留下 [借]。③再把“查”放到末尾，栈为 [借,查]，末尾就是此时的栈顶。",
+        "answer": "拿走“还”；现栈顶是“查”，大小为 2。",
+        "source_ids": [
+          "039a95e90df8ac61",
+          "93596308ba874ce5"
+        ]
+      }
+    },
+    {
+      "id": "m07",
+      "title": "遇到坏输入时，程序走哪一步",
+      "summary": "“没读到数据”和“数据不是数字”需要两种处理。把正常路径、异常路径和清理步骤画成三行；别只背 try、catch、finally 的中文名。",
+      "points": [
+        {
+          "title": "文本转整数",
+          "detail": "Integer.parseInt(\"17\") 读取十进制文字得 17，但 \"17本\" 不合法，会抛 NumberFormatException。想允许空格可先 trim()，仍应明确空字符串是否接受。",
+          "source_ids": [
+            "93596308ba874ce5",
+            "be290e8e8fe94a0f",
+            "5187ff24abab7dac"
+          ]
+        },
+        {
+          "title": "抛出后跳过哪些行",
+          "detail": "在 try 内某句抛异常，该 try 后续语句不再执行，转到第一个能匹配的 catch；没有匹配则向调用者传递。catch 处理完并正常结束后，不会从失败的那一句重做。",
+          "source_ids": [
+            "93596308ba874ce5",
+            "be290e8e8fe94a0f",
+            "5187ff24abab7dac"
+          ]
+        },
+        {
+          "title": "finally 的位置",
+          "detail": "在正常 Java 控制流中，离开 try/catch 前会运行 finally；它不是“只在失败时运行”。不要在 finally 中 return 来遮掉原来的结果或异常，这样会让追踪更难。",
+          "source_ids": [
+            "93596308ba874ce5",
+            "be290e8e8fe94a0f",
+            "5187ff24abab7dac"
+          ]
+        },
+        {
+          "title": "资源自动关",
+          "detail": "用 try(var r=Files.newBufferedReader(path, StandardCharsets.UTF_8)){...} 管理读者，离开块时会自动关闭。IOException 要按调用契约处理或声明；读者不是字符串本身。",
+          "source_ids": [
+            "93596308ba874ce5",
+            "be290e8e8fe94a0f",
+            "5187ff24abab7dac"
+          ]
+        },
+        {
+          "title": "一行还是结尾",
+          "detail": "readLine() 返回 \"\" 表示读到一行空内容，返回 null 表示已到文件末尾。先判 null 再决定是否跳过空行；用 while ((s=r.readLine())!=null) 每轮只读一行。",
+          "source_ids": [
+            "93596308ba874ce5",
+            "be290e8e8fe94a0f",
+            "5187ff24abab7dac"
+          ]
+        }
+      ],
+      "pitfalls": [
+        "整数除数为零会引发 ArithmeticException；不要用检查空文本来代替检查除数。",
+        "catch(Exception e) 写在匹配其子类的 catch 之前，会让后一个分支不可达。"
+      ],
+      "worked_example": {
+        "prompt": "在 try 里先打印 A，再 parseInt(\"x\")，随后打印 B；catch(NumberFormatException e) 打印 C，finally 打印 D。输出顺序？",
+        "solution": "①先输出 A。②解析失败打断 try，B 不执行。③类型匹配，转到 catch 打印 C。④离开前 finally 打印 D，若各句均用 print，字母连续显示。",
+        "answer": "输出 ACD，不含 B。",
+        "source_ids": [
+          "93596308ba874ce5",
+          "be290e8e8fe94a0f",
+          "5187ff24abab7dac"
+        ]
+      }
+    },
+    {
+      "id": "m08",
+      "title": "把一个按钮拆成事件、状态和显示",
+      "summary": "从“按了没反应”反推一张界面：谁接到点击、从哪读输入、哪一步允许修改数据、错误时画面保留什么。用一台只服务虚构书架的计数器串起全课。",
+      "points": [
+        {
+          "title": "注册并不等于点击",
+          "detail": "JButton 加在窗口里不代表它已有业务动作。addActionListener(e -> { ... }) 登记点击后要做的事；花括号里的回调不因登记而立即执行。",
+          "source_ids": [
+            "97a4c5820307ad57",
+            "978cbc80367ee57b",
+            "5187ff24abab7dac"
+          ]
+        },
+        {
+          "title": "先读再决定",
+          "detail": "把文本框 getText() 的结果当 String，先检查格式、解析和范围，再调用修改状态的方法。任何一步失败都显示提示并保持旧值，避免先改变再想办法倒回。",
+          "source_ids": [
+            "97a4c5820307ad57",
+            "978cbc80367ee57b",
+            "5187ff24abab7dac"
+          ]
+        },
+        {
+          "title": "分清状态与显示",
+          "detail": "让 int left 代表剩余格数；JLabel 的显示文字来自 left。不要读“还剩 3 格”反推模型；改变状态以后重新刷新标签即可，便于不打开窗口也验证规则。",
+          "source_ids": [
+            "97a4c5820307ad57",
+            "978cbc80367ee57b",
+            "5187ff24abab7dac"
+          ]
+        },
+        {
+          "title": "线程与响应",
+          "detail": "Swing 的按钮事件处理通常在事件派发线程上执行；回调应尽快返回，否则窗口可能不能及时重绘。耗时文件工作转到后台，更新 Swing 界面再交回事件派发线程。",
+          "source_ids": [
+            "97a4c5820307ad57",
+            "978cbc80367ee57b",
+            "5187ff24abab7dac"
+          ]
+        },
+        {
+          "title": "把边界变成测试",
+          "detail": "若一架有 3 格，规则是借出 1 至剩余数的整数。依次测 2、2、空串：成功一次后剩 1；后两次都应拒绝，状态都仍是 1，不能只检查屏幕上有错误提示。",
+          "source_ids": [
+            "97a4c5820307ad57",
+            "978cbc80367ee57b",
+            "5187ff24abab7dac"
+          ]
+        }
+      ],
+      "pitfalls": [
+        "重复注册同一动作可能导致一次点击触发两次处理；不能把刷新界面和再登记监听混为一谈。",
+        "按键文本是一种显示形式，不等于用户已经输入了有效数字；零、负数和过量均需单独考虑。"
+      ],
+      "worked_example": {
+        "prompt": "剩余 3 格，连续输入 \"2\" 并点击两次。第二次报错后，模型与标签应是什么？",
+        "solution": "①第一次解析 2，范围 1 到 3 合法，余量写为 1，标签刷新。②第二次解析仍成功，但 2 大于当前余量 1；拒绝修改，只提示过量。③标签仍从同一个模型读取。",
+        "answer": "模型 left=1，标签仍显示剩余 1 格。",
+        "source_ids": [
+          "97a4c5820307ad57",
+          "978cbc80367ee57b",
+          "5187ff24abab7dac"
+        ]
+      }
+    }
+  ],
+  "glossary": [
+    {
+      "term": "源码",
+      "definition": "人用 Java 语法写的程序文字，通常保存在 .java 文件中。"
+    },
+    {
+      "term": "字节码",
+      "definition": "Java 编译器产生的中间指令，可由相容的 Java 虚拟机执行。"
+    },
+    {
+      "term": "变量",
+      "definition": "可被命名并读取的存储位置，其声明类型限制允许保存的值。"
+    },
+    {
+      "term": "字面量",
+      "definition": "源码里直接写出的值，例如 3、3.0、'3' 和 \"3\" 是不同类型的写法。"
+    },
+    {
+      "term": "布尔值",
+      "definition": "只有 true 和 false 两种结果；在 if 和循环条件中决定下一条路径。"
+    },
+    {
+      "term": "数组索引",
+      "definition": "从零开始标记元素的位置，必须小于该数组的长度。"
+    },
+    {
+      "term": "引用",
+      "definition": "用来标识对象或数组的值；多个变量可以保存指向同一对象的引用。"
+    },
+    {
+      "term": "null",
+      "definition": "引用类型中表示当前没有指向对象的特殊值，不是空字符串。"
+    },
+    {
+      "term": "形参",
+      "definition": "在方法声明中接收调用时所给值的局部名字，传入的是值的副本。"
+    },
+    {
+      "term": "实例字段",
+      "definition": "属于各个对象的状态，同一类的不同实例可保存不同字段值。"
+    },
+    {
+      "term": "构造器",
+      "definition": "对象创建期间负责初始化的特殊声明，与类同名且不写返回类型。"
+    },
+    {
+      "term": "重载",
+      "definition": "方法同名而参数列表不同；编译器根据调用处能看到的类型来选签名。"
+    },
+    {
+      "term": "重写",
+      "definition": "子类为继承来的可重写实例方法提供自己的实现，允许相容的动态调用。"
+    },
+    {
+      "term": "接口",
+      "definition": "声明某类值能对外提供哪些动作的一种类型，变量可用它指向不同实现。"
+    },
+    {
+      "term": "泛型",
+      "definition": "以类型参数约束容器等结构，例如 ArrayList<String> 要求元素为字符串。"
+    },
+    {
+      "term": "栈",
+      "definition": "仅从同一端压入或取出元素的结构，最后压入的最先弹出。"
+    },
+    {
+      "term": "异常",
+      "definition": "改变正常执行路径的信号；可以就近捕获处理，或沿调用链向外传播。"
+    },
+    {
+      "term": "事件监听器",
+      "definition": "登记在事件源上的回调对象，可在特定事件发生时被调用以更新程序状态。"
+    }
+  ],
+  "formulas": [
+    {
+      "name": "整数商与余数",
+      "expression": "a == (a/b)*b + a%b",
+      "meaning": "用同一组商和余数重拼原被除数；商朝零截断。",
+      "conditions": "此处只用 −99 到 99 的 int 且 b 非零，不讨论溢出。"
+    },
+    {
+      "name": "合法索引",
+      "expression": "0 <= i && i < a.length",
+      "meaning": "左边包含首格，右边排除恰等于长度的虚构格。",
+      "conditions": "a 是非 null 数组；空数组没有合法索引。"
+    },
+    {
+      "name": "栈顶位置",
+      "expression": "topIndex = list.size() - 1",
+      "meaning": "若末尾作顶，最后下标比元素个数少一。",
+      "conditions": "只有非空列表才可据此读取或删除。"
+    },
+    {
+      "name": "变化守恒",
+      "expression": "before = taken + after",
+      "meaning": "拿走的数量加余量，应该还原为操作前余量。",
+      "conditions": "取量为正、未超过余量；失败操作保持旧值。"
+    }
+  ],
+  "plans": {
+    "rush": [
+      {
+        "minutes": 4,
+        "title": "拆开表达式",
+        "action": "写出 7/2、7/2.0 的结果并在实验第 1 台核对。",
+        "module_ids": [
+          "m01"
+        ]
+      },
+      {
+        "minutes": 5,
+        "title": "摸清边界",
+        "action": "画空数组与三格数组，对 0、2、3 判断是否能访问。",
+        "module_ids": [
+          "m02",
+          "m03"
+        ]
+      },
+      {
+        "minutes": 6,
+        "title": "跟住两个标签",
+        "action": "实验第 2 台分别选共用与复制，每次先猜 a[0]。",
+        "module_ids": [
+          "m04"
+        ]
+      },
+      {
+        "minutes": 5,
+        "title": "选对调用",
+        "action": "各举一个重载和重写，解释父引用调用哪个版本。",
+        "module_ids": [
+          "m05"
+        ]
+      },
+      {
+        "minutes": 5,
+        "title": "撤销两步",
+        "action": "在实验第 3 台推入两项，先 peek 再 pop，记录大小差异。",
+        "module_ids": [
+          "m06"
+        ]
+      },
+      {
+        "minutes": 5,
+        "title": "画失败路径",
+        "action": "给坏输入画出 catch 与 finally，再说失败时哪个变量不能变。",
+        "module_ids": [
+          "m07",
+          "m08"
+        ]
+      }
+    ],
+    "six_hour": [
+      {
+        "minutes": 40,
+        "title": "从数字到输出",
+        "action": "写出五组整数与浮点表达式；用实验解释负数截断。",
+        "module_ids": [
+          "m01"
+        ]
+      },
+      {
+        "minutes": 45,
+        "title": "循环值表",
+        "action": "把本课两道循环题逐行写成编号、条件、累计值三列。",
+        "module_ids": [
+          "m02"
+        ]
+      },
+      {
+        "minutes": 40,
+        "title": "下标和字符",
+        "action": "用三个虚构编号对比 charAt、length() 与内容相等。",
+        "module_ids": [
+          "m03"
+        ]
+      },
+      {
+        "minutes": 50,
+        "title": "方法和别名",
+        "action": "将实验两种指向各复演一次，口述为何重新绑定不回写。",
+        "module_ids": [
+          "m04"
+        ]
+      },
+      {
+        "minutes": 45,
+        "title": "构造与调度",
+        "action": "勾画父子构造顺序和重写落点；完成关联五题。",
+        "module_ids": [
+          "m05"
+        ]
+      },
+      {
+        "minutes": 45,
+        "title": "纸条栈",
+        "action": "分别测试空、满、重复、连续撤销；保留之前与之后两列。",
+        "module_ids": [
+          "m06"
+        ]
+      },
+      {
+        "minutes": 45,
+        "title": "异常与资源",
+        "action": "画出正常、解析失败两条路线，解释空行和文件结束区别。",
+        "module_ids": [
+          "m07"
+        ]
+      },
+      {
+        "minutes": 50,
+        "title": "界面联调",
+        "action": "手演三次点击，记录输入、状态、提示，再闭卷订正错题。",
+        "module_ids": [
+          "m08"
+        ]
+      }
+    ],
+    "ten_hour": [
+      {
+        "minutes": 55,
+        "title": "表达式拆解",
+        "action": "标出每一步类型，手推负数、拼接与商余，并改一道类型错误。",
+        "module_ids": [
+          "m01"
+        ]
+      },
+      {
+        "minutes": 65,
+        "title": "循环控制",
+        "action": "找一个小于号的反例，画出 continue 和 break 的轨迹。",
+        "module_ids": [
+          "m02"
+        ]
+      },
+      {
+        "minutes": 65,
+        "title": "数组与字符串",
+        "action": "写索引表，区分空引用、空串、默认值与越界，完成关联题。",
+        "module_ids": [
+          "m03"
+        ]
+      },
+      {
+        "minutes": 70,
+        "title": "方法与对象",
+        "action": "把实例、形参、别名画成指向图，与实验逐行比对。",
+        "module_ids": [
+          "m04"
+        ]
+      },
+      {
+        "minutes": 70,
+        "title": "类型合同",
+        "action": "为两种标签写父接口，举出不能编译与动态派发的各一例。",
+        "module_ids": [
+          "m05"
+        ]
+      },
+      {
+        "minutes": 65,
+        "title": "集合与撤销",
+        "action": "从空推到满再弹空，逐项记录；解释按值删与按位置删。",
+        "module_ids": [
+          "m06"
+        ]
+      },
+      {
+        "minutes": 65,
+        "title": "异常路径",
+        "action": "在每个可能失败点写“此前已做什么、此后跳过什么”。",
+        "module_ids": [
+          "m07"
+        ]
+      },
+      {
+        "minutes": 65,
+        "title": "事件状态机",
+        "action": "分别手测合法、超量、坏输入，每轮都核对模型与界面。",
+        "module_ids": [
+          "m08"
+        ]
+      },
+      {
+        "minutes": 80,
+        "title": "闭卷再验证",
+        "action": "完成全部四十题；将错因分类，再在三台实验重现至少两处。",
+        "module_ids": [
+          "m01",
+          "m02",
+          "m03",
+          "m04",
+          "m05",
+          "m06",
+          "m07",
+          "m08"
+        ]
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "q01",
+      "module_id": "m01",
+      "prompt": "int a=11,b=4; 控制台依次打印 a/b 和 a%b，中间隔一个空格。看到什么？",
+      "answer": "2 3",
+      "explanation": "两个操作数均为整数。4 能完整放进 11 两次，剩余 11−2×4=3；斜杠给商，百分号给余数。",
+      "type": "预测输出",
+      "difficulty": "基础",
+      "origin": "self-authored",
+      "source_ids": [
+        "97a4c5820307ad57",
+        "93596308ba874ce5"
+      ]
+    },
+    {
+      "id": "q02",
+      "module_id": "m01",
+      "prompt": "double p=9/4; double q=9/4.0; 哪个变量保留了四分之一？",
+      "answer": "q=2.25；p=2.0。",
+      "explanation": "右侧先于存储计算。p 的右侧两个 int 相除已截断，转成 double 也找不回小数；q 的除法有浮点操作数。",
+      "type": "辨析",
+      "difficulty": "基础",
+      "origin": "self-authored",
+      "source_ids": [
+        "97a4c5820307ad57",
+        "93596308ba874ce5"
+      ]
+    },
+    {
+      "id": "q03",
+      "module_id": "m01",
+      "prompt": "分别算 \"票\"+1+2 与 1+2+\"票\"。为什么位置会改变结果？",
+      "answer": "前者是票12，后者是3票。",
+      "explanation": "同优先级的加号从左向右结合。前者第一步就是文字拼接，后一个 2 也接在末尾；后者先做整数加法。",
+      "type": "预测输出",
+      "difficulty": "基础",
+      "origin": "self-authored",
+      "source_ids": [
+        "97a4c5820307ad57",
+        "93596308ba874ce5"
+      ]
+    },
+    {
+      "id": "q04",
+      "module_id": "m01",
+      "prompt": "int stock=\"12\"; 想存整数十二，该去掉双引号还是在打印时处理？",
+      "answer": "在赋值处改成 int stock=12;。",
+      "explanation": "等号左边只收 int，右侧带双引号是 String，编译阶段就不允许直接赋值。若文字来自输入框，则先解析而非直接赋值。",
+      "type": "纠错",
+      "difficulty": "进阶",
+      "origin": "self-authored",
+      "source_ids": [
+        "97a4c5820307ad57",
+        "93596308ba874ce5"
+      ]
+    },
+    {
+      "id": "q05",
+      "module_id": "m01",
+      "prompt": "算术题：-7/3 和 -7%3 分别是多少？用一个等式复核。",
+      "answer": "商 −2，余数 −1。",
+      "explanation": "Java 整数除法向零截断，不是向负无穷取整；−2×3+(−1)=−7，余数的符号与非零被除数一致。",
+      "type": "边界",
+      "difficulty": "进阶",
+      "origin": "self-authored",
+      "source_ids": [
+        "97a4c5820307ad57",
+        "93596308ba874ce5"
+      ]
+    },
+    {
+      "id": "q06",
+      "module_id": "m02",
+      "prompt": "for(int i=1;i<5;i+=2) 的循环体打印 i，每次加一个空格。打印哪些值？",
+      "answer": "依次为 1、3。",
+      "explanation": "初始 1 通过检查，打印后加 2 得 3；3 仍小于 5，打印后变 5。5<5 为假，没有第三次打印。",
+      "type": "轨迹",
+      "difficulty": "基础",
+      "origin": "self-authored",
+      "source_ids": [
+        "039a95e90df8ac61",
+        "bb8a761a2d12b97d"
+      ]
+    },
+    {
+      "id": "q07",
+      "module_id": "m02",
+      "prompt": "三个格子编号 0、1、2。一个判断写 i>=0 && i<=3，哪个本应拒绝的整数被放行？",
+      "answer": "编号 3 被错误放行。",
+      "explanation": "长度为 3 时，边界是小于 3 而非小于等于 3。i=3 满足旧判断，接着访问 a[3] 才会在运行时出错。",
+      "type": "边界",
+      "difficulty": "基础",
+      "origin": "self-authored",
+      "source_ids": [
+        "039a95e90df8ac61",
+        "bb8a761a2d12b97d"
+      ]
+    },
+    {
+      "id": "q08",
+      "module_id": "m02",
+      "prompt": "int[] a={9}; i=1。判断 i<a.length && a[i]>0 时，是否读到 a[1]？",
+      "answer": "不会，整个条件为 false。",
+      "explanation": "先算左侧 1<1 为假，短路与因此不求右侧。此题 i 已知非负；写通用范围还须检查 i>=0。",
+      "type": "判断顺序",
+      "difficulty": "基础",
+      "origin": "self-authored",
+      "source_ids": [
+        "039a95e90df8ac61",
+        "bb8a761a2d12b97d"
+      ]
+    },
+    {
+      "id": "q09",
+      "module_id": "m02",
+      "prompt": "循环依次看到 3、0、5、−1、7；0 触发 continue，负数触发 break，其余累加。和是多少？",
+      "answer": "最终为 8。",
+      "explanation": "3 被加入，遇 0 只跳过本轮，5 仍加入。随后在 −1 提前退出整个循环，因此最后的 7 根本没有读取。",
+      "type": "追踪",
+      "difficulty": "进阶",
+      "origin": "self-authored",
+      "source_ids": [
+        "039a95e90df8ac61",
+        "bb8a761a2d12b97d"
+      ]
+    },
+    {
+      "id": "q10",
+      "module_id": "m02",
+      "prompt": "数一排架位里有几个空位，程序每轮先 count=0 再判断当前格。若前两格空、最后一格非空，最后答 0。怎么改？",
+      "answer": "把 count=0 移到循环前，空格时才加一。",
+      "explanation": "每轮清零等于抹去了之前所有计数；第三格非空时只留下 0。循环前初始化后，三轮计数应是 1、2、2。",
+      "type": "改错",
+      "difficulty": "进阶",
+      "origin": "self-authored",
+      "source_ids": [
+        "039a95e90df8ac61",
+        "bb8a761a2d12b97d"
+      ]
+    },
+    {
+      "id": "q11",
+      "module_id": "m03",
+      "prompt": "String s=\"R20\"; s.charAt(1) 与 s.length() 分别是什么？",
+      "answer": "字符 '2' 和整数 3。",
+      "explanation": "按 0、1、2 编号时三个位置分别是 R、2、0。length() 是字符单元数量，不是最后一个位置的编号。",
+      "type": "索引",
+      "difficulty": "基础",
+      "origin": "self-authored",
+      "source_ids": [
+        "978cbc80367ee57b",
+        "93596308ba874ce5"
+      ]
+    },
+    {
+      "id": "q12",
+      "module_id": "m03",
+      "prompt": "String a=new String(\"Q\"); String b=new String(\"Q\"); 分别判断 a==b 与 a.equals(b)。",
+      "answer": "依次为 false、true。",
+      "explanation": "两次 new 得到两个不同对象，所以引用身份不同；String 的 equals 检查文字内容，此处两边都是 Q。",
+      "type": "预测输出",
+      "difficulty": "基础",
+      "origin": "self-authored",
+      "source_ids": [
+        "978cbc80367ee57b",
+        "93596308ba874ce5"
+      ]
+    },
+    {
+      "id": "q13",
+      "module_id": "m03",
+      "prompt": "String[] tags=new String[2]; 紧接着执行 tags[0].length()。是越界还是另一种错误？",
+      "answer": "不是越界，是 NullPointerException。",
+      "explanation": "长度 2 包含下标 0，所以找格子本身成功。新建引用数组的元素默认为 null，不能在 null 上调用方法。",
+      "type": "诊断",
+      "difficulty": "基础",
+      "origin": "self-authored",
+      "source_ids": [
+        "978cbc80367ee57b",
+        "93596308ba874ce5"
+      ]
+    },
+    {
+      "id": "q14",
+      "module_id": "m03",
+      "prompt": "编号既有 \"08\" 又有 \"8\"，业务上认为不同。应保存为 int 还是 String？",
+      "answer": "保存为 String，按内容比较。",
+      "explanation": "两个文字的长度和字符序列不同；转成十进制整数都会得到 8，之后无法区分原来的编号，丢失的 0 不会自动回来。",
+      "type": "选择表示",
+      "difficulty": "进阶",
+      "origin": "self-authored",
+      "source_ids": [
+        "978cbc80367ee57b",
+        "93596308ba874ce5"
+      ]
+    },
+    {
+      "id": "q15",
+      "module_id": "m03",
+      "prompt": "int[] a={8}; int[] b=a; b[0]=4; 此时 a[0] 是多少？如果 b=a.clone() 写在改值之前呢？",
+      "answer": "共享时为 4；先克隆整数数组则为 8。",
+      "explanation": "第一种是两份引用指向同一个数组，写入可从别名看到。第二种复制了外层的整数格子；b 改自己的格，不影响原数组。",
+      "type": "边界",
+      "difficulty": "进阶",
+      "origin": "self-authored",
+      "source_ids": [
+        "978cbc80367ee57b",
+        "93596308ba874ce5"
+      ]
+    },
+    {
+      "id": "q16",
+      "module_id": "m04",
+      "prompt": "static void mark(){ } 与 int n=mark(); 能一起使用吗？",
+      "answer": "不能编译，调用没有可存储的结果。",
+      "explanation": "void 表示方法只完成动作，不返回一个能赋给 int 的值。要么单独执行 mark();，要么改为确有 int 返回值的方法。",
+      "type": "能否编译",
+      "difficulty": "基础",
+      "origin": "self-authored",
+      "source_ids": [
+        "039a95e90df8ac61",
+        "bb8a761a2d12b97d"
+      ]
+    },
+    {
+      "id": "q17",
+      "module_id": "m04",
+      "prompt": "Rack(int free){free=free;} 且 int free; 是实例字段。new Rack(5) 后字段是什么？如何修？",
+      "answer": "字段仍为 0；应写 this.free=free;。",
+      "explanation": "构造器内不带 this 的两个 free 都解析为参数；赋值只是把参数还给自己。未被写入的整数字段保留默认值 0。",
+      "type": "代码阅读",
+      "difficulty": "基础",
+      "origin": "self-authored",
+      "source_ids": [
+        "039a95e90df8ac61",
+        "bb8a761a2d12b97d"
+      ]
+    },
+    {
+      "id": "q18",
+      "module_id": "m04",
+      "prompt": "Rack a=new Rack(2); Rack b=a; b=new Rack(8); 假设构造器正确。此时 a.free 与 b.free 是多少？",
+      "answer": "分别是 2 和 8。",
+      "explanation": "最初两个名字指向同一对象，但给 b 重新赋引用不会写入原架子的字段；现在两个名字指向不同对象。",
+      "type": "状态追踪",
+      "difficulty": "基础",
+      "origin": "self-authored",
+      "source_ids": [
+        "039a95e90df8ac61",
+        "bb8a761a2d12b97d"
+      ]
+    },
+    {
+      "id": "q19",
+      "module_id": "m04",
+      "prompt": "static int plus(int n){n+=2;return n;} int x=3; int y=plus(x); x 和 y 各是多少？",
+      "answer": "x=3，y=5。",
+      "explanation": "形参 n 收到 x 的整数值副本。方法内加 2 后的 5 通过 return 交给 y；没有赋值语句把 5 写回调用者的 x。",
+      "type": "读调用",
+      "difficulty": "进阶",
+      "origin": "self-authored",
+      "source_ids": [
+        "039a95e90df8ac61",
+        "bb8a761a2d12b97d"
+      ]
+    },
+    {
+      "id": "q20",
+      "module_id": "m04",
+      "prompt": "要写一个“不改对象，只判断能否借出”的方法，参数为要借数量，借出必须为正且不超过 free。返回类型及表达式？",
+      "answer": "boolean canTake(int n){return n>0 && n<=free;}",
+      "explanation": "问题是是或否，用 boolean。两个限制必须同时满足，用 && 连接；表达式只读 free，没有修改状态的赋值语句。",
+      "type": "设计签名",
+      "difficulty": "进阶",
+      "origin": "self-authored",
+      "source_ids": [
+        "039a95e90df8ac61",
+        "bb8a761a2d12b97d"
+      ]
+    },
+    {
+      "id": "q21",
+      "module_id": "m05",
+      "prompt": "同一类中有 void put(int n) 和 void put(String n)。这叫重写还是重载？调用 put(\"5\") 选哪个？",
+      "answer": "是重载，选 String 版本。",
+      "explanation": "两个声明参数类型不同，编译器按实参的类型决定。双引号让实参成为字符串，不会因为里面是数字就改选 int。",
+      "type": "分类",
+      "difficulty": "基础",
+      "origin": "self-authored",
+      "source_ids": [
+        "93596308ba874ce5",
+        "be290e8e8fe94a0f"
+      ]
+    },
+    {
+      "id": "q22",
+      "module_id": "m05",
+      "prompt": "若接口 Tag 声明 String label();，类 Box implements Tag，把实现写成没有 public 的 String label() 是否可行？",
+      "answer": "不可行，实现方法应为 public。",
+      "explanation": "此处接口声明的方法为 public。实现类若省略 public 就变成包访问，缩小了访问范围，不满足对调用方的合同。",
+      "type": "判断",
+      "difficulty": "基础",
+      "origin": "self-authored",
+      "source_ids": [
+        "93596308ba874ce5",
+        "be290e8e8fe94a0f"
+      ]
+    },
+    {
+      "id": "q23",
+      "module_id": "m05",
+      "prompt": "父构造器打印 P，子构造器在 super() 以后打印 C。连续 new 两个子对象，各句均用 print。输出？",
+      "answer": "输出 PCPC。",
+      "explanation": "每 new 一个对象都走对应构造链，先父再子；两次各自完整完成，次序是 P、C、P、C，而非把所有父构造合并在前。",
+      "type": "输出追踪",
+      "difficulty": "基础",
+      "origin": "self-authored",
+      "source_ids": [
+        "93596308ba874ce5",
+        "be290e8e8fe94a0f"
+      ]
+    },
+    {
+      "id": "q24",
+      "module_id": "m05",
+      "prompt": "父类 Item 只有 Item(int id)。子类 Box(){ } 为什么在 Java 17 编译失败？",
+      "answer": "隐含的 super() 找不到对应无参构造器。",
+      "explanation": "未显式调用父构造器时，这个子构造器会试图先调用父类的无参构造。父类只接受 int，应明确写 super(合适的编号)。",
+      "type": "诊断",
+      "difficulty": "进阶",
+      "origin": "self-authored",
+      "source_ids": [
+        "93596308ba874ce5",
+        "be290e8e8fe94a0f"
+      ]
+    },
+    {
+      "id": "q25",
+      "module_id": "m05",
+      "prompt": "接口变量 Tag t 指向 Box，Box 另有 open()，Tag 只声明 label()。t.open() 能否直接调用？",
+      "answer": "不能；编译时 Tag 没有 open()。",
+      "explanation": "先由声明类型确定能调用哪些方法，再用实际对象决定已声明实例方法的重写版本；运行时是 Box 不能补足编译阶段的缺失。",
+      "type": "推理",
+      "difficulty": "进阶",
+      "origin": "self-authored",
+      "source_ids": [
+        "93596308ba874ce5",
+        "be290e8e8fe94a0f"
+      ]
+    },
+    {
+      "id": "q26",
+      "module_id": "m06",
+      "prompt": "空栈依次推入 4、6、9，弹出两次后 peek 是谁？",
+      "answer": "先弹 9、再弹 6，窥视值为 4。",
+      "explanation": "栈只从同一端进出，因此最后进入的 9 最先离开，接着是 6。peek 只查看 4，不会再删掉它。",
+      "type": "操作轨迹",
+      "difficulty": "基础",
+      "origin": "self-authored",
+      "source_ids": [
+        "039a95e90df8ac61",
+        "93596308ba874ce5"
+      ]
+    },
+    {
+      "id": "q27",
+      "module_id": "m06",
+      "prompt": "可变 ArrayList<Integer> 起始为 [7,1,8]。单独执行 remove(0) 和单独执行 remove(Integer.valueOf(1)) 后分别剩什么？",
+      "answer": "第一种 [1,8]；第二种 [7,8]。",
+      "explanation": "前者的原始类型 int 选择按索引删除，位置 0 对应 7。后者传入 Integer 对象选择按值删除，首次出现的 1 被拿走。",
+      "type": "重载陷阱",
+      "difficulty": "基础",
+      "origin": "self-authored",
+      "source_ids": [
+        "039a95e90df8ac61",
+        "93596308ba874ce5"
+      ]
+    },
+    {
+      "id": "q28",
+      "module_id": "m06",
+      "prompt": "栈把列表最后一格作顶。为什么空栈时不能先 get(size()-1) 再判断？",
+      "answer": "size() 为 0，访问 −1 已经会抛异常。",
+      "explanation": "判断需要放在访问之前：先 isEmpty()，为空则给出约定的失败处理；只有不空时 size()-1 才是合法位置。",
+      "type": "边界",
+      "difficulty": "基础",
+      "origin": "self-authored",
+      "source_ids": [
+        "039a95e90df8ac61",
+        "93596308ba874ce5"
+      ]
+    },
+    {
+      "id": "q29",
+      "module_id": "m06",
+      "prompt": "List<String> 中依次 add(\"红\")、add(\"红\")、add(\"蓝\")，再 remove(\"红\")。此时 size() 及第 0 项？",
+      "answer": "大小 2，第 0 项是红。",
+      "explanation": "列表允许重复。按对象删除只拿走首次匹配的那项，后一个红向左移一格；不是把全部同色项都清除。",
+      "type": "预测",
+      "difficulty": "进阶",
+      "origin": "self-authored",
+      "source_ids": [
+        "039a95e90df8ac61",
+        "93596308ba874ce5"
+      ]
+    },
+    {
+      "id": "q30",
+      "module_id": "m06",
+      "prompt": "给撤销栈定上限 2，满时拒绝新元素且保留旧值。用最短的连续 push 序列检查上限，并说最终状态。",
+      "answer": "依次 push(A)、push(B)、push(C)，剩 [A,B]，栈顶 B。",
+      "explanation": "前两次正好装满，第三次第一次越界；如果只测两次就无法看出是否真的限制。拒绝后还要核验大小和原栈顶未被改动。",
+      "type": "设计测试",
+      "difficulty": "进阶",
+      "origin": "self-authored",
+      "source_ids": [
+        "039a95e90df8ac61",
+        "93596308ba874ce5"
+      ]
+    },
+    {
+      "id": "q31",
+      "module_id": "m07",
+      "prompt": "文本框传来 \"8x\"，交给 Integer.parseInt。它会自动只取开头的 8 吗？",
+      "answer": "不会，会抛 NumberFormatException。",
+      "explanation": "parseInt 要求整个可解析的十进制文本合法，不是从句子里找数字。尾部的 x 不能被当作十进制数码。",
+      "type": "分类",
+      "difficulty": "基础",
+      "origin": "self-authored",
+      "source_ids": [
+        "93596308ba874ce5",
+        "be290e8e8fe94a0f",
+        "5187ff24abab7dac"
+      ]
+    },
+    {
+      "id": "q32",
+      "module_id": "m07",
+      "prompt": "在 try 中先 print(\"1\")，成功解析 \"8\"，接着 print(\"2\")；catch 打印 E，finally 打印 F。哪个字母不会出现？",
+      "answer": "输出 12F，E 不出现。",
+      "explanation": "解析成功后执行后续正常语句；没有异常就不进 catch。离开时 finally 照样执行，不需要故意制造异常。",
+      "type": "控制流",
+      "difficulty": "基础",
+      "origin": "self-authored",
+      "source_ids": [
+        "93596308ba874ce5",
+        "be290e8e8fe94a0f",
+        "5187ff24abab7dac"
+      ]
+    },
+    {
+      "id": "q33",
+      "module_id": "m07",
+      "prompt": "一个文件的三次 readLine() 依次为 \"A\"、\"\"、null。哪次才应该结束读取？",
+      "answer": "第三次；第二次是真实存在的空行。",
+      "explanation": "空字符串是合法的一行内容，其长度为 0；null 是没有下一行的标志。混淆两者会把空行以后的材料全部漏掉。",
+      "type": "文件终止",
+      "difficulty": "基础",
+      "origin": "self-authored",
+      "source_ids": [
+        "93596308ba874ce5",
+        "be290e8e8fe94a0f",
+        "5187ff24abab7dac"
+      ]
+    },
+    {
+      "id": "q34",
+      "module_id": "m07",
+      "prompt": "int d=0; int k=6/d; catch(NumberFormatException e) 能截住这里的错误吗？",
+      "answer": "不能，抛的是 ArithmeticException。",
+      "explanation": "这里没有把文字转成数字，是整数相除时遇到零。异常按类型匹配，两个异常并不是同一类型或彼此的子类。",
+      "type": "异常种类",
+      "difficulty": "进阶",
+      "origin": "self-authored",
+      "source_ids": [
+        "93596308ba874ce5",
+        "be290e8e8fe94a0f",
+        "5187ff24abab7dac"
+      ]
+    },
+    {
+      "id": "q35",
+      "module_id": "m07",
+      "prompt": "读文件时第三行解析失败，放在 try-with-resources 括号里的已打开 BufferedReader 是否还会调用 close？",
+      "answer": "会，异常退出也会尝试关闭已成功取得的资源。",
+      "explanation": "资源关闭由语言结构管理，不依赖循环正常读完。关闭不等于解析错误已经处理，错误仍应捕获或按契约向外传播。",
+      "type": "资源管理",
+      "difficulty": "进阶",
+      "origin": "self-authored",
+      "source_ids": [
+        "93596308ba874ce5",
+        "be290e8e8fe94a0f",
+        "5187ff24abab7dac"
+      ]
+    },
+    {
+      "id": "q36",
+      "module_id": "m08",
+      "prompt": "只创建按钮并登记一个在点击时令 n++ 的监听器，n 初值 0。尚未点击时值是多少？",
+      "answer": "仍为 0。",
+      "explanation": "登记的是稍后事件到来时的反应，不是当场调用动作。第一次真实点击触发一次监听后，才由 0 变成 1。",
+      "type": "事件追踪",
+      "difficulty": "基础",
+      "origin": "self-authored",
+      "source_ids": [
+        "97a4c5820307ad57",
+        "978cbc80367ee57b",
+        "5187ff24abab7dac"
+      ]
+    },
+    {
+      "id": "q37",
+      "module_id": "m08",
+      "prompt": "余量 4，输入 \"0\"、\"3\"、\"2\" 依次点击，规则为只能取正整数且不可超过余量。依次显示的余量？",
+      "answer": "4、1、1。",
+      "explanation": "第一次 0 不为正所以拒绝；第二次 3 合法，4−3=1；第三次 2 大于当前 1，拒绝且不改变旧状态。",
+      "type": "状态测试",
+      "difficulty": "基础",
+      "origin": "self-authored",
+      "source_ids": [
+        "97a4c5820307ad57",
+        "978cbc80367ee57b",
+        "5187ff24abab7dac"
+      ]
+    },
+    {
+      "id": "q38",
+      "module_id": "m08",
+      "prompt": "某 Swing 程序每次点击都在事件回调里做十秒文件读取，窗口像卡住了，首先应把什么移出回调？",
+      "answer": "将耗时的读取放到后台，把 Swing 更新留给事件派发线程。",
+      "explanation": "派发事件与界面重绘共用事件线程。被持续占住，后续点击与重绘就排队；不能靠多点击让同一条线程跑得更快。",
+      "type": "界面诊断",
+      "difficulty": "基础",
+      "origin": "self-authored",
+      "source_ids": [
+        "97a4c5820307ad57",
+        "978cbc80367ee57b",
+        "5187ff24abab7dac"
+      ]
+    },
+    {
+      "id": "q39",
+      "module_id": "m08",
+      "prompt": "同一条“剩余至少一格才可借”的规则同时服务窗口和命令行，应该写两份判断还是共用一个方法？",
+      "answer": "共用一个不依赖界面的方法，两端只负责输入输出。",
+      "explanation": "单一规则能防止两个入口在零值、负数等边界上产生不同结果；不打开窗口也能用普通的输入与期望值测试核心逻辑。",
+      "type": "划分职责",
+      "difficulty": "进阶",
+      "origin": "self-authored",
+      "source_ids": [
+        "97a4c5820307ad57",
+        "978cbc80367ee57b",
+        "5187ff24abab7dac"
+      ]
+    },
+    {
+      "id": "q40",
+      "module_id": "m08",
+      "prompt": "一个错误按钮先从余量减去请求数，再发现数太大而显示“拒绝”。仅判断是否出现提示够吗？请给可证伪样例。",
+      "answer": "不够。从 1 格请求 2 格，应显示拒绝且仍余 1。",
+      "explanation": "错误实现虽然给出了同样提示，内部余量却变成 −1。若界面隐藏内部状态，可再合法请求 1 格，正确实现应当成功。",
+      "type": "综合验收",
+      "difficulty": "进阶",
+      "origin": "self-authored",
+      "source_ids": [
+        "97a4c5820307ad57",
+        "978cbc80367ee57b",
+        "5187ff24abab7dac"
+      ]
+    }
+  ],
+  "source_review": [
+    {
+      "id": "039a95e90df8ac61",
+      "note": "ATM 作业：静态读账户、交易、菜单三个 Java 源文件，核对状态记录、集合与循环边界。改用虚构的借阅柜；不执行编译产物，不设计金融系统。"
+    },
+    {
+      "id": "5187ff24abab7dac",
+      "note": "字谜：读 Generator、简单窗口和启动类的读行、选择、字符串核验、事件回调。混入的另一工程及编译产物不展开，不作为字谜考点。"
+    },
+    {
+      "id": "93596308ba874ce5",
+      "note": "试卷包 7 张照片，逐图核看题型：类型与输出、数组、继承和异常路径、集合栈、GUI 等；照片有重叠取景、卷头与署名区。只保留主题，不复制卷面、不公布原答。"
+    },
+    {
+      "id": "978cbc80367ee57b",
+      "note": "电话本：读两个 Java 源文件的窗口入口、字符校验、数组及保存和查找代码；不展示联系人或原作业，本站改为虚构的书架编号。"
+    },
+    {
+      "id": "97a4c5820307ad57",
+      "note": "计算器：读作业要求 DOCX 的正文和唯一 Java 源码的运算符、输入判别、监听器；未运行学生实现。用来设计类型、运算和按钮回调的原创例子。"
+    },
+    {
+      "id": "bb8a761a2d12b97d",
+      "note": "牌类作业：目录写“24点”，源码的玩家、牌组、窗口按牌分累计并判定胜负。只用到循环、类和状态；不是四则算式求 24，也不复刻游戏。"
+    },
+    {
+      "id": "be290e8e8fe94a0f",
+      "note": "2017 合集外层有 2639 条含目录；抽读课后习题中 6 个 Java 文件（抽象图形、集合遍历、解析整数、输入不匹配、数组越界、进制文本）。未打开 IDE 历史、日志、网站项目与嵌套包。抽读不代表全文审阅。"
+    }
+  ],
+  "local_tools": [
+    {
+      "href": "lab.html",
+      "title": "书架调试台：商余、数组别名、撤销栈",
+      "description": "先猜再按：对照整数与小数除法，逐行观察两个标签所指的数组，再体验满栈和空栈边界。"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "scope": "selected-courses",
+  "courses": 4,
+  "files": 29,
+  "bytes": 501511621,
+  "text_chars": 183893,
+  "sha256_verified": true,
+  "errors": [],
+  "course_summaries": [
+    {
+      "slug": "economics-principles",
+      "files": 7,
+      "bytes": 21392647,
+      "text_chars": 41743
+    },
+    {
+      "slug": "java",
+      "files": 7,
+      "bytes": 128820796,
+      "text_chars": 50017
+    },
+    {
+      "slug": "compiler-principles",
+      "files": 6,
+      "bytes": 41439529,
+      "text_chars": 61599
+    },
+    {
+      "slug": "immovable-heritage-conservation",
+      "files": 9,
+      "bytes": 309858649,
+      "text_chars": 30534
+    }
+  ],
+  "catalog_only_courses": [
+    {
+      "slug": "human-computer-interaction",
+      "catalog_entries": 4,
+      "originals_verified": 0,
+      "primary_web_references": 10
+    }
+  ],
+  "note": "SHA-256 and file counts cover only course_summaries, NOT catalog-only courses or web references."
+}

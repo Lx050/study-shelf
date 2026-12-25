@@ -254,6 +254,10 @@ def guide(course: dict) -> str:
     slug = course['slug']
     files = course['files']
     if course.get('study'):
+        if slug == 'human-computer-interaction' and course['study'].get('source_mode') == 'primary-web-original':
+            from hci_web_reader import guide as hci_guide
+            ledger = json.loads((ROOT / 'data/course-materials' / (slug + '.json')).read_text())
+            return hci_guide(course['study'], ledger) + '\n'
         from study_render import render_guide
         return render_guide(course, shell, resource_row, score_resource)
     deep = course['deep_notes']
@@ -311,6 +315,9 @@ def guide(course: dict) -> str:
 
 def practice(course: dict) -> str:
     if course.get('study'):
+        if course['slug'] == 'human-computer-interaction' and course['study'].get('source_mode') == 'primary-web-original':
+            from hci_web_reader import practice as hci_practice
+            return hci_practice(course['study']) + '\n'
         from study_render import render_practice
         return render_practice(course, shell)
     slug = course['slug']

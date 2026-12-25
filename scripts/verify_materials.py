@@ -27,6 +27,7 @@ def main():
         parser.error('--slug requires --report so a partial run cannot replace the full-site record')
     errors = []
     course_summaries = []
+    catalog_only = []
     manifest = json.loads((ROOT / 'data/library-manifest.json').read_text())
     courses = manifest['courses']
     if args.slug:
@@ -43,6 +44,15 @@ def main():
             errors.append(f'{slug}: ledger missing')
             continue
         ledger = json.loads(ledger_path.read_text())
+        if ledger.get('mode') == 'catalog-only-with-separate-web-references':
+            from primary_sources import use_web_reader, check_web_sources
+            study = json.loads((ROOT / 'courses' / slug / 'study.json').read_text())
+            if not use_web_reader(slug, study) or ledger.get('expected') != course['files']:
+                errors.append(f'{slug}: inconsistent web study/catalog mode')
+            errors.extend(check_web_sources(slug, study, ledger))
+            catalog_only.append({'slug':slug, 'catalog_entries':len(ledger['records']),
+                                 'originals_verified':0, 'primary_web_references':len(study['primary_sources'])})
+            continue
         if not ledger.get('complete'):
             errors.append(f'{slug}: ledger incomplete {ledger.get("status_counts")}')
         if ledger.get('expected') != course['files'] or len(ledger.get('records', [])) != course['files']:
@@ -75,6 +85,9 @@ def main():
         'bytes': sum(c['bytes'] for c in course_summaries), 'text_chars': sum(c['text_chars'] for c in course_summaries),
         'sha256_verified': not errors, 'errors': errors, 'course_summaries': course_summaries,
     }
+    if catalog_only:
+        report['catalog_only_courses'] = catalog_only
+        report['note'] = 'SHA-256 and file counts cover only course_summaries, NOT catalog-only courses or web references.'
     (args.report or (ROOT / 'data/material-verification.json')).write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
     print(json.dumps({k: v for k, v in report.items() if k not in {'errors', 'course_summaries'}}, ensure_ascii=False, indent=2))
     if errors:
