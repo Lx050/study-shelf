@@ -1,0 +1,132 @@
+{
+  "slug": "operating-systems",
+  "title": "操作系统",
+  "expected": 6,
+  "downloaded": 6,
+  "processed": 6,
+  "bytes": 4932566,
+  "text_chars": 202023,
+  "status_counts": {
+    "processed": 3,
+    "processed_with_warning": 3
+  },
+  "complete": true,
+  "records": [
+    {
+      "id": "6f22220d8659b25b",
+      "slug": "operating-systems",
+      "source_path": "/【3】学院课程/【117】信息科学技术学院(软件学院)/操作系统/操作系统习题答案.pdf",
+      "name": "操作系统习题答案.pdf",
+      "local_file": ".course-data/operating-systems/originals/6f22220d8659b25b-操作系统习题答案.pdf",
+      "processed_text": ".course-data/operating-systems/processed/6f22220d8659b25b.txt",
+      "download_status": "downloaded",
+      "size": 505427,
+      "sha256": "91adf6e4752e86f4a4e3b2850dca9c49a551cdf39a599fc8fd7c3f2963256895",
+      "downloaded_at": "2026-12-25T02:19:20Z",
+      "pages": 59,
+      "extractor": "PyMuPDF text",
+      "process_status": "processed",
+      "text_chars": 68527,
+      "warnings": [],
+      "error": "",
+      "processed_at": "2026-12-25T02:20:13Z"
+    },
+    {
+      "id": "5a631a2c597b8f4c",
+      "slug": "operating-systems",
+      "source_path": "/【3】学院课程/【117】信息科学技术学院(软件学院)/操作系统/操作系统老师提供的原题及参考答案.doc",
+      "name": "操作系统老师提供的原题及参考答案.doc",
+      "local_file": ".course-data/operating-systems/originals/5a631a2c597b8f4c-操作系统老师提供的原题及参考答案.doc",
+      "processed_text": ".course-data/operating-systems/processed/5a631a2c597b8f4c.txt",
+      "download_status": "downloaded",
+      "size": 1604608,
+      "sha256": "836973792ad2d9cc07fba4b360c4d7a47520bc5ea12e6acc69d0cdb5acd23cfe",
+      "downloaded_at": "2026-12-25T02:19:18Z",
+      "extractor": "LibreOffice headless text",
+      "process_status": "processed",
+      "text_chars": 47267,
+      "warnings": [],
+      "error": "",
+      "processed_at": "2026-12-25T02:20:14Z"
+    },
+    {
+      "id": "2bb59e0694762ff9",
+      "slug": "operating-systems",
+      "source_path": "/【3】学院课程/【117】信息科学技术学院(软件学院)/操作系统/操作系统期末复习资料(知识点汇总).pdf",
+      "name": "操作系统期末复习资料(知识点汇总).pdf",
+      "local_file": ".course-data/operating-systems/originals/2bb59e0694762ff9-操作系统期末复习资料(知识点汇总).pdf",
+      "processed_text": ".course-data/operating-systems/processed/2bb59e0694762ff9.txt",
+      "download_status": "downloaded",
+      "size": 284199,
+      "sha256": "b30ea55f585a14cf711edf0c49df7664ec9bcb0176dd79c595b3e78b2690efc9",
+      "downloaded_at": "2026-12-25T02:19:16Z",
+      "pages": 22,
+      "extractor": "PyMuPDF text",
+      "process_status": "processed",
+      "text_chars": 28066,
+      "warnings": [],
+      "error": "",
+      "processed_at": "2026-12-25T02:20:14Z"
+    },
+    {
+      "id": "19f471d280cbb9f9",
+      "slug": "operating-systems",
+      "source_path": "/【3】学院课程/【117】信息科学技术学院(软件学院)/操作系统/操作系统2010期末考试卷.zip",
+      "name": "操作系统2010期末考试卷.zip",
+      "local_file": ".course-data/operating-systems/originals/19f471d280cbb9f9-操作系统2010期末考试卷.zip",
+      "processed_text": ".course-data/operating-systems/processed/19f471d280cbb9f9.txt",
+      "download_status": "downloaded",
+      "size": 873690,
+      "sha256": "f4ad3dc0c38ff91cbd2e60015eba86486ddc0c9211d5f4c707f6bb4e8741cfab",
+      "downloaded_at": "2026-12-25T02:19:21Z",
+      "extractor": "ZIP member selection + OCR",
+      "process_status": "processed_with_warning",
+      "text_chars": 5701,
+      "warnings": [
+        "仅核对内容，扫描件识字有误差，不转录原题。"
+      ],
+      "error": "",
+      "processed_at": "2026-12-25T02:20:35Z"
+    },
+    {
+      "id": "bef31a7d5143c320",
+      "slug": "operating-systems",
+      "source_path": "/【3】学院课程/【117】信息科学技术学院(软件学院)/操作系统/操作系统2016上机实验合集.zip",
+      "name": "操作系统2016上机实验合集.zip",
+      "local_file": ".course-data/operating-systems/originals/bef31a7d5143c320-操作系统2016上机实验合集.zip",
+      "processed_text": ".course-data/operating-systems/processed/bef31a7d5143c320.txt",
+      "download_status": "downloaded",
+      "size": 1572821,
+      "sha256": "06e5a76c5ae36029638d80670c541af9d42f8977f6d77b70faadb68e5b8a4152",
+      "downloaded_at": "2026-12-25T02:19:19Z",
+      "extractor": "ZIP member selection + LibreOffice text / C source static reading",
+      "process_status": "processed_with_warning",
+      "text_chars": 50578,
+      "warnings": [
+        "10 份讲义及 4 份 C 源文件仅静态核读；未执行归档内二进制文件。"
+      ],
+      "error": "",
+      "processed_at": "2026-12-25T02:20:40Z"
+    },
+    {
+      "id": "079af91a813bed50",
+      "slug": "operating-systems",
+      "source_path": "/【3】学院课程/【117】信息科学技术学院(软件学院)/操作系统/17春计科操作系统期末.jpg",
+      "name": "17春计科操作系统期末.jpg",
+      "local_file": ".course-data/operating-systems/originals/079af91a813bed50-17春计科操作系统期末.jpg",
+      "processed_text": ".course-data/operating-systems/processed/079af91a813bed50.txt",
+      "download_status": "downloaded",
+      "size": 91821,
+      "sha256": "e3f8fbbdebc3b11d6ab3aa67b992af96138f1c9d6d2982f17991710e786ad682",
+      "downloaded_at": "2026-12-25T02:19:14Z",
+      "extractor": "Tesseract Chinese OCR",
+      "process_status": "processed_with_warning",
+      "text_chars": 1884,
+      "warnings": [
+        "卷面图像转写仅用作辨别题型；不公开扫描或原题。"
+      ],
+      "error": "",
+      "processed_at": "2026-12-25T02:20:51Z"
+    }
+  ]
+}

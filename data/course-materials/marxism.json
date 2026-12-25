@@ -1,0 +1,132 @@
+{
+  "slug": "marxism",
+  "title": "马克思主义基本原理",
+  "expected": 6,
+  "downloaded": 6,
+  "processed": 6,
+  "bytes": 218203870,
+  "text_chars": 432125,
+  "status_counts": {
+    "processed_with_warning": 4,
+    "processed": 2
+  },
+  "complete": true,
+  "records": [
+    {
+      "id": "33e21372cbd4ba44",
+      "slug": "marxism",
+      "source_path": "/【1】中国特色课程(毛概马原)/马原/18-19年试卷.jpg",
+      "name": "18-19年试卷.jpg",
+      "local_file": ".course-data/marxism/originals/33e21372cbd4ba44-18-19年试卷.jpg",
+      "processed_text": ".course-data/marxism/processed/33e21372cbd4ba44.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 143081,
+      "sha256": "218ae4097cab6ca3f4fe3e68f30ad69d8eee7b5e62484196292242f8213a33fc",
+      "content_type": "image/jpeg",
+      "downloaded_at": "2026-12-25T02:18:51Z",
+      "extractor": "中文 OCR",
+      "warnings": [
+        "双栏图像识别有串栏和错字，仅核对能辨认的主题，不引用原题原句、分值或答案。"
+      ],
+      "text_chars": 1254,
+      "error": ""
+    },
+    {
+      "id": "e3e6727ae8d274ab",
+      "slug": "marxism",
+      "source_path": "/【1】中国特色课程(毛概马原)/马原/《马原》期末复习资料考点完整.docx",
+      "name": "《马原》期末复习资料考点完整.docx",
+      "local_file": ".course-data/marxism/originals/e3e6727ae8d274ab-《马原》期末复习资料考点完整.docx",
+      "processed_text": ".course-data/marxism/processed/e3e6727ae8d274ab.txt",
+      "download_status": "downloaded",
+      "process_status": "processed",
+      "size": 52427,
+      "sha256": "99e52ddfa402e0354c6594fc1d0f35c14eea2d52ab436b928d22dca8976d97e6",
+      "content_type": "application/octet-stream",
+      "downloaded_at": "2026-12-25T02:18:51Z",
+      "extractor": "python-docx:正文段落",
+      "warnings": [],
+      "text_chars": 12205,
+      "error": ""
+    },
+    {
+      "id": "d0ab18d75c1f003d",
+      "slug": "marxism",
+      "source_path": "/【1】中国特色课程(毛概马原)/马原/课本/马克思主义基本原理 (2023年版).pdf",
+      "name": "马克思主义基本原理 (2023年版).pdf",
+      "local_file": ".course-data/marxism/originals/d0ab18d75c1f003d-马克思主义基本原理 (2023年版).pdf",
+      "processed_text": ".course-data/marxism/processed/d0ab18d75c1f003d.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 162278625,
+      "sha256": "6b3d1f84ac317655c80305dcb898d1dfedc3c7e9f7a94dcfbbe44f36fd47f069",
+      "content_type": "application/pdf",
+      "downloaded_at": "2026-12-25T02:20:53Z",
+      "extractor": "Poppler:全文文本层",
+      "warnings": [
+        "PDF 366 页，文字层存在识别噪声；抽读目录与涉及课程主题的段落，未逐页校勘，不公开原件。"
+      ],
+      "text_chars": 296972,
+      "error": ""
+    },
+    {
+      "id": "d62636ad1fea5a78",
+      "slug": "marxism",
+      "source_path": "/【1】中国特色课程(毛概马原)/马原/马原12-16期末考试题.doc",
+      "name": "马原12-16期末考试题.doc",
+      "local_file": ".course-data/marxism/originals/d62636ad1fea5a78-马原12-16期末考试题.doc",
+      "processed_text": ".course-data/marxism/processed/d62636ad1fea5a78.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 30208,
+      "sha256": "ebf1c77e821add43ed5ae933d8eda73793c3c9164104cbe763bda1352b880861",
+      "content_type": "application/msword",
+      "downloaded_at": "2026-12-25T02:18:58Z",
+      "extractor": "LibreOffice：旧 Word 正文转文本",
+      "warnings": [
+        "旧题汇编无独立标准答案核验；不推断当前题型、章节权重。"
+      ],
+      "text_chars": 1894,
+      "error": ""
+    },
+    {
+      "id": "244ccda9445c1ac2",
+      "slug": "marxism",
+      "source_path": "/【1】中国特色课程(毛概马原)/马原/马原上课PPT.zip",
+      "name": "马原上课PPT.zip",
+      "local_file": ".course-data/marxism/originals/244ccda9445c1ac2-马原上课PPT.zip",
+      "processed_text": ".course-data/marxism/processed/244ccda9445c1ac2.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 55653206,
+      "sha256": "90c91180b5b4ec8103ba9e1f34f088c29d126b2127e0dc613e870c24936ad7d9",
+      "content_type": "application/zip",
+      "downloaded_at": "2026-12-25T02:20:13Z",
+      "extractor": "7份旧PPT：LibreOffice转PDF，Poppler提取文字层",
+      "warnings": [
+        "已逐份抽读文本，不把图片、动画或讲者的口头讲解当作已核对内容。"
+      ],
+      "text_chars": 111875,
+      "error": ""
+    },
+    {
+      "id": "7fb1d421ec38ed78",
+      "slug": "marxism",
+      "source_path": "/【1】中国特色课程(毛概马原)/马原/马原重点知识（老师上课讲的笔记）.docx",
+      "name": "马原重点知识（老师上课讲的笔记）.docx",
+      "local_file": ".course-data/marxism/originals/7fb1d421ec38ed78-马原重点知识（老师上课讲的笔记）.docx",
+      "processed_text": ".course-data/marxism/processed/7fb1d421ec38ed78.txt",
+      "download_status": "downloaded",
+      "process_status": "processed",
+      "size": 46323,
+      "sha256": "4f5f8691f62e7baca2c06bc3f3acb7adf9af732bc9e5fc083497b18df776b916",
+      "content_type": "application/octet-stream",
+      "downloaded_at": "2026-12-25T02:19:22Z",
+      "extractor": "python-docx:正文段落",
+      "warnings": [],
+      "text_chars": 7925,
+      "error": ""
+    }
+  ]
+}

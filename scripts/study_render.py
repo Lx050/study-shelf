@@ -172,6 +172,12 @@ def render_guide(course, shell, resource_row, score_resource):
 <section class="section"><div class="section-head"><div><div class="step-label">下一步</div><h2>闭卷完成 {len(study['questions'])} 道自测题</h2><p class="section-intro">先写答案，再展开解析；勾选进度只保存在当前浏览器。</p></div><a class="btn" href="./practice.html">进入闭卷自测</a></div></section>'''
     if withheld:
         content = content.replace('下列链接回到原站；', '可公开的资料链接回到原站；不宜分享的条目只保留本站说明。')
+    if withheld and len(withheld) == len(records):
+        # Give the catalog provenance, never a deep link to any withheld original.
+        content = content.replace('<h2>NWU.icu 资料书架</h2>',
+            '<h2>NWU.icu 资料书架</h2><p>目录来源：<a href="https://nwu.icu/disk" '
+            'target="_blank" rel="noopener noreferrer">NWU.icu 公共目录首页 ↗</a>。'
+            '本科目的原件不提供直达链接，核验范围见本站逐份说明。</p>')
     if study.get('source_notice'):
         start = content.index('<div class="notice"><strong>资料处理：</strong>')
         end = content.index('</div>', start) + len('</div>')

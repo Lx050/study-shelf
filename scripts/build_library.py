@@ -385,6 +385,29 @@ def sources_page(courses: list[dict], manual_count: int, entries: int, source_fi
     return shell(title='全站资料来源 · Study Shelf', description=description, content=content)
 
 
+def apply_public_source_labels(course, records):
+    """A withheld original may have an author's name in its filename.
+    Verify its source id against the original directory snapshot, then expose the
+    neutral label in both the search shard and the reader. Other sources stay exact.
+    """
+    hidden = set(course['study'].get('withheld_source_ids', []))
+    candidates = {hashlib.sha1(path.encode()).hexdigest()[:16]: path for path in course['files']}
+    swaps = {}
+    for row in records:
+        public = row['source_path']
+        if public in course['files'] or row['id'] not in hidden:
+            continue
+        original = candidates.get(row['id'])
+        candidate, replacement = PurePosixPath(original or '/'), PurePosixPath(public)
+        if (not original or row.get('source_page') or row.get('download_url')
+                or candidate.parent != replacement.parent or replacement.name != row['name']
+                or candidate.suffix.lower() != replacement.suffix.lower()
+                or public in swaps.values()):
+            raise ValueError('Invalid neutral source label or unknown source id: ' + row['id'])
+        swaps[original] = public
+    course['files'] = [swaps.get(path, path) for path in course['files']]
+
+
 def build(sitemap, selected):
     previous = json.loads(MANIFEST.read_text(encoding='utf-8')) if MANIFEST.exists() else {}
     if selected and 'study_courses' not in previous:
@@ -435,6 +458,7 @@ def build(sitemap, selected):
             ledger = ROOT / 'data' / 'course-materials' / f'{slug}.json'
             if ledger.is_file():
                 records = json.loads(ledger.read_text(encoding='utf-8'))['records']
+                apply_public_source_labels(course, records)
                 if sorted(r['source_path'] for r in records) != sorted(course['files']):
                     issues.append(f'{slug}: newly listed resources must be reviewed before publication')
             if issues:

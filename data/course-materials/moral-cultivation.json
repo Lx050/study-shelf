@@ -1,0 +1,223 @@
+{
+  "slug": "moral-cultivation",
+  "title": "思想道德与法治",
+  "expected": 10,
+  "downloaded": 10,
+  "processed": 10,
+  "bytes": 1180753,
+  "text_chars": 171001,
+  "status_counts": {
+    "processed_with_warning": 10
+  },
+  "complete": true,
+  "records": [
+    {
+      "id": "89ed043ad29263e2",
+      "slug": "moral-cultivation",
+      "source_path": "/【1】中国特色课程(毛概马原)/思修/试题/思修历年题目.doc",
+      "name": "思修历年题目.doc",
+      "source_page": "https://nwu.icu/disk/%E3%80%901%E3%80%91%E4%B8%AD%E5%9B%BD%E7%89%B9%E8%89%B2%E8%AF%BE%E7%A8%8B(%E6%AF%9B%E6%A6%82%E9%A9%AC%E5%8E%9F)/%E6%80%9D%E4%BF%AE/%E8%AF%95%E9%A2%98/%E6%80%9D%E4%BF%AE%E5%8E%86%E5%B9%B4%E9%A2%98%E7%9B%AE.doc",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%901%E3%80%91%E4%B8%AD%E5%9B%BD%E7%89%B9%E8%89%B2%E8%AF%BE%E7%A8%8B%28%E6%AF%9B%E6%A6%82%E9%A9%AC%E5%8E%9F%29%2F%E6%80%9D%E4%BF%AE%2F%E8%AF%95%E9%A2%98%2F%E6%80%9D%E4%BF%AE%E5%8E%86%E5%B9%B4%E9%A2%98%E7%9B%AE.doc",
+      "local_file": ".course-data/moral-cultivation/originals/89ed043ad29263e2.doc",
+      "processed_text": ".course-data/moral-cultivation/processed/89ed043ad29263e2/89ed043ad29263e2.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 20992,
+      "sha256": "50e0405e574c550efb76f97f7a5cd221f8a47b94fb487e304271e658daad7d17",
+      "content_type": "application/msword",
+      "text_chars": 2640,
+      "extractor": "LibreOffice 文本提取",
+      "warnings": [
+        "教学主题核读，不等于核验为当前考试范围。"
+      ],
+      "error": ""
+    },
+    {
+      "id": "be94f351ff9ffaaa",
+      "slug": "moral-cultivation",
+      "source_path": "/【1】中国特色课程(毛概马原)/思修/试题/思修试题及答案.doc",
+      "name": "思修试题及答案.doc",
+      "source_page": "https://nwu.icu/disk/%E3%80%901%E3%80%91%E4%B8%AD%E5%9B%BD%E7%89%B9%E8%89%B2%E8%AF%BE%E7%A8%8B(%E6%AF%9B%E6%A6%82%E9%A9%AC%E5%8E%9F)/%E6%80%9D%E4%BF%AE/%E8%AF%95%E9%A2%98/%E6%80%9D%E4%BF%AE%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88.doc",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%901%E3%80%91%E4%B8%AD%E5%9B%BD%E7%89%B9%E8%89%B2%E8%AF%BE%E7%A8%8B%28%E6%AF%9B%E6%A6%82%E9%A9%AC%E5%8E%9F%29%2F%E6%80%9D%E4%BF%AE%2F%E8%AF%95%E9%A2%98%2F%E6%80%9D%E4%BF%AE%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88.doc",
+      "local_file": ".course-data/moral-cultivation/originals/be94f351ff9ffaaa.doc",
+      "processed_text": ".course-data/moral-cultivation/processed/be94f351ff9ffaaa/be94f351ff9ffaaa.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 30208,
+      "sha256": "e5aa4cce3a17a32998e18a99a4b7306dbde13b3c79fdf49e810fda7446d6a810",
+      "content_type": "application/msword",
+      "text_chars": 6940,
+      "extractor": "LibreOffice 文本提取",
+      "warnings": [
+        "教学主题核读，不等于核验为当前考试范围。"
+      ],
+      "error": ""
+    },
+    {
+      "id": "11f28dc6896008b4",
+      "slug": "moral-cultivation",
+      "source_path": "/【1】中国特色课程(毛概马原)/思修/试题/思修试题.doc",
+      "name": "思修试题.doc",
+      "source_page": "https://nwu.icu/disk/%E3%80%901%E3%80%91%E4%B8%AD%E5%9B%BD%E7%89%B9%E8%89%B2%E8%AF%BE%E7%A8%8B(%E6%AF%9B%E6%A6%82%E9%A9%AC%E5%8E%9F)/%E6%80%9D%E4%BF%AE/%E8%AF%95%E9%A2%98/%E6%80%9D%E4%BF%AE%E8%AF%95%E9%A2%98.doc",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%901%E3%80%91%E4%B8%AD%E5%9B%BD%E7%89%B9%E8%89%B2%E8%AF%BE%E7%A8%8B%28%E6%AF%9B%E6%A6%82%E9%A9%AC%E5%8E%9F%29%2F%E6%80%9D%E4%BF%AE%2F%E8%AF%95%E9%A2%98%2F%E6%80%9D%E4%BF%AE%E8%AF%95%E9%A2%98.doc",
+      "local_file": ".course-data/moral-cultivation/originals/11f28dc6896008b4.doc",
+      "processed_text": ".course-data/moral-cultivation/processed/11f28dc6896008b4/11f28dc6896008b4.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 28672,
+      "sha256": "aeb9f7f268c3c88c7f6e8b69a0866bd5319f70ffbca8b8d03aa7691e5994a3c8",
+      "content_type": "application/msword",
+      "text_chars": 2517,
+      "extractor": "LibreOffice 文本提取",
+      "warnings": [
+        "教学主题核读，不等于核验为当前考试范围。"
+      ],
+      "error": ""
+    },
+    {
+      "id": "7e109738520edb95",
+      "slug": "moral-cultivation",
+      "source_path": "/【1】中国特色课程(毛概马原)/思修/试题/2015思修试题.doc",
+      "name": "2015思修试题.doc",
+      "source_page": "https://nwu.icu/disk/%E3%80%901%E3%80%91%E4%B8%AD%E5%9B%BD%E7%89%B9%E8%89%B2%E8%AF%BE%E7%A8%8B(%E6%AF%9B%E6%A6%82%E9%A9%AC%E5%8E%9F)/%E6%80%9D%E4%BF%AE/%E8%AF%95%E9%A2%98/2015%E6%80%9D%E4%BF%AE%E8%AF%95%E9%A2%98.doc",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%901%E3%80%91%E4%B8%AD%E5%9B%BD%E7%89%B9%E8%89%B2%E8%AF%BE%E7%A8%8B%28%E6%AF%9B%E6%A6%82%E9%A9%AC%E5%8E%9F%29%2F%E6%80%9D%E4%BF%AE%2F%E8%AF%95%E9%A2%98%2F2015%E6%80%9D%E4%BF%AE%E8%AF%95%E9%A2%98.doc",
+      "local_file": ".course-data/moral-cultivation/originals/7e109738520edb95.doc",
+      "processed_text": ".course-data/moral-cultivation/processed/7e109738520edb95/7e109738520edb95.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 54272,
+      "sha256": "8311ed3e6e2342cde0d5f78ebe59b5b5473dd67011e1e4219f3c44fbbff64f29",
+      "content_type": "application/msword",
+      "text_chars": 5420,
+      "extractor": "LibreOffice 文本提取",
+      "warnings": [
+        "教学主题核读，不等于核验为当前考试范围。"
+      ],
+      "error": ""
+    },
+    {
+      "id": "219064a010f96086",
+      "slug": "moral-cultivation",
+      "source_path": "/【1】中国特色课程(毛概马原)/思修/资料/大学思修复习资料大全(知识点-课后题-案例分析...).doc",
+      "name": "大学思修复习资料大全(知识点-课后题-案例分析...).doc",
+      "source_page": "https://nwu.icu/disk/%E3%80%901%E3%80%91%E4%B8%AD%E5%9B%BD%E7%89%B9%E8%89%B2%E8%AF%BE%E7%A8%8B(%E6%AF%9B%E6%A6%82%E9%A9%AC%E5%8E%9F)/%E6%80%9D%E4%BF%AE/%E8%B5%84%E6%96%99/%E5%A4%A7%E5%AD%A6%E6%80%9D%E4%BF%AE%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99%E5%A4%A7%E5%85%A8(%E7%9F%A5%E8%AF%86%E7%82%B9-%E8%AF%BE%E5%90%8E%E9%A2%98-%E6%A1%88%E4%BE%8B%E5%88%86%E6%9E%90...).doc",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%901%E3%80%91%E4%B8%AD%E5%9B%BD%E7%89%B9%E8%89%B2%E8%AF%BE%E7%A8%8B%28%E6%AF%9B%E6%A6%82%E9%A9%AC%E5%8E%9F%29%2F%E6%80%9D%E4%BF%AE%2F%E8%B5%84%E6%96%99%2F%E5%A4%A7%E5%AD%A6%E6%80%9D%E4%BF%AE%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99%E5%A4%A7%E5%85%A8%28%E7%9F%A5%E8%AF%86%E7%82%B9-%E8%AF%BE%E5%90%8E%E9%A2%98-%E6%A1%88%E4%BE%8B%E5%88%86%E6%9E%90...%29.doc",
+      "local_file": ".course-data/moral-cultivation/originals/219064a010f96086.doc",
+      "processed_text": ".course-data/moral-cultivation/processed/219064a010f96086/219064a010f96086.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 144384,
+      "sha256": "ba544f3c93b691eba36ae2a86a58efcbdce861ec23c422787b0893089dc0aaf6",
+      "content_type": "application/msword",
+      "text_chars": 28675,
+      "extractor": "LibreOffice 文本提取",
+      "warnings": [
+        "教学主题核读，不等于核验为当前考试范围。"
+      ],
+      "error": ""
+    },
+    {
+      "id": "e98887f196b440cc",
+      "slug": "moral-cultivation",
+      "source_path": "/【1】中国特色课程(毛概马原)/思修/资料/署名论文资料包（不公开原件）.zip",
+      "name": "署名论文资料包（不公开原件）.zip",
+      "local_file": ".course-data/moral-cultivation/originals/e98887f196b440cc.zip",
+      "processed_text": ".course-data/moral-cultivation/processed/e98887f196b440cc/e98887f196b440cc.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 701849,
+      "sha256": "f0d37282247decf93fd6e75e53df3886c6f3fe7e9a987b1eed6c542320a62a4b",
+      "content_type": "application/zip",
+      "text_chars": 59213,
+      "extractor": "ZIP + Word 正文提取",
+      "warnings": [
+        "只核档案结构及聚合主题；不公开个人信息、正文和原件链接。"
+      ],
+      "error": ""
+    },
+    {
+      "id": "6fe0f4b3b3e484a0",
+      "slug": "moral-cultivation",
+      "source_path": "/【1】中国特色课程(毛概马原)/思修/资料/思修课资料.zip",
+      "name": "思修课资料.zip",
+      "source_page": "https://nwu.icu/disk/%E3%80%901%E3%80%91%E4%B8%AD%E5%9B%BD%E7%89%B9%E8%89%B2%E8%AF%BE%E7%A8%8B(%E6%AF%9B%E6%A6%82%E9%A9%AC%E5%8E%9F)/%E6%80%9D%E4%BF%AE/%E8%B5%84%E6%96%99/%E6%80%9D%E4%BF%AE%E8%AF%BE%E8%B5%84%E6%96%99.zip",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%901%E3%80%91%E4%B8%AD%E5%9B%BD%E7%89%B9%E8%89%B2%E8%AF%BE%E7%A8%8B%28%E6%AF%9B%E6%A6%82%E9%A9%AC%E5%8E%9F%29%2F%E6%80%9D%E4%BF%AE%2F%E8%B5%84%E6%96%99%2F%E6%80%9D%E4%BF%AE%E8%AF%BE%E8%B5%84%E6%96%99.zip",
+      "local_file": ".course-data/moral-cultivation/originals/6fe0f4b3b3e484a0.zip",
+      "processed_text": ".course-data/moral-cultivation/processed/6fe0f4b3b3e484a0/6fe0f4b3b3e484a0.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 67944,
+      "sha256": "491c00941d9a99f22bb13960afed8304c029bd23906281c020d02d19a67d359a",
+      "content_type": "application/zip",
+      "text_chars": 46272,
+      "extractor": "ZIP + Word 正文提取",
+      "warnings": [
+        "教学主题核读，不等于核验为当前考试范围。"
+      ],
+      "error": ""
+    },
+    {
+      "id": "a2bfd462801a2ad4",
+      "slug": "moral-cultivation",
+      "source_path": "/【1】中国特色课程(毛概马原)/思修/资料/思修重点.doc",
+      "name": "思修重点.doc",
+      "source_page": "https://nwu.icu/disk/%E3%80%901%E3%80%91%E4%B8%AD%E5%9B%BD%E7%89%B9%E8%89%B2%E8%AF%BE%E7%A8%8B(%E6%AF%9B%E6%A6%82%E9%A9%AC%E5%8E%9F)/%E6%80%9D%E4%BF%AE/%E8%B5%84%E6%96%99/%E6%80%9D%E4%BF%AE%E9%87%8D%E7%82%B9.doc",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%901%E3%80%91%E4%B8%AD%E5%9B%BD%E7%89%B9%E8%89%B2%E8%AF%BE%E7%A8%8B%28%E6%AF%9B%E6%A6%82%E9%A9%AC%E5%8E%9F%29%2F%E6%80%9D%E4%BF%AE%2F%E8%B5%84%E6%96%99%2F%E6%80%9D%E4%BF%AE%E9%87%8D%E7%82%B9.doc",
+      "local_file": ".course-data/moral-cultivation/originals/a2bfd462801a2ad4.doc",
+      "processed_text": ".course-data/moral-cultivation/processed/a2bfd462801a2ad4/a2bfd462801a2ad4.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 39424,
+      "sha256": "d3528449539ea7019a94c9ff820c9df13129f9f47679279a2a2ee433f573280b",
+      "content_type": "application/msword",
+      "text_chars": 8820,
+      "extractor": "LibreOffice 文本提取",
+      "warnings": [
+        "教学主题核读，不等于核验为当前考试范围。"
+      ],
+      "error": ""
+    },
+    {
+      "id": "b5a895ca2b6d76b3",
+      "slug": "moral-cultivation",
+      "source_path": "/【1】中国特色课程(毛概马原)/思修/资料/思修18版复习资料.zip",
+      "name": "思修18版复习资料.zip",
+      "source_page": "https://nwu.icu/disk/%E3%80%901%E3%80%91%E4%B8%AD%E5%9B%BD%E7%89%B9%E8%89%B2%E8%AF%BE%E7%A8%8B(%E6%AF%9B%E6%A6%82%E9%A9%AC%E5%8E%9F)/%E6%80%9D%E4%BF%AE/%E8%B5%84%E6%96%99/%E6%80%9D%E4%BF%AE18%E7%89%88%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99.zip",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%901%E3%80%91%E4%B8%AD%E5%9B%BD%E7%89%B9%E8%89%B2%E8%AF%BE%E7%A8%8B%28%E6%AF%9B%E6%A6%82%E9%A9%AC%E5%8E%9F%29%2F%E6%80%9D%E4%BF%AE%2F%E8%B5%84%E6%96%99%2F%E6%80%9D%E4%BF%AE18%E7%89%88%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99.zip",
+      "local_file": ".course-data/moral-cultivation/originals/b5a895ca2b6d76b3.zip",
+      "processed_text": ".course-data/moral-cultivation/processed/b5a895ca2b6d76b3/b5a895ca2b6d76b3.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 20304,
+      "sha256": "282180e07abbb16d4c632c33dc4e129742b6bb6b6fb8e723ded5d99480c2b9b3",
+      "content_type": "application/zip",
+      "text_chars": 3660,
+      "extractor": "ZIP + Word 正文提取",
+      "warnings": [
+        "教学主题核读，不等于核验为当前考试范围。"
+      ],
+      "error": ""
+    },
+    {
+      "id": "12ca7f3e7d48cc76",
+      "slug": "moral-cultivation",
+      "source_path": "/【1】中国特色课程(毛概马原)/思修/资料/西北大学思修期末复习资料.doc",
+      "name": "西北大学思修期末复习资料.doc",
+      "source_page": "https://nwu.icu/disk/%E3%80%901%E3%80%91%E4%B8%AD%E5%9B%BD%E7%89%B9%E8%89%B2%E8%AF%BE%E7%A8%8B(%E6%AF%9B%E6%A6%82%E9%A9%AC%E5%8E%9F)/%E6%80%9D%E4%BF%AE/%E8%B5%84%E6%96%99/%E8%A5%BF%E5%8C%97%E5%A4%A7%E5%AD%A6%E6%80%9D%E4%BF%AE%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99.doc",
+      "download_url": "https://nwu.icu/api/resources/file/?path=%2F%E3%80%901%E3%80%91%E4%B8%AD%E5%9B%BD%E7%89%B9%E8%89%B2%E8%AF%BE%E7%A8%8B%28%E6%AF%9B%E6%A6%82%E9%A9%AC%E5%8E%9F%29%2F%E6%80%9D%E4%BF%AE%2F%E8%B5%84%E6%96%99%2F%E8%A5%BF%E5%8C%97%E5%A4%A7%E5%AD%A6%E6%80%9D%E4%BF%AE%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99.doc",
+      "local_file": ".course-data/moral-cultivation/originals/12ca7f3e7d48cc76.doc",
+      "processed_text": ".course-data/moral-cultivation/processed/12ca7f3e7d48cc76/12ca7f3e7d48cc76.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 72704,
+      "sha256": "c0e5432b2e50c0a19869cda47f5bea7fc14d1f06b75a77d38d9dc4c86815407f",
+      "content_type": "application/msword",
+      "text_chars": 6844,
+      "extractor": "LibreOffice 文本提取",
+      "warnings": [
+        "教学主题核读，不等于核验为当前考试范围。"
+      ],
+      "error": ""
+    }
+  ]
+}

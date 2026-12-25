@@ -57,6 +57,19 @@ class CourseReader(unittest.TestCase):
             with self.assertRaises(ValueError):
                 withheld_paths({'withheld_source_ids':['abc']}, {'abc':dict(records['abc'], **{key:'https://example.test/private'})})
 
+    def test_withheld_filename_is_neutral_in_all_generated_routes(self):
+        import hashlib
+        from build_library import apply_public_source_labels
+        real, public = '/example/private-name.doc', '/example/学习笔记.doc'
+        ident = hashlib.sha1(real.encode()).hexdigest()[:16]
+        row = dict(id=ident, source_path=public, name='学习笔记.doc')
+        course = dict(files=[real], study={'withheld_source_ids':[ident]})
+        apply_public_source_labels(course, [row])
+        self.assertEqual(course['files'], [public])
+        for bad in (dict(row, source_page='https://example.org/x'), dict(row, source_path='/other/学习笔记.doc')):
+            with self.assertRaises(ValueError):
+                apply_public_source_labels(dict(course, files=[real]), [bad])
+
     def test_on_site_reading_without_originals(self):
         record={'a12345':dict(name='原件',source_page='https://source.example/doc')}
         self.assertIn('href="#src-a12345"',citations(record,record,''))

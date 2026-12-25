@@ -8,7 +8,7 @@
 
 ## 全学科资料库
 
-2026 年 12 月 24 日收录 **155 门课程**，原有 3 门精编课程、NWU.icu 课程目录中的 150 门课程，以及 2 门补充精编课程。现有 **41 门正文精编**（39 门目录课程 + 2 门补充课程），连同 3 门独立课程，共 44 门精编，其余目录课程保留知识框架或资料导读；合计整理 **1,453 个 NWU.icu 原资料入口**，覆盖思想政治、公共基础、英语四六级、经管、地质、物理、生科、数学、化工、信息、文遗和通识选修。
+2026 年 12 月 24 日收录 **155 门课程**，原有 3 门精编课程、NWU.icu 课程目录中的 150 门课程，以及 2 门补充精编课程。截至 12 月 25 日，已有 **46 门正文精编**（44 门目录课程 + 2 门补充课程），连同 3 门独立课程，共 49 门精编，其余目录课程保留知识框架或资料导读；合计整理 **1,453 个 NWU.icu 原资料入口**，覆盖思想政治、公共基础、英语四六级、经管、地质、物理、生科、数学、化工、信息、文遗和通识选修。
 
 - `guide.html`：复习框架、30 分钟启动路径、原资料书架与开放教材补充。
 - `practice.html`：主动回忆和原资料练习提示；勾选进度只保存在当前浏览器。
@@ -19,7 +19,7 @@
 
 ### 精编验收范围
 
-41 门标准精编课程共 398 个模块、2,183 个核心要点、1,874 道带答案解析的题，均有 30 分钟、6 小时和 10 小时路线。原先 26 门、208 份资料的[核验记录](data/material-verification.json)保留；其后分别留下[第一批五门](data/material-verification-20261224-five.json)、[第二批五门](data/material-verification-20261224-second-five.json)和[第三批五门](data/material-verification-20261224-third-five.json)的核验记录。四次合计 472 条资料记录，不等于 472 个独立作品。
+46 门标准精编课程共 438 个模块、2,383 个核心要点、2,074 道带答案解析的题，均有 30 分钟、6 小时和 10 小时路线。原先 26 门、208 份资料的[核验记录](data/material-verification.json)保留；其后分别留下[第一批五门](data/material-verification-20261224-five.json)、[第二批五门](data/material-verification-20261224-second-five.json)、[第三批五门](data/material-verification-20261224-third-five.json)和[第四批五门](data/material-verification-20261225-fourth-five.json)的核验记录。五次合计 510 条资料记录，不等于 510 个独立作品。
 
 第一批五门包括[模拟电子电路](courses/analog-electronics/)、[C 语言](courses/c-language/)、[概率论](courses/probability/)、[电磁场与电磁波](courses/electromagnetic-fields-waves/)和[微观经济学](courses/microeconomics/)。这五门增补 46 个模块、247 个要点、233 道题；点击「30 分钟急救」可直接跳到站内讲义，自测附推导与答案，实验页用按钮操作，无须下载原件。旧的急救及章节书签仍可用。
 
@@ -49,6 +49,18 @@
 
 本批 91 个目录条目逐件校验 SHA-256，对应 90 个不同的顶层文件；压缩包内部仍可能重复。毛概 2018 年版教材（333 页）抽核 23 页，按 2023 年版目录另组八章；C++ 历史上机包只静读源码，新写的九个示例单独编译校验。对 24 个涉及个人信息、作答或不能排除相关风险的条目，新讲义保留本站核验说明，不提供打开原件的链接。原件、扫描图和识别全文不随这批内容发布。
 
+
+第四批从生活问题和可复算的例子起步：每科 8 讲、40 个知识点、40 道原创自测，共 40 讲、200 个知识点和 200 道解析。每门课均可从首页按「30 分钟急救」跳到本次实际要学的章节；保留 6 小时、10 小时路线和已有书签，不需要下载原件。五个实验均支持点击或键盘操作。
+
+| 课程 | 站内实验 | 可以亲手检查的结果 |
+| --- | --- | --- |
+| [操作系统](courses/operating-systems/guide.html#rush) | [CPU 调度推演台](courses/operating-systems/lab.html) | 同一组进程切换 FCFS、SJF、时间片轮转，分别得到 3.00、2.67、2.00 ms 平均等待时间。 |
+| [思想道德与法治](courses/moral-cultivation/guide.html#rush) | [案例工作台](courses/moral-cultivation/lab.html) | 选证据再作判断，对比哪些结论能够推出，哪些仍缺条件。 |
+| [单片机](courses/microcontrollers/guide.html#rush) | [8051 实验台](courses/microcontrollers/lab.html) | 从 FF FC 逐拍到溢出，看 TF0；识别抖动输入，并按低位在先拆开发送字节。 |
+| [马克思主义基本原理](courses/marxism/guide.html#rush) | [工作日实验室](courses/marxism/lab.html) | 固定必要劳动时间或固定工作日，对照剩余价值率的分子、分母如何改变。 |
+| [微观与宏观经济学](courses/economics/guide.html#rush) | [小城经济实验台](courses/economics/lab.html) | 买进口机器时，投资和进口各加一次，本例的本国产出增量仍为零。 |
+
+本批 38 条资料记录全部重算 SHA-256，对应 38 份不同文件。来源说明逐条区分抽读、扫描识别、历史考试参考、静态代码阅读与原创例题；这不是现行考试范围。23 条来源只保留本站核验说明，不附原件链接。整卷、教材扫描、作答、署名论文和实验包里的可执行文件都不随本批发布。
 
 ```bash
 python3 scripts/validate_library.py

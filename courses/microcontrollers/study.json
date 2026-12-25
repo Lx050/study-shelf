@@ -1,0 +1,1485 @@
+{
+  "slug": "microcontrollers",
+  "overview": "从一盏低有效小灯出发，学会把“程序写了什么”变成“哪只寄存器发生了什么、下一拍会看到什么”。八个单元以经典 8051 为基线，用可复算的纸上轨迹和站内实验，把存储、时钟、中断、串口以及按键显示连成一条实际可验证的路径。",
+  "source_notice": "九项资料用来核实课程主题；文本提取不等于逐页精读，扫描教材和两份实验工程只做了限定抽读。本站例题、题解、数值和交互均为自编，不是历年原题；实验台是教学模型，不替代具体板卡手册或实测。",
+  "modules": [
+    {
+      "id": "m01",
+      "title": "认识一台八位小电脑",
+      "summary": "把小台灯想成一份程序：闪一次需要知道下一步做什么、暂存亮灭状态，还要有引脚改变灯的电平。先区分这些部件，再看数字。",
+      "points": [
+        {
+          "title": "一字节装什么",
+          "detail": "八个能取零或一的位置组成一个字节。位编号从右到左是 0 至 7，最低位权为 1，最高位权为 128；位值为 1 时才把该位置的权重计入总数。",
+          "source_ids": [
+            "4cc94c0c4d06b344",
+            "32a55a83e5bda28a",
+            "d88cb9bea2a3f7c2"
+          ]
+        },
+        {
+          "title": "读十六进制",
+          "detail": "四位一组，1010 至 1111 写作 A 至 F。末尾 H 或开头 0x 表示十六进制，不参与数值；一字节最多用两位十六进制表示。",
+          "source_ids": [
+            "4cc94c0c4d06b344",
+            "32a55a83e5bda28a",
+            "d88cb9bea2a3f7c2"
+          ]
+        },
+        {
+          "title": "CPU 与存储器",
+          "detail": "CPU 从程序空间取指令并处理数据。RAM 是可读写的临时工作台，不是程序永久保存处；复位也不表示替程序清空了全部 RAM。",
+          "source_ids": [
+            "4cc94c0c4d06b344",
+            "32a55a83e5bda28a",
+            "d88cb9bea2a3f7c2"
+          ]
+        },
+        {
+          "title": "下一条在哪里",
+          "detail": "PC 是程序计数器，指向要取的指令地址。顺序执行时按机器码字节数前移；遇跳转则装入目标地址，不是每次固定加一。",
+          "source_ids": [
+            "4cc94c0c4d06b344",
+            "32a55a83e5bda28a",
+            "d88cb9bea2a3f7c2"
+          ]
+        },
+        {
+          "title": "从晶振到机器周期",
+          "detail": "本课算例约定经典 12T 8051；晶振 12 个周期对应一个机器周期。不同指令可用不同个数的机器周期，不能把它们都当成一次。",
+          "source_ids": [
+            "4cc94c0c4d06b344",
+            "32a55a83e5bda28a",
+            "d88cb9bea2a3f7c2"
+          ]
+        }
+      ],
+      "pitfalls": [
+        "把 10H 当十进制十，会让存储地址和循环次数全部算错。",
+        "不要把“8 位 CPU”误读成“地址只有 8 位”。PC 是 16 位。"
+      ],
+      "worked_example": {
+        "prompt": "第一次上电，PC 从 0000H 开始；假设首条指令占 3 字节且顺序执行，24 MHz 的经典 12T 核何时经过一个机器周期？",
+        "solution": "①指令占用 0000H、0001H、0002H，下一条首字节在 0003H。②24 MHz 表示一秒 2400 万个振荡周期。③12÷24000000 秒等于 0.5 微秒。④指令多长与耗费几机器周期是两种量，不能据 3 字节推出用时。",
+        "answer": "下一条顺序地址 0003H；一个机器周期 0.5 µs。",
+        "source_ids": [
+          "4cc94c0c4d06b344",
+          "32a55a83e5bda28a",
+          "d88cb9bea2a3f7c2"
+        ]
+      }
+    },
+    {
+      "id": "m02",
+      "title": "存储地图与向上生长的栈",
+      "summary": "纸上画三列：程序地址、内部数据地址、外部数据地址。相同的地址数字可能住在不同列；弄清读哪列，才谈得上这个数字代表什么。",
+      "points": [
+        {
+          "title": "一个地址并不唯一",
+          "detail": "经典 8051 把程序空间与数据空间在逻辑上分开。看到“地址 1234H”时应继续问是代码还是外部数据，不能只凭数字找内容。",
+          "source_ids": [
+            "4cc94c0c4d06b344",
+            "8e7be611eba0a8c2",
+            "d88cb9bea2a3f7c2"
+          ]
+        },
+        {
+          "title": "内部低 128 字节",
+          "detail": "00H–1FH 给四组工作寄存器，20H–2FH 可逐位寻址，30H–7FH 可放普通变量。先画边界，再看变量是否与栈重叠。",
+          "source_ids": [
+            "4cc94c0c4d06b344",
+            "8e7be611eba0a8c2",
+            "d88cb9bea2a3f7c2"
+          ]
+        },
+        {
+          "title": "特殊功能寄存器",
+          "detail": "用直接地址访问 80H–FFH 范围内已实现的 SFR。地址表不是每格都有寄存器；也不可把内部间接寻址统一解释成访问 SFR。",
+          "source_ids": [
+            "4cc94c0c4d06b344",
+            "8e7be611eba0a8c2",
+            "d88cb9bea2a3f7c2"
+          ]
+        },
+        {
+          "title": "工作寄存器有银行",
+          "detail": "四组 R0–R7 分别占 8 字节，由 PSW 内 RS1、RS0 选组。切换组后名字不变，读写的内部 RAM 单元却变了。",
+          "source_ids": [
+            "4cc94c0c4d06b344",
+            "8e7be611eba0a8c2",
+            "d88cb9bea2a3f7c2"
+          ]
+        },
+        {
+          "title": "栈顶指针 SP",
+          "detail": "经典 8051 复位 SP=07H，压入一个字节时先加一再写入，弹出则先取数再减一。两个连续压入的字节按相反次序弹出。",
+          "source_ids": [
+            "4cc94c0c4d06b344",
+            "8e7be611eba0a8c2",
+            "d88cb9bea2a3f7c2"
+          ]
+        }
+      ],
+      "pitfalls": [
+        "不要把 SP 的值当成栈里实际存的那个字节。",
+        "寄存器组 1 从 08H 开始，与复位后的第一次压栈位置重合，使用时要规划空间。"
+      ],
+      "worked_example": {
+        "prompt": "SP 为 3FH，依次压入 12H、34H，然后弹出一个字节。三步后 SP 和弹出的内容是多少？",
+        "solution": "①先将 SP 从 3FH 增至 40H，写 12H。②再增至 41H，写 34H。③从 41H 取出 34H，再把 SP 减成 40H。④40H 的 12H 仍在栈中；是否清除 41H 的旧位模式不影响栈深。",
+        "answer": "弹出 34H，SP 最终为 40H，尚有一个新压入字节未弹出。",
+        "source_ids": [
+          "4cc94c0c4d06b344",
+          "8e7be611eba0a8c2",
+          "d88cb9bea2a3f7c2"
+        ]
+      }
+    },
+    {
+      "id": "m03",
+      "title": "能看懂三行汇编",
+      "summary": "同样写着 30H，有时要把它本身交给累加器，有时要去 30H 号抽屉中取货。先圈助记符，再标来源与目标，最后逐行更新数值。",
+      "points": [
+        {
+          "title": "从右边抄到左边",
+          "detail": "在 MOV A,#35H 中，A 是累加器，逗号右边提供字节，左边接收。# 表示立即数，执行后 A 保存的是 35H 本身。",
+          "source_ids": [
+            "4cc94c0c4d06b344",
+            "32a55a83e5bda28a",
+            "d88cb9bea2a3f7c2"
+          ]
+        },
+        {
+          "title": "地址还是指针",
+          "detail": "MOV A,30H 直接取内部 30H 的内容。MOV A,@R0 则先读 R0 所存的地址，再到那个内部地址取内容，@ 不是取反号。",
+          "source_ids": [
+            "4cc94c0c4d06b344",
+            "32a55a83e5bda28a",
+            "d88cb9bea2a3f7c2"
+          ]
+        },
+        {
+          "title": "按空间选指令",
+          "detail": "MOVX 可用 DPTR 指向片外数据地址；MOVC A,@A+DPTR 以 DPTR 为表基址、A 为偏移，从代码空间查一个字节，结果覆盖 A。",
+          "source_ids": [
+            "4cc94c0c4d06b344",
+            "32a55a83e5bda28a",
+            "d88cb9bea2a3f7c2"
+          ]
+        },
+        {
+          "title": "循环画小表",
+          "detail": "DJNZ 先减一再判断，若结果不是零则跳回。先记初值、每次是否执行循环体，再记减后的数值，避免多算或少算一轮。",
+          "source_ids": [
+            "4cc94c0c4d06b344",
+            "32a55a83e5bda28a",
+            "d88cb9bea2a3f7c2"
+          ]
+        },
+        {
+          "title": "进位不是溢出",
+          "detail": "对 8 位 ADD，CY 报告最高位向外的无符号进位。OV 报告有符号补码结果超范围，两者不是一个故障灯。",
+          "source_ids": [
+            "4cc94c0c4d06b344",
+            "32a55a83e5bda28a",
+            "d88cb9bea2a3f7c2"
+          ]
+        }
+      ],
+      "pitfalls": [
+        "在 MOV A,30H 上擅加 #，会把访问内存改成立即送数。",
+        "循环体后用 DJNZ 时，8 位初值 00H 并非执行零次，第一次减一会回到 FFH。"
+      ],
+      "worked_example": {
+        "prompt": "程序表基址 2000H，表依次是 16H、71H、2AH、C0H。已令 DPTR=2000H、A=02H，执行 MOVC A,@A+DPTR 后再执行 ADD A,#06H。",
+        "solution": "①偏移从零计，02H 对应表的第三格。②2000H+02H=2002H，读出 2AH 放入 A。③十六进制 2AH+06H=30H；此次没有从第 7 位进位。",
+        "answer": "查表得到 2AH；相加后 A=30H、CY=0。",
+        "source_ids": [
+          "4cc94c0c4d06b344",
+          "32a55a83e5bda28a",
+          "d88cb9bea2a3f7c2"
+        ]
+      }
+    },
+    {
+      "id": "m04",
+      "title": "一盏灯与一个按键",
+      "summary": "先说明接线才能说“亮”。本节约定 LED 经电阻接正电源，由引脚拉低点亮；按键由上拉保持高电平，按下时才把输入连向地。",
+      "points": [
+        {
+          "title": "低有效的灯",
+          "detail": "在约定的低有效电路中，输出 0 时电流从正电源经电阻和灯流向引脚，因此亮；输出 1 时熄灭。换接法必须重新判断。",
+          "source_ids": [
+            "cfbde6b4928f0fbb",
+            "784f17fd1636eedd"
+          ]
+        },
+        {
+          "title": "只改一个位",
+          "detail": "要清第 n 位，可将端口影子变量与“除该位为 0 外全为 1”的掩码做按位与；再整体写出，可保留其他已知输出状态。",
+          "source_ids": [
+            "cfbde6b4928f0fbb",
+            "784f17fd1636eedd"
+          ]
+        },
+        {
+          "title": "输入先释放",
+          "detail": "经典准双向 P1 作输入时，要先把对应锁存位写 1，再读引脚。一直主动拉低会使松开的按键也看似按下。",
+          "source_ids": [
+            "cfbde6b4928f0fbb",
+            "784f17fd1636eedd"
+          ]
+        },
+        {
+          "title": "P0 的特殊性",
+          "detail": "经典 8051 的 P0 当普通 GPIO 使用时是开漏，置 1 表示释放，引脚需要外部上拉才能有可靠高电平，不能照搬 P1 接法。",
+          "source_ids": [
+            "cfbde6b4928f0fbb",
+            "784f17fd1636eedd"
+          ]
+        },
+        {
+          "title": "按键消抖",
+          "detail": "同一次按下可出现多个边沿。按固定间隔采样并要求连续稳定数次，稳定状态确实变化才登记一次；门限是设计选择，不是芯片常数。",
+          "source_ids": [
+            "cfbde6b4928f0fbb",
+            "784f17fd1636eedd"
+          ]
+        }
+      ],
+      "pitfalls": [
+        "对低有效 LED，写 1 不等于点亮；要先说正负端和限流路径。",
+        "软件延时循环受晶振、编译优化影响，不能未经测量就宣称每轮恰好 1 ms。"
+      ],
+      "worked_example": {
+        "prompt": "P1 的输出影子值是 B7H，低有效 LED 接位 2。只点亮它，不改变其余灯，应写什么？",
+        "solution": "①B7H=1011 0111，位 2 目前为 1。②清位掩码 FBH=1111 1011。③逐位与得 1011 0011=B3H。④核对 B7H 与 B3H 的差异只有 04H。",
+        "answer": "写 B3H；位 2 拉低，其他位保持原状态。",
+        "source_ids": [
+          "cfbde6b4928f0fbb",
+          "784f17fd1636eedd"
+        ]
+      }
+    },
+    {
+      "id": "m05",
+      "title": "给延时写一张算式",
+      "summary": "先确认计数器什么时候加一，才决定向寄存器写什么。用 16 位模式和 8 位自动重装模式对照，分别算出第一次与后续的溢出间隔。",
+      "points": [
+        {
+          "title": "选时钟还是数外部沿",
+          "detail": "TMOD 的 C/T 位选择输入来源。为 0 时计时，本节 12T 核按机器周期加一；为 1 时按有效外部计数事件加一，两者不能套同一时间公式。",
+          "source_ids": [
+            "cfbde6b4928f0fbb",
+            "4cc94c0c4d06b344",
+            "869d6f6130d9ef84"
+          ]
+        },
+        {
+          "title": "高低字节如何合成",
+          "detail": "方式 1 把 TH0 当高 8 位，TL0 当低 8 位。合并值等于 TH0×256+TL0；从 FFFFH 再加一回到 0000H，并置溢出标志 TF0。",
+          "source_ids": [
+            "cfbde6b4928f0fbb",
+            "4cc94c0c4d06b344",
+            "869d6f6130d9ef84"
+          ]
+        },
+        {
+          "title": "从时长倒推初值",
+          "detail": "所需拍数 N 等于所需时长除以每拍时长。16 位初值是 65536−N，不是 65535−N，因为从 FFFFH 到 0000H 还要一拍。",
+          "source_ids": [
+            "cfbde6b4928f0fbb",
+            "4cc94c0c4d06b344",
+            "869d6f6130d9ef84"
+          ]
+        },
+        {
+          "title": "开跑不等于中断",
+          "detail": "TR0 是运行开关；在题设 GATE=0 时置 1 才允许计数。可以轮询 TF0，不用打开 ET0；要自动跳进服务程序才检查中断开关。",
+          "source_ids": [
+            "cfbde6b4928f0fbb",
+            "4cc94c0c4d06b344",
+            "869d6f6130d9ef84"
+          ]
+        },
+        {
+          "title": "自动重装节省什么",
+          "detail": "经典方式 2 的 TL0 加到 FFH 后溢出，硬件把 TH0 所存的重装值复制回 TL0。第一次想与后续周期相同，初始化时应同时写 TL0 和 TH0。",
+          "source_ids": [
+            "cfbde6b4928f0fbb",
+            "4cc94c0c4d06b344",
+            "869d6f6130d9ef84"
+          ]
+        }
+      ],
+      "pitfalls": [
+        "软件在方式 1 重新装数有耗时；名义溢出间隔不等于实际引脚翻转周期。",
+        "每次溢出都翻转灯电平，亮到下一次亮要两次溢出，不是一次。"
+      ],
+      "worked_example": {
+        "prompt": "用 12 MHz、12T、方式 1 产生理想 10 ms 溢出；不计服务延迟，写入什么？",
+        "solution": "①每拍 12/12000000 秒=1 µs。②10 ms=10000 µs，须数 10000 拍。③65536−10000=55536=D8F0H。④高字节 TH0=D8H，低字节 TL0=F0H；若从零装起，溢出需 65.536 ms。",
+        "answer": "初值 D8F0H；本题模型下 10000 拍后溢出。",
+        "source_ids": [
+          "cfbde6b4928f0fbb",
+          "4cc94c0c4d06b344",
+          "869d6f6130d9ef84"
+        ]
+      }
+    },
+    {
+      "id": "m06",
+      "title": "中断：门开了，事件才会被处理",
+      "summary": "把“事件发生、请求被允许、处理完回来”分开写。按钮和时钟都可请求处理，但来源标志、许可位和返回指令的职责不同。",
+      "points": [
+        {
+          "title": "两层开关",
+          "detail": "IE 中的 EA 是总许可；例如 ET0 是 T0 的分许可。发生溢出只会产生请求，若总许可或对应分许可未开，不会自动转入服务。",
+          "source_ids": [
+            "cfbde6b4928f0fbb",
+            "8e7be611eba0a8c2",
+            "32a55a83e5bda28a"
+          ]
+        },
+        {
+          "title": "入口不是函数全文",
+          "detail": "经典 8051 中 INT0、T0、INT1、T1、串口入口依次为 0003H、000BH、0013H、001BH、0023H；入口空间有限，可放长跳转去正文。",
+          "source_ids": [
+            "cfbde6b4928f0fbb",
+            "8e7be611eba0a8c2",
+            "32a55a83e5bda28a"
+          ]
+        },
+        {
+          "title": "先比级别再比次序",
+          "detail": "IP 可设高低级。能响应时，高优先级优先于低优先级；多个同级请求同时等待才按固定查询顺序选。固定顺序不是同级抢占关系。",
+          "source_ids": [
+            "cfbde6b4928f0fbb",
+            "8e7be611eba0a8c2",
+            "32a55a83e5bda28a"
+          ]
+        },
+        {
+          "title": "保护被打断的数据",
+          "detail": "硬件进入中断时保存断点 PC，不会自动替你保存所有工作寄存器。若手写汇编会改 A 或 PSW，就按需保存、逆序恢复。",
+          "source_ids": [
+            "cfbde6b4928f0fbb",
+            "8e7be611eba0a8c2",
+            "32a55a83e5bda28a"
+          ]
+        },
+        {
+          "title": "区分清来源和退出",
+          "detail": "经典 T0 溢出标志 TF0 在 CPU 响应相应定时中断时由硬件清；若用轮询则自行清。串口 RI/TI 需软件区分并清理；最后用 RETI 返回。",
+          "source_ids": [
+            "cfbde6b4928f0fbb",
+            "8e7be611eba0a8c2",
+            "32a55a83e5bda28a"
+          ]
+        }
+      ],
+      "pitfalls": [
+        "只置 EA 不等于所有设备都可以打断主程序。",
+        "用 RET 返回也可能回到原地址，但没有 RETI 通知中断控制逻辑服务结束的作用。"
+      ],
+      "worked_example": {
+        "prompt": "已知 EA=1、ET0=0、TR0=1、GATE=0，方式 1 定时器溢出，主程序却未跳转。先看什么？",
+        "solution": "①检查 TF0，计数到顶说明事件确实发生。②ET0 为 0，T0 的请求暂未获许可，因此不会进 000BH。③若打算从下一次溢出开始，先清已有 TF0，再允许 ET0；否则已挂起请求也可能被服务。",
+        "answer": "这是“发生但未获准”，不应仅因未跳转就更改晶振或定时初值。",
+        "source_ids": [
+          "cfbde6b4928f0fbb",
+          "8e7be611eba0a8c2",
+          "32a55a83e5bda28a"
+        ]
+      }
+    },
+    {
+      "id": "m07",
+      "title": "串口：一字节在导线上是什么样",
+      "summary": "把一次串行传送拆成帧，再从时钟一路算到波特率。先用纸写起始位和停止位，最后核对发送完成标志，不凭终端是否有字就猜硬件。",
+      "points": [
+        {
+          "title": "画 8N1 帧",
+          "detail": "8 表示八个数据位，N 表示无校验，1 表示一个停止位。在线路空闲为高的异步逻辑信号中，一帧从低起始位开始，再发数据，最后为高停止位。",
+          "source_ids": [
+            "4cc94c0c4d06b344",
+            "8e7be611eba0a8c2",
+            "f0b494eb4e14a02a"
+          ]
+        },
+        {
+          "title": "先从最低位发",
+          "detail": "方式 1 的数据字节最低有效位先传。若把纸上从最高到最低书写的二进制串直接照抄到时间轴上，常会把字节全部反过来。",
+          "source_ids": [
+            "4cc94c0c4d06b344",
+            "8e7be611eba0a8c2",
+            "f0b494eb4e14a02a"
+          ]
+        },
+        {
+          "title": "SBUF 的双重门牌",
+          "detail": "写 SBUF 启动发送，读同一地址取接收缓冲中的数据；物理上不是同一份存储。SCON 控制工作方式，REN 控制是否允许接收。",
+          "source_ids": [
+            "4cc94c0c4d06b344",
+            "8e7be611eba0a8c2",
+            "f0b494eb4e14a02a"
+          ]
+        },
+        {
+          "title": "何时清标志",
+          "detail": "TI 表示发送达到硬件规定的完成点，RI 表示接收事件。同一串口中断向量处理两者，先分别判断，再清除已处理的标志。",
+          "source_ids": [
+            "4cc94c0c4d06b344",
+            "8e7be611eba0a8c2",
+            "f0b494eb4e14a02a"
+          ]
+        },
+        {
+          "title": "写清波特率条件",
+          "detail": "经典 12T、串口方式 1、Timer1 方式 2、SMOD=0 时，波特率等于 fosc/[12×32×(256−TH1)]。SMOD 或分频配置改变就得重新推导。",
+          "source_ids": [
+            "4cc94c0c4d06b344",
+            "8e7be611eba0a8c2",
+            "f0b494eb4e14a02a"
+          ]
+        }
+      ],
+      "pitfalls": [
+        "波特率描述符号速率；8N1 还有起止位，9600 波特不等于每秒 9600 个 8 位字节。",
+        "RI 和 TI 可以都为 1，处理完接收不能忘记检查发送，也别无条件把二者一起抹掉。"
+      ],
+      "worked_example": {
+        "prompt": "11.0592 MHz 的经典 12T 核要得到 9600 波特，SMOD=0、T1 方式 2，应怎样找重装值？",
+        "solution": "①晶振除 12 得 921600 次计数/秒。②串口每位用 32 次 T1 溢出，目标溢出速率 9600×32=307200 次/秒。③每次溢出应数 921600/307200=3 拍。④256−3=253=FDH；把 TH1 与 TL1 均设 FDH，启动 T1。",
+        "answer": "重装 FDH。在所列前提下，恰好为 9600 波特。",
+        "source_ids": [
+          "4cc94c0c4d06b344",
+          "8e7be611eba0a8c2",
+          "f0b494eb4e14a02a"
+        ]
+      }
+    },
+    {
+      "id": "m08",
+      "title": "一个可验证的小系统：按键计数牌",
+      "summary": "把输入、状态、输出分开，就能判断错误究竟出现在哪一环。以按一次加一的桌面计数牌收尾，独立考察采样、消抖、显示和测试。",
+      "points": [
+        {
+          "title": "输入先归一化",
+          "detail": "上拉按键松开为 1、按下为 0。先将物理电平转换成 pressed 布尔量，再处理“刚按下”，这样后续逻辑不必反复猜高低有效。",
+          "source_ids": [
+            "cfbde6b4928f0fbb",
+            "784f17fd1636eedd",
+            "32a55a83e5bda28a"
+          ]
+        },
+        {
+          "title": "稳定态只记变化",
+          "detail": "连续两次相同只是本节演示门限。仅在新稳定态由松开变为按下时计数，未稳定的样本不改变计数；保持按住不能成为重复加一的理由。",
+          "source_ids": [
+            "cfbde6b4928f0fbb",
+            "784f17fd1636eedd",
+            "32a55a83e5bda28a"
+          ]
+        },
+        {
+          "title": "数值与显示码",
+          "detail": "计数值 3 与点亮数字 3 所需的段码不是同一字节。先按约定列出每段引脚和共阳/共阴类型，再查表，不应把 03H 直接当七段码。",
+          "source_ids": [
+            "cfbde6b4928f0fbb",
+            "784f17fd1636eedd",
+            "32a55a83e5bda28a"
+          ]
+        },
+        {
+          "title": "多位显示分时做",
+          "detail": "若不同位共用段线，可分时选通：关旧位、写新段码、开新位。一次只观察一位的波形，能区分段序错误与切换时重影片刻。",
+          "source_ids": [
+            "cfbde6b4928f0fbb",
+            "784f17fd1636eedd",
+            "32a55a83e5bda28a"
+          ]
+        },
+        {
+          "title": "为每个阶段留证据",
+          "detail": "计数牌可分别记录原始样本、确认的按下事件、计数和段码。刻意测试长按、反弹、松开又按与 9 回到 0，比反复随意试按更能定位故障。",
+          "source_ids": [
+            "cfbde6b4928f0fbb",
+            "784f17fd1636eedd",
+            "32a55a83e5bda28a"
+          ]
+        }
+      ],
+      "pitfalls": [
+        "把计数放在“每次读到低电平”的分支会让长按不断加数。",
+        "某张数码管段码表不能直接套到所有实验箱；端口位与各段的对应关系可能不同。"
+      ],
+      "worked_example": {
+        "prompt": "初始松开，规定连续两个相同样本才确认新稳定态，输入依次是 1、0、1、0、0、0、1、1、0、0。计数牌从 0 变成几？",
+        "solution": "①第 2 个样本的低只保持了一次，忽略。②第 4、5 个都低，第 5 个确认按下，计数变 1；第 6 个仍低不再加。③第 7、8 个高，确认松开。④第 9、10 个低，确认第二次按下。",
+        "answer": "最终显示 2；有效按下发生在第 5 和第 10 个样本。",
+        "source_ids": [
+          "cfbde6b4928f0fbb",
+          "784f17fd1636eedd",
+          "32a55a83e5bda28a"
+        ]
+      }
+    }
+  ],
+  "glossary": [
+    {
+      "term": "位与字节",
+      "definition": "一个位有两种状态，连续八个位作为一个字节处理。"
+    },
+    {
+      "term": "十六进制",
+      "definition": "以 16 为进位基数，符号 0 至 F 分别表示数值 0 至 15。"
+    },
+    {
+      "term": "机器周期",
+      "definition": "CPU 组织基本操作的时间尺度；本课典型 8051 以十二个晶振周期为一拍。"
+    },
+    {
+      "term": "PC",
+      "definition": "程序计数器，记录程序取指的地址，调用与跳转都会改变它。"
+    },
+    {
+      "term": "SP",
+      "definition": "堆栈指针，指向当前栈顶字节；压栈和弹栈都会更新。"
+    },
+    {
+      "term": "SFR",
+      "definition": "特殊功能寄存器，为端口、中断、定时器等硬件提供可读写控制位置。"
+    },
+    {
+      "term": "DPTR",
+      "definition": "16 位数据指针，常作外部数据访问指针或程序查表基址。"
+    },
+    {
+      "term": "掩码",
+      "definition": "用若干特定为一或零的位选择、清除、置位或翻转目标位。"
+    },
+    {
+      "term": "溢出",
+      "definition": "定长计数器从最大值再加一回到零；定时器可同时置标志。"
+    },
+    {
+      "term": "中断向量",
+      "definition": "CPU 接受某类中断后装入程序计数器的固定入口地址。"
+    },
+    {
+      "term": "波特率",
+      "definition": "每秒传输的符号数；在这里的二进制 UART 中一符号携带一位。"
+    },
+    {
+      "term": "帧",
+      "definition": "将起始位、数据位、可选校验位和停止位按协议组成的一次传送。"
+    },
+    {
+      "term": "低有效",
+      "definition": "低电平代表指定功能被激活，而不是低电平代表系统失效。"
+    },
+    {
+      "term": "消抖",
+      "definition": "过滤机械触点短时反复跳变，只登记确认后的稳定状态变化。"
+    },
+    {
+      "term": "重装值",
+      "definition": "计数器溢出后用于开始下一轮计数的预置值。"
+    },
+    {
+      "term": "影子变量",
+      "definition": "软件保留的某个输出状态副本，用于改动指定位再统一写回。"
+    }
+  ],
+  "formulas": [
+    {
+      "name": "机器周期",
+      "expression": "Tmc=12/fosc",
+      "meaning": "fosc 用 Hz，所得 Tmc 用秒；MHz 换算时先乘一百万。",
+      "conditions": "仅限题设的经典 12T 内核，其他分频须查资料。"
+    },
+    {
+      "name": "16 位溢出",
+      "expression": "N=65536−(256×TH+TL)",
+      "meaning": "TH、TL 分别是当前高、低字节的数值；N 是从此刻到回卷的计数脉冲数。",
+      "conditions": "经典计数器方式 1，期间不重写寄存器。"
+    },
+    {
+      "name": "16 位初值",
+      "expression": "初值=65536−t/Tmc",
+      "meaning": "t 是目标延时，t/Tmc 为所需拍数。非整数需取整并说明误差。",
+      "conditions": "内部定时、处于运行状态、不计额外软件延迟；1 至 65536 拍。"
+    },
+    {
+      "name": "8 位自动重装",
+      "expression": "N=256−TH",
+      "meaning": "稳定周期用重装值决定；第一次的间隔单独用 TL 初值算。",
+      "conditions": "经典定时器方式 2，不计初次装载操作时间。"
+    },
+    {
+      "name": "串口波特率",
+      "expression": "B=(2^SMOD)×fosc/[384×(256−TH1)]",
+      "meaning": "频率 fosc 用 Hz；式中 384=12×32。",
+      "conditions": "经典 12T、串口方式 1、定时器 1 用内部时钟方式 2；不适用于任意 UART。"
+    },
+    {
+      "name": "帧时长",
+      "expression": "Tframe=(1+D+P+S)/B",
+      "meaning": "D 为数据位数，P 为校验位数，S 为停止位数，前面的 1 是起始位。",
+      "conditions": "异步二进制串口，实际吞吐还会受两帧间的空闲间隔影响。"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "module_id": "m01",
+      "type": "进制",
+      "difficulty": "基础",
+      "prompt": "指示灯状态字 49H，按无符号数读是多少？",
+      "answer": "73。",
+      "explanation": "高位 4 表示四个 16，低位 9 表示九个 1，相加 64+9=73；不是十进制四十九。",
+      "origin": "self-authored",
+      "source_ids": [
+        "4cc94c0c4d06b344",
+        "32a55a83e5bda28a",
+        "d88cb9bea2a3f7c2"
+      ]
+    },
+    {
+      "id": "q02",
+      "module_id": "m01",
+      "type": "读位",
+      "difficulty": "基础",
+      "prompt": "字节 1000 0001B 的哪两位为 1？",
+      "answer": "位 7 和位 0。",
+      "explanation": "右端从 0 开始编号，左端为第 7 位，表示 128 与 1 的权值相加。",
+      "origin": "self-authored",
+      "source_ids": [
+        "4cc94c0c4d06b344",
+        "32a55a83e5bda28a",
+        "d88cb9bea2a3f7c2"
+      ]
+    },
+    {
+      "id": "q03",
+      "module_id": "m01",
+      "type": "辨析",
+      "difficulty": "进阶",
+      "prompt": "设备有 16 位程序地址，是否必然装有 64 KiB 的片上程序存储器？",
+      "answer": "不必然。",
+      "explanation": "16 位给出可寻址位置总数 65536；实际片上实现容量要看型号，地址空间不等于实装容量。",
+      "origin": "self-authored",
+      "source_ids": [
+        "4cc94c0c4d06b344",
+        "32a55a83e5bda28a",
+        "d88cb9bea2a3f7c2"
+      ]
+    },
+    {
+      "id": "q04",
+      "module_id": "m01",
+      "type": "计算",
+      "difficulty": "进阶",
+      "prompt": "6 MHz 的经典 12T 核运行一条耗 2 个机器周期的指令，要多久？",
+      "answer": "4 µs。",
+      "explanation": "单个机器周期为 12/6000000 秒即 2 微秒。题干已给 2 个机器周期，故还要乘二。",
+      "origin": "self-authored",
+      "source_ids": [
+        "4cc94c0c4d06b344",
+        "32a55a83e5bda28a",
+        "d88cb9bea2a3f7c2"
+      ]
+    },
+    {
+      "id": "q05",
+      "module_id": "m01",
+      "type": "判断",
+      "difficulty": "综合",
+      "prompt": "程序把某变量放在 RAM，电源断开后下次还能依赖上次值吗？",
+      "answer": "不能按此假定。",
+      "explanation": "普通片内 RAM 不是非易失存储。程序需要已知初态时应显式初始化，不把断电前的数据当约定。",
+      "origin": "self-authored",
+      "source_ids": [
+        "4cc94c0c4d06b344",
+        "32a55a83e5bda28a",
+        "d88cb9bea2a3f7c2"
+      ]
+    },
+    {
+      "id": "q06",
+      "module_id": "m02",
+      "type": "定位",
+      "difficulty": "基础",
+      "prompt": "第三组工作寄存器（编号 2）中的 R3 对应哪个字节地址？",
+      "answer": "13H。",
+      "explanation": "每组 8 字节；第 2 组从 2×8=16 即 10H 起，R3 再向后移三格。",
+      "origin": "self-authored",
+      "source_ids": [
+        "4cc94c0c4d06b344",
+        "8e7be611eba0a8c2",
+        "d88cb9bea2a3f7c2"
+      ]
+    },
+    {
+      "id": "q07",
+      "module_id": "m02",
+      "type": "换算",
+      "difficulty": "基础",
+      "prompt": "位寻址 RAM 中，字节 23H 的位 2 对应哪个位地址？",
+      "answer": "1AH。",
+      "explanation": "从 20H 至 23H 相差三个字节，每个占八个位地址，再加位内编号 2，即 3×8+2=26。",
+      "origin": "self-authored",
+      "source_ids": [
+        "4cc94c0c4d06b344",
+        "8e7be611eba0a8c2",
+        "d88cb9bea2a3f7c2"
+      ]
+    },
+    {
+      "id": "q08",
+      "module_id": "m02",
+      "type": "辨析",
+      "difficulty": "进阶",
+      "prompt": "直接地址 90H 与把 R0 设为 90H 后访问 @R0，是同一个 P1 吗？",
+      "answer": "不是。",
+      "explanation": "P1 通过 SFR 的直接寻址访问；间接寻址走内部 RAM 路径。高段 RAM 是否存在取决于芯片。",
+      "origin": "self-authored",
+      "source_ids": [
+        "4cc94c0c4d06b344",
+        "8e7be611eba0a8c2",
+        "d88cb9bea2a3f7c2"
+      ]
+    },
+    {
+      "id": "q09",
+      "module_id": "m02",
+      "type": "计算",
+      "difficulty": "进阶",
+      "prompt": "SP 初始 47H，调用一次子程序、正确返回，忽略其他压栈；进入和返回后 SP 各是多少？",
+      "answer": "49H、47H。",
+      "explanation": "长调用将 16 位返回地址的两个字节入栈，栈顶增加二；RET 取走这两个字节，栈深恢复。",
+      "origin": "self-authored",
+      "source_ids": [
+        "4cc94c0c4d06b344",
+        "8e7be611eba0a8c2",
+        "d88cb9bea2a3f7c2"
+      ]
+    },
+    {
+      "id": "q10",
+      "module_id": "m02",
+      "type": "排错",
+      "difficulty": "综合",
+      "prompt": "刚复位就压栈，同时还把寄存器组 1 用作独立变量区，首先冲突在哪？",
+      "answer": "08H。",
+      "explanation": "复位 SP 为 07H，第一次压栈先加一，占用 08H；这恰是组 1 的 R0 所在位置。",
+      "origin": "self-authored",
+      "source_ids": [
+        "4cc94c0c4d06b344",
+        "8e7be611eba0a8c2",
+        "d88cb9bea2a3f7c2"
+      ]
+    },
+    {
+      "id": "q11",
+      "module_id": "m03",
+      "type": "跟踪",
+      "difficulty": "基础",
+      "prompt": "内部 30H 中存 77H。MOV A,#30H 后又 MOV A,30H，两次 A 各为何值？",
+      "answer": "30H、77H。",
+      "explanation": "第一条把立即数塞进 A；第二条以 30H 为地址取内部单元内容，而不是再次送地址数值。",
+      "origin": "self-authored",
+      "source_ids": [
+        "4cc94c0c4d06b344",
+        "32a55a83e5bda28a",
+        "d88cb9bea2a3f7c2"
+      ]
+    },
+    {
+      "id": "q12",
+      "module_id": "m03",
+      "type": "比较",
+      "difficulty": "基础",
+      "prompt": "A=7FH，ADD A,#01H 后 CY 与 OV 各多少？",
+      "answer": "CY=0，OV=1。",
+      "explanation": "7FH+1 得 80H，没有第九位进位；有符号 127+1 超出 −128 至 127，所以溢出。",
+      "origin": "self-authored",
+      "source_ids": [
+        "4cc94c0c4d06b344",
+        "32a55a83e5bda28a",
+        "d88cb9bea2a3f7c2"
+      ]
+    },
+    {
+      "id": "q13",
+      "module_id": "m03",
+      "type": "编程",
+      "difficulty": "进阶",
+      "prompt": "从外部数据地址 3456H 读一个字节到 A，应如何选指令？",
+      "answer": "先 MOV DPTR,#3456H，再 MOVX A,@DPTR。",
+      "explanation": "第一步装的是 16 位地址而非数据；第二步由 MOVX 选择片外数据空间，不会把代码表误当 RAM。",
+      "origin": "self-authored",
+      "source_ids": [
+        "4cc94c0c4d06b344",
+        "32a55a83e5bda28a",
+        "d88cb9bea2a3f7c2"
+      ]
+    },
+    {
+      "id": "q14",
+      "module_id": "m03",
+      "type": "跟踪",
+      "difficulty": "进阶",
+      "prompt": "R7=03H，循环体末尾 DJNZ R7,循环体开头。循环体共执行多少次？",
+      "answer": "三次。",
+      "explanation": "每次执行完才减一，依次得到 2、1、0；前两次跳回，第三次退出，不能只算跳转次数。",
+      "origin": "self-authored",
+      "source_ids": [
+        "4cc94c0c4d06b344",
+        "32a55a83e5bda28a",
+        "d88cb9bea2a3f7c2"
+      ]
+    },
+    {
+      "id": "q15",
+      "module_id": "m03",
+      "type": "读图",
+      "difficulty": "综合",
+      "prompt": "A=81H，执行 RL A（不经过进位的循环左移），A 是多少？",
+      "answer": "03H。",
+      "explanation": "原来的最高位回到最低位，原来的最低位移到位 1，即 1000 0001 变为 0000 0011。",
+      "origin": "self-authored",
+      "source_ids": [
+        "4cc94c0c4d06b344",
+        "32a55a83e5bda28a",
+        "d88cb9bea2a3f7c2"
+      ]
+    },
+    {
+      "id": "q16",
+      "module_id": "m04",
+      "type": "读位",
+      "difficulty": "基础",
+      "prompt": "低有效 LED 接 P1.5。输出字节 DFH，灯亮还是灭？",
+      "answer": "亮。",
+      "explanation": "DFH 是 1101 1111，位 5 为 0；在电阻接正电源的题设中，该引脚吸电流而点亮。",
+      "origin": "self-authored",
+      "source_ids": [
+        "cfbde6b4928f0fbb",
+        "784f17fd1636eedd"
+      ]
+    },
+    {
+      "id": "q17",
+      "module_id": "m04",
+      "type": "运算",
+      "difficulty": "基础",
+      "prompt": "输出影子变量原为 A0H，要置位 0 与位 2 且保留其他位，与什么运算？",
+      "answer": "按位或 05H，得 A5H。",
+      "explanation": "需要置一的两位构成 0000 0101。或零不改变原位，或一则强制目标位置为一。",
+      "origin": "self-authored",
+      "source_ids": [
+        "cfbde6b4928f0fbb",
+        "784f17fd1636eedd"
+      ]
+    },
+    {
+      "id": "q18",
+      "module_id": "m04",
+      "type": "排错",
+      "difficulty": "进阶",
+      "prompt": "经典 P0 用作外部按键输入，释放时没有稳定高电平，首先核查什么？",
+      "answer": "外部上拉及接线。",
+      "explanation": "开漏口写 1 是释放，不是主动输出高电平；没有确定上拉时，松开后的电平不能作为可靠样本。",
+      "origin": "self-authored",
+      "source_ids": [
+        "cfbde6b4928f0fbb",
+        "784f17fd1636eedd"
+      ]
+    },
+    {
+      "id": "q19",
+      "module_id": "m04",
+      "type": "设计",
+      "difficulty": "进阶",
+      "prompt": "每隔 2 ms 采样，要求连续三次按下才确认。从首次低样本起还要多久才能确认？",
+      "answer": "4 ms。",
+      "explanation": "三次低样本在 0、2、4 ms；从首次采到第三次有两个间隔。真实按键动作与首次采样之间还可能有等待。",
+      "origin": "self-authored",
+      "source_ids": [
+        "cfbde6b4928f0fbb",
+        "784f17fd1636eedd"
+      ]
+    },
+    {
+      "id": "q20",
+      "module_id": "m04",
+      "type": "判断",
+      "difficulty": "综合",
+      "prompt": "看到示波器上电平从高变低，能断定板上那只 LED 一定亮吗？",
+      "answer": "不能。",
+      "explanation": "必须知道 LED 朝向、限流支路与另一端接哪。电平是测量结果，亮灭还取决于实际闭合电流路径。",
+      "origin": "self-authored",
+      "source_ids": [
+        "cfbde6b4928f0fbb",
+        "784f17fd1636eedd"
+      ]
+    },
+    {
+      "id": "q21",
+      "module_id": "m05",
+      "type": "计算",
+      "difficulty": "基础",
+      "prompt": "12 MHz、12T、方式 1，需要 1 ms 溢出，初值是多少？",
+      "answer": "FC18H。",
+      "explanation": "一拍一微秒，一毫秒是 1000 拍；65536−1000=64536，换成十六进制 FC18H。",
+      "origin": "self-authored",
+      "source_ids": [
+        "cfbde6b4928f0fbb",
+        "4cc94c0c4d06b344",
+        "869d6f6130d9ef84"
+      ]
+    },
+    {
+      "id": "q22",
+      "module_id": "m05",
+      "type": "逆算",
+      "difficulty": "基础",
+      "prompt": "方式 1 从 FFFCH 出发，数几拍才溢出？",
+      "answer": "四拍。",
+      "explanation": "依次为 FFFDH、FFFEH、FFFFH、0000H。先抵达最大值不算溢出，越过它才置标志。",
+      "origin": "self-authored",
+      "source_ids": [
+        "cfbde6b4928f0fbb",
+        "4cc94c0c4d06b344",
+        "869d6f6130d9ef84"
+      ]
+    },
+    {
+      "id": "q23",
+      "module_id": "m05",
+      "type": "比较",
+      "difficulty": "进阶",
+      "prompt": "方式 2 中 TH0=F0H、TL0=FEH，第一次和第二次溢出相距各几拍（从启动算第一次）？",
+      "answer": "第一次 2 拍，之后间隔 16 拍。",
+      "explanation": "初值 FEH 离回卷只差 2；溢出后 TL0 自动装入 F0H，从 F0H 到下次回卷需 256−240=16 拍。",
+      "origin": "self-authored",
+      "source_ids": [
+        "cfbde6b4928f0fbb",
+        "4cc94c0c4d06b344",
+        "869d6f6130d9ef84"
+      ]
+    },
+    {
+      "id": "q24",
+      "module_id": "m05",
+      "type": "诊断",
+      "difficulty": "进阶",
+      "prompt": "GATE=0，TH0/TL0 和工作方式都设好，TR0 仍为 0。等待很久计数会自动开始吗？",
+      "answer": "不会。",
+      "explanation": "装初值是准备动作，TR0 为启动控制；即使 ET0 打开，中断许可也不能替代启动计数。",
+      "origin": "self-authored",
+      "source_ids": [
+        "cfbde6b4928f0fbb",
+        "4cc94c0c4d06b344",
+        "869d6f6130d9ef84"
+      ]
+    },
+    {
+      "id": "q25",
+      "module_id": "m05",
+      "type": "换算",
+      "difficulty": "综合",
+      "prompt": "理想每 4 ms 溢出一次且每次翻转一个逻辑输出。稳态方波频率多少？",
+      "answer": "125 Hz。",
+      "explanation": "一次翻转只完成半周期，高和低各 4 ms，一个完整周期 8 ms；频率为 1/0.008。",
+      "origin": "self-authored",
+      "source_ids": [
+        "cfbde6b4928f0fbb",
+        "4cc94c0c4d06b344",
+        "869d6f6130d9ef84"
+      ]
+    },
+    {
+      "id": "q26",
+      "module_id": "m06",
+      "type": "辨析",
+      "difficulty": "基础",
+      "prompt": "EA=0 时外部请求已经出现，可以据此说服务例程一定已执行吗？",
+      "answer": "不能。",
+      "explanation": "总许可关闭阻止可屏蔽中断的正常响应；源头事件和 CPU 是否转去处理是两个观察量。",
+      "origin": "self-authored",
+      "source_ids": [
+        "cfbde6b4928f0fbb",
+        "8e7be611eba0a8c2",
+        "32a55a83e5bda28a"
+      ]
+    },
+    {
+      "id": "q27",
+      "module_id": "m06",
+      "type": "定位",
+      "difficulty": "基础",
+      "prompt": "经典 8051 上 T1 与串口分别从哪里进入服务？",
+      "answer": "001BH 和 0023H。",
+      "explanation": "要按来源查中断向量表。T1 是定时器 1，而接收与发送共用串口的 0023H 入口。",
+      "origin": "self-authored",
+      "source_ids": [
+        "cfbde6b4928f0fbb",
+        "8e7be611eba0a8c2",
+        "32a55a83e5bda28a"
+      ]
+    },
+    {
+      "id": "q28",
+      "module_id": "m06",
+      "type": "优先级",
+      "difficulty": "进阶",
+      "prompt": "T0 设为低、串口设为高，CPU 可响应时两个请求都在等待，先处理哪一个？",
+      "answer": "先处理串口。",
+      "explanation": "先比可编程优先级，再考虑同级固定查询顺序；不能总按向量地址小的先服务。",
+      "origin": "self-authored",
+      "source_ids": [
+        "cfbde6b4928f0fbb",
+        "8e7be611eba0a8c2",
+        "32a55a83e5bda28a"
+      ]
+    },
+    {
+      "id": "q29",
+      "module_id": "m06",
+      "type": "排错",
+      "difficulty": "进阶",
+      "prompt": "手写服务例程改写 A 而不保存，返回后主程序偶尔算错，为什么？",
+      "answer": "断点恢复了，A 的旧值却丢了。",
+      "explanation": "硬件保存返回地址不等于保存整个现场。应检查服务程序实际更改了哪些寄存器，并成对保存、恢复。",
+      "origin": "self-authored",
+      "source_ids": [
+        "cfbde6b4928f0fbb",
+        "8e7be611eba0a8c2",
+        "32a55a83e5bda28a"
+      ]
+    },
+    {
+      "id": "q30",
+      "module_id": "m06",
+      "type": "判断",
+      "difficulty": "综合",
+      "prompt": "轮询等待 TF0，处理后一次也不清，每次循环都像发生了新事件，错在哪？",
+      "answer": "把仍为 1 的旧标志重复当作新事件。",
+      "explanation": "轮询路径没有进入定时中断，因此不能依赖硬件响应时的自动清除；处理后需明确清标志。",
+      "origin": "self-authored",
+      "source_ids": [
+        "cfbde6b4928f0fbb",
+        "8e7be611eba0a8c2",
+        "32a55a83e5bda28a"
+      ]
+    },
+    {
+      "id": "q31",
+      "module_id": "m07",
+      "type": "画帧",
+      "difficulty": "基础",
+      "prompt": "发送 03H 的 8N1 帧，按时间写出八个数据位（不含起止位）。",
+      "answer": "1、1、0、0、0、0、0、0。",
+      "explanation": "纸上 03H 从高到低写作 00000011；发送从位 0 开始，所以时间顺序应从右往左读。",
+      "origin": "self-authored",
+      "source_ids": [
+        "4cc94c0c4d06b344",
+        "8e7be611eba0a8c2",
+        "f0b494eb4e14a02a"
+      ]
+    },
+    {
+      "id": "q32",
+      "module_id": "m07",
+      "type": "换算",
+      "difficulty": "基础",
+      "prompt": "9600 波特、8N1 的理想连续发送，一秒最多完成多少个完整字符？",
+      "answer": "960 个。",
+      "explanation": "每个字符需 1 起始+8 数据+1 停止=10 位。以每秒 9600 个符号除 10；不计软件空闲间隔。",
+      "origin": "self-authored",
+      "source_ids": [
+        "4cc94c0c4d06b344",
+        "8e7be611eba0a8c2",
+        "f0b494eb4e14a02a"
+      ]
+    },
+    {
+      "id": "q33",
+      "module_id": "m07",
+      "type": "计算",
+      "difficulty": "进阶",
+      "prompt": "理论上 19200 波特发一个 8N1 帧要多少毫秒？",
+      "answer": "约 0.521 ms。",
+      "explanation": "一帧占十位，时间为 10/19200 秒=0.000520833 秒，再乘 1000 转毫秒。",
+      "origin": "self-authored",
+      "source_ids": [
+        "4cc94c0c4d06b344",
+        "8e7be611eba0a8c2",
+        "f0b494eb4e14a02a"
+      ]
+    },
+    {
+      "id": "q34",
+      "module_id": "m07",
+      "type": "排错",
+      "difficulty": "进阶",
+      "prompt": "串口有接收请求，程序却只处理 TI 不看 RI，可能出现什么？",
+      "answer": "没有消费收到的数据，接收标志仍挂起。",
+      "explanation": "共享中断入口不表示只有发送源。应检查 RI、及时读 SBUF、清 RI，还要独立判断 TI。",
+      "origin": "self-authored",
+      "source_ids": [
+        "4cc94c0c4d06b344",
+        "8e7be611eba0a8c2",
+        "f0b494eb4e14a02a"
+      ]
+    },
+    {
+      "id": "q35",
+      "module_id": "m07",
+      "type": "比较",
+      "difficulty": "综合",
+      "prompt": "其余配置不变，将经典公式里的 SMOD 从 0 改为 1，原 4800 波特变多少？",
+      "answer": "9600 波特。",
+      "explanation": "在方式 1 且以定时器 1 作波特率发生器的这里，SMOD=1 把波特率加倍；这不是更改帧数据位数。",
+      "origin": "self-authored",
+      "source_ids": [
+        "4cc94c0c4d06b344",
+        "8e7be611eba0a8c2",
+        "f0b494eb4e14a02a"
+      ]
+    },
+    {
+      "id": "q36",
+      "module_id": "m08",
+      "type": "设计",
+      "difficulty": "基础",
+      "prompt": "若业务定义“按一次才加一”，刚按下后一直保持 500 ms，允许加几次？",
+      "answer": "一次。",
+      "explanation": "应该订阅稳定状态从松开变按下的事件，而不是读取多少次低电平就加多少次。保持不动不是新边沿。",
+      "origin": "self-authored",
+      "source_ids": [
+        "cfbde6b4928f0fbb",
+        "784f17fd1636eedd",
+        "32a55a83e5bda28a"
+      ]
+    },
+    {
+      "id": "q37",
+      "module_id": "m08",
+      "type": "判断",
+      "difficulty": "基础",
+      "prompt": "码表得到 3FH 就一定显示数字 0 吗？",
+      "answer": "不一定。",
+      "explanation": "只有共阴、段位映射与该表完全一致等条件成立时才如此。换成共阳或重排段线会改变对应关系。",
+      "origin": "self-authored",
+      "source_ids": [
+        "cfbde6b4928f0fbb",
+        "784f17fd1636eedd",
+        "32a55a83e5bda28a"
+      ]
+    },
+    {
+      "id": "q38",
+      "module_id": "m08",
+      "type": "排错",
+      "difficulty": "进阶",
+      "prompt": "两个数码位轮流点亮，偶尔能看见上一个数字残影；先改哪项顺序？",
+      "answer": "关旧位、更新段码、开新位。",
+      "explanation": "若旧位还开着就把新段码送上公共段线，短时间内旧位就会看到新图案，产生重影。",
+      "origin": "self-authored",
+      "source_ids": [
+        "cfbde6b4928f0fbb",
+        "784f17fd1636eedd",
+        "32a55a83e5bda28a"
+      ]
+    },
+    {
+      "id": "q39",
+      "module_id": "m08",
+      "type": "测试",
+      "difficulty": "进阶",
+      "prompt": "显示应从 9 回到 0。只测三次从 0 到 3，能否证明回卷正确？",
+      "answer": "不能，必须覆盖 9→0 边界。",
+      "explanation": "中段递增测不到边界分支。先准备 8，依次按两次并松开，记录稳定事件、计数与段码，可隔离故障。",
+      "origin": "self-authored",
+      "source_ids": [
+        "cfbde6b4928f0fbb",
+        "784f17fd1636eedd",
+        "32a55a83e5bda28a"
+      ]
+    },
+    {
+      "id": "q40",
+      "module_id": "m08",
+      "type": "分析",
+      "difficulty": "综合",
+      "prompt": "记录中只有一次有效按下，内部计数为 4，数码管却显示 9，应优先查哪一层？",
+      "answer": "查显示编码、段序和位选。",
+      "explanation": "事件和计数已保留正确证据，不应先修改消抖门限。把预期 4 的段码与输出引脚逐位比较更有判别力。",
+      "origin": "self-authored",
+      "source_ids": [
+        "cfbde6b4928f0fbb",
+        "784f17fd1636eedd",
+        "32a55a83e5bda28a"
+      ]
+    }
+  ],
+  "plans": {
+    "rush": [
+      {
+        "minutes": 5,
+        "title": "画最小地图",
+        "action": "不看答案写 PC、SP 复位值，把 07H 后第一次压栈地址标出来。",
+        "module_ids": [
+          "m01",
+          "m02"
+        ]
+      },
+      {
+        "minutes": 5,
+        "title": "追两行与一盏灯",
+        "action": "用 30H 和 #30H 分别跟踪一次，再把低有效灯的点亮位圈出来。",
+        "module_ids": [
+          "m03",
+          "m04"
+        ]
+      },
+      {
+        "minutes": 8,
+        "title": "从 1 ms 倒推初值",
+        "action": "先手算 FC18H，再进实验台对照 1000 拍和第一次回卷。",
+        "module_ids": [
+          "m05"
+        ]
+      },
+      {
+        "minutes": 6,
+        "title": "分清开关和一帧",
+        "action": "口述 TR0、ET0、EA 的区别；画出 03H 的 8N1 帧并数十位。",
+        "module_ids": [
+          "m06",
+          "m07"
+        ]
+      },
+      {
+        "minutes": 6,
+        "title": "闭卷还原一次按键",
+        "action": "在电平序列上标出两次确认按下，做第 36 至 40 题中自己最没把握的一题。",
+        "module_ids": [
+          "m08"
+        ]
+      }
+    ],
+    "six_hour": [
+      {
+        "minutes": 40,
+        "title": "把地址画成地图",
+        "action": "用两种颜色标程序和数据，手算 23H.2 并验证两次入栈的地址。",
+        "module_ids": [
+          "m01",
+          "m02"
+        ]
+      },
+      {
+        "minutes": 45,
+        "title": "追踪指令",
+        "action": "先盖住答案，手填每步 A、CY、OV 和访问地址；标错的再换一组数复算。",
+        "module_ids": [
+          "m03"
+        ]
+      },
+      {
+        "minutes": 40,
+        "title": "用掩码点灯",
+        "action": "先写 B7H 的二进制，再只改一个位；解释释放输入与高电平的差异。",
+        "module_ids": [
+          "m04"
+        ]
+      },
+      {
+        "minutes": 70,
+        "title": "从计数导出时间",
+        "action": "手算方式 1 的 1 ms 和 10 ms，再分别设置实验台，逐拍检查越过 FFFF 的瞬间。",
+        "module_ids": [
+          "m05"
+        ]
+      },
+      {
+        "minutes": 45,
+        "title": "中断故障分层",
+        "action": "用总开关闭合和分开关断开两个情形，解释事件、许可、响应和返回。",
+        "module_ids": [
+          "m06"
+        ]
+      },
+      {
+        "minutes": 45,
+        "title": "把字符铺到时间线上",
+        "action": "从 03H、A5H 画出各自的十位帧，再从晶振反推 9600 的重装值。",
+        "module_ids": [
+          "m07"
+        ]
+      },
+      {
+        "minutes": 45,
+        "title": "单步填写计数轨迹",
+        "action": "逐个输入低高样本，写下确认按下的时刻；设计一次 9 到 0 的边界验证。",
+        "module_ids": [
+          "m08"
+        ]
+      },
+      {
+        "minutes": 30,
+        "title": "闭卷复盘",
+        "action": "每章挑一道错题重做，逐一写清观察、判据和可排除的解释。",
+        "module_ids": [
+          "m01",
+          "m02",
+          "m03",
+          "m04",
+          "m05",
+          "m06",
+          "m07",
+          "m08"
+        ]
+      }
+    ],
+    "ten_hour": [
+      {
+        "minutes": 65,
+        "title": "搭建 CPU 纸模型",
+        "action": "用纸条当字节，独立演示复位、两次压栈、一次返回和寄存器组切换。",
+        "module_ids": [
+          "m01",
+          "m02"
+        ]
+      },
+      {
+        "minutes": 80,
+        "title": "写并检查五段伪程序",
+        "action": "分别完成直接寻址、间接寻址、MOVX、MOVC 与循环，写清每个操作数含义。",
+        "module_ids": [
+          "m03"
+        ]
+      },
+      {
+        "minutes": 65,
+        "title": "理清端口与负载",
+        "action": "画两类 LED 接法，对比亮灭逻辑；用位图验证不影响旁边六个输出。",
+        "module_ids": [
+          "m04"
+        ]
+      },
+      {
+        "minutes": 100,
+        "title": "比较两种计数器",
+        "action": "在实验台构造恰好一拍、跨越最大值、自动重装三个边界，记录计算和显示。",
+        "module_ids": [
+          "m05"
+        ]
+      },
+      {
+        "minutes": 65,
+        "title": "做优先级推演",
+        "action": "用两个同级请求和两个不同级请求分别画调度顺序，列出中断要保护的寄存器。",
+        "module_ids": [
+          "m06"
+        ]
+      },
+      {
+        "minutes": 70,
+        "title": "排查一个串口例子",
+        "action": "把频率、模式、重装与帧长列成表，找出把波特当字节速率会造成的错读。",
+        "module_ids": [
+          "m07"
+        ]
+      },
+      {
+        "minutes": 80,
+        "title": "制作计数牌测试表",
+        "action": "为反弹、长按、松开、二次按下、边界回卷各填原始电平、确认事件和输出。",
+        "module_ids": [
+          "m08"
+        ]
+      },
+      {
+        "minutes": 75,
+        "title": "完整做题并修订",
+        "action": "先闭卷做 40 题，逐题用不同颜色标出条件、运算与结论，再重做错误类型。",
+        "module_ids": [
+          "m01",
+          "m02",
+          "m03",
+          "m04",
+          "m05",
+          "m06",
+          "m07",
+          "m08"
+        ]
+      }
+    ]
+  },
+  "source_review": [
+    {
+      "id": "32a55a83e5bda28a",
+      "note": "2 页 B 卷文本层可读；核对机器周期、直接与变址寻址、中断顺序、端口复位和接口题型。讲义算例均重新设定，不使用该卷原题。"
+    },
+    {
+      "id": "c26b3b852bd444ea",
+      "note": "12 页 PDF 全部提取文本，抽读功能块、PC、数据空间与控制字类题目。原页列式次序与水印可能干扰抽取；未采用题库原答案作评分标准。"
+    },
+    {
+      "id": "d88cb9bea2a3f7c2",
+      "note": "扫描书共 272 个 PDF 页面；对目录 6–11 及 12、25、48、88、140、179、227、258 页做中文 OCR 抽读。用目录核实结构、端口与寻址，不称为通读全书；未公开教材页。"
+    },
+    {
+      "id": "8e7be611eba0a8c2",
+      "note": "DOCX 正文和表格已提取；抽读 PC/SP 初始化、PSW 两种标志、串口功能及中断入口题，作为术语与考点交叉核对。"
+    },
+    {
+      "id": "f0b494eb4e14a02a",
+      "note": "旧版 DOC 只提取可识别的 UTF-16 文本片段，核到机器周期、定时、串行和扩展芯片。未可靠恢复原版式，未转录图题或分值。"
+    },
+    {
+      "id": "4cc94c0c4d06b344",
+      "note": "24 页课后题 PDF 文本层已逐页提取；抽读第 2、3、5 章等寄存器、查表、定时与中断内容。仅据清晰段落核对概念，不把资料名中的判断当成权威。"
+    },
+    {
+      "id": "869d6f6130d9ef84",
+      "note": "旧版 A 卷 DOC 的可读文本含启动 T0、T1 中断入口与计数来源；只抽读相关文本段，不沿用其参考答案与版面。"
+    },
+    {
+      "id": "cfbde6b4928f0fbb",
+      "note": "ZIP 清点 159 个成员；静态抽读数码管、外部中断 0、T0 定时、矩阵按键 C 源文件，辨认可观察的输入输出关系。未运行工程，未据此断言实板成功。"
+    },
+    {
+      "id": "784f17fd1636eedd",
+      "note": "ZIP 清点 222 个成员；只读目录和部分 C/ASM，包括 4×4 键盘扫描、数码显示和电压表示例。没有执行 HEX 或仿真文件，也没有把二进制电路图当作已验证实物。"
+    }
+  ],
+  "local_tools": [
+    {
+      "href": "lab.html",
+      "title": "一拍之间：8051 桌面实验台",
+      "description": "把定时器推到溢出边界，点按输入电平观察消抖，并在位线上拆开一个串口字符。全程可用键盘，无需安装软件。"
+    }
+  ],
+  "legacy_anchors": {
+    "sprint": "rush"
+  },
+  "withheld_source_ids": [
+    "784f17fd1636eedd",
+    "869d6f6130d9ef84",
+    "f0b494eb4e14a02a",
+    "c26b3b852bd444ea",
+    "d88cb9bea2a3f7c2",
+    "cfbde6b4928f0fbb",
+    "32a55a83e5bda28a",
+    "4cc94c0c4d06b344",
+    "8e7be611eba0a8c2"
+  ],
+  "practice_revision": "mcu-eight-paths-v1"
+}

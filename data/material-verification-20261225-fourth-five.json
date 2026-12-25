@@ -1,0 +1,41 @@
+{
+  "scope": "selected-courses",
+  "courses": 5,
+  "files": 38,
+  "bytes": 263555034,
+  "text_chars": 1110916,
+  "sha256_verified": true,
+  "errors": [],
+  "course_summaries": [
+    {
+      "slug": "economics",
+      "files": 7,
+      "bytes": 1354072,
+      "text_chars": 150920
+    },
+    {
+      "slug": "microcontrollers",
+      "files": 9,
+      "bytes": 37883773,
+      "text_chars": 155219
+    },
+    {
+      "slug": "operating-systems",
+      "files": 6,
+      "bytes": 4932566,
+      "text_chars": 201651
+    },
+    {
+      "slug": "moral-cultivation",
+      "files": 10,
+      "bytes": 1180753,
+      "text_chars": 171001
+    },
+    {
+      "slug": "marxism",
+      "files": 6,
+      "bytes": 218203870,
+      "text_chars": 432125
+    }
+  ]
+}

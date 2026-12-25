@@ -46,6 +46,14 @@ def exercise_lab(page,slug):
         hit('[data-pair="2007,2012"]'); assert '写入党章' in read('#output')
         hit('#boundary'); assert '行动指南' in read('#output')
         hit('[data-pair="1978,1992"]'); assert '市场经济体制' in read('#output')
+    elif slug=='economics':
+        hit('#machine'); assert 'GDP +0 万元' in read('#gdp strong')
+        hit('#tax'); hit('#b75'); assert '均衡产出 +30 万元' in read('#multiplier strong')
+        hit('#energy'); assert '产出 50 亿元，物价指数 110' in read('#equilibrium strong')
+    elif slug=='marxism':
+        hit('[data-preset="long"]'); assert '150%' in read('#ratio') and '剩余 6 小时' in read('#slabel')
+        hit('[data-preset="short"]'); assert '166.7%' in read('#ratio')
+        hit('[data-preset="base"]'); assert '100%' in read('#ratio')
     elif slug=='circuit-analysis':
         hit('[data-load="6"]'); assert read('#meter')=='6 V'
         hit('#pol'); assert read('#meter')=='-6 V'
@@ -64,6 +72,25 @@ def exercise_lab(page,slug):
         hit('#pulse [data-v="-0.5"]'); assert '总和恰在零门限' in read('#pread')
         hit('#receiver [data-v="0.1"]'); assert '判负号' in read('#rread')
         hit('#receiver [data-v="1.4"]'); assert '判正号' in read('#rread')
+    elif slug=='moral-cultivation':
+        hit('#case-0'); hit('#answer-1'); assert '判断成立' in read('#verdict') and '居民' in read('#detail')
+        hit('#case-1'); hit('#answer-0'); assert '再看证据' in read('#verdict')
+        hit('#answer-2'); assert '判断成立' in read('#verdict')
+        hit('#case-2'); hit('#answer-0'); assert '判断成立' in read('#verdict')
+        hit('#retry'); assert '尚未作答' in read('#verdict')
+    elif slug=='microcontrollers':
+        assert read('#reg')=='FF FC'
+        hit('#tick'); assert read('#reg')=='FF FD'
+        hit('#overflow'); assert read('#reg')=='00 00' and all(x in read('#tstat') for x in ('累计 4 拍','TF0=1'))
+        hit('#replay'); assert all(x in read('#kstat') for x in ('样本 10','计数 2'))
+        page.fill('#ubyte','A5'); hit('#frame')
+        assert ''.join(page.locator('#framebits b').all_text_contents())=='0101001011'
+        assert '1.042 ms' in read('#ustat')
+    elif slug=='operating-systems':
+        hit('#fcfs'); hit('#finish'); assert '3.00 ms' in read('#mean')
+        hit('#sjf'); hit('#finish'); assert '2.67 ms' in read('#mean')
+        hit('#rr'); hit('#next'); assert 'P1 0–2' in read('#trace')
+        hit('#finish'); assert '2.00 ms' in read('#mean')
     elif slug=='computer-organization':
         hit('[data-pair="5,4"]'); assert '1001' in read('#aluout') and '有符号溢出）= 1' in read('#aluout')
         hit('#load'); hit('#next'); assert '未命中' in read('#cacheout')
