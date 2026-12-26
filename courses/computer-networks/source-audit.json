@@ -1,0 +1,1308 @@
+{
+  "checked": "2026-12-26",
+  "source": "NWU.icu sitemap page=1",
+  "originals_verified": 56,
+  "bytes": 133839117,
+  "items": [
+    {
+      "id": "77a1576c99deb4f6",
+      "name": "2018计算机网络期末试卷.zip",
+      "format": "ZIP",
+      "bytes": 20865160,
+      "sha256": "fde7bc8d95027ccce20cc413f027c545f8b279558e7f7787054b1106baab8da5",
+      "category": "历年试卷",
+      "scope": "2018—2019第1学期A卷：4张照片逐张视觉核读，名词10、单选15、填空20分、简答5、综合3。",
+      "topic": "VLSM、CRC/HDLC、TCP ACK、CSMA/CD时延和路由表、PKI。VLSM注意15台主机需要/27，不能分/28。",
+      "duplicate": "与18计网期末试卷.zip同卷；第1图完全相同，余3图题目相同。",
+      "placement": "历年考点 H18，m03–m09",
+      "status": "已取得并重算SHA-256",
+      "learning_routes": [
+        {
+          "href": "past-exams.html#source-H18",
+          "label": "历史题 / 例题"
+        },
+        {
+          "href": "past-exams.html#H03",
+          "label": "历史题 / 例题"
+        },
+        {
+          "href": "past-exams.html#H07",
+          "label": "历史题 / 例题"
+        }
+      ]
+    },
+    {
+      "id": "69063efd30bc211b",
+      "name": "计算机网络 往年复习重点.jpg",
+      "format": "JPG",
+      "bytes": 89808,
+      "sha256": "32bde93ed5667557023a70cbd85b8950a81f8aa2ee4b88e8516e5b8cf28bc149",
+      "category": "复习重点",
+      "scope": "1张JPG逐项读完：考点回忆而非官方范围。",
+      "topic": "RIP/UDP 520、四种结点时延、三种拓扑、UTP/ADSL、应用层协议、拥塞和虚电路、非对称加密、子网及TCP确认。",
+      "duplicate": "与历年回忆资料主题重叠，不视为独立一套卷。",
+      "placement": "30分钟路线、H15/H18、m01/m02/m05–m09",
+      "status": "已取得并重算SHA-256",
+      "learning_routes": [
+        {
+          "href": "past-exams.html#source-H重点",
+          "label": "历史题 / 例题"
+        },
+        {
+          "href": "past-exams.html#H19",
+          "label": "历史题 / 例题"
+        },
+        {
+          "href": "homework.html#rush",
+          "label": "本期逐题"
+        }
+      ]
+    },
+    {
+      "id": "3e9bbfa6bb8114cd",
+      "name": "计算机网络 重点复习资料.doc",
+      "format": "DOC",
+      "bytes": 120832,
+      "sha256": "37b7a0ac16a13b58a04567a5ab4fe887ac2337e280ab4b539cc7d2c7743993da",
+      "category": "复习资料",
+      "scope": "新环境转为28页PDF，逐页文本提取；重点抽读概述、物理、链路、IP、运输和应用各章题解。页数随转换环境变化。",
+      "topic": "含名词、填空、单选、简答和计算；子网广播地址、旧式子网计数及速率条件需独立验证。",
+      "duplicate": "与重点PPT、历年卷及既有q01–q45呼应；不复制整章。",
+      "placement": "全课程概念索引及试卷纠错",
+      "status": "已取得并重算SHA-256",
+      "learning_routes": [
+        {
+          "href": "past-exams.html#source-H重点",
+          "label": "历史题 / 例题"
+        },
+        {
+          "href": "guide.html#framework",
+          "label": "原十模块与自测"
+        },
+        {
+          "href": "practice.html",
+          "label": "原十模块与自测"
+        }
+      ]
+    },
+    {
+      "id": "15ea7a2ae08df19c",
+      "name": "计算机网络思维导图.zip",
+      "format": "ZIP",
+      "bytes": 15871476,
+      "sha256": "a2a73faeb4e73249b3c3664c5b96bee8c2639776bb1cfa1d7a5867e758327a0e",
+      "category": "复习资料",
+      "scope": "ZIP内1个XMind和9张JPG；九图均解码检查；解析XMind content.json中的10个一级主题及节点树，XML仅为旧版本兼容警告。",
+      "topic": "概论、结构、物理、链路、MAC、网络、运输、应用、安全及其他，可作复习地图。",
+      "duplicate": "同一导图的9张分章节图不是9份额外独立来源。",
+      "placement": "十模块概念图",
+      "status": "已取得并重算SHA-256",
+      "learning_routes": [
+        {
+          "href": "guide.html#framework",
+          "label": "原十模块与自测"
+        },
+        {
+          "href": "protocol-lab.html#all-topics",
+          "label": "旧版补强"
+        }
+      ]
+    },
+    {
+      "id": "1f4cf6a2ed5b1dbf",
+      "name": "计网复习重点.ppt",
+      "format": "PPT",
+      "bytes": 282112,
+      "sha256": "7c044edace69b9fa67130c8b7daafc49ecef52e5eba5b39defd7ea5115c1e230",
+      "category": "复习重点",
+      "scope": "转换10页逐页核读，题型和九章复习主题完整。",
+      "topic": "单选、判断、名词解释、简答、综合；物理层、CRC、MAC、CIDR、TCP计时器、邮件及安全。",
+      "duplicate": "与Quiz/复习重点.ppt逐页文字10/10完全相同。",
+      "placement": "九章复习导航及H重点",
+      "status": "已取得并重算SHA-256",
+      "learning_routes": [
+        {
+          "href": "past-exams.html#source-H重点",
+          "label": "历史题 / 例题"
+        },
+        {
+          "href": "guide.html#framework",
+          "label": "原十模块与自测"
+        },
+        {
+          "href": "protocol-lab.html#all-topics",
+          "label": "旧版补强"
+        }
+      ]
+    },
+    {
+      "id": "8d92b73ebf56aab6",
+      "name": "15—16期末A卷+答案.zip",
+      "format": "ZIP",
+      "bytes": 656065,
+      "sha256": "caff5257a9d2c5add14dbd6b56787fb7411b0b111c3b34a3ad5ce75cea7c179f",
+      "category": "历年试卷",
+      "scope": "2015—16 A卷，2个DOCX全文文本抽取（105、163段），2张答卷图逐张视觉核对；原手写标记不当作标准答案。",
+      "topic": "15道单选、填空、8简答、3综合；握手挥手、RTO、FTP、网页、逐跳转发、子网五部门。",
+      "duplicate": "往年回忆DOCX与其题型和几道大题高度一致；视为题型线索不是独立确认。224.开头不是C类；手写答案与文字资料有冲突。",
+      "placement": "H15、m01–m09",
+      "status": "已取得并重算SHA-256",
+      "learning_routes": [
+        {
+          "href": "past-exams.html#source-H15",
+          "label": "历史题 / 例题"
+        },
+        {
+          "href": "past-exams.html#H02",
+          "label": "历史题 / 例题"
+        },
+        {
+          "href": "past-exams.html#H12",
+          "label": "历史题 / 例题"
+        },
+        {
+          "href": "past-exams.html#H13",
+          "label": "历史题 / 例题"
+        }
+      ]
+    },
+    {
+      "id": "7fb3f892c2bdd06a",
+      "name": "18计网期末试卷.zip",
+      "format": "ZIP",
+      "bytes": 11029679,
+      "sha256": "98272be1d116dc760e748d7b123c72a40202149c01c0bff3ad8a61c82d609766",
+      "category": "历年试卷",
+      "scope": "4张图，题头2018—19第一学期，第1图哈希与另一2018包相同，余3图分别视觉比对。",
+      "topic": "HDLC位填充、CIDR、ACK、CRC、VLSM、碰撞时延、三路由器转发表。",
+      "duplicate": "同77a157开头的2018包；不重复计题。",
+      "placement": "H18同卷，m03–m07",
+      "status": "已取得并重算SHA-256",
+      "learning_routes": [
+        {
+          "href": "past-exams.html#source-H18",
+          "label": "历史题 / 例题"
+        },
+        {
+          "href": "past-exams.html#H05",
+          "label": "历史题 / 例题"
+        },
+        {
+          "href": "past-exams.html#H14",
+          "label": "历史题 / 例题"
+        }
+      ]
+    },
+    {
+      "id": "3b2c16fcc49c4faa",
+      "name": "19秋计科网络期末.zip",
+      "format": "ZIP",
+      "bytes": 221505,
+      "sha256": "4f515b50776486405ad71227fa5ceecb0c7bb7667bafbceba5f94d0c5c4648cb",
+      "category": "历年试卷",
+      "scope": "2019—20第1学期4张拍照图，逐张核读可见题干；边缘缺失和手写选择不据以判定。",
+      "topic": "Dijkstra、网桥自学习、DNS/TCP抓包、RIP计时器、NAT、TCP糊涂窗口、GBN/SR、IPv6缩写。",
+      "duplicate": "与本期第五章MAC、P37、网络层路由重合。",
+      "placement": "H19，m04–m08",
+      "status": "已取得并重算SHA-256",
+      "learning_routes": [
+        {
+          "href": "past-exams.html#source-H19",
+          "label": "历史题 / 例题"
+        },
+        {
+          "href": "past-exams.html#H08",
+          "label": "历史题 / 例题"
+        },
+        {
+          "href": "past-exams.html#H09",
+          "label": "历史题 / 例题"
+        },
+        {
+          "href": "past-exams.html#H10",
+          "label": "历史题 / 例题"
+        }
+      ]
+    },
+    {
+      "id": "badef0134a1483e9",
+      "name": "计算机网络 往年期末试题回忆.docx",
+      "format": "DOCX",
+      "bytes": 482500,
+      "sha256": "aaed0de652fa891937806661eb8c4070416f4137dd730e3a0710577923265e63",
+      "category": "历年回忆",
+      "scope": "DOCX 23段，全文读；没有年份足够证据，不认作独立正式卷。",
+      "topic": "CSMA/CD、TCP建连释放和RTO、子网、FTP、WWW过程、跨路由器转发。",
+      "duplicate": "与2015—16 A卷简答及综合题高度重合。",
+      "placement": "H15、m04/m05/m07/m08",
+      "status": "已取得并重算SHA-256",
+      "learning_routes": [
+        {
+          "href": "past-exams.html#source-H15",
+          "label": "历史题 / 例题"
+        },
+        {
+          "href": "past-exams.html#H12",
+          "label": "历史题 / 例题"
+        },
+        {
+          "href": "past-exams.html#H17",
+          "label": "历史题 / 例题"
+        }
+      ]
+    },
+    {
+      "id": "7525bfefb39c94e3",
+      "name": "计网补考2016级.pdf",
+      "format": "PDF",
+      "bytes": 291288,
+      "sha256": "4479768c4c4b2201b31ee56d240b936e194809f5aced265d899920d5c4ff700d",
+      "category": "历年试卷",
+      "scope": "PDF两页扫描，逐页视觉核读；标题文件名为2016级补考，非考试举行年份；无完整标准答案。",
+      "topic": "网络层/端口/IPv6、子网掩码、DNS、NAT、TCP/UDP、五层、路由转发、LS/DV。FTP选项没有正确端口21。",
+      "duplicate": "与R3/R21及旧q30/q37重叠；纠错。",
+      "placement": "H补考，m05–m08",
+      "status": "已取得并重算SHA-256",
+      "learning_routes": [
+        {
+          "href": "past-exams.html#source-H补",
+          "label": "历史题 / 例题"
+        },
+        {
+          "href": "past-exams.html#H13",
+          "label": "历史题 / 例题"
+        },
+        {
+          "href": "homework.html#d21",
+          "label": "本期逐题"
+        }
+      ]
+    },
+    {
+      "id": "3771efd892cfabab",
+      "name": "计算机网络(非计科软工专业期末试卷).zip",
+      "format": "ZIP",
+      "bytes": 601504,
+      "sha256": "cb7e5a2a99acdf8397aa9bbbc01535007bf41b4ed1ba813f901bd40a434c9ea8",
+      "category": "历年试卷",
+      "scope": "非计科软工期末4张照片逐张视觉核读，出题日期2018年10月23日，不等于考试举行日期。",
+      "topic": "R1最简运输协议与P3反码题直接复现；另有TCP/UDP、R3转发与路由、五层、地址空间、时延和Dijkstra。",
+      "duplicate": "本期R1、P3、B11、D3重现；不重复当成本期额外四题。旧卷228.x为组播，不应拆普通主机号。",
+      "placement": "H非计科，hw #c1 #c3 #b11 #d3",
+      "status": "已取得并重算SHA-256",
+      "learning_routes": [
+        {
+          "href": "past-exams.html#source-H补",
+          "label": "历史题 / 例题"
+        },
+        {
+          "href": "homework.html#c1",
+          "label": "本期逐题"
+        },
+        {
+          "href": "homework.html#c3",
+          "label": "本期逐题"
+        },
+        {
+          "href": "homework.html#b11",
+          "label": "本期逐题"
+        },
+        {
+          "href": "homework.html#d3",
+          "label": "本期逐题"
+        }
+      ]
+    },
+    {
+      "id": "c2278f6df5c0985a",
+      "name": "2019级-计算机网络实验实验报告（讲义）.zip",
+      "format": "ZIP",
+      "bytes": 13410694,
+      "sha256": "656649dabd2e9ed98ca1f95a018a295d6f4282be243d9b0fc49e3563df074ca5",
+      "category": "实验讲义",
+      "scope": "ZIP含20项DOCX条目，19个有效Word文本静读、1个162字节Office临时锁文件跳过。各实验提取目的/步骤/协议；不执行设备配置、不复刻学生信息。",
+      "topic": "网络工具、交换机学习、VLAN/中继、STP、聚合、IP/ARP、静态/RIP/OSPF、三层和单臂路由、PPP、ACL、TCP。",
+      "duplicate": "19份为同一套实验分文件，不计为额外19套理论课。",
+      "placement": "m04–m07/m10、H19网桥",
+      "status": "已取得并重算SHA-256",
+      "learning_routes": [
+        {
+          "href": "guide.html#m10",
+          "label": "原十模块与自测"
+        },
+        {
+          "href": "past-exams.html#H09",
+          "label": "历史题 / 例题"
+        },
+        {
+          "href": "protocol-lab.html#legacy-lab",
+          "label": "旧版补强"
+        }
+      ]
+    },
+    {
+      "id": "14dbb2c7a9008c7a",
+      "name": "ARP.swf",
+      "format": "SWF",
+      "bytes": 92553,
+      "sha256": "fc1779101ea69a25d94e6dcdf0fdea2d0ad1dc9649e15ae443a31330a485dc50",
+      "category": "历史协议演示",
+      "scope": "Flash v7压缩容器已解码；1285帧、12 fps、3517个顶层标签，长度/标签边界通过。仅静态检查，不播放、未核验动画每一画面。",
+      "topic": "目录主题为下一跳IPv4到MAC的解析。不擅自把具体动画行为当成已验证。",
+      "duplicate": "与相应课件知识点重叠，不独立计作题源；同族演示按功能区分。",
+      "placement": "m05、hw #arp",
+      "status": "已取得并重算SHA-256",
+      "learning_routes": [
+        {
+          "href": "protocol-lab.html#sim-14dbb2c7a9008c7a",
+          "label": "ARP：第一次找下一跳"
+        }
+      ]
+    },
+    {
+      "id": "42f9f41c2ef09c35",
+      "name": "ASCII码表.doc",
+      "format": "DOC",
+      "bytes": 337408,
+      "sha256": "67386f7e011d6bfd3d4a0c4e871df963aa3e391c955dd9023eb99fc37e747d73",
+      "category": "课件补充",
+      "scope": "转换13页；全页文本表，重点核对标准0–127与字符A、H、M、E。",
+      "topic": "ASCII为7位标准；128–255扩展字符为不同码页约定，不是ASCII标准；字符值可用于CRC与线路编码。",
+      "duplicate": "与期中大作业和数据链路CRC相关。",
+      "placement": "m02/m03、H期中",
+      "status": "已取得并重算SHA-256",
+      "learning_routes": [
+        {
+          "href": "guide.html#m02",
+          "label": "原十模块与自测"
+        },
+        {
+          "href": "past-exams.html#H15",
+          "label": "历史题 / 例题"
+        },
+        {
+          "href": "past-exams.html#H16",
+          "label": "历史题 / 例题"
+        }
+      ]
+    },
+    {
+      "id": "e06f5a7598ca800e",
+      "name": "CSMA.swf",
+      "format": "SWF",
+      "bytes": 82838,
+      "sha256": "c828a48349809d3704dc49c2ab910862c05d18b74dc5f9013525f1235d01cb27",
+      "category": "历史协议演示",
+      "scope": "Flash v7压缩容器已解码；940帧、12 fps、3261个顶层标签，长度/标签边界通过。仅静态检查，不播放、未核验动画每一画面。",
+      "topic": "目录主题为共享信道竞争、侦听与冲突。不擅自把具体动画行为当成已验证。",
+      "duplicate": "与相应课件知识点重叠，不独立计作题源；同族演示按功能区分。",
+      "placement": "m04、hw #wifi",
+      "status": "已取得并重算SHA-256",
+      "learning_routes": [
+        {
+          "href": "protocol-lab.html#sim-e06f5a7598ca800e",
+          "label": "CSMA：共享信道谁先发送"
+        }
+      ]
+    },
+    {
+      "id": "12c5bbbddd454301",
+      "name": "DHCP_get.swf",
+      "format": "SWF",
+      "bytes": 85927,
+      "sha256": "3cc4453aa6f172d92368ea01418b81f8e54e4983dddf1c8e8c5af084a2a45775",
+      "category": "历史协议演示",
+      "scope": "Flash v7压缩容器已解码；1030帧、12 fps、2444个顶层标签，长度/标签边界通过。仅静态检查，不播放、未核验动画每一画面。",
+      "topic": "目录主题为租约获得：发现、提供、请求、确认。不擅自把具体动画行为当成已验证。",
+      "duplicate": "与相应课件知识点重叠，不独立计作题源；同族演示按功能区分。",
+      "placement": "m05、hw #config",
+      "status": "已取得并重算SHA-256",
+      "learning_routes": [
+        {
+          "href": "protocol-lab.html#sim-12c5bbbddd454301",
+          "label": "DHCP 首次获得租约"
+        }
+      ]
+    },
+    {
+      "id": "eedd81a776b9ae80",
+      "name": "DHCP_update.swf",
+      "format": "SWF",
+      "bytes": 83190,
+      "sha256": "b34483d092fa43f77ce8b0e739108512c1c84ebdfa7d11c472b3574c9e04b46d",
+      "category": "历史协议演示",
+      "scope": "Flash v7压缩容器已解码；1010帧、12 fps、2289个顶层标签，长度/标签边界通过。仅静态检查，不播放、未核验动画每一画面。",
+      "topic": "目录主题为已有租约的更新流程，不等同首次申请。不擅自把具体动画行为当成已验证。",
+      "duplicate": "与相应课件知识点重叠，不独立计作题源；同族演示按功能区分。",
+      "placement": "m05、hw #config",
+      "status": "已取得并重算SHA-256",
+      "learning_routes": [
+        {
+          "href": "protocol-lab.html#sim-eedd81a776b9ae80",
+          "label": "DHCP 续租"
+        }
+      ]
+    },
+    {
+      "id": "4d01c790cfea934f",
+      "name": "IGMP.swf",
+      "format": "SWF",
+      "bytes": 133807,
+      "sha256": "dfc9b35a446353be969c94a43a9c7fc8dbb4e20df3c69e56539f00bdea37f12e",
+      "category": "历史协议演示",
+      "scope": "Flash v7压缩容器已解码；2625帧、12 fps、7936个顶层标签，长度/标签边界通过。仅静态检查，不播放、未核验动画每一画面。",
+      "topic": "目录主题为IPv4组播组成员管理。不擅自把具体动画行为当成已验证。",
+      "duplicate": "与相应课件知识点重叠，不独立计作题源；同族演示按功能区分。",
+      "placement": "m05、H18名词",
+      "status": "已取得并重算SHA-256",
+      "learning_routes": [
+        {
+          "href": "protocol-lab.html#sim-4d01c790cfea934f",
+          "label": "IGMP：管理组播接收者"
+        }
+      ]
+    },
+    {
+      "id": "8607e70ed91c8f1f",
+      "name": "OSPF.swf",
+      "format": "SWF",
+      "bytes": 232792,
+      "sha256": "34cf9ef1806e8611dbfdf7e93f3bb380b1bc3c37fb0e798d8e9d7f6a1c0000c1",
+      "category": "历史协议演示",
+      "scope": "Flash v7压缩容器已解码；1330帧、12 fps、3130个顶层标签，长度/标签边界通过。仅静态检查，不播放、未核验动画每一画面。",
+      "topic": "目录主题为域内链路状态及最短路。不擅自把具体动画行为当成已验证。",
+      "duplicate": "与相应课件知识点重叠，不独立计作题源；同族演示按功能区分。",
+      "placement": "m06、hw #dijkstra",
+      "status": "已取得并重算SHA-256",
+      "learning_routes": [
+        {
+          "href": "protocol-lab.html#sim-8607e70ed91c8f1f",
+          "label": "OSPF：域内拓扑与SPF"
+        }
+      ]
+    },
+    {
+      "id": "b70bd4e2c0fc3839",
+      "name": "复习重点.ppt",
+      "format": "PPT",
+      "bytes": 282112,
+      "sha256": "6441c3155f43d01c36eea9a90d82c4b2b67ccf4e0bf5309606cc34206f3bc87b",
+      "category": "复习重点",
+      "scope": "转换10页，按去空白文本逐页对比10/10相同。",
+      "topic": "九章复习框架和历史题型。",
+      "duplicate": "同1f4cf6计网复习重点PPT，内容重复，只算一份知识结构。",
+      "placement": "H重点",
+      "status": "已取得并重算SHA-256",
+      "learning_routes": [
+        {
+          "href": "past-exams.html#source-H重点",
+          "label": "历史题 / 例题"
+        },
+        {
+          "href": "guide.html#framework",
+          "label": "原十模块与自测"
+        },
+        {
+          "href": "protocol-lab.html#all-topics",
+          "label": "旧版补强"
+        }
+      ]
+    },
+    {
+      "id": "4e3f8f1e16c248db",
+      "name": "期中考试大作业.ppt",
+      "format": "PPT",
+      "bytes": 237568,
+      "sha256": "f281d8b68ae53370df34353c1829ffbeb0236a1f39b7e058662a34a5ab4654a8",
+      "category": "历史大作业",
+      "scope": "转换1页，4道大作业完整核对；含字符H编码波形、ME二字符CRC、分层和MAC协议。",
+      "topic": "四题各25分，不等于本期权重；G(x)为x⁵+x³+1；编码约定必须先声明，不能拿A=65当H。",
+      "duplicate": "与本期CRC/链路题与既有45题重复主题，新补H中期波形/两字节CRC。",
+      "placement": "H期中，m01–m04",
+      "status": "已取得并重算SHA-256",
+      "learning_routes": [
+        {
+          "href": "past-exams.html#source-Hmid",
+          "label": "历史题 / 例题"
+        },
+        {
+          "href": "past-exams.html#H15",
+          "label": "历史题 / 例题"
+        },
+        {
+          "href": "past-exams.html#H16",
+          "label": "历史题 / 例题"
+        }
+      ]
+    },
+    {
+      "id": "d1d04268a2003077",
+      "name": "four-wayhandshake.swf",
+      "format": "SWF",
+      "bytes": 53313,
+      "sha256": "c1ee3e0d5e04692dd03b17f6eecfd040cf70c322a569ade4a69fedb390c3edb0",
+      "category": "历史协议演示",
+      "scope": "Flash v7压缩容器已解码；195帧、12 fps、598个顶层标签，长度/标签边界通过。仅静态检查，不播放、未核验动画每一画面。",
+      "topic": "目录主题为TCP释放、两个方向分别关闭。不擅自把具体动画行为当成已验证。",
+      "duplicate": "与相应课件知识点重叠，不独立计作题源；同族演示按功能区分。",
+      "placement": "m07、hw #tcp",
+      "status": "已取得并重算SHA-256",
+      "learning_routes": [
+        {
+          "href": "protocol-lab.html#sim-d1d04268a2003077",
+          "label": "TCP 四步关闭"
+        }
+      ]
+    },
+    {
+      "id": "2cb28628009a1978",
+      "name": "ftp_pasv.swf",
+      "format": "SWF",
+      "bytes": 96255,
+      "sha256": "e1e659978abeb2fb2cdd4d2e3f30ff2893fcb03e3da644de50665239d990e459",
+      "category": "历史协议演示",
+      "scope": "Flash v7压缩容器已解码；765帧、12 fps、2060个顶层标签，长度/标签边界通过。仅静态检查，不播放、未核验动画每一画面。",
+      "topic": "目录主题为FTP被动模式数据连接。不擅自把具体动画行为当成已验证。",
+      "duplicate": "与相应课件知识点重叠，不独立计作题源；同族演示按功能区分。",
+      "placement": "m08、H15",
+      "status": "已取得并重算SHA-256",
+      "learning_routes": [
+        {
+          "href": "protocol-lab.html#sim-2cb28628009a1978",
+          "label": "FTP 被动模式"
+        }
+      ]
+    },
+    {
+      "id": "d467c829eefd64c4",
+      "name": "ftp_port.swf",
+      "format": "SWF",
+      "bytes": 109876,
+      "sha256": "0563a55bf5a1b9fff1bb21e3b2872938e5289c052f389223438a826ceff15bd8",
+      "category": "历史协议演示",
+      "scope": "Flash v7压缩容器已解码；1275帧、12 fps、3549个顶层标签，长度/标签边界通过。仅静态检查，不播放、未核验动画每一画面。",
+      "topic": "目录主题为FTP主动模式数据连接。不擅自把具体动画行为当成已验证。",
+      "duplicate": "与相应课件知识点重叠，不独立计作题源；同族演示按功能区分。",
+      "placement": "m08、H15",
+      "status": "已取得并重算SHA-256",
+      "learning_routes": [
+        {
+          "href": "protocol-lab.html#sim-d467c829eefd64c4",
+          "label": "FTP 主动模式"
+        }
+      ]
+    },
+    {
+      "id": "187187d6516e0763",
+      "name": "imap.swf",
+      "format": "SWF",
+      "bytes": 77015,
+      "sha256": "a5eda812b80cf7877bed892c83854d60ccb1752c5d02e88515b6d2e57e908942",
+      "category": "历史协议演示",
+      "scope": "Flash v7压缩容器已解码；1245帧、12 fps、3754个顶层标签，长度/标签边界通过。仅静态检查，不播放、未核验动画每一画面。",
+      "topic": "目录主题为服务器邮箱及同步。不擅自把具体动画行为当成已验证。",
+      "duplicate": "与相应课件知识点重叠，不独立计作题源；同族演示按功能区分。",
+      "placement": "m08、hw #b16",
+      "status": "已取得并重算SHA-256",
+      "learning_routes": [
+        {
+          "href": "protocol-lab.html#sim-187187d6516e0763",
+          "label": "IMAP：服务器邮箱同步"
+        }
+      ]
+    },
+    {
+      "id": "8ceceb32c11328e2",
+      "name": "iterative.swf",
+      "format": "SWF",
+      "bytes": 68135,
+      "sha256": "2391a92306482958f6315759052b580ce97914dc7f9d9f15ac60935caf9e248e",
+      "category": "历史协议演示",
+      "scope": "Flash v7压缩容器已解码；747帧、12 fps、1615个顶层标签，长度/标签边界通过。仅静态检查，不播放、未核验动画每一画面。",
+      "topic": "目录主题为DNS迭代查询概念。不擅自把具体动画行为当成已验证。",
+      "duplicate": "与相应课件知识点重叠，不独立计作题源；同族演示按功能区分。",
+      "placement": "m08、hw #apps",
+      "status": "已取得并重算SHA-256",
+      "learning_routes": [
+        {
+          "href": "protocol-lab.html#sim-8ceceb32c11328e2",
+          "label": "DNS 迭代查询"
+        }
+      ]
+    },
+    {
+      "id": "303da34c7efb15c4",
+      "name": "nat.swf",
+      "format": "SWF",
+      "bytes": 63791,
+      "sha256": "993249947df92a70b7099d216b92eea2a3ce828910b6623dd23523f1c649310f",
+      "category": "历史协议演示",
+      "scope": "Flash v7压缩容器已解码；256帧、12 fps、1498个顶层标签，长度/标签边界通过。仅静态检查，不播放、未核验动画每一画面。",
+      "topic": "目录主题为IPv4 NAT映射。不擅自把具体动画行为当成已验证。",
+      "duplicate": "与相应课件知识点重叠，不独立计作题源；同族演示按功能区分。",
+      "placement": "m05、hw #config",
+      "status": "已取得并重算SHA-256",
+      "learning_routes": [
+        {
+          "href": "protocol-lab.html#sim-303da34c7efb15c4",
+          "label": "NAT：地址和端口映射"
+        }
+      ]
+    },
+    {
+      "id": "d4a4c254639bdfc1",
+      "name": "pop3.swf",
+      "format": "SWF",
+      "bytes": 68359,
+      "sha256": "44b7f3928a4c201f93c3feb45b17cd8959276a1d1135ff463e486ee050a1c9d5",
+      "category": "历史协议演示",
+      "scope": "Flash v7压缩容器已解码；915帧、12 fps、2619个顶层标签，长度/标签边界通过。仅静态检查，不播放、未核验动画每一画面。",
+      "topic": "目录主题为客户端取信协议。不擅自把具体动画行为当成已验证。",
+      "duplicate": "与相应课件知识点重叠，不独立计作题源；同族演示按功能区分。",
+      "placement": "m08、hw #b16",
+      "status": "已取得并重算SHA-256",
+      "learning_routes": [
+        {
+          "href": "protocol-lab.html#sim-d4a4c254639bdfc1",
+          "label": "POP3：取回邮件"
+        }
+      ]
+    },
+    {
+      "id": "148d606c2861341d",
+      "name": "proxyarp14.swf",
+      "format": "SWF",
+      "bytes": 76514,
+      "sha256": "e81144e2d8c4acaa27c3cec64fd173eb4bbab63ac007d10ec70a624fa7080e66",
+      "category": "历史协议演示",
+      "scope": "Flash v7压缩容器已解码；605帧、12 fps、1800个顶层标签，长度/标签边界通过。仅静态检查，不播放、未核验动画每一画面。",
+      "topic": "目录主题为代理ARP专题，与普通ARP不同。不擅自把具体动画行为当成已验证。",
+      "duplicate": "与相应课件知识点重叠，不独立计作题源；同族演示按功能区分。",
+      "placement": "m05补充",
+      "status": "已取得并重算SHA-256",
+      "learning_routes": [
+        {
+          "href": "protocol-lab.html#sim-148d606c2861341d",
+          "label": "代理ARP：另一个路由器作答"
+        }
+      ]
+    },
+    {
+      "id": "133c691642491543",
+      "name": "recursion2.swf",
+      "format": "SWF",
+      "bytes": 63303,
+      "sha256": "1dba3d77f7ea6c10c9a79437a1f8292f922317cdf27cf779ee492e9c5cde44e7",
+      "category": "历史协议演示",
+      "scope": "Flash v7压缩容器已解码；469帧、12 fps、1055个顶层标签，长度/标签边界通过。仅静态检查，不播放、未核验动画每一画面。",
+      "topic": "目录主题为DNS递归查询概念。不擅自把具体动画行为当成已验证。",
+      "duplicate": "与相应课件知识点重叠，不独立计作题源；同族演示按功能区分。",
+      "placement": "m08、hw #apps",
+      "status": "已取得并重算SHA-256",
+      "learning_routes": [
+        {
+          "href": "protocol-lab.html#sim-133c691642491543",
+          "label": "DNS 递归：代表客户端查询"
+        }
+      ]
+    },
+    {
+      "id": "28013d46d3fe5afb",
+      "name": "rip.swf",
+      "format": "SWF",
+      "bytes": 109731,
+      "sha256": "5aa022b5151bafbd74e33754ce190d7751bea6555c03afc2d31542823c06f89b",
+      "category": "历史协议演示",
+      "scope": "Flash v7压缩容器已解码；570帧、12 fps、3293个顶层标签，长度/标签边界通过。仅静态检查，不播放、未核验动画每一画面。",
+      "topic": "目录主题为距离向量RIP。不擅自把具体动画行为当成已验证。",
+      "duplicate": "与相应课件知识点重叠，不独立计作题源；同族演示按功能区分。",
+      "placement": "m06、H15/H19",
+      "status": "已取得并重算SHA-256",
+      "learning_routes": [
+        {
+          "href": "protocol-lab.html#sim-28013d46d3fe5afb",
+          "label": "RIP 距离向量更新"
+        }
+      ]
+    },
+    {
+      "id": "2a2f023133c19ca5",
+      "name": "semi_closure.swf",
+      "format": "SWF",
+      "bytes": 59203,
+      "sha256": "9babdeb1cf2a1a7af4186757637f3cb2907988d4e23d4f486b7bcde5f2ff45ec",
+      "category": "历史协议演示",
+      "scope": "Flash v7压缩容器已解码；249帧、12 fps、711个顶层标签，长度/标签边界通过。仅静态检查，不播放、未核验动画每一画面。",
+      "topic": "目录主题为TCP半关闭。不擅自把具体动画行为当成已验证。",
+      "duplicate": "与相应课件知识点重叠，不独立计作题源；同族演示按功能区分。",
+      "placement": "m07、hw #tcp",
+      "status": "已取得并重算SHA-256",
+      "learning_routes": [
+        {
+          "href": "protocol-lab.html#sim-2a2f023133c19ca5",
+          "label": "TCP 半关闭"
+        }
+      ]
+    },
+    {
+      "id": "01635b92c3936767",
+      "name": "semi_connection.swf",
+      "format": "SWF",
+      "bytes": 51782,
+      "sha256": "3a1779b35156dacfb5184dedc314d9af2c8f67d1291a9120523743a9f9e4e8df",
+      "category": "历史协议演示",
+      "scope": "Flash v7压缩容器已解码；180帧、12 fps、545个顶层标签，长度/标签边界通过。仅静态检查，不播放、未核验动画每一画面。",
+      "topic": "目录主题为TCP半连接状态概念。不擅自把具体动画行为当成已验证。",
+      "duplicate": "与相应课件知识点重叠，不独立计作题源；同族演示按功能区分。",
+      "placement": "m07、hw #tcp",
+      "status": "已取得并重算SHA-256",
+      "learning_routes": [
+        {
+          "href": "protocol-lab.html#sim-01635b92c3936767",
+          "label": "TCP 未完成握手状态"
+        }
+      ]
+    },
+    {
+      "id": "628eba61a5a599d1",
+      "name": "slippagewindow.swf",
+      "format": "SWF",
+      "bytes": 101973,
+      "sha256": "01d469a00e4c4e66c4b5fca02baf7fbfaa76e68546630bb7ce49462ed38e4923",
+      "category": "历史协议演示",
+      "scope": "Flash v7压缩容器已解码；679帧、12 fps、4193个顶层标签，长度/标签边界通过。仅静态检查，不播放、未核验动画每一画面。",
+      "topic": "目录主题为滑动窗口机制。不擅自把具体动画行为当成已验证。",
+      "duplicate": "与相应课件知识点重叠，不独立计作题源；同族演示按功能区分。",
+      "placement": "m07、hw #rdt",
+      "status": "已取得并重算SHA-256",
+      "learning_routes": [
+        {
+          "href": "protocol-lab.html#sim-628eba61a5a599d1",
+          "label": "滑窗：确认如何释放额度"
+        }
+      ]
+    },
+    {
+      "id": "b76640f7b9dc63b2",
+      "name": "smb.swf",
+      "format": "SWF",
+      "bytes": 89857,
+      "sha256": "08aad501def2199077f3315afbb23e757bb4c9d18f30d98219066dc7df614c64",
+      "category": "历史协议演示",
+      "scope": "Flash v7压缩容器已解码；1960帧、12 fps、4576个顶层标签，长度/标签边界通过。仅静态检查，不播放、未核验动画每一画面。",
+      "topic": "目录主题为SMB网络文件共享概念。不擅自把具体动画行为当成已验证。",
+      "duplicate": "与相应课件知识点重叠，不独立计作题源；同族演示按功能区分。",
+      "placement": "m08补充",
+      "status": "已取得并重算SHA-256",
+      "learning_routes": [
+        {
+          "href": "protocol-lab.html#sim-b76640f7b9dc63b2",
+          "label": "SMB：访问文件共享"
+        }
+      ]
+    },
+    {
+      "id": "4508c3e4335280c0",
+      "name": "smtp.swf",
+      "format": "SWF",
+      "bytes": 77111,
+      "sha256": "74f68ec0e50b228d887a41b2b9517804bdb9bcab17652ad8df79ec69a49ff349",
+      "category": "历史协议演示",
+      "scope": "Flash v7压缩容器已解码；966帧、12 fps、2792个顶层标签，长度/标签边界通过。仅静态检查，不播放、未核验动画每一画面。",
+      "topic": "目录主题为邮件服务器投递。不擅自把具体动画行为当成已验证。",
+      "duplicate": "与相应课件知识点重叠，不独立计作题源；同族演示按功能区分。",
+      "placement": "m08、hw #b16",
+      "status": "已取得并重算SHA-256",
+      "learning_routes": [
+        {
+          "href": "protocol-lab.html#sim-4508c3e4335280c0",
+          "label": "SMTP：邮件传递"
+        }
+      ]
+    },
+    {
+      "id": "101158d2764426a8",
+      "name": "tcpstatechange.swf",
+      "format": "SWF",
+      "bytes": 56504,
+      "sha256": "d7ef6c8dfdd05f3cf179d4a7f7b6661a24f086b681343a81477243f462d4cd61",
+      "category": "历史协议演示",
+      "scope": "Flash v7压缩容器已解码；225帧、12 fps、786个顶层标签，长度/标签边界通过。仅静态检查，不播放、未核验动画每一画面。",
+      "topic": "目录主题为TCP状态变化。不擅自把具体动画行为当成已验证。",
+      "duplicate": "与相应课件知识点重叠，不独立计作题源；同族演示按功能区分。",
+      "placement": "m07、hw #tcp",
+      "status": "已取得并重算SHA-256",
+      "learning_routes": [
+        {
+          "href": "protocol-lab.html#sim-101158d2764426a8",
+          "label": "TCP 状态变化"
+        }
+      ]
+    },
+    {
+      "id": "a6ad47afe2395d66",
+      "name": "three-wayhandshake.swf",
+      "format": "SWF",
+      "bytes": 53319,
+      "sha256": "f8a7b3c33304a78e9d8fb409499298a39bf718d479d6009cf88d6939b86d2685",
+      "category": "历史协议演示",
+      "scope": "Flash v7压缩容器已解码；155帧、12 fps、488个顶层标签，长度/标签边界通过。仅静态检查，不播放、未核验动画每一画面。",
+      "topic": "目录主题为TCP建连及序号同步。不擅自把具体动画行为当成已验证。",
+      "duplicate": "与相应课件知识点重叠，不独立计作题源；同族演示按功能区分。",
+      "placement": "m07、hw #tcp",
+      "status": "已取得并重算SHA-256",
+      "learning_routes": [
+        {
+          "href": "protocol-lab.html#sim-a6ad47afe2395d66",
+          "label": "TCP 三次握手"
+        }
+      ]
+    },
+    {
+      "id": "0be60d9a161b7755",
+      "name": "wins-update.swf",
+      "format": "SWF",
+      "bytes": 78024,
+      "sha256": "ded41cb33b103cfd5b690206dd0c657f7eeb94b79e3e7707ff8515dd2a0e3755",
+      "category": "历史协议演示",
+      "scope": "Flash v7压缩容器已解码；565帧、12 fps、2173个顶层标签，长度/标签边界通过。仅静态检查，不播放、未核验动画每一画面。",
+      "topic": "目录主题为历史WINS名称登记更新。不擅自把具体动画行为当成已验证。",
+      "duplicate": "与相应课件知识点重叠，不独立计作题源；同族演示按功能区分。",
+      "placement": "m08补充",
+      "status": "已取得并重算SHA-256",
+      "learning_routes": [
+        {
+          "href": "protocol-lab.html#sim-0be60d9a161b7755",
+          "label": "WINS 历史名称更新"
+        }
+      ]
+    },
+    {
+      "id": "b3c0a5701f17b20f",
+      "name": "wins_register.swf",
+      "format": "SWF",
+      "bytes": 102232,
+      "sha256": "f969078f3a17476c9dcd97af38cea258e52ecbd944220f524b112d72988e12ed",
+      "category": "历史协议演示",
+      "scope": "Flash v7压缩容器已解码；2095帧、12 fps、7501个顶层标签，长度/标签边界通过。仅静态检查，不播放、未核验动画每一画面。",
+      "topic": "目录主题为历史WINS名称登记。不擅自把具体动画行为当成已验证。",
+      "duplicate": "与相应课件知识点重叠，不独立计作题源；同族演示按功能区分。",
+      "placement": "m08补充",
+      "status": "已取得并重算SHA-256",
+      "learning_routes": [
+        {
+          "href": "protocol-lab.html#sim-b3c0a5701f17b20f",
+          "label": "WINS 历史名称登记"
+        }
+      ]
+    },
+    {
+      "id": "98bdfee3fa8b5d49",
+      "name": "wins_release.swf",
+      "format": "SWF",
+      "bytes": 74572,
+      "sha256": "fbf1526447743f7285406a94acdfc25e909470f80a57153d36c6473fe75e947a",
+      "category": "历史协议演示",
+      "scope": "Flash v7压缩容器已解码；480帧、12 fps、1994个顶层标签，长度/标签边界通过。仅静态检查，不播放、未核验动画每一画面。",
+      "topic": "目录主题为历史WINS名称释放。不擅自把具体动画行为当成已验证。",
+      "duplicate": "与相应课件知识点重叠，不独立计作题源；同族演示按功能区分。",
+      "placement": "m08补充",
+      "status": "已取得并重算SHA-256",
+      "learning_routes": [
+        {
+          "href": "protocol-lab.html#sim-98bdfee3fa8b5d49",
+          "label": "WINS 历史名称释放"
+        }
+      ]
+    },
+    {
+      "id": "9d3eb9346bb31f47",
+      "name": "wins_resolve.swf",
+      "format": "SWF",
+      "bytes": 79917,
+      "sha256": "f66c5a257ed1570186a9933655722f386f635dd51df821e3658fb588464d4a14",
+      "category": "历史协议演示",
+      "scope": "Flash v7压缩容器已解码；655帧、12 fps、2407个顶层标签，长度/标签边界通过。仅静态检查，不播放、未核验动画每一画面。",
+      "topic": "目录主题为历史WINS名称解析。不擅自把具体动画行为当成已验证。",
+      "duplicate": "与相应课件知识点重叠，不独立计作题源；同族演示按功能区分。",
+      "placement": "m08补充",
+      "status": "已取得并重算SHA-256",
+      "learning_routes": [
+        {
+          "href": "protocol-lab.html#sim-9d3eb9346bb31f47",
+          "label": "WINS 历史名称解析"
+        }
+      ]
+    },
+    {
+      "id": "d5b3453a37e377c3",
+      "name": "第1章：计算机网络概论.ppt",
+      "format": "PPT",
+      "bytes": 9201152,
+      "sha256": "6b5b30402dc97687745a71d1dff0e64d4fbccbd3fdeac6d2d3cf6b392e9339fd",
+      "category": "第三版课件",
+      "scope": "转换85页，逐页文本提取，抽读分组交换、分类、拓扑、虚电路、协议框架。",
+      "topic": "网络边缘和核心、资源共享/通信、数据报与虚电路；课件历史背景不当作最新统计。",
+      "duplicate": "与旧自顶向下RAR第一章、当前第一章主题重叠。",
+      "placement": "m01、hw #core #a11 #a20",
+      "status": "已取得并重算SHA-256",
+      "learning_routes": [
+        {
+          "href": "guide.html#m01",
+          "label": "原十模块与自测"
+        },
+        {
+          "href": "homework.html#core",
+          "label": "本期逐题"
+        },
+        {
+          "href": "homework.html#a11",
+          "label": "本期逐题"
+        },
+        {
+          "href": "homework.html#a20",
+          "label": "本期逐题"
+        }
+      ]
+    },
+    {
+      "id": "136b41caf5dc2947",
+      "name": "第2章：网络体系结构与网络协议.ppt",
+      "format": "PPT",
+      "bytes": 979456,
+      "sha256": "3b9ad93c1e8438a297feb892eed0e126d7bbbb7bcce61166d117ba29c0d37b56",
+      "category": "第三版课件",
+      "scope": "转换35页，逐页提取，抽读OSI/TCP-IP和层间接口。",
+      "topic": "协议格式、语义、时序；OSI七层、TCP/IP四层、教学五层不可混问。",
+      "duplicate": "与期中大作业第1题、当前概述重合。",
+      "placement": "m01、hw #start",
+      "status": "已取得并重算SHA-256",
+      "learning_routes": [
+        {
+          "href": "guide.html#m01",
+          "label": "原十模块与自测"
+        },
+        {
+          "href": "homework.html#start",
+          "label": "本期逐题"
+        }
+      ]
+    },
+    {
+      "id": "932ff88569186d79",
+      "name": "第3章：物理层.ppt",
+      "format": "PPT",
+      "bytes": 3899904,
+      "sha256": "30dfff980bdbfb887ed204ae41a24fbbb36005cc38edde911e10e6a464ed5381",
+      "category": "第三版课件",
+      "scope": "转换68页，逐页提取；抽读编码、调制、复用、介质、奈奎斯特/香农。",
+      "topic": "码元、带宽、同步、曼彻斯特和FSK，物理层是旧卷补强项。",
+      "duplicate": "与补充信道带宽DOC互证，与本期网络概述时延题相关。",
+      "placement": "m02、H物理及期中",
+      "status": "已取得并重算SHA-256",
+      "learning_routes": [
+        {
+          "href": "guide.html#m02",
+          "label": "原十模块与自测"
+        },
+        {
+          "href": "past-exams.html#H22",
+          "label": "历史题 / 例题"
+        },
+        {
+          "href": "past-exams.html#H15",
+          "label": "历史题 / 例题"
+        }
+      ]
+    },
+    {
+      "id": "2a5700105a15dd18",
+      "name": "第4章：数据链路层.ppt",
+      "format": "PPT",
+      "bytes": 1743360,
+      "sha256": "24bfb35d4b82ff30d264eed068e86aac3c4f6a467a3dbbd515ffee09b4f6727c",
+      "category": "第三版课件",
+      "scope": "转换46页，逐页提取；抽读CRC、HDLC比特填充、PPP、停等和连续ARQ。",
+      "topic": "模2除法、连续5个1后插0、PPP LCP/NCP、GBN/SR。",
+      "duplicate": "与本期链路CRC/运输P37重合；旧卷HDLC另补。",
+      "placement": "m03、hw #crc #c37",
+      "status": "已取得并重算SHA-256",
+      "learning_routes": [
+        {
+          "href": "guide.html#m03",
+          "label": "原十模块与自测"
+        },
+        {
+          "href": "homework.html#crc",
+          "label": "本期逐题"
+        },
+        {
+          "href": "homework.html#c37",
+          "label": "本期逐题"
+        }
+      ]
+    },
+    {
+      "id": "f9e05cc77e199350",
+      "name": "第5章：介质访问控制子层.ppt",
+      "format": "PPT",
+      "bytes": 7303680,
+      "sha256": "fec211218650d155aec85ca3f641cc179e59d3991b0f0dfc46503971cfe48260",
+      "category": "第三版课件",
+      "scope": "转换90页，逐页提取；抽读MAC、以太网、网桥、交换机及无线。",
+      "topic": "冲突域、广播域、最短帧、VLAN、802.3/5/11媒体访问。",
+      "duplicate": "与802.11补充DOC、实验讲义、MAC动画及本期第五章重合。",
+      "placement": "m04、hw #wifi #aloha #arp",
+      "status": "已取得并重算SHA-256",
+      "learning_routes": [
+        {
+          "href": "guide.html#m04",
+          "label": "原十模块与自测"
+        },
+        {
+          "href": "homework.html#wifi",
+          "label": "本期逐题"
+        },
+        {
+          "href": "homework.html#aloha",
+          "label": "本期逐题"
+        }
+      ]
+    },
+    {
+      "id": "53149460a30b44d2",
+      "name": "第6章：网络层.ppt",
+      "format": "PPT",
+      "bytes": 7412224,
+      "sha256": "e7d371cfdfe927ebefa353fe64bfef6aa5180ee51d77333dd8522a3d010ad4c8",
+      "category": "第三版课件",
+      "scope": "转换116页，逐页提取；抽读IP分片、CIDR、ARP、ICMP、路由协议。",
+      "topic": "最长前缀、子网大小和广播、NAT、IPv6。",
+      "duplicate": "与路由补充PPT、本期网络层R3/R21/P16/P19重合。",
+      "placement": "m05/m06、hw #ip #d19",
+      "status": "已取得并重算SHA-256",
+      "learning_routes": [
+        {
+          "href": "guide.html#m05",
+          "label": "原十模块与自测"
+        },
+        {
+          "href": "guide.html#m06",
+          "label": "原十模块与自测"
+        },
+        {
+          "href": "homework.html#d16",
+          "label": "本期逐题"
+        },
+        {
+          "href": "homework.html#d19",
+          "label": "本期逐题"
+        }
+      ]
+    },
+    {
+      "id": "f771004d4bd00bcc",
+      "name": "第7章：传输层.ppt",
+      "format": "PPT",
+      "bytes": 3263488,
+      "sha256": "f1fdbed521fa54eb9030a562fa18e84164c6d9a937d34795b043ec6245890a78",
+      "category": "第三版课件",
+      "scope": "转换65页，逐页提取；抽读端口、TCP状态/计时器、窗口和握手。",
+      "topic": "UDP无连接、TCP可靠，四类计时器、拥塞避免与快速重传。",
+      "duplicate": "与本期运输层及握手、滑窗SWF重合。",
+      "placement": "m07、hw #tcp #cong #c37 #c46",
+      "status": "已取得并重算SHA-256",
+      "learning_routes": [
+        {
+          "href": "guide.html#m07",
+          "label": "原十模块与自测"
+        },
+        {
+          "href": "homework.html#tcp",
+          "label": "本期逐题"
+        },
+        {
+          "href": "homework.html#c37",
+          "label": "本期逐题"
+        },
+        {
+          "href": "homework.html#c46",
+          "label": "本期逐题"
+        }
+      ]
+    },
+    {
+      "id": "51d12cfc677b92cb",
+      "name": "第8章：应用层.ppt",
+      "format": "PPT",
+      "bytes": 22978048,
+      "sha256": "28297a15ffea9c91aa463b8ef3c8403c884bd57f5d3a375360bdc3cfda53cb5c",
+      "category": "第三版课件",
+      "scope": "转换71页，逐页提取；抽读DNS、HTTP、SMTP/IMAP/POP3、FTP及网络管理。",
+      "topic": "应用层端口和消息流程，协议分工、P2P等。",
+      "duplicate": "与旧RAR应用层、邮件/FTP/DNS SWF、本期应用层相交。",
+      "placement": "m08、hw #b11 #b16 #http",
+      "status": "已取得并重算SHA-256",
+      "learning_routes": [
+        {
+          "href": "guide.html#m08",
+          "label": "原十模块与自测"
+        },
+        {
+          "href": "homework.html#b11",
+          "label": "本期逐题"
+        },
+        {
+          "href": "homework.html#b16",
+          "label": "本期逐题"
+        },
+        {
+          "href": "homework.html#http",
+          "label": "本期逐题"
+        }
+      ]
+    },
+    {
+      "id": "e1e6b909402d06bb",
+      "name": "第9章：网络安全.ppt",
+      "format": "PPT",
+      "bytes": 3313664,
+      "sha256": "349d2ca585b8296da7705c03274a4edd63dbe7a1410d14ce6cf09a5c0a415870",
+      "category": "第三版课件",
+      "scope": "转换69页，逐页提取；抽读密码体制、IPSec、数字签名、防火墙、IDS和管理。",
+      "topic": "安全属性、加密与签名不同、PKI、防火墙边界。",
+      "duplicate": "与网络安全补充课件相互印证；并非本期五章显式作业。",
+      "placement": "m09、H18安全",
+      "status": "已取得并重算SHA-256",
+      "learning_routes": [
+        {
+          "href": "guide.html#m09",
+          "label": "原十模块与自测"
+        },
+        {
+          "href": "past-exams.html#H14",
+          "label": "历史题 / 例题"
+        }
+      ]
+    },
+    {
+      "id": "546bb141d01fa7e2",
+      "name": "网络安全补充内容.ppt",
+      "format": "PPT",
+      "bytes": 253440,
+      "sha256": "fc895b0a39bee4c742e2db29d2d7bbebb18903edf9ea711f9087611ceab60aab",
+      "category": "课件补充",
+      "scope": "转换54页，逐页提取并抽读密码学、认证、签名/安全体系。",
+      "topic": "安全概念与密码体制补充，结合2018年PKI题；不采用过时算法做实际安全推荐。",
+      "duplicate": "与第九章网络安全内容重叠。",
+      "placement": "m09、H18安全",
+      "status": "已取得并重算SHA-256",
+      "learning_routes": [
+        {
+          "href": "guide.html#m09",
+          "label": "原十模块与自测"
+        },
+        {
+          "href": "past-exams.html#H14",
+          "label": "历史题 / 例题"
+        }
+      ]
+    },
+    {
+      "id": "b968f875d5293a1e",
+      "name": "补充-802-11 MAC基础.doc",
+      "format": "DOC",
+      "bytes": 36352,
+      "sha256": "5ccd02af12fe24d3e091875d6baaaf4d908279521655ffc528d042703ed2e7b1",
+      "category": "课件补充",
+      "scope": "转换5页，逐页核对802.11 MAC相关文本。",
+      "topic": "载波监听、NAV、帧间间隔，退避与RTS/CTS；现代具体时长依PHY，不能背固定值。",
+      "duplicate": "与第五章MAC、本期#Wifi、H18 CA题重合。",
+      "placement": "m04、hw #wifi",
+      "status": "已取得并重算SHA-256",
+      "learning_routes": [
+        {
+          "href": "guide.html#m04",
+          "label": "原十模块与自测"
+        },
+        {
+          "href": "homework.html#wifi",
+          "label": "本期逐题"
+        }
+      ]
+    },
+    {
+      "id": "75c4433edf971236",
+      "name": "补充-信道带宽.doc",
+      "format": "DOC",
+      "bytes": 31232,
+      "sha256": "5b2c48bc3b6d6d26cd4c7dcf00d2ca22b4252d79ae8f1f1e0781c058dcccd384",
+      "category": "课件补充",
+      "scope": "转换3页，全文提取和公式核对，原台账转换页数2不作错误。",
+      "topic": "区分模拟带宽Hz与数字信道b/s，码元/信息量、奈奎斯特、香农。",
+      "duplicate": "与物理层旧PPT相互校验。",
+      "placement": "m02、H物理",
+      "status": "已取得并重算SHA-256",
+      "learning_routes": [
+        {
+          "href": "guide.html#m02",
+          "label": "原十模块与自测"
+        },
+        {
+          "href": "past-exams.html#H22",
+          "label": "历史题 / 例题"
+        }
+      ]
+    },
+    {
+      "id": "a9c122e3e08a90fc",
+      "name": "计网PPT.rar",
+      "format": "RAR",
+      "bytes": 5486441,
+      "sha256": "ba5363e7c842a1648350d14484029ee6525da2a88ad5e8a2e8b324b17af42697",
+      "category": "课件压缩包",
+      "scope": "RAR内6个PPT均完整读取、各转165/160/122/132/185/62页，全部提取文字，按章节抽读。",
+      "topic": "文件名标第四版，但第三、六章封面明确写原书第三版；按概述、应用、运输、网络、链路、无线6专题归类。",
+      "duplicate": "与当前第六版前五章对应主题但版次不同，无直接页码继承。",
+      "placement": "hw全课程与m01–m08，H无线",
+      "status": "已取得并重算SHA-256",
+      "learning_routes": [
+        {
+          "href": "homework.html#home",
+          "label": "本期逐题"
+        },
+        {
+          "href": "protocol-lab.html#legacy-mobile",
+          "label": "旧版补强"
+        }
+      ]
+    },
+    {
+      "id": "4e6f9b54124e8a08",
+      "name": "路由算法补充知识.ppt",
+      "format": "PPT",
+      "bytes": 835072,
+      "sha256": "39822af3f8fef06101ab14321691939f12a74eff05f21e33d221c3e66326e1a2",
+      "category": "课件补充",
+      "scope": "转换47页，逐页提取并抽读路由分类、Dijkstra及距离向量例子。",
+      "topic": "最短路径、前驱、松弛更新、距离向量候选代价。",
+      "duplicate": "与现有网络层课、R21及2019 Dijkstra重合。",
+      "placement": "m06、hw #dijkstra #d21",
+      "status": "已取得并重算SHA-256",
+      "learning_routes": [
+        {
+          "href": "guide.html#m06",
+          "label": "原十模块与自测"
+        },
+        {
+          "href": "homework.html#dijkstra",
+          "label": "本期逐题"
+        },
+        {
+          "href": "homework.html#d21",
+          "label": "本期逐题"
+        }
+      ]
+    }
+  ]
+}
