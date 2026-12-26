@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import exam_portal
 import hashlib
 import html
 import json
@@ -227,6 +228,8 @@ def resource_row(course: dict, path: str, featured: bool = False, withheld_id: s
 
 
 def nav(course_slug: str = '') -> str:
+    if course_slug in exam_portal.SLUGS:
+        return exam_portal.nav(course_slug)
     if course_slug == 'computer-networks':
         from computer_networks_portal import nav as network_nav
         return network_nav()
@@ -246,6 +249,8 @@ def shell(*, title: str, description: str, content: str, course_slug: str = '', 
     prefix = '../../' if course_slug else './'
     canonical = f'https://maniforld.com/study-shelf/courses/{course_slug}/{"practice" if practice else "guide"}.html' if course_slug else 'https://maniforld.com/study-shelf/library-sources.html'
     network_css = '<link rel="stylesheet" href="course-nav.css?v=network-flow-3">' if course_slug == 'computer-networks' else ''
+    if course_slug in exam_portal.SLUGS:
+        network_css = exam_portal.NAV_STYLE
     network_js = '<script src="course-context.js?v=network-flow-3" defer></script>' if course_slug == 'computer-networks' else ''
     data = f' data-course="{e(course_slug)}"' if course_slug else ''
     return f'''<!DOCTYPE html>
@@ -367,6 +372,8 @@ def practice(course: dict) -> str:
 
 
 def index_redirect(course: dict) -> str:
+    if course['slug'] in exam_portal.SLUGS:
+        return exam_portal.portal(course)
     if course['slug'] == 'computer-networks':
         from computer_networks_portal import portal
         return portal()
@@ -479,6 +486,8 @@ def build(sitemap, selected):
             if issues:
                 raise ValueError('\n'.join(issues))
         folder = ROOT / 'courses' / slug
+        if slug in exam_portal.SLUGS:
+            course = {**course, 'title': exam_portal.SLUGS[slug]}
         outputs[folder / 'guide.html'] = guide(course)
         outputs[folder / 'practice.html'] = practice(course)
         outputs[folder / 'index.html'] = index_redirect(course)

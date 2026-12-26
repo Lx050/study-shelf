@@ -199,6 +199,12 @@ def render_guide(course, shell, resource_row, score_resource):
         # Keep the detailed audit but stop presenting a long file-processing report as the lesson's first paragraph.
         content = content.replace(f'<p>{e(study["overview"])}</p>', '<p>十个知识模块，按概念、例题、常见错误顺序学习。学习后进入45道综合自测；本期课后作业与50道配套练习另有更贴近当前授课顺序的学习路线。</p>', 1)
         content = content.replace('<h2>概念、条件、例题与易错点</h2>', '<h2>完整讲义 · 概念、例题与易错点</h2>', 1)
+    from exam_portal import SLUGS, HOME, SPRINT
+    if slug in SLUGS:
+        base = HOME.split('#')[0]
+        content = content.replace('href="#rush">30 分钟</a>', f'href="{SPRINT}">30 分钟急救</a>', 1)
+        content = content.replace('<div class="toc">', f'<div class="toc"><a href="{base}#tasks">逐题精讲</a><a href="{base}#past">历年题型</a><a href="{base}#labs">动手演算</a>', 1)
+        content = content.replace('>闭卷自测</a>', '>综合自测</a>', 1)
     return shell(title=f'{course["title"]} · 精编讲义与自测', description=description, content=content, course_slug=slug)
 
 
@@ -207,10 +213,17 @@ def render_practice(course, shell):
     slug = course['slug']
     records = {r['id']: r for r in ledger_for(slug)['records']}
     local = 'guide.html' if study.get('legacy_anchors') else None
+    from exam_portal import SLUGS
     rows = []
+    modules = {m['id']: m for m in study['modules']} if slug in SLUGS else {}
     for index, question in enumerate(study['questions'], 1):
         origin = '原资料改编' if question['origin'] == 'adapted' else '依据资料自编'
         rows.append(f'''<article class="practice-item study-question" data-question-type="{e(question.get('type', '综合'))}"><input type="checkbox" id="check-{index}" data-check aria-label="标记第 {index} 题完成"><div><h3><label for="check-{index}">{index:02d}. [{e(question.get('type', '综合'))} · {e(question.get('difficulty', '基础'))}] {e(question['prompt'])}</label></h3><p>{origin} · 对应模块 <a href="guide.html#{e(question['module_id'])}">{e(question['module_id'])}</a> {citations(question.get('source_ids', []), records, local)}</p><details><summary>完成后核对答案与解析</summary><p><strong>答案：</strong>{e(question['answer'])}</p><p><strong>解析：</strong>{e(question['explanation'])}</p></details></div></article>''')
+        if modules:
+            m = modules[question['module_id']]
+            recap = ''.join(f'<p><b>{e(pt["title"])}</b>　{e(pt["detail"])}</p>' for pt in m['points'])
+            inline = f'<details class="recap"><summary>回看知识点 · {e(m["title"])}</summary>{recap}</details>'
+            rows[-1] = rows[-1].replace('</div></article>', inline+'</div></article>', 1)
     description = f'{course["title"]}闭卷自测，共 {len(rows)} 题，含答案、解析与原资料出处。'
     content = f'''<section class="hero"><div><div class="eyebrow">{e(course['title'])} · 闭卷自测</div><h1>{len(rows)} 道精编自测题</h1><p>先独立完成，再展开答案。概念题要能复述条件，计算与应用题要保留步骤。</p><div class="actions"><a class="btn secondary" href="./guide.html">返回精编讲义</a><button class="btn ghost" type="button" data-print>打印题目</button><button class="btn ghost" type="button" id="practice-reset">清空勾选</button></div></div><aside class="hero-meta"><div class="metric"><strong>{len(rows)}</strong><span>答案与解析</span></div><div class="metric"><strong>{len(study['modules'])}</strong><span>关联模块</span></div><div class="metric"><strong>0</strong><span>上传记录</span></div></aside></section><div class="notice"><strong>闭卷规则：</strong>先写完整答案再展开核对。自编题用于主动回忆，不冒充历年真题；原资料改编题保留来源编号。</div><div class="practice-progress"><strong id="practice-complete">0 / {len(rows)} 题完成</strong><div class="progress-track"><div class="progress-fill"></div></div></div><section class="practice-list">{''.join(rows)}</section>'''
     if slug == 'computer-networks':

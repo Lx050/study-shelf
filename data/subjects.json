@@ -66,8 +66,8 @@
     "general": ["通识与写作", ["graduation-thesis", "middle-eastern-religions", "general-electives", "mathematical-culture", "college-chinese", "foreign-literature"]]
   },
   "first": [
-    "dsp", "xigai", "sensors", "linear-algebra", "college-physics", "computer-networks",
-    "data-structures", "college-chemistry", "college-english", "automatic-control", "signals-and-systems", "probability"
+    "dsp", "xigai", "sensors", "computer-networks", "communication-principles", "automatic-control", "linear-algebra", "college-physics",
+    "data-structures", "college-chemistry", "college-english", "signals-and-systems", "probability"
   ],
   "aliases": {
     "dsp": ["数信", "数字信号", "Digital Signal Processing", "傅里叶", "傅立叶"],
@@ -78,7 +78,8 @@
     "probability": ["概率", "概率论与数理统计", "概率统计"],
     "computer-networks": ["计网", "计算机网络技术"], "data-structures": ["数据结构与算法"],
     "operating-systems": ["OS", "操作系统原理"], "computer-organization": ["计组"],
-    "automatic-control": ["自控", "自动控制"], "signals-and-systems": ["信号系统"],
+    "communication-principles": ["通信原理", "通原", "现代通信", "现通"],
+    "automatic-control": ["自控", "自动控制", "自动控制原理（含实验）", "自控原理"], "signals-and-systems": ["信号系统"],
     "artificial-intelligence": ["AI"], "database-systems": ["数据库", "DBMS"],
     "marxism": ["马原"], "mao-gai": ["毛泽东思想和中国特色社会主义理论体系概论"],
     "modern-chinese-history": ["近代史", "史纲"], "moral-cultivation": ["思修", "思法"],

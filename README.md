@@ -6,6 +6,12 @@
 
 在线版通过 GitHub Pages 发布，使用默认分支的根目录。维护者请看[按课程维护](#按课程维护)。
 
+## 按卷复习
+
+[现代通信原理](courses/communication-principles/index.html?v=exam-1#overview) 和 [自动控制原理](courses/automatic-control/index.html?v=exam-1#overview) 各有 18 道分步例题与 18 道配套小测。小测与例题末尾的变式共用答题记录。课程总目录可直达历年题型、30 分钟急救、互动图和原有综合自测。题型取自往年卷及公开课，例题与解答为整理或改写，本学期范围以任课老师为准。
+
+维护时编辑相应课程的 `review.json` 和 `study.json`，运行 `python scripts/build_library.py --slug communication-principles --slug automatic-control`。安装 Playwright 后可用 `python tests/test_exam_readers.py --chromium /path/to/chromium` 检查书架入口、移动端学习流程、答题与互动图。
+
 ## 全学科资料库
 
 2026 年 12 月 24 日收录 **155 门课程**，原有 3 门精编课程、NWU.icu 课程目录中的 150 门课程，以及 2 门补充精编课程。截至 12 月 26 日，已有 **71 门正文精编**（68 门目录原件课程 + 1 门公开一手来源原创课 + 2 门补充课程），连同 3 门独立课程，共 74 门精编，其余目录课程保留知识框架或资料导读；合计整理 **1,453 个 NWU.icu 原资料入口**，覆盖思想政治、公共基础、英语四六级、经管、地质、物理、生科、数学、化工、信息、文遗和通识选修。
