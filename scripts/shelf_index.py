@@ -81,6 +81,10 @@ def generated_record(c, relative_folder):
         topics.extend([f['name'], 'guide.html#formulas'] for f in study.get('formulas', []))
     else:
         topics.extend([n['title'], f'guide.html#note-{i}'] for i, n in enumerate(c['deep_notes'], 1))
+    if c['slug'] == 'computer-networks':
+        from computer_networks_portal import OVERVIEW, SPRINT, search_topics
+        card.update(overview=OVERVIEW, sprint=SPRINT)
+        topics.extend(search_topics())
     files = [[PurePosixPath(p).name, relative_folder(c, p)] for p in c['files']]
     return card, aliases, {'topics': topics, 'files': files}
 

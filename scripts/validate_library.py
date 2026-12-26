@@ -160,8 +160,11 @@ def main() -> int:
                     if not any(token in text for token in ('id="' + parsed.fragment + '"', '#' + parsed.fragment,
                                                              "'" + parsed.fragment + "'", '"' + parsed.fragment + '"')):
                         errors.append(f'{slug}: unknown hand-written route {route}')
-                elif target not in pages or parsed.fragment not in pages[target].ids:
-                    errors.append(f'{slug}: missing search or sprint anchor {route}')
+                else:
+                    # Some generated courses have separate hand-written practice entry pages.
+                    target_page = pages.get(target) or inspect(target)
+                    if parsed.fragment not in target_page.ids:
+                        errors.append(f'{slug}: missing search or sprint anchor {route}')
 
     for path, parser in pages.items():
         relative = path.relative_to(ROOT.resolve())

@@ -188,6 +188,14 @@ def render_guide(course, shell, resource_row, score_resource):
         content = content.replace('<details class="source-review">', '<details open class="source-review">')
         content = content.replace('每个要点后的编号可回到实际使用的原资料。', '每个要点后的编号跳到本站的来源说明；原文件仅供选读。')
         content = insert_legacy_anchors(content, aliases) + external_supplement(course)
+    if slug == 'computer-networks':
+        from computer_networks_portal import HOME, SPRINT
+        content = content.replace('开始精编讲义</a>', '开始精编讲义</a><a class="btn secondary" href="' + HOME + '">课程总目录</a>', 1)
+        content = content.replace('href="./practice.html">闭卷自测</a>', 'href="./practice.html">综合自测 45 题</a>', 1)
+        content = content.replace('href="#resources">原资料书架</a>', 'href="source-audit.html">56 份资料覆盖</a>', 1)
+        content = content.replace('<div class="toc">', '<div class="toc"><a href="' + SPRINT + '">30 分钟急救</a><a href="homework.html#tasks">本期作业 16 题</a><a href="homework.html#quiz">本期自测 50 题</a><a href="past-exams.html#historical-questions">历年题型</a><a href="protocol-lab.html#scenario">协议实验</a>', 1)
+        content = content.replace('href="#rush">30 分钟</a>', 'href="#rush">冲刺提纲</a>', 1)
+        content = content.replace('href="./practice.html">自测</a>', 'href="./practice.html">综合自测</a>', 1)
     return shell(title=f'{course["title"]} · 精编讲义与自测', description=description, content=content, course_slug=slug)
 
 
@@ -202,6 +210,11 @@ def render_practice(course, shell):
         rows.append(f'''<article class="practice-item study-question" data-question-type="{e(question.get('type', '综合'))}"><input type="checkbox" id="check-{index}" data-check aria-label="标记第 {index} 题完成"><div><h3><label for="check-{index}">{index:02d}. [{e(question.get('type', '综合'))} · {e(question.get('difficulty', '基础'))}] {e(question['prompt'])}</label></h3><p>{origin} · 对应模块 <a href="guide.html#{e(question['module_id'])}">{e(question['module_id'])}</a> {citations(question.get('source_ids', []), records, local)}</p><details><summary>完成后核对答案与解析</summary><p><strong>答案：</strong>{e(question['answer'])}</p><p><strong>解析：</strong>{e(question['explanation'])}</p></details></div></article>''')
     description = f'{course["title"]}闭卷自测，共 {len(rows)} 题，含答案、解析与原资料出处。'
     content = f'''<section class="hero"><div><div class="eyebrow">{e(course['title'])} · 闭卷自测</div><h1>{len(rows)} 道精编自测题</h1><p>先独立完成，再展开答案。概念题要能复述条件，计算与应用题要保留步骤。</p><div class="actions"><a class="btn secondary" href="./guide.html">返回精编讲义</a><button class="btn ghost" type="button" data-print>打印题目</button><button class="btn ghost" type="button" id="practice-reset">清空勾选</button></div></div><aside class="hero-meta"><div class="metric"><strong>{len(rows)}</strong><span>答案与解析</span></div><div class="metric"><strong>{len(study['modules'])}</strong><span>关联模块</span></div><div class="metric"><strong>0</strong><span>上传记录</span></div></aside></section><div class="notice"><strong>闭卷规则：</strong>先写完整答案再展开核对。自编题用于主动回忆，不冒充历年真题；原资料改编题保留来源编号。</div><div class="practice-progress"><strong id="practice-complete">0 / {len(rows)} 题完成</strong><div class="progress-track"><div class="progress-fill"></div></div></div><section class="practice-list">{''.join(rows)}</section>'''
+    if slug == 'computer-networks':
+        from computer_networks_portal import HOME
+        content = content.replace('· 闭卷自测</div>', '· 全课程综合自测</div>', 1)
+        content = content.replace(' 道精编自测题</h1>', ' 道综合自测题</h1>', 1)
+        content = content.replace('href="./guide.html">返回精编讲义</a>', 'href="./guide.html#framework">返回完整讲义</a><a class="btn secondary" href="' + HOME + '">课程总目录</a><a class="btn secondary" href="homework.html#quiz">本期 50 题</a>', 1)
     document = shell(title=f'{course["title"]} · 闭卷自测与解析', description=description, content=content, course_slug=slug, practice=True)
     # A former reading checklist and a new, unrelated question bank must not share checkmarks.
     # Unversioned courses keep their existing key and byte-for-byte HTML.
