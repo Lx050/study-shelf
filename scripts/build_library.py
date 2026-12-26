@@ -245,13 +245,14 @@ def footer(course_slug: str = '') -> str:
 def shell(*, title: str, description: str, content: str, course_slug: str = '', practice: bool = False) -> str:
     prefix = '../../' if course_slug else './'
     canonical = f'https://maniforld.com/study-shelf/courses/{course_slug}/{"practice" if practice else "guide"}.html' if course_slug else 'https://maniforld.com/study-shelf/library-sources.html'
-    network_css = '<link rel="stylesheet" href="course-nav.css?v=network-nav-2">' if course_slug == 'computer-networks' else ''
+    network_css = '<link rel="stylesheet" href="course-nav.css?v=network-flow-3">' if course_slug == 'computer-networks' else ''
+    network_js = '<script src="course-context.js?v=network-flow-3" defer></script>' if course_slug == 'computer-networks' else ''
     data = f' data-course="{e(course_slug)}"' if course_slug else ''
     return f'''<!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>{e(title)}</title><meta name="description" content="{e(description)}"><link rel="canonical" href="{e(canonical)}">
 <meta name="theme-color" content="#f7f6f2"><link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{prefix}assets/library.css">{network_css}</head>
-<body{data}>{nav(course_slug)}<main id="main" class="container">{content}{footer(course_slug)}</main><script src="{prefix}assets/library.js"></script></body></html>'''
+<body{data}>{nav(course_slug)}<main id="main" class="container">{content}{footer(course_slug)}</main><script src="{prefix}assets/library.js"></script>{network_js}</body></html>'''
 
 
 def guide(course: dict) -> str:

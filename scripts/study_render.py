@@ -196,6 +196,9 @@ def render_guide(course, shell, resource_row, score_resource):
         content = content.replace('<div class="toc">', '<div class="toc"><a href="' + SPRINT + '">30 分钟急救</a><a href="homework.html#tasks">本期作业 16 题</a><a href="homework.html#quiz">本期自测 50 题</a><a href="past-exams.html#historical-questions">历年题型</a><a href="protocol-lab.html#scenario">协议实验</a>', 1)
         content = content.replace('href="#rush">30 分钟</a>', 'href="#rush">冲刺提纲</a>', 1)
         content = content.replace('href="./practice.html">自测</a>', 'href="./practice.html">综合自测</a>', 1)
+        # Keep the detailed audit but stop presenting a long file-processing report as the lesson's first paragraph.
+        content = content.replace(f'<p>{e(study["overview"])}</p>', '<p>十个知识模块，按概念、例题、常见错误顺序学习。学习后进入45道综合自测；本期课后作业与50道配套练习另有更贴近当前授课顺序的学习路线。</p>', 1)
+        content = content.replace('<h2>概念、条件、例题与易错点</h2>', '<h2>完整讲义 · 概念、例题与易错点</h2>', 1)
     return shell(title=f'{course["title"]} · 精编讲义与自测', description=description, content=content, course_slug=slug)
 
 
