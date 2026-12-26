@@ -1,0 +1,57 @@
+{
+  "slug": "project-management",
+  "title": "项目管理",
+  "expected": 2,
+  "downloaded": 2,
+  "processed": 2,
+  "complete": true,
+  "bytes": 3946793,
+  "text_chars": 1627,
+  "status_counts": {
+    "processed_with_warning": 2
+  },
+  "records": [
+    {
+      "id": "affa6e229c2a40b4",
+      "slug": "project-management",
+      "source_path": "/【3】学院课程/【117】信息科学技术学院(软件学院)/项目管理/2018项目管理期末复习合集.zip",
+      "name": "2018项目管理期末复习合集.zip",
+      "source_page": "",
+      "download_url": "",
+      "local_file": ".course-data/project-management/originals/affa6e229c2a40b4-2018项目管理期末复习合集.zip",
+      "processed_text": ".course-data/project-management/processed/affa6e229c2a40b4.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 297926,
+      "sha256": "73a82e5ff902fc16da33acb2e7ac0c4f5fa17d5ebcabbba687c672750174337c",
+      "content_type": "application/zip",
+      "downloaded_at": "2026-12-26T02:40:01Z",
+      "text_chars": 1112,
+      "extractor": "selective structure, term and passage review; local topic counts only",
+      "warnings": [
+        "包内4个文档。抽核6页PDF文本与38段DOCX中的范围、估算和生命周期等提纲，另取两份旧DOC中的质量、采购、变更等可读片段；不能凭字符串还原原排版或题目配对。未转载试卷、答案或整页图片。用于第2至8讲的概念线索，不作押题。"
+      ]
+    },
+    {
+      "id": "bf5af0979253cc7e",
+      "slug": "project-management",
+      "source_path": "/【3】学院课程/【117】信息科学技术学院(软件学院)/项目管理/项目管理期末考试复习资料卷子.zip",
+      "name": "项目管理期末考试复习资料卷子.zip",
+      "source_page": "",
+      "download_url": "",
+      "local_file": ".course-data/project-management/originals/bf5af0979253cc7e-项目管理期末考试复习资料卷子.zip",
+      "processed_text": ".course-data/project-management/processed/bf5af0979253cc7e.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "size": 3648867,
+      "sha256": "c7e306a0a7b52922239b90afbd972c7a578fcc1cb7ffd738738c24ed255530d5",
+      "content_type": "application/zip",
+      "downloaded_at": "2026-12-26T02:40:01Z",
+      "text_chars": 515,
+      "extractor": "selective structure, term and passage review; local topic counts only",
+      "warnings": [
+        "包内5个文件。抽核5页PDF提纲与295段DOCX的范围、权重计分、风险、质量、采购和变更线索。旧PPT未获可靠中文正文；两张照片仅查尺寸，不读身份或答案，不作出处。与IT项目管理同类内容不视作第二份独立原题证据。"
+      ]
+    }
+  ]
+}

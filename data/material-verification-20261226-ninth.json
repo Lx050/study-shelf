@@ -1,0 +1,41 @@
+{
+  "scope": "selected-courses",
+  "courses": 5,
+  "files": 13,
+  "bytes": 95853895,
+  "text_chars": 95232,
+  "sha256_verified": true,
+  "errors": [],
+  "course_summaries": [
+    {
+      "slug": "optics",
+      "files": 3,
+      "bytes": 14698934,
+      "text_chars": 354
+    },
+    {
+      "slug": "mathematical-methods-physics",
+      "files": 4,
+      "bytes": 51086235,
+      "text_chars": 716
+    },
+    {
+      "slug": "uml",
+      "files": 2,
+      "bytes": 15335876,
+      "text_chars": 87760
+    },
+    {
+      "slug": "computer-architecture",
+      "files": 2,
+      "bytes": 10786057,
+      "text_chars": 4775
+    },
+    {
+      "slug": "project-management",
+      "files": 2,
+      "bytes": 3946793,
+      "text_chars": 1627
+    }
+  ]
+}

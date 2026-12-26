@@ -1,0 +1,1506 @@
+{
+  "slug": "mathematical-methods-physics",
+  "overview": "从一道能画出来的问题开始：同一条正弦曲线为什么在热杆中变平，在弦上却能反向？先用复数、展开和积分练会判条件，再把边界条件变成本征值，把初始条件变成每个模式的系数。用站内实验验证自己的判断，不需要打开原卷。",
+  "source_notice": "逐份核验4份资料。205页扫描习题解答按主题抽读，未逐页校对；核看1页期中汇编及两组期末照片共7张。期中同一道初值题的排印与投影不一致，本课不据此恢复原题答案。课程并非完整考纲；例题、40道自测和边界实验均为本站自编，不转载课件、试卷或签名。",
+  "modules": [
+    {
+      "id": "m01",
+      "title": "复数走两条路，导数会一致吗？",
+      "summary": "把一张温度图想成实部：每个点有横纵坐标 x、y。要把这张图放进一个解析函数，不能随便再配一张虚部图，两幅图的斜率必须互相吻合。",
+      "points": [
+        {
+          "title": "复平面",
+          "detail": "写 z=x+iy，x 和 y 都是实数，i 满足 i²=−1。点 (3,4) 离原点五个单位，因此 ∣z∣=5；横坐标不是距离。",
+          "source_ids": [
+            "12de6bbebec7287a",
+            "aa8dd41b3481eadb"
+          ]
+        },
+        {
+          "title": "微小位移",
+          "detail": "沿实轴让 z 增加 h，沿虚轴让它增加 ih，h 是趋于零的实数。把函数的变化分别除以 h 或 ih，若不同就不可能有复导数。",
+          "source_ids": [
+            "12de6bbebec7287a",
+            "aa8dd41b3481eadb"
+          ]
+        },
+        {
+          "title": "柯西–黎曼条件",
+          "detail": "写 f=u+iv，比较两条方向导数得到 uₓ=vᵧ、uᵧ=−vₓ。下标 x 表示只让 x 改变；两式缺一不可。",
+          "source_ids": [
+            "12de6bbebec7287a",
+            "aa8dd41b3481eadb"
+          ]
+        },
+        {
+          "title": "积分留一项",
+          "detail": "由 vᵧ=uₓ 对 y 积分，得到的“常数”可以依赖 x。再用 vₓ=−uᵧ 决定这项，最后用已给函数值确定真正的常数。",
+          "source_ids": [
+            "12de6bbebec7287a",
+            "aa8dd41b3481eadb"
+          ]
+        },
+        {
+          "title": "点与邻域",
+          "detail": "在某点可导不等于在该点解析。解析要求在它周围一整片开集上处处可导；连续一阶偏导在该开集满足两式才是常用充分判据。",
+          "source_ids": [
+            "12de6bbebec7287a",
+            "aa8dd41b3481eadb"
+          ]
+        }
+      ],
+      "pitfalls": [
+        "检验一个点的两个偏导相等，不能直接推断周围处处解析。",
+        "对 y 的不定积分若只写数字常数，可能漏掉整个 x 函数。"
+      ],
+      "worked_example": {
+        "prompt": "已知 u=2x²−2y²+x，且 f(0)=0，求 v。",
+        "solution": "先算 uₓ=4x+1、uᵧ=−4y。由 vᵧ=4x+1 得 v=(4x+1)y+g(x)；再由 vₓ=4y 得 g′=0。原点函数值给 g=0。",
+        "answer": "v=(4x+1)y，故 f=2z²+z。",
+        "source_ids": [
+          "12de6bbebec7287a",
+          "aa8dd41b3481eadb"
+        ]
+      }
+    },
+    {
+      "id": "m02",
+      "title": "同一个分式，要在圆的哪一边展开？",
+      "summary": "把级数想成两套不同的近似工具：在小圆里，z 是小量；到了大圆外，1/z 才小。先选中心和半径，再问展开式该采用哪一套。",
+      "points": [
+        {
+          "title": "展开中心",
+          "detail": "以 a 为中心时，基本变量是 w=z−a。画出各奇点到 a 的距离；能写在题旁的不是一个任意半径，而是一组不越过奇点的区域。",
+          "source_ids": [
+            "12de6bbebec7287a",
+            "aa8dd41b3481eadb",
+            "c2bc1929bd8261c1"
+          ]
+        },
+        {
+          "title": "几何级数",
+          "detail": "当 ∣q∣<1 时 1/(1−q)=1+q+q²+…。理由是有限和乘 (1−q) 后只剩 1−qⁿ⁺¹，而大 n 时尾巴趋零。",
+          "source_ids": [
+            "12de6bbebec7287a",
+            "aa8dd41b3481eadb",
+            "c2bc1929bd8261c1"
+          ]
+        },
+        {
+          "title": "内区",
+          "detail": "在 ∣z∣<a、a 为正实数时，1/(a−z)=(1/a)/(1−z/a)；这个 z/a 的模小于一，所得项没有负次幂。",
+          "source_ids": [
+            "12de6bbebec7287a",
+            "aa8dd41b3481eadb",
+            "c2bc1929bd8261c1"
+          ]
+        },
+        {
+          "title": "外区",
+          "detail": "在 ∣z∣>a，先提出 −1/z，余下 (1−a/z)⁻¹。模小于一的是 a/z，每项都带 z 的负幂，仍在本区域收敛。",
+          "source_ids": [
+            "12de6bbebec7287a",
+            "aa8dd41b3481eadb",
+            "c2bc1929bd8261c1"
+          ]
+        },
+        {
+          "title": "多奇点",
+          "detail": "把有理式先拆成简单分式。位于两圈之间时，一个分式可能要用外区式，另一个要用内区式；两种条件必须同时成立。",
+          "source_ids": [
+            "12de6bbebec7287a",
+            "aa8dd41b3481eadb",
+            "c2bc1929bd8261c1"
+          ]
+        }
+      ],
+      "pitfalls": [
+        "写了公式却不写适用圆环，相当于没有选定展开。",
+        "不要因几何级数分母里的负号，漏掉提出公因子时已有的负号。"
+      ],
+      "worked_example": {
+        "prompt": "把 1/(3−z) 在 ∣z∣>3 写出前三项，在 z=6 比对近似。",
+        "solution": "提出 −1/z 得 −(1/z)(1−3/z)⁻¹。前三项是 −1/z−3/z²−9/z³；代 6 得 −7/24，真值 −1/3，相差 1/24。",
+        "answer": "外区每一项都为负幂，1/24 的截断误差非公式错误。",
+        "source_ids": [
+          "12de6bbebec7287a",
+          "aa8dd41b3481eadb",
+          "c2bc1929bd8261c1"
+        ]
+      }
+    },
+    {
+      "id": "m03",
+      "title": "圈积分：先圈出点，再挑出一项",
+      "summary": "在纸上画路径比背公式更重要。每个孤立奇点先标成圈内、圈外或压线；只有前两类分清，才轮得到留数求和。",
+      "points": [
+        {
+          "title": "方向",
+          "detail": "封闭曲线按逆时针走一圈称正向。顺时针会把同一积分整体变号。路径位置不变而方向反了，不需要重新计算各点的留数。",
+          "source_ids": [
+            "12de6bbebec7287a",
+            "aa8dd41b3481eadb",
+            "c2bc1929bd8261c1",
+            "dcc06373b1c3e914"
+          ]
+        },
+        {
+          "title": "留数是什么",
+          "detail": "在 a 周围的小穿孔圆盘展开，(z−a)⁻¹ 的系数叫留数；其他整数次幂绕小圈积分为零。一次幂的负号不能漏看。",
+          "source_ids": [
+            "12de6bbebec7287a",
+            "aa8dd41b3481eadb",
+            "c2bc1929bd8261c1",
+            "dcc06373b1c3e914"
+          ]
+        },
+        {
+          "title": "简单极点",
+          "detail": "若分母 h(a)=0、h′(a)≠0，分子 g(a)≠0，则 g/h 在 a 的留数为 g(a)/h′(a)。若分子也为零，先约分再判类型。",
+          "source_ids": [
+            "12de6bbebec7287a",
+            "aa8dd41b3481eadb",
+            "c2bc1929bd8261c1",
+            "dcc06373b1c3e914"
+          ]
+        },
+        {
+          "title": "高阶分母",
+          "detail": "对于 g(z)/(z−a)²，g 在 a 解析，泰勒展开的线性项除以平方得到一阶负幂，留数是 g′(a)，并不是 g(a)。",
+          "source_ids": [
+            "12de6bbebec7287a",
+            "aa8dd41b3481eadb",
+            "c2bc1929bd8261c1",
+            "dcc06373b1c3e914"
+          ]
+        },
+        {
+          "title": "适用边界",
+          "detail": "普通留数定理要积分路径上无奇点，内部除有限个孤立奇点外解析。奇点正好落在线上，不能擅自算作“一半”。",
+          "source_ids": [
+            "12de6bbebec7287a",
+            "aa8dd41b3481eadb",
+            "c2bc1929bd8261c1",
+            "dcc06373b1c3e914"
+          ]
+        }
+      ],
+      "pitfalls": [
+        "留数等于零不代表该点必可去，例如 1/z² 的留数为零。",
+        "圆 ∣z−1∣=2 的中心是 1；拿奇点到原点的距离比较会判断错。"
+      ],
+      "worked_example": {
+        "prompt": "正向圆 ∣z∣=2 上积分 (z+4)/[(z−1)(z−3)]。",
+        "solution": "两个极点模分别为 1、3，因此只取 z=1；乘以 z−1 后代入，留数为 5/(1−3)=−5/2。再乘 2πi。",
+        "answer": "积分为 −5πi。",
+        "source_ids": [
+          "12de6bbebec7287a",
+          "aa8dd41b3481eadb",
+          "c2bc1929bd8261c1",
+          "dcc06373b1c3e914"
+        ]
+      }
+    },
+    {
+      "id": "m04",
+      "title": "拉普拉斯变换：初值究竟进入哪一项？",
+      "summary": "把随时间变化的函数 y(t) 压缩成 s 的函数 Y(s)。为什么值得这样做？因为求导会变成乘 s，原来的起点值也会一起留下。",
+      "points": [
+        {
+          "title": "积分定义",
+          "detail": "单边变换 Y(s)=∫₀∞e⁻ˢᵗy(t)dt。t 是时间，s 是变换变量。写出收敛条件，例如常数 1 的变换 1/s 要求 Re(s)>0。",
+          "source_ids": [
+            "12de6bbebec7287a",
+            "aa8dd41b3481eadb",
+            "c2bc1929bd8261c1"
+          ]
+        },
+        {
+          "title": "一阶导数",
+          "detail": "对指数权重做分部积分，原点边界留下 −y(0)。所以 L{y′}=sY−y(0)；缺少初值就无法唯一恢复响应。",
+          "source_ids": [
+            "12de6bbebec7287a",
+            "aa8dd41b3481eadb",
+            "c2bc1929bd8261c1"
+          ]
+        },
+        {
+          "title": "二阶导数",
+          "detail": "再做一次同样处理得 L{y″}=s²Y−sy(0)−y′(0)。第二项带 s、第三项不带；二阶系统通常须给两个独立初值。",
+          "source_ids": [
+            "12de6bbebec7287a",
+            "aa8dd41b3481eadb",
+            "c2bc1929bd8261c1"
+          ]
+        },
+        {
+          "title": "拆分反变换",
+          "detail": "求得 Y 后先配出标准分母。比如 1/[(s+1)(s+3)] 分解为 [1/(s+1)−1/(s+3)]/2，逐项得到指数。",
+          "source_ids": [
+            "12de6bbebec7287a",
+            "aa8dd41b3481eadb",
+            "c2bc1929bd8261c1"
+          ]
+        },
+        {
+          "title": "回代检查",
+          "detail": "把时域解代入初始时刻测一次，再代微分方程测一次。有的材料同一题的初值记录不一致，应分情形，不能擅选一组当标准。",
+          "source_ids": [
+            "12de6bbebec7287a",
+            "aa8dd41b3481eadb",
+            "c2bc1929bd8261c1"
+          ]
+        }
+      ],
+      "pitfalls": [
+        "变换时间导数时若漏掉常数，连最初温度都可能被改成零。",
+        "“极点是 −2”只决定有 e⁻²ᵗ 这种因子，系数还须看初值与输入。"
+      ],
+      "worked_example": {
+        "prompt": "y′+2y=6，y(0)=1，求 t≥0 的变化。",
+        "solution": "变换得 sY−1+2Y=6/s，故 Y=(s+6)/[s(s+2)]=3/s−2/(s+2)。反变换并检验 y(0)=3−2。",
+        "answer": "y(t)=3−2e⁻²ᵗ，起点为 1，久后趋近 3。",
+        "source_ids": [
+          "12de6bbebec7287a",
+          "aa8dd41b3481eadb",
+          "c2bc1929bd8261c1"
+        ]
+      }
+    },
+    {
+      "id": "m05",
+      "title": "边界给模式，初态给系数",
+      "summary": "在一段长 L 的区域上分离变量 u=X(x)T(t)。空间形状 X 要能在两个端点同时“过关”。多数波数都过不了，只有一串离散值能留下非零形状。",
+      "points": [
+        {
+          "title": "三个层次",
+          "detail": "先写内部方程，再写两端的边界，最后写 t=0 时的形状。只知道方程可以描述一类系统，不足以确定某次实验的唯一结果。",
+          "source_ids": [
+            "12de6bbebec7287a",
+            "c2bc1929bd8261c1",
+            "dcc06373b1c3e914"
+          ]
+        },
+        {
+          "title": "分离常数",
+          "detail": "分离后令 X″/X=−λ。左右分别只依赖 x 与 t，故可取同一常数；严格做法用代回的乘积形式，避免在节点上除以零。",
+          "source_ids": [
+            "12de6bbebec7287a",
+            "c2bc1929bd8261c1",
+            "dcc06373b1c3e914"
+          ]
+        },
+        {
+          "title": "两端定值",
+          "detail": "齐次固定端 X(0)=X(L)=0 与 X″+k²X=0 搭配，得 X=sin(kx)、k=nπ/L，n 从 1 起。λ=k² 是本征值，不是 k。",
+          "source_ids": [
+            "12de6bbebec7287a",
+            "c2bc1929bd8261c1",
+            "dcc06373b1c3e914"
+          ]
+        },
+        {
+          "title": "一固一自由",
+          "detail": "左端 X=0 排除余弦，右端 X′=0 要 cos(kL)=0，故 k=(n+1/2)π/L，n=0,1,…。自由端不是让 X 本身消失。",
+          "source_ids": [
+            "12de6bbebec7287a",
+            "c2bc1929bd8261c1",
+            "dcc06373b1c3e914"
+          ]
+        },
+        {
+          "title": "投影取系数",
+          "detail": "不同模态相乘后积分为零叫正交。把初形 F 乘第 n 个模态再积分，除以模态平方积分，其他模式消失，留下对应系数。",
+          "source_ids": [
+            "12de6bbebec7287a",
+            "c2bc1929bd8261c1",
+            "dcc06373b1c3e914"
+          ]
+        }
+      ],
+      "pitfalls": [
+        "齐次条件说的是端点，绝不代表整段初始形状都为零。",
+        "双自由端可有常数模态 k=0；把 n 从 1 一律写起会遗漏它。"
+      ],
+      "worked_example": {
+        "prompt": "L=2，左固右自由，找头两个正波数以及对应 λ。",
+        "solution": "X=sin(kx)，对 x 求导得 k cos(kx)。令 cos(2k)=0，顺序取 2k=π/2、3π/2；本征值还要各自平方。",
+        "answer": "k=π/4、3π/4；λ=π²/16、9π²/16。",
+        "source_ids": [
+          "12de6bbebec7287a",
+          "c2bc1929bd8261c1",
+          "dcc06373b1c3e914"
+        ]
+      }
+    },
+    {
+      "id": "m06",
+      "title": "热杆上哪一道纹先消失？",
+      "summary": "一根细杆两端保持参考温度。初始温度里可同时有宽起伏和窄起伏；扩散不是把整幅图等比例压扁，而是先抹平变化得快的空间成分。",
+      "points": [
+        {
+          "title": "符号和单位",
+          "detail": "u(x,t) 是相对参考温度，x 是位置、t 是时间。D 是热扩散率，单位长度²/时间；uₜ=D uₓₓ 表示时间变化由局部曲率决定。",
+          "source_ids": [
+            "12de6bbebec7287a",
+            "c2bc1929bd8261c1",
+            "dcc06373b1c3e914"
+          ]
+        },
+        {
+          "title": "模态衰减",
+          "detail": "空间形状 sin(kx) 的二阶导为 −k²sin(kx)，代入热方程得 T′=−Dk²T，所以同一个模态按 e^(−Dk²t) 衰减。",
+          "source_ids": [
+            "12de6bbebec7287a",
+            "c2bc1929bd8261c1",
+            "dcc06373b1c3e914"
+          ]
+        },
+        {
+          "title": "两端不为零",
+          "detail": "两端恒为 A、B 时先垫上一条直线 U=A+(B−A)x/L。令 v=u−U 后，v 两端皆零；初始展开要用 F−U，不是 F。",
+          "source_ids": [
+            "12de6bbebec7287a",
+            "c2bc1929bd8261c1",
+            "dcc06373b1c3e914"
+          ]
+        },
+        {
+          "title": "看长期",
+          "detail": "若 D>0、两端固定、无内部热源，每个非零模态终将衰减。所以长时间解就是满足端点的直线；时间有限时不必已到稳态。",
+          "source_ids": [
+            "12de6bbebec7287a",
+            "c2bc1929bd8261c1",
+            "dcc06373b1c3e914"
+          ]
+        },
+        {
+          "title": "量纲与验算",
+          "detail": "指数 Dk²t 应无量纲。检验答案要依次代端点、初值和方程；对明显错误的正指数，单看端点常常发现不了。",
+          "source_ids": [
+            "12de6bbebec7287a",
+            "c2bc1929bd8261c1",
+            "dcc06373b1c3e914"
+          ]
+        }
+      ],
+      "pitfalls": [
+        "热方程是一阶时间导数，通常给初始温度而不是再给独立初始速度。",
+        "“温度下降”不一定对每一点成立：冷点可以升温，模态振幅的衰减才是这里的结论。"
+      ],
+      "worked_example": {
+        "prompt": "取 L=π、D=1、双零端，F=2sin x+sin(2x)。何时第二模态只剩初始的一半？",
+        "solution": "第二模态波数 k=2，衰减因子 e^(−4t)。令它等于 1/2，取对数得 t=ln2/4；第一模态此时乘 e^(−t)，尚未减半。",
+        "answer": "t=ln2/4；第一模态剩原振幅的 2^(−1/4)。",
+        "source_ids": [
+          "12de6bbebec7287a",
+          "c2bc1929bd8261c1",
+          "dcc06373b1c3e914"
+        ]
+      }
+    },
+    {
+      "id": "m07",
+      "title": "弦不是热杆：过零之后还会回来",
+      "summary": "一根弦被拨动后松手。它也有正弦空间形状，但能量在位移与速度之间来回转换；无阻尼时单个模态不会像热杆那样不断变小。",
+      "points": [
+        {
+          "title": "两份初始资料",
+          "detail": "uₜₜ=c²uₓₓ 有二阶时间导数，除了初位移 F，还要初速度 G。只说“从这个形状开始”不能区分松手与再推一下。",
+          "source_ids": [
+            "12de6bbebec7287a",
+            "c2bc1929bd8261c1",
+            "dcc06373b1c3e914"
+          ]
+        },
+        {
+          "title": "振动频率",
+          "detail": "模态时间满足 T″+c²k²T=0。角频率 ω=ck，周期为 2π/ω，单位秒；普通频率才是 1/周期，不能混用。",
+          "source_ids": [
+            "12de6bbebec7287a",
+            "c2bc1929bd8261c1",
+            "dcc06373b1c3e914"
+          ]
+        },
+        {
+          "title": "由速度定正弦",
+          "detail": "若初始位移系数是 A、速度系数是 V，时间因子为 A cos(ωt)+(V/ω)sin(ωt)。除以 ω 使 t=0 的时间导数等于 V。",
+          "source_ids": [
+            "12de6bbebec7287a",
+            "c2bc1929bd8261c1",
+            "dcc06373b1c3e914"
+          ]
+        },
+        {
+          "title": "波形的节点",
+          "detail": "若只激发一个模态，空间零点在整个运动中不移动；但时间因子过零时整弦瞬时经过平衡，不能把所有点都叫永久节点。",
+          "source_ids": [
+            "12de6bbebec7287a",
+            "c2bc1929bd8261c1",
+            "dcc06373b1c3e914"
+          ]
+        },
+        {
+          "title": "无界行波",
+          "detail": "在整条直线上、常波速、初速度零时，解可写 [F(x−ct)+F(x+ct)]/2；有限杆有端点反射，不能无限期套无界结果。",
+          "source_ids": [
+            "12de6bbebec7287a",
+            "c2bc1929bd8261c1",
+            "dcc06373b1c3e914"
+          ]
+        }
+      ],
+      "pitfalls": [
+        "地位不同：热扩散率 D 的单位是长度²/时间；波速 c 的单位是长度/时间。",
+        "四分之一周期时位移可全为零，但速度通常不为零，所以不是运动结束。"
+      ],
+      "worked_example": {
+        "prompt": "L=π、c=2、双固定，F=0，G=6sin(2x)。求 u。",
+        "solution": "此形状 k=2，ω=4。初位移为零所以无 cos 项，速度系数要求 4B=6，故 B=3/2；再代 uₜ(x,0) 检验。",
+        "answer": "u=(3/2)sin(4t)sin(2x)。",
+        "source_ids": [
+          "12de6bbebec7287a",
+          "c2bc1929bd8261c1",
+          "dcc06373b1c3e914"
+        ]
+      }
+    },
+    {
+      "id": "m08",
+      "title": "球内稳态：边界上的花纹怎样往里延伸？",
+      "summary": "若把球面绘成两极不同颜色，内部稳态温度能否随半径保持同样深浅？用一个可在中心检验的解，看边界条件、对称性和有限性怎样共同挑出答案。",
+      "points": [
+        {
+          "title": "静态方程",
+          "detail": "在均匀、各向同性、无内部热源的介质中，稳态场满足 ∇²u=0，读作拉普拉斯算子作用在 u 上为零。它不是时间上的拉普拉斯变换。",
+          "source_ids": [
+            "12de6bbebec7287a",
+            "c2bc1929bd8261c1",
+            "dcc06373b1c3e914"
+          ]
+        },
+        {
+          "title": "轴对称",
+          "detail": "r 表示离球心距离，θ 表示从北极方向量的夹角。若边界与经度无关，可按 cosθ 的多项式分解；不能因为球形就假设没有角度变化。",
+          "source_ids": [
+            "12de6bbebec7287a",
+            "c2bc1929bd8261c1",
+            "dcc06373b1c3e914"
+          ]
+        },
+        {
+          "title": "最低模式",
+          "detail": "记 μ=cosθ。前三个勒让德模式是 P₀=1、P₁=μ、P₂=(3μ²−1)/2；这三种角形状不同，一张球面温度图可以混合它们。",
+          "source_ids": [
+            "12de6bbebec7287a",
+            "c2bc1929bd8261c1",
+            "dcc06373b1c3e914"
+          ]
+        },
+        {
+          "title": "球心取舍",
+          "detail": "球内第 l 阶规则解随 rˡ 衰减到中心，另一支 r^(−l−1) 在中心发散。若包含球心且无点源，须舍去发散支，球外问题另论。",
+          "source_ids": [
+            "12de6bbebec7287a",
+            "c2bc1929bd8261c1",
+            "dcc06373b1c3e914"
+          ]
+        },
+        {
+          "title": "从表面推进",
+          "detail": "半径 R 球面给定 bₗPₗ，则同一模式在球内写作 bₗ(r/R)ˡPₗ。代 r=R 可以还原边界；代 r=0 只剩平均温度的常数模态。",
+          "source_ids": [
+            "12de6bbebec7287a",
+            "c2bc1929bd8261c1",
+            "dcc06373b1c3e914"
+          ]
+        }
+      ],
+      "pitfalls": [
+        "r/R 是无量纲半径，若直接写 rˡ 而忘了除以 Rˡ，更换长度单位就会改变温度。",
+        "若边界与经度也相关，单用 Pₗ(cosθ) 不够，需考虑方位角模式。"
+      ],
+      "worked_example": {
+        "prompt": "边界温度 12+4P₂(cosθ)，求半径一半处北极方向的值及球心温度。",
+        "solution": "北极 θ=0，P₂(1)=1；二阶模态的径向系数为 (1/2)²。常数项不衰减，因此半径一半处为 12+4/4，中心只余 12。",
+        "answer": "两处温度分别为 13、12。",
+        "source_ids": [
+          "12de6bbebec7287a",
+          "c2bc1929bd8261c1",
+          "dcc06373b1c3e914"
+        ]
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "type": "应用",
+      "difficulty": "基础",
+      "module_id": "m01",
+      "prompt": "点 z=−3+4i 的实部、虚部、模分别是多少？",
+      "answer": "−3，4，5。",
+      "explanation": "实部和虚部是两个实数坐标。模取平方和的非负平方根：√(9+16)=5，不能把虚部写成 4i。",
+      "origin": "self-authored",
+      "source_ids": [
+        "12de6bbebec7287a",
+        "aa8dd41b3481eadb"
+      ]
+    },
+    {
+      "id": "q02",
+      "type": "应用",
+      "difficulty": "基础",
+      "module_id": "m01",
+      "prompt": "f(z)=共轭 z 在原点有复导数吗？",
+      "answer": "没有。",
+      "explanation": "沿 h 取差商 h/h=1，沿 ih 取差商 (−ih)/(ih)=−1；两条路极限不同，统一极限不存在。",
+      "origin": "self-authored",
+      "source_ids": [
+        "12de6bbebec7287a",
+        "aa8dd41b3481eadb"
+      ]
+    },
+    {
+      "id": "q03",
+      "type": "应用",
+      "difficulty": "基础",
+      "module_id": "m01",
+      "prompt": "u=2xy，f(0)=0，求与之匹配的虚部。",
+      "answer": "v=y²−x²。",
+      "explanation": "uₓ=2y，所以 v=y²+g(x)；vₓ=−uᵧ=−2x，于是 g=−x²+C。代原点得 C=0。",
+      "origin": "self-authored",
+      "source_ids": [
+        "12de6bbebec7287a",
+        "aa8dd41b3481eadb"
+      ]
+    },
+    {
+      "id": "q04",
+      "type": "应用",
+      "difficulty": "基础",
+      "module_id": "m01",
+      "prompt": "u=x²+y² 可在开圆盘上当解析函数的实部吗？",
+      "answer": "不能。",
+      "explanation": "解析函数的实部应调和，二阶偏导之和为零。此处 uₓₓ+uᵧᵧ=2+2=4，直接排除该可能。",
+      "origin": "self-authored",
+      "source_ids": [
+        "12de6bbebec7287a",
+        "aa8dd41b3481eadb"
+      ]
+    },
+    {
+      "id": "q05",
+      "type": "辨析",
+      "difficulty": "进阶",
+      "module_id": "m01",
+      "prompt": "g(z)=∣z∣² 在零点可导，能称它在零点解析吗？",
+      "answer": "不能。",
+      "explanation": "在零点差商为共轭 z，趋于零。任何开邻域仍包含非零点，那里不满足柯西–黎曼条件；故不是在零点解析。",
+      "origin": "self-authored",
+      "source_ids": [
+        "12de6bbebec7287a",
+        "aa8dd41b3481eadb"
+      ]
+    },
+    {
+      "id": "q06",
+      "type": "应用",
+      "difficulty": "基础",
+      "module_id": "m02",
+      "prompt": "1/(5−z) 在原点泰勒展开中 z² 的系数是多少？",
+      "answer": "1/125。",
+      "explanation": "先提出 1/5，再展开 q=z/5。三项为 1/5、z/25、z²/125；同时注明 ∣z∣<5。",
+      "origin": "self-authored",
+      "source_ids": [
+        "12de6bbebec7287a",
+        "aa8dd41b3481eadb",
+        "c2bc1929bd8261c1"
+      ]
+    },
+    {
+      "id": "q07",
+      "type": "应用",
+      "difficulty": "基础",
+      "module_id": "m02",
+      "prompt": "1/(z+2) 在 ∣z∣>2 展开的前两项是什么？",
+      "answer": "1/z−2/z²。",
+      "explanation": "写成 (1/z)/(1+2/z)，公比为 −2/z 而非 2/z；再检验该公比的模确实小于一。",
+      "origin": "self-authored",
+      "source_ids": [
+        "12de6bbebec7287a",
+        "aa8dd41b3481eadb",
+        "c2bc1929bd8261c1"
+      ]
+    },
+    {
+      "id": "q08",
+      "type": "应用",
+      "difficulty": "基础",
+      "module_id": "m02",
+      "prompt": "以 a=1 为中心，1/(z+3) 的泰勒收敛半径是多少？",
+      "answer": "R=4。",
+      "explanation": "唯一极点在 −3。其到 1 的距离为四，换元 w=z−1 后分母变为 w+4，直接验证 ∣w/4∣<1。",
+      "origin": "self-authored",
+      "source_ids": [
+        "12de6bbebec7287a",
+        "aa8dd41b3481eadb",
+        "c2bc1929bd8261c1"
+      ]
+    },
+    {
+      "id": "q09",
+      "type": "应用",
+      "difficulty": "基础",
+      "module_id": "m02",
+      "prompt": "求 1/[(z−2)(z−5)] 在 2<∣z∣<5 展开时 z⁻¹ 的系数。",
+      "answer": "−1/3。",
+      "explanation": "拆为 −1/[3(z−2)]+1/[3(z−5)]。第一项外区以 −1/(3z) 起头，第二项内区没有负幂。",
+      "origin": "self-authored",
+      "source_ids": [
+        "12de6bbebec7287a",
+        "aa8dd41b3481eadb",
+        "c2bc1929bd8261c1"
+      ]
+    },
+    {
+      "id": "q10",
+      "type": "辨析",
+      "difficulty": "进阶",
+      "module_id": "m02",
+      "prompt": "能把 1/(1−z)=Σzⁿ 的式子代入 z=−1 求和吗？",
+      "answer": "不能按通常级数求和。",
+      "explanation": "在 z=−1 公比的模等于一，部分和为 1、0 反复交替，并不趋向单一数；原函数在此取 1/2 不代表级数收敛。",
+      "origin": "self-authored",
+      "source_ids": [
+        "12de6bbebec7287a",
+        "aa8dd41b3481eadb",
+        "c2bc1929bd8261c1"
+      ]
+    },
+    {
+      "id": "q11",
+      "type": "应用",
+      "difficulty": "基础",
+      "module_id": "m03",
+      "prompt": "正向 ∣z∣=1 对 1/z² 积分多少？",
+      "answer": "零。",
+      "explanation": "在零点的展开只有二阶负幂，没有一阶负幂。因此留数为零；此结论并不是因为圈内没有奇点。",
+      "origin": "self-authored",
+      "source_ids": [
+        "12de6bbebec7287a",
+        "aa8dd41b3481eadb",
+        "c2bc1929bd8261c1",
+        "dcc06373b1c3e914"
+      ]
+    },
+    {
+      "id": "q12",
+      "type": "应用",
+      "difficulty": "基础",
+      "module_id": "m03",
+      "prompt": "正向 ∣z−2∣=1/2 对 eᶻ/(z−2)² 积分多少？",
+      "answer": "2πi e²。",
+      "explanation": "圈内仅 2。写 eᶻ=e²[1+(z−2)+…]，除以平方后一阶负幂系数为 e²，再乘 2πi。",
+      "origin": "self-authored",
+      "source_ids": [
+        "12de6bbebec7287a",
+        "aa8dd41b3481eadb",
+        "c2bc1929bd8261c1",
+        "dcc06373b1c3e914"
+      ]
+    },
+    {
+      "id": "q13",
+      "type": "应用",
+      "difficulty": "基础",
+      "module_id": "m03",
+      "prompt": "沿 ∣z∣=3 顺时针对 1/(z+1) 积分多少？",
+      "answer": "−2πi。",
+      "explanation": "点 −1 位于圈内，留数为一。正向积分本来为 2πi，顺时针只将符号反转一次。",
+      "origin": "self-authored",
+      "source_ids": [
+        "12de6bbebec7287a",
+        "aa8dd41b3481eadb",
+        "c2bc1929bd8261c1",
+        "dcc06373b1c3e914"
+      ]
+    },
+    {
+      "id": "q14",
+      "type": "辨析",
+      "difficulty": "基础",
+      "module_id": "m03",
+      "prompt": "在 ∣z∣=2 上对 1/(z−2) 用普通留数定理，第一步有什么问题？",
+      "answer": "极点在路径上。",
+      "explanation": "比较中心距 ∣2∣ 与半径 2，二者相等。此时原被积函数在路径点没有值，不能直接套普通定理。",
+      "origin": "self-authored",
+      "source_ids": [
+        "12de6bbebec7287a",
+        "aa8dd41b3481eadb",
+        "c2bc1929bd8261c1",
+        "dcc06373b1c3e914"
+      ]
+    },
+    {
+      "id": "q15",
+      "type": "应用",
+      "difficulty": "进阶",
+      "module_id": "m03",
+      "prompt": "f=(sin z)/z 在 z=0 是什么奇点？怎样延拓？",
+      "answer": "可去；补 f(0)=1。",
+      "explanation": "用 sin z=z−z³/6+… 除以 z，展开从常数一开始，没有负幂；取这个极限即可补成解析函数。",
+      "origin": "self-authored",
+      "source_ids": [
+        "12de6bbebec7287a",
+        "aa8dd41b3481eadb",
+        "c2bc1929bd8261c1",
+        "dcc06373b1c3e914"
+      ]
+    },
+    {
+      "id": "q16",
+      "type": "应用",
+      "difficulty": "基础",
+      "module_id": "m04",
+      "prompt": "y′+3y=0、y(0)=4，写出变换后的代数式及解。",
+      "answer": "(s+3)Y=4，y=4e⁻³ᵗ。",
+      "explanation": "导数变为 sY−4，移项后 Y=4/(s+3)。反变换并代 t=0，正好回到四。",
+      "origin": "self-authored",
+      "source_ids": [
+        "12de6bbebec7287a",
+        "aa8dd41b3481eadb",
+        "c2bc1929bd8261c1"
+      ]
+    },
+    {
+      "id": "q17",
+      "type": "应用",
+      "difficulty": "基础",
+      "module_id": "m04",
+      "prompt": "若 y(0)=2、y′(0)=−1，L{y″} 的具体式是什么？",
+      "answer": "s²Y−2s+1。",
+      "explanation": "二阶导数扣掉 sy(0) 和 y′(0)，后者本身为负一，因此双重负号产生正一。",
+      "origin": "self-authored",
+      "source_ids": [
+        "12de6bbebec7287a",
+        "aa8dd41b3481eadb",
+        "c2bc1929bd8261c1"
+      ]
+    },
+    {
+      "id": "q18",
+      "type": "应用",
+      "difficulty": "基础",
+      "module_id": "m04",
+      "prompt": "Y(s)=2/s−2/(s+4)，稳态和初始值各多少？",
+      "answer": "稳态 2，初始值 0。",
+      "explanation": "先反变换得到 y(t)=2−2e⁻⁴ᵗ。分别令 t 趋向无穷大、令 t=0，不需要假设任何额外定理。",
+      "origin": "self-authored",
+      "source_ids": [
+        "12de6bbebec7287a",
+        "aa8dd41b3481eadb",
+        "c2bc1929bd8261c1"
+      ]
+    },
+    {
+      "id": "q19",
+      "type": "辨析",
+      "difficulty": "基础",
+      "module_id": "m04",
+      "prompt": "为什么只把 y″+y=0 写成 (s²+1)Y=0 会错？",
+      "answer": "遗漏 y(0) 与 y′(0)。",
+      "explanation": "正确式是 (s²+1)Y=sy(0)+y′(0)。原式只有当两个初值均为零时才成立。",
+      "origin": "self-authored",
+      "source_ids": [
+        "12de6bbebec7287a",
+        "aa8dd41b3481eadb",
+        "c2bc1929bd8261c1"
+      ]
+    },
+    {
+      "id": "q20",
+      "type": "应用",
+      "difficulty": "进阶",
+      "module_id": "m04",
+      "prompt": "取 y(0)=0，比较 y′(0)=1 与 y′(0)=2 的 y″+y=0 响应。",
+      "answer": "分别为 sin t 和 2sin t。",
+      "explanation": "对应像函数是 1/(s²+1) 与 2/(s²+1)。两个解都满足同一方程、同一起点，却有不同初始速度。",
+      "origin": "self-authored",
+      "source_ids": [
+        "12de6bbebec7287a",
+        "aa8dd41b3481eadb",
+        "c2bc1929bd8261c1"
+      ]
+    },
+    {
+      "id": "q21",
+      "type": "应用",
+      "difficulty": "基础",
+      "module_id": "m05",
+      "prompt": "L=3，双固定端的第二模态 k 和 λ 分别是多少？",
+      "answer": "k=2π/3；λ=4π²/9。",
+      "explanation": "条件要求 kL 是 π 的正整数倍。选 n=2 得 3k=2π，再平方得到本征值，不能少一次平方。",
+      "origin": "self-authored",
+      "source_ids": [
+        "12de6bbebec7287a",
+        "c2bc1929bd8261c1",
+        "dcc06373b1c3e914"
+      ]
+    },
+    {
+      "id": "q22",
+      "type": "应用",
+      "difficulty": "基础",
+      "module_id": "m05",
+      "prompt": "L=1，左固定右自由的最低模态在右端的位移要为零吗？",
+      "answer": "不必，右端的斜率为零。",
+      "explanation": "最低形状 sin(πx/2)，其在一处的值是 1，导数却为 (π/2)cos(π/2)=0；满足的是后者。",
+      "origin": "self-authored",
+      "source_ids": [
+        "12de6bbebec7287a",
+        "c2bc1929bd8261c1",
+        "dcc06373b1c3e914"
+      ]
+    },
+    {
+      "id": "q23",
+      "type": "应用",
+      "difficulty": "基础",
+      "module_id": "m05",
+      "prompt": "F(x)=2sin(πx)+5sin(3πx)，单位区间双固定，第2模态系数是多少？",
+      "answer": "系数为零。",
+      "explanation": "与 sin(2πx) 相乘并积分，两项都与它正交；投影的分子为零，分母模态平方积分不为零。",
+      "origin": "self-authored",
+      "source_ids": [
+        "12de6bbebec7287a",
+        "c2bc1929bd8261c1",
+        "dcc06373b1c3e914"
+      ]
+    },
+    {
+      "id": "q24",
+      "type": "应用",
+      "difficulty": "基础",
+      "module_id": "m05",
+      "prompt": "两端都绝热，给定初温均为 6，无热源，哪一个模态可单独表示？",
+      "answer": "常数模态，k=0。",
+      "explanation": "常数的两端导数都是零，空间二阶导也为零。温度处处不变满足方程，而双固定端零温模型不允许这个常数。",
+      "origin": "self-authored",
+      "source_ids": [
+        "12de6bbebec7287a",
+        "c2bc1929bd8261c1",
+        "dcc06373b1c3e914"
+      ]
+    },
+    {
+      "id": "q25",
+      "type": "应用",
+      "difficulty": "进阶",
+      "module_id": "m05",
+      "prompt": "区间 [0,1]，怎样从 F 中提取 sin(πx) 的系数？",
+      "answer": "2∫₀¹ F(x)sin(πx)dx。",
+      "explanation": "用模态平方积分正规化：分母 ∫₀¹sin²(πx)dx=1/2。因此用投影分子除以 1/2，而非再乘 1/2。",
+      "origin": "self-authored",
+      "source_ids": [
+        "12de6bbebec7287a",
+        "c2bc1929bd8261c1",
+        "dcc06373b1c3e914"
+      ]
+    },
+    {
+      "id": "q26",
+      "type": "应用",
+      "difficulty": "基础",
+      "module_id": "m06",
+      "prompt": "长 L=π、D=2，双零端、F=3sin x 时的解？",
+      "answer": "u=3e^(−2t)sin x。",
+      "explanation": "第一模态的 k=1。空间二阶导带来负号和 k²，时间系数从 3 起按 e^(−Dk²t) 变化。",
+      "origin": "self-authored",
+      "source_ids": [
+        "12de6bbebec7287a",
+        "c2bc1929bd8261c1",
+        "dcc06373b1c3e914"
+      ]
+    },
+    {
+      "id": "q27",
+      "type": "应用",
+      "difficulty": "基础",
+      "module_id": "m06",
+      "prompt": "同杆第二模态的衰减率是第一模态的几倍？",
+      "answer": "四倍。",
+      "explanation": "双零端的 k₂=2k₁，而热方程衰减率是 Dk²。将比值平方，不是把频率倍数二直接当答案。",
+      "origin": "self-authored",
+      "source_ids": [
+        "12de6bbebec7287a",
+        "c2bc1929bd8261c1",
+        "dcc06373b1c3e914"
+      ]
+    },
+    {
+      "id": "q28",
+      "type": "应用",
+      "difficulty": "基础",
+      "module_id": "m06",
+      "prompt": "长度 2 的杆两端固定为 4 与 10，求无源长期温度。",
+      "answer": "U(x)=4+3x。",
+      "explanation": "稳态的时间导数为零，故 U″=0。穿过 (0,4) 与 (2,10) 的直线斜率是三。",
+      "origin": "self-authored",
+      "source_ids": [
+        "12de6bbebec7287a",
+        "c2bc1929bd8261c1",
+        "dcc06373b1c3e914"
+      ]
+    },
+    {
+      "id": "q29",
+      "type": "应用",
+      "difficulty": "基础",
+      "module_id": "m06",
+      "prompt": "上一题若初温 F(x)=4+3x+sin(πx/2)，展开用哪一部分？",
+      "answer": "只展开 sin(πx/2)。",
+      "explanation": "先减去已经满足非零端点的稳态直线，剩余初形在两端确为零，可用齐次正弦模态展开。",
+      "origin": "self-authored",
+      "source_ids": [
+        "12de6bbebec7287a",
+        "c2bc1929bd8261c1",
+        "dcc06373b1c3e914"
+      ]
+    },
+    {
+      "id": "q30",
+      "type": "应用",
+      "difficulty": "进阶",
+      "module_id": "m06",
+      "prompt": "减小杆长为原来一半，保持 D 和模态序号不变，半衰时间如何变？",
+      "answer": "缩到原来的四分之一。",
+      "explanation": "因 k=nπ/L 加倍，Dk² 变为四倍。由 t半=ln2/(Dk²)，半衰时间与速率成反比。",
+      "origin": "self-authored",
+      "source_ids": [
+        "12de6bbebec7287a",
+        "c2bc1929bd8261c1",
+        "dcc06373b1c3e914"
+      ]
+    },
+    {
+      "id": "q31",
+      "type": "应用",
+      "difficulty": "基础",
+      "module_id": "m07",
+      "prompt": "L=π、c=3 的固定弦第三模态的角频率和周期？",
+      "answer": "ω=9；周期 2π/9。",
+      "explanation": "k=3π/L=3，乘波速三得到九。转成周期要用 2π/ω，而不是把角频率直接取倒数。",
+      "origin": "self-authored",
+      "source_ids": [
+        "12de6bbebec7287a",
+        "c2bc1929bd8261c1",
+        "dcc06373b1c3e914"
+      ]
+    },
+    {
+      "id": "q32",
+      "type": "应用",
+      "difficulty": "基础",
+      "module_id": "m07",
+      "prompt": "L=1，固定弦第二模态有哪些内部永久节点？",
+      "answer": "只有 x=1/2。",
+      "explanation": "空间形状为 sin(2πx)，区间内部它只在一半位置为零。两端也是节点，但题目限定了内部。",
+      "origin": "self-authored",
+      "source_ids": [
+        "12de6bbebec7287a",
+        "c2bc1929bd8261c1",
+        "dcc06373b1c3e914"
+      ]
+    },
+    {
+      "id": "q33",
+      "type": "应用",
+      "difficulty": "基础",
+      "module_id": "m07",
+      "prompt": "初值 A=−1、V=8，角频率 ω=4，写单模态时间因子。",
+      "answer": "−cos(4t)+2sin(4t)。",
+      "explanation": "余弦系数直接等于初位移，正弦系数等于 V/ω。对时间求导再令 t=0，确得八。",
+      "origin": "self-authored",
+      "source_ids": [
+        "12de6bbebec7287a",
+        "c2bc1929bd8261c1",
+        "dcc06373b1c3e914"
+      ]
+    },
+    {
+      "id": "q34",
+      "type": "辨析",
+      "difficulty": "基础",
+      "module_id": "m07",
+      "prompt": "同一形状受热方程与无阻尼波方程控制，哪个单模态会反号？",
+      "answer": "松手的非零弦模态会；热模态不会。",
+      "explanation": "前者时间系数是余弦，半周期时反号；后者是始终为正的指数乘初幅，只有大小衰减。",
+      "origin": "self-authored",
+      "source_ids": [
+        "12de6bbebec7287a",
+        "c2bc1929bd8261c1",
+        "dcc06373b1c3e914"
+      ]
+    },
+    {
+      "id": "q35",
+      "type": "应用",
+      "difficulty": "进阶",
+      "module_id": "m07",
+      "prompt": "整线零初速、F(x)=e^(−x²)，x=0 的位移随时间怎样？",
+      "answer": "u(0,t)=e^(−c²t²)。",
+      "explanation": "两个行波在原点采样 F(−ct) 与 F(ct)，因 F 为偶函数两值相等；注意此式不给任意有限弦自动满足端点。",
+      "origin": "self-authored",
+      "source_ids": [
+        "12de6bbebec7287a",
+        "c2bc1929bd8261c1",
+        "dcc06373b1c3e914"
+      ]
+    },
+    {
+      "id": "q36",
+      "type": "应用",
+      "difficulty": "基础",
+      "module_id": "m08",
+      "prompt": "球面温度全为 15，无热源时中心多少？",
+      "answer": "15。",
+      "explanation": "常数本身是调和函数，满足全边界且有界。展开中只有 l=0 的模式，因此内部处处为十五。",
+      "origin": "self-authored",
+      "source_ids": [
+        "12de6bbebec7287a",
+        "c2bc1929bd8261c1",
+        "dcc06373b1c3e914"
+      ]
+    },
+    {
+      "id": "q37",
+      "type": "应用",
+      "difficulty": "基础",
+      "module_id": "m08",
+      "prompt": "边界温度 10+6cosθ，在 r=R/3 的北极方向为多少？",
+      "answer": "12。",
+      "explanation": "这里的角变化是 P₁，径向缩小到三分之一。北极 cosθ=1，计算 10+6/3=12。",
+      "origin": "self-authored",
+      "source_ids": [
+        "12de6bbebec7287a",
+        "c2bc1929bd8261c1",
+        "dcc06373b1c3e914"
+      ]
+    },
+    {
+      "id": "q38",
+      "type": "应用",
+      "difficulty": "基础",
+      "module_id": "m08",
+      "prompt": "同一边界 10+6cosθ，在赤道方向内部如何？",
+      "answer": "任意半径都是 10。",
+      "explanation": "赤道 θ=π/2 令 cosθ=0，一阶南北差异完全消失，剩余常数十与半径无关。",
+      "origin": "self-authored",
+      "source_ids": [
+        "12de6bbebec7287a",
+        "c2bc1929bd8261c1",
+        "dcc06373b1c3e914"
+      ]
+    },
+    {
+      "id": "q39",
+      "type": "应用",
+      "difficulty": "基础",
+      "module_id": "m08",
+      "prompt": "边界 9cos²θ 的常数模式是多少？",
+      "answer": "3。",
+      "explanation": "由 P₂=(3μ²−1)/2 得 μ²=(1+2P₂)/3；乘九得 3+6P₂，所以常数项为三，亦是球心温度。",
+      "origin": "self-authored",
+      "source_ids": [
+        "12de6bbebec7287a",
+        "c2bc1929bd8261c1",
+        "dcc06373b1c3e914"
+      ]
+    },
+    {
+      "id": "q40",
+      "type": "辨析",
+      "difficulty": "进阶",
+      "module_id": "m08",
+      "prompt": "为什么不能在无源实心球内解中保留 2/r？",
+      "answer": "它在球心发散。",
+      "explanation": "虽在 r>0 区域满足拉普拉斯方程，但题域包括原点且要求温度有限；没有点源就不能用这支。",
+      "origin": "self-authored",
+      "source_ids": [
+        "12de6bbebec7287a",
+        "c2bc1929bd8261c1",
+        "dcc06373b1c3e914"
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "复数",
+      "definition": "形如 x+iy 的数，其中 x、y 都是实数，可在平面上用一个点表示。"
+    },
+    {
+      "term": "共轭",
+      "definition": "保持实部，把虚部的符号反过来；在复平面上相当于关于实轴反射。"
+    },
+    {
+      "term": "邻域",
+      "definition": "围绕一个点的一整小片开区域，不是只取这个点本身。"
+    },
+    {
+      "term": "调和函数",
+      "definition": "在区域内有连续二阶导数且拉普拉斯算子为零的函数，二维时有 uₓₓ+uᵧᵧ=0。"
+    },
+    {
+      "term": "展开中心",
+      "definition": "在级数中反复出现的差 z−a 里的 a，所有半径都要从这里量起。"
+    },
+    {
+      "term": "收敛圆环",
+      "definition": "中心到点的距离介于内外半径之间的区域，洛朗级数可在其中收敛。"
+    },
+    {
+      "term": "极点",
+      "definition": "孤立奇点的一类；适当正整数次的 z−a 乘函数后在 a 处趋于有限非零数。"
+    },
+    {
+      "term": "留数",
+      "definition": "局部洛朗级数中 (z−a) 的负一次项系数，可用来计算围道积分。"
+    },
+    {
+      "term": "初值",
+      "definition": "给定起始时刻的函数值，若为时间二阶问题还常需要初始变化率。"
+    },
+    {
+      "term": "边界条件",
+      "definition": "对空间区域边缘的取值、法向导数或二者组合所施加的限制。"
+    },
+    {
+      "term": "本征函数",
+      "definition": "既满足空间微分方程又满足齐次边界条件的非零函数，大小可再归一化。"
+    },
+    {
+      "term": "投影",
+      "definition": "把初始形状按内积展开，在当前问题用“相乘积分除以模态平方积分”取得模态系数。"
+    },
+    {
+      "term": "模态",
+      "definition": "一种允许的空间形状以及与其相应的时间演化，多个模态可在线性系统中叠加。"
+    },
+    {
+      "term": "波数",
+      "definition": "单位长度的空间相位变化量，用 k 表示；它不是时间频率。"
+    },
+    {
+      "term": "热扩散率",
+      "definition": "决定温度不均匀被抹平速度的系数 D，量纲是长度平方除以时间。"
+    },
+    {
+      "term": "角频率",
+      "definition": "单位时间相位走过的弧度数 ω，和普通频率 f 的关系是 ω=2πf。"
+    },
+    {
+      "term": "绝热端",
+      "definition": "在此理想一维均匀杆模型中热通量为零的端点，对应温度空间导数为零。"
+    },
+    {
+      "term": "稳态",
+      "definition": "不再随时间变化的状态；不同位置仍可以有不同的值。"
+    },
+    {
+      "term": "勒让德模式",
+      "definition": "轴对称球问题中按 cosθ 排列的一族角向基函数，低阶描述缓慢的角度变化。"
+    }
+  ],
+  "formulas": [
+    {
+      "name": "柯西–黎曼",
+      "expression": "uₓ=vᵧ，uᵧ=−vₓ",
+      "meaning": "实部与虚部的方向变化互相约束。",
+      "conditions": "解析时必要；邻域内一阶偏导连续且满足时充分。"
+    },
+    {
+      "name": "几何级数",
+      "expression": "1/(1−q)=Σₙ₌₀∞ qⁿ",
+      "meaning": "把一个分式转为逐阶近似。",
+      "conditions": "公比的模严格小于一。"
+    },
+    {
+      "name": "留数求和",
+      "expression": "∮f(z)dz=2πi ΣRes(f,a)",
+      "meaning": "只加路径内部各孤立奇点的一阶负幂系数。",
+      "conditions": "简单闭曲线正向一周，路径上无奇点，内部仅有限孤立奇点。"
+    },
+    {
+      "name": "单边变换导数",
+      "expression": "L{y′}=sY−y(0)",
+      "meaning": "从时域微分切换到代数式时保留初值。",
+      "conditions": "函数适当分段光滑且满足变换的收敛条件，取起点右极限。"
+    },
+    {
+      "name": "双固定波数",
+      "expression": "kₙ=nπ/L；λₙ=kₙ²",
+      "meaning": "端点允许的空间波数和本征值。",
+      "conditions": "均匀区间，两端齐次定值；n=1,2,…。"
+    },
+    {
+      "name": "模态投影",
+      "expression": "Aₙ=∫FXₙdx / ∫Xₙ²dx",
+      "meaning": "用同一空间区间上的内积取得各自幅值。",
+      "conditions": "本课权函数为一、模态正交；其他问题可能有权重。"
+    },
+    {
+      "name": "热模态衰减",
+      "expression": "A(t)=A(0)e^(−Dk²t)",
+      "meaning": "波数越大，衰减越快。",
+      "conditions": "均匀一维无源导热，D>0，齐次边界。"
+    },
+    {
+      "name": "弦的时间系数",
+      "expression": "T=Acos(ωt)+(V/ω)sin(ωt)",
+      "meaning": "A 为初位移幅值，V 为初速度幅值，ω=ck。",
+      "conditions": "无阻尼、无外力，c>0，此式限 k>0。"
+    },
+    {
+      "name": "球内模式",
+      "expression": "uₗ=bₗ(r/R)ˡPₗ(cosθ)",
+      "meaning": "半径缩小时高阶表面变化更快消失。",
+      "conditions": "无源均匀实心球、有限中心、轴对称定温表面。"
+    }
+  ],
+  "plans": {
+    "rush": [
+      {
+        "title": "在复平面上标点",
+        "minutes": 3,
+        "action": "画两个进入原点的方向，写实部与虚部的一对条件。",
+        "module_ids": [
+          "m01"
+        ]
+      },
+      {
+        "title": "在圆上分里外",
+        "minutes": 4,
+        "action": "把两个极点标在图上，写两个区域内小于一的公比。",
+        "module_ids": [
+          "m02"
+        ]
+      },
+      {
+        "title": "方向和留数",
+        "minutes": 4,
+        "action": "先列出内外及压线点，再用一道积分题检查符号。",
+        "module_ids": [
+          "m03"
+        ]
+      },
+      {
+        "title": "保住初值",
+        "minutes": 4,
+        "action": "从一阶导数的变换写到二阶，反变换后代回起点。",
+        "module_ids": [
+          "m04"
+        ]
+      },
+      {
+        "title": "用边界选波形",
+        "minutes": 4,
+        "action": "亲手解双固定与一端自由的最低正波数，再算一个投影。",
+        "module_ids": [
+          "m05"
+        ]
+      },
+      {
+        "title": "看热量变化",
+        "minutes": 4,
+        "action": "在实验台切热杆和第二模态，手算半衰时间核对曲线。",
+        "module_ids": [
+          "m06"
+        ]
+      },
+      {
+        "title": "看弦的反向",
+        "minutes": 4,
+        "action": "切到无阻尼弦，按四分之一与半周期，核对位移和速度。",
+        "module_ids": [
+          "m07"
+        ]
+      },
+      {
+        "title": "沿球半径收束",
+        "minutes": 3,
+        "action": "用三个低阶模式把边界移到半径一半，最后做闭卷题。",
+        "module_ids": [
+          "m08"
+        ]
+      }
+    ],
+    "six_hour": [
+      {
+        "title": "在复平面上标点",
+        "minutes": 35,
+        "action": "画两个进入原点的方向，写实部与虚部的一对条件。 写出本讲例题的中间步骤，并在自测页核对一道题。",
+        "module_ids": [
+          "m01"
+        ]
+      },
+      {
+        "title": "在圆上分里外",
+        "minutes": 45,
+        "action": "把两个极点标在图上，写两个区域内小于一的公比。 写出本讲例题的中间步骤，并在自测页核对一道题。",
+        "module_ids": [
+          "m02"
+        ]
+      },
+      {
+        "title": "方向和留数",
+        "minutes": 50,
+        "action": "先列出内外及压线点，再用一道积分题检查符号。 写出本讲例题的中间步骤，并在自测页核对一道题。",
+        "module_ids": [
+          "m03"
+        ]
+      },
+      {
+        "title": "保住初值",
+        "minutes": 45,
+        "action": "从一阶导数的变换写到二阶，反变换后代回起点。 写出本讲例题的中间步骤，并在自测页核对一道题。",
+        "module_ids": [
+          "m04"
+        ]
+      },
+      {
+        "title": "用边界选波形",
+        "minutes": 50,
+        "action": "亲手解双固定与一端自由的最低正波数，再算一个投影。 写出本讲例题的中间步骤，并在自测页核对一道题。",
+        "module_ids": [
+          "m05"
+        ]
+      },
+      {
+        "title": "看热量变化",
+        "minutes": 55,
+        "action": "在实验台切热杆和第二模态，手算半衰时间核对曲线。 写出本讲例题的中间步骤，并在自测页核对一道题。",
+        "module_ids": [
+          "m06"
+        ]
+      },
+      {
+        "title": "看弦的反向",
+        "minutes": 45,
+        "action": "切到无阻尼弦，按四分之一与半周期，核对位移和速度。 写出本讲例题的中间步骤，并在自测页核对一道题。",
+        "module_ids": [
+          "m07"
+        ]
+      },
+      {
+        "title": "沿球半径收束",
+        "minutes": 35,
+        "action": "用三个低阶模式把边界移到半径一半，最后做闭卷题。 写出本讲例题的中间步骤，并在自测页核对一道题。",
+        "module_ids": [
+          "m08"
+        ]
+      }
+    ],
+    "ten_hour": [
+      {
+        "title": "在复平面上标点",
+        "minutes": 70,
+        "action": "画两个进入原点的方向，写实部与虚部的一对条件。 独立完成本讲五道自测；错题标出条件、符号或运算错误，再换数验算一遍。",
+        "module_ids": [
+          "m01"
+        ]
+      },
+      {
+        "title": "在圆上分里外",
+        "minutes": 80,
+        "action": "把两个极点标在图上，写两个区域内小于一的公比。 独立完成本讲五道自测；错题标出条件、符号或运算错误，再换数验算一遍。",
+        "module_ids": [
+          "m02"
+        ]
+      },
+      {
+        "title": "方向和留数",
+        "minutes": 85,
+        "action": "先列出内外及压线点，再用一道积分题检查符号。 独立完成本讲五道自测；错题标出条件、符号或运算错误，再换数验算一遍。",
+        "module_ids": [
+          "m03"
+        ]
+      },
+      {
+        "title": "保住初值",
+        "minutes": 70,
+        "action": "从一阶导数的变换写到二阶，反变换后代回起点。 独立完成本讲五道自测；错题标出条件、符号或运算错误，再换数验算一遍。",
+        "module_ids": [
+          "m04"
+        ]
+      },
+      {
+        "title": "用边界选波形",
+        "minutes": 80,
+        "action": "亲手解双固定与一端自由的最低正波数，再算一个投影。 独立完成本讲五道自测；错题标出条件、符号或运算错误，再换数验算一遍。",
+        "module_ids": [
+          "m05"
+        ]
+      },
+      {
+        "title": "看热量变化",
+        "minutes": 80,
+        "action": "在实验台切热杆和第二模态，手算半衰时间核对曲线。 独立完成本讲五道自测；错题标出条件、符号或运算错误，再换数验算一遍。",
+        "module_ids": [
+          "m06"
+        ]
+      },
+      {
+        "title": "看弦的反向",
+        "minutes": 75,
+        "action": "切到无阻尼弦，按四分之一与半周期，核对位移和速度。 独立完成本讲五道自测；错题标出条件、符号或运算错误，再换数验算一遍。",
+        "module_ids": [
+          "m07"
+        ]
+      },
+      {
+        "title": "沿球半径收束",
+        "minutes": 60,
+        "action": "用三个低阶模式把边界移到半径一半，最后做闭卷题。 独立完成本讲五道自测；错题标出条件、符号或运算错误，再换数验算一遍。",
+        "module_ids": [
+          "m08"
+        ]
+      }
+    ]
+  },
+  "source_review": [
+    {
+      "id": "12de6bbebec7287a",
+      "note": "PDF共205页；抽看封面、目录与第3、4、37、51、67、83、99、115、131、147、163、179、195、203页。核对复函数、级数、围道积分、变换、边界、扩散等方法，不据此声称覆盖全书。页码按PDF计。"
+    },
+    {
+      "id": "aa8dd41b3481eadb",
+      "note": "1页期中汇编，核看排印区和投影区，均涉及由实部求解析函数、不同圆环中的展开及积分、初值微分方程。同题两处所印初值不一致，本课重新给定初值及算例。"
+    },
+    {
+      "id": "c2bc1929bd8261c1",
+      "note": "ZIP中3张卷面照片逐张核看：复可导、奇点、积分、泰勒展开、变换与特征值；末页涉及稳态球与热杆。照片略有倾斜，不展示原卷或署名，不声称掌握阅卷口径。"
+    },
+    {
+      "id": "dcc06373b1c3e914",
+      "note": "ZIP中4张卷面照片逐张核看；除复分析题外，还见正交、周期边界、弦振动、两端异温稳态与球内温度。只以清楚可辨的主题定范围，不据照片恢复模糊公式或答案。"
+    }
+  ],
+  "withheld_source_ids": [
+    "12de6bbebec7287a",
+    "aa8dd41b3481eadb",
+    "c2bc1929bd8261c1",
+    "dcc06373b1c3e914"
+  ],
+  "practice_revision": "mathphys-b9-v1",
+  "legacy_anchors": {
+    "sprint": "rush"
+  },
+  "local_tools": [
+    {
+      "href": "lab.html",
+      "title": "一根杆，两种时间：模态实验台",
+      "description": "先预测，再切换热扩散或无阻尼弦、两种边界及两个模式；用节点和系数判断曲线为什么改变。"
+    }
+  ]
+}

@@ -14,7 +14,30 @@ def exercise_lab(page,slug):
     """Check the teaching result, not just whether an HTML page opened."""
     hit=lambda css: page.locator(css).click()
     read=lambda css: page.locator(css).inner_text()
-    if slug=='it-project-management':
+    if slug=='uml':
+        page.select_option('#owner1','0'); assert '结构：不通过' in read('#snap')
+        hit('[data-ev="确认"]'); hit('[data-ev="到场"]'); assert '守卫为假' in read('#state')
+        page.select_option('#mode','atomic'); hit('#next'); hit('#next')
+        assert '只有一次成功' in read('#race') and page.locator('#next').is_disabled()
+    elif slug=='computer-architecture':
+        hit('#run'); assert '命中 2 次' in read('#msg')
+        hit('#compare'); assert '命中 3 次' in read('#msg')
+        assert '都占用X' in read('#trace')
+        page.fill('#starts','0,2,5'); hit('#check'); assert '可行' in read('#trace')
+    elif slug=='project-management':
+        hit('#weight [data-v="0.5"]'); assert '两者同分' in read('#s-out')
+        hit('#gate'); assert '选B' in read('#s-out')
+        hit('#qty [data-v="24"]'); assert '两者等价' in read('#q-out')
+        hit('#chance [data-v=".15"]'); assert '期望成本相同' in read('#r-out')
+    elif slug=='mathematical-methods-physics':
+        page.select_option('#model','heat'); page.select_option('#bc','dd')
+        page.select_option('#mode','first'); hit('#t1'); assert '第一 0.5' in read('#value')
+        page.select_option('#model','wave'); hit('#t2'); assert '第一 -1' in read('#value')
+    elif slug=='optics':
+        hit('#reset'); hit('#third'); assert '相对中心光强 0.000' in read('#values')
+        hit('#one'); assert page.locator('#third').is_disabled() and '只开一条' in read('#values')
+        page.fill('#guess','600'); hit('#grade'); assert '正确。' in read('#feedback')
+    elif slug=='it-project-management':
         hit('[data-x="4"]'); assert '两条均是' in read('#pathOut')
         hit('[data-e="even"]'); assert 'SV=EV−PV=0元' in read('#evOut')
         hit('[data-r="few"]'); assert '样本不足' in read('#goOut')

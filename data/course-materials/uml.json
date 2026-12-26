@@ -1,0 +1,49 @@
+{
+  "slug": "uml",
+  "title": "UML",
+  "expected": 2,
+  "downloaded": 2,
+  "processed": 2,
+  "bytes": 15335876,
+  "text_chars": 87760,
+  "status_counts": {
+    "processed_with_warning": 2
+  },
+  "complete": true,
+  "records": [
+    {
+      "id": "6d70a26d58df79ca",
+      "slug": "uml",
+      "name": "UML课件.7z",
+      "source_path": "/【3】学院课程/【117】信息科学技术学院(软件学院)/UML/UML课件.7z",
+      "local_file": ".course-data/uml/originals/6d70a26d58df79ca-UML课件.7z",
+      "processed_text": ".course-data/uml/processed/6d70a26d58df79ca.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "sha256": "540e572ae504164c11b6f5205236217fa637eb93bf760f6b5c63b7ce199bc9b6",
+      "size": 14132456,
+      "text_chars": 67115,
+      "extractor": "static-ole-ppt-and-pdf-sampling",
+      "warnings": [
+        "选择性文本抽读；不取答题和历史试卷，不执行宏，未逐页阅读。"
+      ]
+    },
+    {
+      "id": "23c2c127ed7718b1",
+      "slug": "uml",
+      "name": "UML.zip",
+      "source_path": "/【3】学院课程/【117】信息科学技术学院(软件学院)/UML/UML.zip",
+      "local_file": ".course-data/uml/originals/23c2c127ed7718b1-UML.zip",
+      "processed_text": ".course-data/uml/processed/23c2c127ed7718b1.txt",
+      "download_status": "downloaded",
+      "process_status": "processed_with_warning",
+      "sha256": "01c5f3741120e62bff8ae245698b6222f3c77d24ebc80a04d5476e28a537e4c4",
+      "size": 1203420,
+      "text_chars": 20645,
+      "extractor": "zip-allowlisted-exercise-pdfs-only",
+      "warnings": [
+        "选择性文本抽读；不取答题和历史试卷，不执行宏，未逐页阅读。"
+      ]
+    }
+  ]
+}

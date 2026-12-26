@@ -1,0 +1,79 @@
+{
+  "slug": "mathematical-methods-physics",
+  "title": "数学物理方法",
+  "expected": 4,
+  "downloaded": 4,
+  "processed": 4,
+  "complete": true,
+  "status_counts": {
+    "processed": 4
+  },
+  "bytes": 51086235,
+  "text_chars": 716,
+  "records": [
+    {
+      "id": "12de6bbebec7287a",
+      "slug": "mathematical-methods-physics",
+      "name": "数学物理方法(杨孔庆)习题答案.pdf",
+      "source_path": "/【3】学院课程/【112】物理学院/数学物理方法/数学物理方法(杨孔庆)习题答案.pdf",
+      "source_page": "",
+      "download_url": "",
+      "local_file": ".course-data/mathematical-methods-physics/originals/12de6bbebec7287a-数学物理方法(杨孔庆)习题答案.pdf",
+      "processed_text": ".course-data/mathematical-methods-physics/processed/12de6bbebec7287a.txt",
+      "download_status": "downloaded",
+      "size": 50125484,
+      "sha256": "fe59867d4a157a746f267b382e16057b828b9af25749ff8203fefabc924b4275",
+      "process_status": "processed",
+      "text_chars": 129,
+      "extractor": "PDF text layer + visual sampling"
+    },
+    {
+      "id": "aa8dd41b3481eadb",
+      "slug": "mathematical-methods-physics",
+      "name": "2020年期中题型汇编.pdf",
+      "source_path": "/【3】学院课程/【112】物理学院/数学物理方法/2020年期中题型汇编.pdf",
+      "source_page": "",
+      "download_url": "",
+      "local_file": ".course-data/mathematical-methods-physics/originals/aa8dd41b3481eadb-2020年期中题型汇编.pdf",
+      "processed_text": ".course-data/mathematical-methods-physics/processed/aa8dd41b3481eadb.txt",
+      "download_status": "downloaded",
+      "size": 100222,
+      "sha256": "2e71be4a74952adbd92cdfaa53b65aa7feab59123c376bf14f6955893b6b9f09",
+      "process_status": "processed",
+      "text_chars": 196,
+      "extractor": "PDF text layer + visual sampling"
+    },
+    {
+      "id": "c2bc1929bd8261c1",
+      "slug": "mathematical-methods-physics",
+      "name": "数理方法16-17期末.zip",
+      "source_path": "/【3】学院课程/【112】物理学院/数学物理方法/数理方法16-17期末.zip",
+      "source_page": "",
+      "download_url": "",
+      "local_file": ".course-data/mathematical-methods-physics/originals/c2bc1929bd8261c1-数理方法16-17期末.zip",
+      "processed_text": ".course-data/mathematical-methods-physics/processed/c2bc1929bd8261c1.txt",
+      "download_status": "downloaded",
+      "size": 192707,
+      "sha256": "1a4609e6d4de0e5f76c58a008496846264e6c2fe7843d1e8e36efd000337cd82",
+      "process_status": "processed",
+      "text_chars": 176,
+      "extractor": "visual reading of each JPEG; ZIP CRC verified"
+    },
+    {
+      "id": "dcc06373b1c3e914",
+      "slug": "mathematical-methods-physics",
+      "name": "数理方法17-18期末.zip",
+      "source_path": "/【3】学院课程/【112】物理学院/数学物理方法/数理方法17-18期末.zip",
+      "source_page": "",
+      "download_url": "",
+      "local_file": ".course-data/mathematical-methods-physics/originals/dcc06373b1c3e914-数理方法17-18期末.zip",
+      "processed_text": ".course-data/mathematical-methods-physics/processed/dcc06373b1c3e914.txt",
+      "download_status": "downloaded",
+      "size": 667822,
+      "sha256": "a501110944ed83d5c65512dad0021e2a644ab66949fc6cb7cd313a2a59cb4e85",
+      "process_status": "processed",
+      "text_chars": 215,
+      "extractor": "visual reading of each JPEG; ZIP CRC verified"
+    }
+  ]
+}

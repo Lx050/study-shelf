@@ -8,7 +8,7 @@
 
 ## 全学科资料库
 
-2026 年 12 月 24 日收录 **155 门课程**，原有 3 门精编课程、NWU.icu 课程目录中的 150 门课程，以及 2 门补充精编课程。截至 12 月 25 日，已有 **66 门正文精编**（63 门目录原件课程 + 1 门公开一手来源原创课 + 2 门补充课程），连同 3 门独立课程，共 69 门精编，其余目录课程保留知识框架或资料导读；合计整理 **1,453 个 NWU.icu 原资料入口**，覆盖思想政治、公共基础、英语四六级、经管、地质、物理、生科、数学、化工、信息、文遗和通识选修。
+2026 年 12 月 24 日收录 **155 门课程**，原有 3 门精编课程、NWU.icu 课程目录中的 150 门课程，以及 2 门补充精编课程。截至 12 月 26 日，已有 **71 门正文精编**（68 门目录原件课程 + 1 门公开一手来源原创课 + 2 门补充课程），连同 3 门独立课程，共 74 门精编，其余目录课程保留知识框架或资料导读；合计整理 **1,453 个 NWU.icu 原资料入口**，覆盖思想政治、公共基础、英语四六级、经管、地质、物理、生科、数学、化工、信息、文遗和通识选修。
 
 - `guide.html`：复习框架、30 分钟启动路径、原资料书架与开放教材补充。
 - `practice.html`：主动回忆和原资料练习提示；勾选进度只保存在当前浏览器。
@@ -19,7 +19,7 @@
 
 ### 精编验收范围
 
-61 门正文精编课程共 561 个模块、2,998 个核心要点、2,689 道带答案解析的题，均有 30 分钟、6 小时和 10 小时路线。原先 26 门、208 份资料的[核验记录](data/material-verification.json)保留；其后分别留下[第一批五门](data/material-verification-20261224-five.json)、[第二批五门](data/material-verification-20261224-second-five.json)、[第三批五门](data/material-verification-20261224-third-five.json)、[第四批五门](data/material-verification-20261225-fourth-five.json)和[第五批](data/material-verification-20261225-fifth.json)的核验记录。前六次合计 531 条原资料记录，含重复；[第六批四科原件与一科公开来源专题](data/material-verification-20261225-sixth.json)另列，未将人机交互原目录计入原件核验数量。
+71 门正文精编课程共 643 个模块、3,411 个核心要点、3,099 道带答案解析的题，均有 30 分钟、6 小时和 10 小时路线。原先 26 门、208 份资料的[核验记录](data/material-verification.json)保留；其后分别留下[第一批五门](data/material-verification-20261224-five.json)、[第二批五门](data/material-verification-20261224-second-five.json)、[第三批五门](data/material-verification-20261224-third-five.json)、[第四批五门](data/material-verification-20261225-fourth-five.json)和[第五批](data/material-verification-20261225-fifth.json)的核验记录。前六次合计 531 条原资料记录，含重复；[第六批四科原件与一科公开来源专题](data/material-verification-20261225-sixth.json)另列，未将人机交互原目录计入原件核验数量。
 
 第一批五门包括[模拟电子电路](courses/analog-electronics/)、[C 语言](courses/c-language/)、[概率论](courses/probability/)、[电磁场与电磁波](courses/electromagnetic-fields-waves/)和[微观经济学](courses/microeconomics/)。这五门增补 46 个模块、247 个要点、233 道题；点击「30 分钟急救」可直接跳到站内讲义，自测附推导与答案，实验页用按钮操作，无须下载原件。旧的急救及章节书签仍可用。
 
@@ -116,6 +116,21 @@
 | [中国近现代史纲要](courses/modern-chinese-history/guide.html#rush) | 进[时间与证据工作台](courses/modern-chinese-history/lab.html)先排事件，再从三种说法中辨认这份材料实际能证明哪一种。 |
 
 [本批原件核验](data/material-verification-20261225-eighth.json)：16 项、223,204,247 字节。人群与网络课件抽读而非通读；矿物学三份课件合计85页，按各科来源说明选读。文物保存环境的213页教材核读20页，个人笔记不是试卷；近现代史第二份笔记未覆盖的后续时段另用公开史料，不冒充教师原题。5门课的原件均未上传；其中12项连原件链接也不展示。
+
+
+### 第九批：先作预测，再用反例核对
+
+五门课各 8 讲、40 个知识点、40 道原创解析题，合计 40 讲、200 个要点、200 道题、94 个术语。每门均有 30 分钟、6 小时和 10 小时路线，保留既有讲义、自测与书签。
+
+| 从 30 分钟路线开始 | 站内可以验证什么 |
+| --- | --- |
+| [UML](courses/uml/guide.html#rush) | 在[暗房预约台](courses/uml/lab.html)让两人同时预约。逐步比较“检查后再占位”和原子占位，观察成功回执能否有两张。 |
+| [计算机体系结构](courses/computer-architecture/guide.html#rush) | 用[同一条访问串](courses/computer-architecture/lab.html)切换 LRU 与 FIFO，看看究竟哪一步换出了不同的块；再检查预约表中的非相邻冲突。 |
+| [项目管理](courses/project-management/guide.html#rush) | [流动展决策台](courses/project-management/lab.html)：A 与 B 加权同分就能定址吗？无障碍是门槛还是分数？把它与采购、风险的临界点分开算。 |
+| [数学物理方法](courses/mathematical-methods-physics/guide.html#rush) | 在[模态实验台](courses/mathematical-methods-physics/lab.html)把同样的初始形状放入热杆与理想弦，一边衰减，一边振荡。 |
+| [光学](courses/optics/guide.html#rush) | [桌面光学实验台](courses/optics/lab.html)：细条纹的第三级亮纹为何可能缺失？移到候选位置，分别观察单缝包络与双缝强度。 |
+
+[本批原件核验](data/material-verification-20261226-ninth.json)：13 份、95,853,895 字节，经 SHA-256 校验。各科按实际可读范围分别说明，其中205页扫描习题书采取选页抽读；原题图、PPT、答卷、源码及OCR全文均不随网页发布。全部题目为本站原创，目录不代表当期考试范围。体系结构不替代计算机组成原理，项目管理亦保留独立于 IT 项目管理的学习入口。
 
 
 ```bash

@@ -1,0 +1,49 @@
+{
+  "slug": "computer-architecture",
+  "title": "体系结构",
+  "expected": 2,
+  "downloaded": 2,
+  "processed": 2,
+  "bytes": 10786057,
+  "text_chars": 5032,
+  "status_counts": {
+    "processed": 2
+  },
+  "complete": true,
+  "records": [
+    {
+      "id": "057e6c7d595a51d0",
+      "slug": "computer-architecture",
+      "name": "2018体系结构期末试卷.zip",
+      "source_path": "/【3】学院课程/【117】信息科学技术学院(软件学院)/体系结构/2018体系结构期末试卷.zip",
+      "source_page": null,
+      "download_url": null,
+      "local_file": ".course-data/computer-architecture/originals/057e6c7d595a51d0-2018体系结构期末试卷.zip",
+      "processed_text": ".course-data/computer-architecture/processed/057e6c7d595a51d0.txt",
+      "size": 10607201,
+      "sha256": "bb542b95a3a7a5d1592c7f75b1c8f8949591f5d5731bccf564e228ce63eb542a",
+      "download_status": "downloaded",
+      "content_type": "application/zip",
+      "extractor": "两张同页照片逐张校向目读并记录可辨主题",
+      "process_status": "processed",
+      "text_chars": 191
+    },
+    {
+      "id": "83b8e002b489bd60",
+      "slug": "computer-architecture",
+      "name": "体系结构2017上机实验合集.zip",
+      "source_path": "/【3】学院课程/【117】信息科学技术学院(软件学院)/体系结构/体系结构2017上机实验合集.zip",
+      "source_page": null,
+      "download_url": null,
+      "local_file": ".course-data/computer-architecture/originals/83b8e002b489bd60-体系结构2017上机实验合集.zip",
+      "processed_text": ".course-data/computer-architecture/processed/83b8e002b489bd60.txt",
+      "size": 178856,
+      "sha256": "fd203a861935e2c7c2c8a5e5469a8af9b9ea5ab9cd96714bc30a385a844e60c0",
+      "download_status": "downloaded",
+      "content_type": "application/zip",
+      "extractor": "归档成员安全列举，两份源码静态解码，不执行",
+      "process_status": "processed",
+      "text_chars": 4841
+    }
+  ]
+}

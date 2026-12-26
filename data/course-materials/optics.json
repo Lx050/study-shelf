@@ -1,0 +1,66 @@
+{
+  "slug": "optics",
+  "title": "光学",
+  "expected": 3,
+  "downloaded": 3,
+  "processed": 3,
+  "bytes": 14698934,
+  "text_chars": 354,
+  "complete": true,
+  "status_counts": {
+    "processed": 3
+  },
+  "records": [
+    {
+      "id": "90f708ba34f94b11",
+      "slug": "optics",
+      "name": "新概念物理教程光学赵凯华思考题解答.pdf",
+      "source_path": "/【3】学院课程/【112】物理学院/光学/新概念物理教程光学赵凯华思考题解答.pdf",
+      "source_page": "",
+      "download_url": "",
+      "local_file": ".course-data/optics/originals/90f708ba34f94b11-新概念物理教程光学赵凯华思考题解答.pdf",
+      "processed_text": ".course-data/optics/processed/90f708ba34f94b11.txt",
+      "size": 10426360,
+      "sha256": "7238f70568348d786f9159616a9ca6d1c092d7016bb71025d6f854ed1de182f1",
+      "download_status": "downloaded",
+      "content_type": "application/pdf",
+      "extractor": "visual sampling; original topic notes",
+      "process_status": "processed",
+      "text_chars": 144
+    },
+    {
+      "id": "d0902f768b048253",
+      "slug": "optics",
+      "name": "光学教程课后习题答案.pdf",
+      "source_path": "/【3】学院课程/【112】物理学院/光学/光学教程课后习题答案.pdf",
+      "source_page": "",
+      "download_url": "",
+      "local_file": ".course-data/optics/originals/d0902f768b048253-光学教程课后习题答案.pdf",
+      "processed_text": ".course-data/optics/processed/d0902f768b048253.txt",
+      "size": 4064673,
+      "sha256": "91176b722fa8f6d7c4063820e75257f421ea89d485de9f40746bba0a98855242",
+      "download_status": "downloaded",
+      "content_type": "application/pdf",
+      "extractor": "visual sampling; original topic notes",
+      "process_status": "processed",
+      "text_chars": 102
+    },
+    {
+      "id": "6714438bdca33671",
+      "slug": "optics",
+      "name": "物理学院——光学——2022-2023.zip",
+      "source_path": "/【3】学院课程/【112】物理学院/光学/物理学院——光学——2022-2023.zip",
+      "source_page": "",
+      "download_url": "",
+      "local_file": ".course-data/optics/originals/6714438bdca33671-物理学院——光学——2022-2023.zip",
+      "processed_text": ".course-data/optics/processed/6714438bdca33671.txt",
+      "size": 207901,
+      "sha256": "b19c97daf422133fd4ac992160cacaf3fe7b428b059bea8246c0398cca0d2935",
+      "download_status": "downloaded",
+      "content_type": "application/zip",
+      "extractor": "visual sampling; original topic notes",
+      "process_status": "processed",
+      "text_chars": 108
+    }
+  ]
+}
