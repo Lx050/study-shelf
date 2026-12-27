@@ -1,0 +1,9 @@
+/* Only five opt-in workbenches. Keep local diagrams legible without scrolling the page. */
+body[data-sf-page="lab"]{padding:0;margin:0;max-width:none}
+.mc-portal :is(pre,textarea,input,select,fieldset,article,section,table,.grid,.row,.card){min-width:0;max-width:100%}
+.mc-portal pre{overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.mc-portal svg{max-width:100%;height:auto}
+.mc-portal .sf-reader-hero h1{color:#f3fff8}
+.mc-portal .sf-reader-hero p{color:#e3f6ed}
+.mc-portal .lab-panel legend{max-width:100%;white-space:normal}
+@media(max-width:600px){.mc-portal .lab-panel{padding:12px}.mc-portal :is(td,th){padding:5px}.mc-portal .grid{grid-template-columns:minmax(0,1fr)}}

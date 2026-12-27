@@ -1311,5 +1311,267 @@
     "multi_category_sources": [
       "7f2a4f0cb8aa0444"
     ]
+  },
+  "java": {
+    "title": "Java",
+    "subject_label": "编程语言",
+    "hero_label": "JAVA / 编程语言",
+    "hero_subtitle": "为什么两个名字会改到同一个抽屉？",
+    "subtitle": "先猜代码输出，再跟踪引用和栈顶，最后在纸上写出异常发生在哪一步。",
+    "learning_hint": "先猜代码输出，再跟踪引用和栈顶，最后在纸上写出异常发生在哪一步。",
+    "visual_theme": "mature",
+    "resources": {
+      "slides": {
+        "status": "待补",
+        "ids": [],
+        "note": "尚无可核验的本课程教师 PPT。"
+      },
+      "homework": {
+        "status": "部分覆盖",
+        "ids": [
+          "039a95e90df8ac61",
+          "5187ff24abab7dac",
+          "978cbc80367ee57b",
+          "97a4c5820307ad57",
+          "bb8a761a2d12b97d"
+        ],
+        "note": "五份旧作业仅静态抽读要求和源码，站内另写例子；不是本期作业清单。"
+      },
+      "textbook": {
+        "status": "待补",
+        "ids": [],
+        "note": "缺可核验的本期教材与版次。"
+      },
+      "exams": {
+        "status": "部分覆盖",
+        "ids": [
+          "93596308ba874ce5"
+        ],
+        "note": "一套旧卷的七张照片仅核题型，存在重叠，不复原原题及答卷。"
+      },
+      "labs": {
+        "status": "部分覆盖",
+        "ids": [
+          "be290e8e8fe94a0f"
+        ],
+        "note": "上机合集仅抽读六个 Java 源文件，不运行或公开学生工程。"
+      },
+      "notes": {
+        "status": "待补",
+        "ids": [],
+        "note": "暂无可核读的讲义、笔记或复习提纲。"
+      }
+    }
+  },
+  "computer-architecture": {
+    "title": "体系结构",
+    "subject_label": "计算机系统",
+    "hero_label": "ARCHITECTURE / 计算机系统",
+    "hero_subtitle": "两种替换策略，哪一步开始分岔？",
+    "subtitle": "在同一输入上逐次标出命中和换出，再比较流水、预约与中断的约束。",
+    "learning_hint": "在同一输入上逐次标出命中和换出，再比较流水、预约与中断的约束。",
+    "visual_theme": "mature",
+    "resources": {
+      "slides": {
+        "status": "待补",
+        "ids": [],
+        "note": "尚无可核验的本课程教师 PPT。"
+      },
+      "homework": {
+        "status": "待补",
+        "ids": [],
+        "note": "尚未确认教师布置的作业或课后习题清单，本站练习另列。"
+      },
+      "textbook": {
+        "status": "待补",
+        "ids": [],
+        "note": "缺可核验的本期教材与版次。"
+      },
+      "exams": {
+        "status": "部分覆盖",
+        "ids": [
+          "057e6c7d595a51d0"
+        ],
+        "note": "两张照片是同一单页试卷的左右部分，只用于核对主题，没有评分答案。"
+      },
+      "labs": {
+        "status": "部分覆盖",
+        "ids": [
+          "83b8e002b489bd60"
+        ],
+        "note": "两份工程静态核读缓存与编码主题，不运行归档程序，替换过程在站内重做。"
+      },
+      "notes": {
+        "status": "待补",
+        "ids": [],
+        "note": "暂无可核读的讲义、笔记或复习提纲。"
+      }
+    }
+  },
+  "uml": {
+    "title": "UML",
+    "subject_label": "软件工程",
+    "hero_label": "UML MODELING / 软件工程",
+    "hero_subtitle": "谁在什么时候可以确认，同一时段又能属于几个人？",
+    "subtitle": "分别用快照、消息和守卫检验模型，最后把同一条规则放回实例反查。",
+    "learning_hint": "分别用快照、消息和守卫检验模型，最后把同一条规则放回实例反查。",
+    "visual_theme": "mature",
+    "resources": {
+      "slides": {
+        "status": "部分覆盖",
+        "ids": [
+          "6d70a26d58df79ca"
+        ],
+        "note": "十二套旧课件抽读用例、状态、时序及部署等主题，未证明是本期授课范围。"
+      },
+      "homework": {
+        "status": "部分覆盖",
+        "ids": [
+          "23c2c127ed7718b1"
+        ],
+        "note": "核对三页状态图及九页类图练习题面，不采用答案图；状态练习跨包重复，不另计。"
+      },
+      "textbook": {
+        "status": "待补",
+        "ids": [],
+        "note": "缺可核验的本期教材与版次。"
+      },
+      "exams": {
+        "status": "待整理",
+        "ids": [
+          "23c2c127ed7718b1"
+        ],
+        "note": "混合包内有旧试卷条目，未查阅卷面，不能声称历年卷内容已整理。"
+      },
+      "labs": {
+        "status": "待补",
+        "ids": [],
+        "note": "尚无经核验的原始实验教案；本站工作台不算教师原件。"
+      },
+      "notes": {
+        "status": "待补",
+        "ids": [],
+        "note": "暂无可核读的讲义、笔记或复习提纲。"
+      }
+    },
+    "multi_category_sources": [
+      "23c2c127ed7718b1"
+    ]
+  },
+  "it-project-management": {
+    "title": "IT项目管理",
+    "subject_label": "工程管理",
+    "hero_label": "IT PROJECT MANAGEMENT / 工程管理",
+    "hero_subtitle": "同一个项目，为什么时间、金额、失败率要分三本账？",
+    "subtitle": "画出支路依赖，按已完成工作比较成本，再检查分母和上线停止条件。",
+    "learning_hint": "画出支路依赖，按已完成工作比较成本，再检查分母和上线停止条件。",
+    "visual_theme": "mature",
+    "resources": {
+      "slides": {
+        "status": "部分覆盖",
+        "ids": [
+          "05253c0040f689b8"
+        ],
+        "note": "23个文件成员中抽读六份 PPT 的依赖、挣值、风险等章节；不视作本期完整课件。"
+      },
+      "homework": {
+        "status": "待补",
+        "ids": [],
+        "note": "尚未确认教师布置的作业或课后习题清单，本站练习另列。"
+      },
+      "textbook": {
+        "status": "待补",
+        "ids": [],
+        "note": "缺可核验的本期教材与版次。"
+      },
+      "exams": {
+        "status": "待整理",
+        "ids": [
+          "00cd0129c38aba1e",
+          "3118607a3749c0b3"
+        ],
+        "note": "一份仅检查四个术语是否出现，一份仅核容器与图像类型；两者均不据以认定考点或复原卷面。"
+      },
+      "labs": {
+        "status": "待补",
+        "ids": [],
+        "note": "尚无经核验的原始实验教案；本站工作台不算教师原件。"
+      },
+      "notes": {
+        "status": "部分覆盖",
+        "ids": [
+          "52408e4f6ab03529",
+          "566406c17bf2b97e"
+        ],
+        "note": "抽读混合包的复习文档及17页知识总结中的部分页；旧知识地图不等于现行口径。"
+      }
+    }
+  },
+  "experimental-data-analysis": {
+    "title": "实验数据处理",
+    "subject_label": "测量与统计",
+    "hero_label": "EXPERIMENTAL DATA / 测量与统计",
+    "hero_subtitle": "平均效果都是零，两种纸真的都没变化吗？",
+    "subtitle": "先记录单位与重复条件，再计算分散，看拟合和因素交互何时失效。",
+    "learning_hint": "先记录单位与重复条件，再计算分散，看拟合和因素交互何时失效。",
+    "visual_theme": "mature",
+    "resources": {
+      "slides": {
+        "status": "待补",
+        "ids": [],
+        "note": "尚无可核验的本课程教师 PPT。"
+      },
+      "homework": {
+        "status": "待补",
+        "ids": [],
+        "note": "尚未确认教师布置的作业或课后习题清单，本站练习另列。"
+      },
+      "textbook": {
+        "status": "待补",
+        "ids": [],
+        "note": "缺可核验的本期教材与版次。"
+      },
+      "exams": {
+        "status": "部分覆盖",
+        "ids": [
+          "8b8900e9fb1ecaf4",
+          "0e85bd097d5fefcc",
+          "d28ed461caa5e0f7",
+          "96febd8554cdf6e8",
+          "dda5cd038938e465",
+          "eae31f44f7492558",
+          "6acb2697cd8adf33",
+          "894cd11cc65023a7",
+          "73ccea89403afb6c",
+          "19a10859325e97b0",
+          "d8c1e632e646b5e6",
+          "a97d4ee4683e401d",
+          "6f97e2844a2cc403",
+          "efded90f585061db"
+        ],
+        "note": "核对两份扫描卷和旧题、评分与演算资料，照片有重叠或不可辨处；不把它们凑成十四套卷，也不公开评分稿。"
+      },
+      "labs": {
+        "status": "部分覆盖",
+        "ids": [
+          "68d56894a4744886"
+        ],
+        "note": "仅静态检查十张计算示例工作表的公式及缓存值，不宣称这些数值是现场实测，不是实验手册。"
+      },
+      "notes": {
+        "status": "待补",
+        "ids": [],
+        "note": "暂无可核读的讲义、笔记或复习提纲。"
+      }
+    },
+    "display_names": {
+      "d28ed461caa5e0f7": "短行手写演算片段",
+      "96febd8554cdf6e8": "横置分组演算片段",
+      "dda5cd038938e465": "分组检验手写片段",
+      "eae31f44f7492558": "截幅公式片段",
+      "6acb2697cd8adf33": "分布与回归印刷题照片",
+      "894cd11cc65023a7": "演算表格照片",
+      "73ccea89403afb6c": "平均、方差与相关辨析题照片"
+    }
   }
 }
