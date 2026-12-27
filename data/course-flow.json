@@ -2547,5 +2547,272 @@
         "note": "问答式笔记和十一章提纲，不冒充教材、教师 PPT 或某一年的试卷。"
       }
     }
+  },
+  "college-physics": {
+    "title": "大学物理",
+    "subject_label": "大学物理",
+    "hero_label": "MOTION / 大学物理",
+    "hero_subtitle": "一辆车折返后，位移和路程还能相等吗？",
+    "subtitle": "一辆车折返后，位移和路程还能相等吗？",
+    "learning_hint": "一辆车折返后，位移和路程还能相等吗？",
+    "visual_theme": "mature",
+    "resources": {
+      "slides": {
+        "ids": [],
+        "status": "待补",
+        "note": "未见可核验的授课 PPT。"
+      },
+      "homework": {
+        "ids": [
+          "52508a7f5fb84946"
+        ],
+        "status": "部分覆盖",
+        "note": "只据可读习题和抽核页面整理，手写批注不作官方答案。"
+      },
+      "textbook": {
+        "ids": [
+          "f0330ea12a4faa9a",
+          "7e78e7bb8eed19eb"
+        ],
+        "status": "部分覆盖",
+        "note": "两册均为扫描本，按目录和代表页核对框架，没有整书转写。"
+      },
+      "exams": {
+        "ids": [
+          "c44f196534245156",
+          "d1775f2f0be892fb"
+        ],
+        "status": "部分覆盖",
+        "note": "包括物理上学期题型以及实验课卷，二者不混作理论课现行考试范围。"
+      },
+      "labs": {
+        "ids": [],
+        "status": "待补",
+        "note": "未见可核验的实验手册或实验记录。"
+      },
+      "notes": {
+        "ids": [],
+        "status": "待补",
+        "note": "未见可核验的独立讲义或复习提纲。"
+      }
+    },
+    "excluded_sources": {
+      "8478e3cd2614a6e8": "远端 PDF 损坏，不能作为知识依据。"
+    },
+    "exclusion_label": "不可用来源"
+  },
+  "complex-analysis": {
+    "title": "复变函数",
+    "subject_label": "复变函数",
+    "hero_label": "COMPLEX PLANE / 复变函数",
+    "hero_subtitle": "一个数连乘四次 i，为什么回到出发点？",
+    "subtitle": "一个数连乘四次 i，为什么回到出发点？",
+    "learning_hint": "一个数连乘四次 i，为什么回到出发点？",
+    "visual_theme": "mature",
+    "resources": {
+      "slides": {
+        "ids": [],
+        "status": "待补",
+        "note": "未见可核验的授课 PPT。"
+      },
+      "homework": {
+        "ids": [
+          "8f04e6a50fe57ee6",
+          "92d1e63fa6a801ee"
+        ],
+        "status": "部分覆盖",
+        "note": "两份习题解答各有未识别页；用于解法核对，不冒充本期布置的作业。"
+      },
+      "textbook": {
+        "ids": [
+          "79992e5464fdd171"
+        ],
+        "status": "部分覆盖",
+        "note": "484 页扫描本仅 OCR 六页并人工核对框架，不声称通读。"
+      },
+      "exams": {
+        "ids": [
+          "16423ba1d3ade433",
+          "1db990e74adb91e7",
+          "20365222fadf4ebf",
+          "72ed000b6019b214"
+        ],
+        "status": "部分覆盖",
+        "note": "旧卷可辨题型用于对照。扫描卷的乱码不当清晰题干，数理方程不冒充复变主线。"
+      },
+      "labs": {
+        "ids": [],
+        "status": "待补",
+        "note": "未见可核验的实验手册或实验记录。"
+      },
+      "notes": {
+        "ids": [],
+        "status": "待补",
+        "note": "未见可核验的独立讲义或复习提纲。"
+      }
+    }
+  },
+  "engineering-drawing": {
+    "title": "工图",
+    "subject_label": "工图",
+    "hero_label": "ORTHOGRAPHIC VIEWS / 工图",
+    "hero_subtitle": "正面轮廓没变，这个零件就没变吗？",
+    "subtitle": "正面轮廓没变，这个零件就没变吗？",
+    "learning_hint": "正面轮廓没变，这个零件就没变吗？",
+    "visual_theme": "mature",
+    "resources": {
+      "slides": {
+        "ids": [
+          "c582391d15036fe5",
+          "70d7ea6303cac03c",
+          "2e51b5a602f50c13",
+          "2255c50ee71df0f4",
+          "0e8bbef131141b36",
+          "def7024cb6ea8151",
+          "737362e8815eb07a",
+          "38b1fb4f5e2899ec",
+          "80e062d5f6fa4341",
+          "a4d229ff812745ef",
+          "e1b4f3e45ec59ffa"
+        ],
+        "status": "部分覆盖",
+        "note": "投影、基本体、截切等教学课件均有核验说明；压缩包与独立课件存在重复，不叠算成不同授课内容。"
+      },
+      "homework": {
+        "ids": [
+          "44893985a4c538ae"
+        ],
+        "status": "部分覆盖",
+        "note": "212 页习题解答为图为主，仅核对类型；不把无法可靠辨认的图内文字写成标准答案。"
+      },
+      "textbook": {
+        "ids": [],
+        "status": "待补",
+        "note": "未见可核验的教材正本。"
+      },
+      "exams": {
+        "ids": [],
+        "status": "待补",
+        "note": "未见可核验的正式历年卷。"
+      },
+      "labs": {
+        "ids": [],
+        "status": "待补",
+        "note": "未见可核验的实验手册或实验记录。"
+      },
+      "notes": {
+        "ids": [],
+        "status": "待补",
+        "note": "未见可核验的独立讲义或复习提纲。"
+      }
+    }
+  },
+  "signals-and-systems": {
+    "title": "信号与系统",
+    "subject_label": "信号与系统",
+    "hero_label": "CONVOLUTION / 信号与系统",
+    "hero_subtitle": "一串脉冲经过系统，哪几拍会叠在一起？",
+    "subtitle": "一串脉冲经过系统，哪几拍会叠在一起？",
+    "learning_hint": "一串脉冲经过系统，哪几拍会叠在一起？",
+    "visual_theme": "mature",
+    "resources": {
+      "slides": {
+        "ids": [],
+        "status": "待补",
+        "note": "未见可核验的授课 PPT。"
+      },
+      "homework": {
+        "ids": [
+          "4364d818d3bfbced"
+        ],
+        "status": "部分覆盖",
+        "note": "第一至六章的课后习题答案用作解法核对，并非本学期作业通知。"
+      },
+      "textbook": {
+        "ids": [],
+        "status": "待补",
+        "note": "未见可核验的教材正本。"
+      },
+      "exams": {
+        "ids": [
+          "a1dc9392bc1ba63c",
+          "97578625a525b667",
+          "3450f774477a11b4",
+          "32134a725ab7bee0",
+          "be1c9ff2b59b96d2",
+          "30a3378c33889e00",
+          "935dbeeba4e707a5",
+          "fcc8c12b0dbe328c"
+        ],
+        "status": "部分覆盖",
+        "note": "多年度旧卷与合集存在重复；OCR 不清的材料只对照题型，不据此补写具体答案。"
+      },
+      "labs": {
+        "ids": [
+          "936f15d7bac7893a"
+        ],
+        "status": "部分覆盖",
+        "note": "六个 MATLAB 实验的记录用于选题；本站实验为原创，不转载实验报告。"
+      },
+      "notes": {
+        "ids": [
+          "28a22e1fd49f0020"
+        ],
+        "status": "部分覆盖",
+        "note": "七章复习提纲支撑课程范围，未宣称是现行考试大纲。"
+      }
+    },
+    "display_names": {
+      "a1dc9392bc1ba63c": "2007–2008 A 卷",
+      "97578625a525b667": "2007–2008 B 卷",
+      "3450f774477a11b4": "2016–2017 A 卷",
+      "32134a725ab7bee0": "2017–2018 扫描卷",
+      "30a3378c33889e00": "2018–2019 试卷 PDF"
+    }
+  },
+  "engineering-mathematics": {
+    "title": "工程数学",
+    "subject_label": "工程数学",
+    "hero_label": "SIGNED AREA / 工程数学",
+    "hero_subtitle": "一张方格纸被剪斜了，面积一定变小吗？",
+    "subtitle": "一张方格纸被剪斜了，面积一定变小吗？",
+    "learning_hint": "一张方格纸被剪斜了，面积一定变小吗？",
+    "visual_theme": "mature",
+    "resources": {
+      "slides": {
+        "ids": [],
+        "status": "待补",
+        "note": "未见可核验的授课 PPT。"
+      },
+      "homework": {
+        "ids": [],
+        "status": "待补",
+        "note": "未见可核验的教师布置的作业或课后题。"
+      },
+      "textbook": {
+        "ids": [],
+        "status": "待补",
+        "note": "未见可核验的教材正本。"
+      },
+      "exams": {
+        "ids": [
+          "23428e59ce6fcdc6",
+          "451aeaec70a4da48",
+          "f3976369b14e0ad1"
+        ],
+        "status": "部分覆盖",
+        "note": "一份文本卷和两份识别有缺损的扫描资料；只据可辨内容建模，不复原不清楚的题干。"
+      },
+      "labs": {
+        "ids": [],
+        "status": "待补",
+        "note": "未见可核验的实验手册或实验记录。"
+      },
+      "notes": {
+        "ids": [],
+        "status": "待补",
+        "note": "未见可核验的独立讲义或复习提纲。"
+      }
+    }
   }
 }

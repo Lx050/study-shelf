@@ -12,7 +12,8 @@ from wave6_art import ART as ART6
 from wave7_art import ART as ART7
 from wave8_art import ART as ART8
 from wave9_art import ART as ART9
-ART={**ART1,**ART2,**ART3,**ART4,**ART5,**ART6,**ART7,**ART8,**ART9}
+from wave10_art import ART as ART10
+ART={**ART1,**ART2,**ART3,**ART4,**ART5,**ART6,**ART7,**ART8,**ART9,**ART10}
 
 SLUGS=tuple(ART)
 
@@ -37,7 +38,7 @@ class CourseDesign:
             ('动手演算与资料',[('演','互动工作台',lab['title'].split('：')[0],lab['href'],'green'),('6h','系统计划','6 小时与 10 小时路线','guide.html#six_hour','blue'),(str(len(s["source_review"])),'资料与出处','六类覆盖与缺项登记','#resources','neutral')])]
         hero,icon,_=ART[self.slug]
         markup=make_portal(course,cfg,hero,icon,groups)
-        if self.slug in ART3 or self.slug in ART4 or self.slug in ART5 or self.slug in ART6 or self.slug in ART7 or self.slug in ART8 or self.slug in ART9:
+        if self.slug in ART3 or self.slug in ART4 or self.slug in ART5 or self.slug in ART6 or self.slug in ART7 or self.slug in ART8 or self.slug in ART9 or self.slug in ART10:
             # Give diagrams their own reading space on small screens.
             markup=markup.replace('class="mc-hero"','class="mc-hero mc-illustrated"',1).replace('</head>','<link rel="stylesheet" href="../../assets/course-illustrated.css?v=1"></head>',1)
         return markup
