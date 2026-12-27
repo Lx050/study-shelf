@@ -30,7 +30,7 @@
  if(resume&&state.pos){try{const u=new URL(state.pos.href);if(permitted(u)&&!u.pathname.endsWith('/index.html')){resume.href=u.href;resume.hidden=false}}catch(_){}}
  markActive();window.addEventListener('hashchange',()=>{
    markActive();const id=location.hash.slice(1);
-   if(by(id)){anchor(id);if(/^(m\d+|(?:q|co)\d+|example-m\d+)$/.test(id))pos(id)}
+   if(by(id)){anchor(id);if(/^(m\d+|example-m\d+)$/.test(id)||by(id)?.classList.contains('sf-question'))pos(id)}
  });
  function anchor(id,mode='instant'){let target=by(id);if(!target)return;for(let p=target.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;if(target.tagName==='DETAILS')target.open=true;target.scrollIntoView({block:'start',behavior:mode})}
  function snapshot(title){
@@ -109,7 +109,7 @@
       if(contextLink(u.href,title))e.preventDefault();
    }
  });
- if(location.hash&&!back){const id=location.hash.slice(1);const target=by(id);if(target&&!target.hidden){setTimeout(()=>anchor(id),70);if(/^(m\d+|(?:q|co)\d+|example-m\d+)$/.test(id))pos(id)}}
+ if(location.hash&&!back){const id=location.hash.slice(1);const target=by(id);if(target&&!target.hidden){setTimeout(()=>anchor(id),70);if(/^(m\d+|example-m\d+)$/.test(id)||by(id)?.classList.contains('sf-question'))pos(id)}}
  // The old lab retains its interactive state while a student visits an explanation.
  if(currentName()==='guide.html')for(const el of qsa('.study-module')){
    const add=()=>pos(el.id);

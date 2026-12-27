@@ -3,7 +3,9 @@ Subject-specific content and SVGs are in wave1_art; category evidence is in cour
 """
 from course_flow import e, configurations
 from mature_course_design import navigation as make_nav, portal as make_portal, reader_layout, question_layout
-from wave1_art import ART
+from wave1_art import ART as ART1
+from wave2_art import ART as ART2
+ART={**ART1,**ART2}
 
 SLUGS=tuple(ART)
 
