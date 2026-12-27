@@ -1,0 +1,53 @@
+/* Course Shelf: persistent navigation always has one meaning. No-JS readers retain their native navigation. */
+.ss-old-chrome,.ss-old-surface{display:none!important}
+#shelf-course-bar{display:block;position:sticky;inset-block-start:0;z-index:40;isolation:isolate;margin:0;padding:0;width:100%;max-width:none;background:#fbfcf8;color:#192f29;border:0;border-bottom:1px solid #d2ddd5;text-align:left;font:500 14px/1.35 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;box-shadow:0 1px 5px #18372b08}
+#shelf-course-bar *,#ss-panel *,#ss-hero-actions *{box-sizing:border-box}
+#shelf-course-bar a,#shelf-course-bar button{color:inherit;text-decoration:none;font:inherit;letter-spacing:normal}
+#shelf-course-bar .ss-row,#shelf-course-bar .ss-primary-links{display:flex;align-items:center;max-width:1140px;margin:0 auto;padding:0 clamp(12px,3.2vw,36px);position:static;border:0;box-shadow:none;transform:none;width:100%;background:transparent}
+#shelf-course-bar .ss-row{gap:10px;min-height:53px}
+#shelf-course-bar .ss-brand{display:flex;align-items:center;gap:8px;margin:0 auto 0 0;min-width:0;font-weight:760;color:#173e32;line-height:1.2}
+#shelf-course-bar .ss-brand>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#shelf-course-bar .ss-mark{width:30px;height:30px;border-radius:9px;display:grid;place-content:center;background:#165c49;color:#faf6df;font:700 14px/1 system-ui;flex:none}
+#shelf-course-bar .ss-mark svg{display:block;width:30px;height:30px}
+#shelf-course-bar .ss-tools{display:flex;gap:3px;margin:0;align-items:center;flex:none}
+#shelf-course-bar .ss-tools>*{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:44px;padding:0 7px;margin:0;border:0;background:transparent;color:#305646;border-radius:6px;cursor:pointer;white-space:nowrap;font-weight:600}
+#shelf-course-bar .ss-tools svg{width:16px;height:16px;flex:none}
+#shelf-course-bar .ss-tools>*:hover,#shelf-course-bar .ss-tools>*:focus-visible,#shelf-course-bar .ss-tools>[aria-expanded=true]{background:#e5eee7;color:#133e31}
+#shelf-course-bar .ss-track{border-top:1px solid #e8ede5}
+#shelf-course-bar .ss-primary-links{gap:18px;overflow-x:auto;scrollbar-width:none;white-space:nowrap;min-height:39px;justify-content:flex-start;flex-wrap:nowrap}
+#shelf-course-bar .ss-primary-links a{display:inline-flex;align-items:center;position:relative;min-height:39px;flex:none;color:#53655a;margin:0;padding:0 1px;border:0;background:none;border-radius:0;font-weight:575}
+#shelf-course-bar .ss-primary-links a[aria-current]{color:#125a44;font-weight:750}
+#shelf-course-bar .ss-primary-links a[aria-current]::after{content:"";height:2px;position:absolute;left:0;right:0;bottom:0;background:#246a52;border-radius:2px}
+#shelf-course-bar .ss-primary-links a:last-child{color:#844c30}
+#shelf-course-bar :focus-visible,#ss-panel :focus-visible,#ss-hero-actions :focus-visible{outline:3px solid #b66f24;outline-offset:-2px}
+#ss-panel{position:fixed;inset:0;margin:auto;max-width:min(550px,94vw);width:550px;max-height:min(74dvh,640px);border:1px solid #cbd8cd;border-radius:18px;background:#fcfcf7;color:#1c352b;padding:0;box-shadow:0 18px 80px #09221e50;font:500 15px/1.5 system-ui,"PingFang SC",sans-serif;text-align:left;z-index:999;overflow:auto}
+#ss-panel::backdrop{background:#122c254f}
+#ss-panel:not([open]){display:none!important}
+#ss-panel .ssp-head{padding:16px 18px 8px;display:flex;align-items:center;gap:10px}#ss-panel .ssp-head strong{margin-right:auto;font-size:20px}#ss-panel .ssp-head button{background:transparent;border:1px solid #bfcfc4;border-radius:20px;color:#355849;padding:5px 13px;min-height:38px;cursor:pointer}
+#ss-panel .ssp-meta{padding:0 20px 10px;color:#5a6d61;font-size:13px}
+#ss-panel input{display:block;width:calc(100% - 36px);margin:0 18px 8px;padding:10px 13px;min-height:43px;font:inherit;color:#153c30;background:white;border:1px solid #9eb7a6;border-radius:9px}
+#ss-panel input[hidden]{display:none}
+#ss-panel .ssp-list{display:grid;padding:4px 18px 15px;gap:0}#ss-panel .ssp-list a,#ss-panel .ssp-list button{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;border:0;border-top:1px solid #dfe7dc;background:transparent;color:#204938;text-align:left;text-decoration:none;font:inherit;padding:8px 4px;cursor:pointer;line-height:1.4}#ss-panel .ssp-list a:hover,#ss-panel .ssp-list button:hover{background:#eaf1e8}#ss-panel .ssp-list small{color:#6a776b;white-space:nowrap;font-size:11px}
+.ss-home-hero{position:relative;box-sizing:border-box}
+#ss-hero-actions{position:relative;z-index:1;display:flex;gap:9px;flex-wrap:wrap;align-items:stretch;margin-top:16px;max-width:100%}
+#ss-hero-actions a{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;border-radius:8px;padding:8px 16px;margin:0;line-height:1.3;font:700 14px/1.4 system-ui,"PingFang SC",sans-serif;text-decoration:none;box-shadow:none;white-space:nowrap;max-width:100%;letter-spacing:0}
+#ss-hero-actions a:first-child{background:#f7f6df;color:#153b2d;border:1px solid #e5e7c9}
+#ss-hero-actions a:last-child{background:#164d3f;color:white;border:1px solid #80aa98}
+body.ss-has-course-bar{--top:93px;--head:93px}
+body.ss-has-course-bar :is(.sf-return,.cn-return-strip){top:94px}
+body.ss-has-course-bar :where(main [id],article[id]){scroll-margin-top:104px}
+@media(max-width:650px){#shelf-course-bar .ss-row{gap:5px;min-height:48px}#shelf-course-bar .ss-tools>*{font-size:12px;padding:0 4px}#shelf-course-bar .ss-tools svg{width:14px;height:14px}#shelf-course-bar .ss-brand{font-size:15px;gap:6px}#shelf-course-bar .ss-primary-links{gap:0;justify-content:space-between;font-size:13px}#shelf-course-bar .ss-primary-links a{min-height:39px}#shelf-course-bar .ss-mark,#shelf-course-bar .ss-mark svg{width:27px;height:27px}
+.ss-home-hero{min-height:202px!important;padding:21px 18px!important;border-radius:15px!important;isolation:isolate}.ss-home-hero h1{font-size:clamp(26px,7.2vw,35px)!important;line-height:1.19!important;margin:.36em 0 .3em!important;letter-spacing:-.035em!important}.ss-home-hero :is(.door-copy,.heroCopy,.mc-hero-copy){padding:0!important}.ss-home-hero .ss-original-copy{position:relative;z-index:1;min-width:0}#ss-hero-actions{gap:7px;margin-top:13px}#ss-hero-actions a{padding:8px 11px;font-size:13px;min-height:41px}
+body.ss-has-course-bar{--top:89px;--head:89px}body.ss-has-course-bar :is(.sf-return,.cn-return-strip){top:89px}}
+@media(max-width:355px){#shelf-course-bar .ss-row,#shelf-course-bar .ss-primary-links{padding-inline:9px}#shelf-course-bar .ss-tools>*{gap:2px;padding-inline:3px}#shelf-course-bar .ss-brand{font-size:14px}#shelf-course-bar .ss-primary-links{font-size:12px}}
+@media print{#shelf-course-bar,#ss-panel,#ss-hero-actions{display:none!important}}
+@media(max-width:650px){.ss-home-hero .ss-original-copy{max-width:100%!important}.ss-home-hero .ss-original-copy :is(.hero-label,.mc-eyebrow,.door-label,.edition){font-size:11px!important;line-height:1.35!important}}
+#ss-learning-path{max-width:none;box-sizing:border-box;margin:12px 0 21px;padding:12px 15px 10px;background:#edf3eb;border:1px solid #d7e3d8;border-radius:11px;color:#234536;font:500 13px/1.4 system-ui,"PingFang SC",sans-serif;}
+#ss-learning-path strong{display:block;font-size:13px;font-weight:750;margin:0 0 3px;color:#1d4332}
+#ss-learning-path .ss-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#ss-learning-path .ss-steps a{display:flex;gap:6px;align-items:center;min-height:40px;padding:4px 0;font:650 13px/1.35 system-ui,"PingFang SC",sans-serif;color:#315341;text-decoration:none;border:0;background:none}
+#ss-learning-path .ss-steps b{border:1px solid #b8cdbc;background:#f9fcf6;border-radius:50%;width:20px;height:20px;display:grid;place-items:center;font:600 11px system-ui;color:#3d6751;flex:none}
+#ss-learning-path .ss-steps a:hover span{text-decoration:underline}
+@media(max-width:650px){.ss-pre-hero{display:none!important}.ss-home-body main:has(.ss-home-hero),.ss-home-body article:has(.ss-home-hero){padding-top:12px!important}
+#ss-learning-path{margin:10px 0 17px;padding:9px 11px 4px}#ss-learning-path .ss-steps a{white-space:nowrap;font-size:12px;gap:4px}}
+body.ss-has-course-bar .study-question label{overflow-wrap:anywhere}

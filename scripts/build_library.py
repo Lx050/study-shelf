@@ -504,6 +504,11 @@ def build(sitemap, selected):
         outputs[folder / 'guide.html'] = guide(course)
         outputs[folder / 'practice.html'] = practice(course)
         outputs[folder / 'index.html'] = index_redirect(course)
+    from course_chrome import inject
+    eligible_courses = {course['slug'] for course in courses if course.get('study')} | set(manual)
+    for path, src in list(outputs.items()):
+        if path.suffix == '.html' and path.parent.name in eligible_courses:
+            outputs[path] = inject(path.parent.name, src, True)
     outputs.update(build_index(courses, manual, selected, manifest, relative_folder))
     outputs[ROOT / 'library-sources.html'] = sources_page(
         courses, len(manual), len(paths), manifest['source_file_entries'])
