@@ -19,7 +19,7 @@ class IncrementalBuild(unittest.TestCase):
         for item in ('index.html', 'catalog.js', 'library-sources.html', 'scripts', 'data/manual',
                      'data/nwu-sitemap.xml', 'data/subjects.json', 'data/library-manifest.json', 'data/course-flow.json',
                      'data/course-materials/management.json', 'courses/management',
-                     'assets/search/business.js', 'assets/library.js', 'assets/library.css',
+                     'assets/course-chrome.js', 'assets/search/business.js', 'assets/library.js', 'assets/library.css',
                      'assets/shelf.js', 'assets/shelf.css', 'assets/course-art.js', 'assets/favicon.svg'):
             src, dst = ROOT / item, self.work / item
             dst.parent.mkdir(parents=True, exist_ok=True)
