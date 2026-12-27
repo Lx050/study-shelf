@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "values": "select values are zero-based indices, case/answer selectors use data-case/data-answer",
+  "shared": {"cases":"#controls button","answers":"fieldset button","readings":"#lab-readings","correctFeedback":"判断正确","wrongFeedback":"再想一步","retention":["#lab-readings","#lab-answer","fieldset button[aria-pressed=true]"],"presetCorrectAnswerIndices":[0,1,2]},
+  "labs": {
+    "advanced-operating-systems": {
+      "presetReadings":["缺页 1 次，命中 0 次","缺页 3 次，命中 1 次","换出页 1"],
+      "setup":[{"click":"[data-case='2']"},{"select":"#lab-policy","value":"1"}],"expectedReadings":["换出页 2","1 / 2 / 3 → 1 / 4 / 3","缺页 4 次，命中 1 次"],"correctAnswer":"[data-answer='2']","further":[{"select":"#lab-step","value":"5"},{"readingsContain":"缺页 4 次，命中 2 次"},{"select":"#lab-policy","value":"0"},{"readingsContain":"缺页 5 次，命中 1 次"}]
+    },
+    "computer-basics": {
+      "presetReadings":["00000001","01010101","10000000"],
+      "setup":[{"click":"[data-case='1']"},{"click":"[data-bit='7']"}],"expectedReadings":["11010101","128 + 64 + 16 + 4 + 1","213（范围 0 至 255）"],"correctAnswer":"[data-answer='0']","further":[{"click":"[data-bit='0']"},{"readingsContain":"11010100"},{"readingsContain":"212（范围 0 至 255）"}]
+    },
+    "graduation-thesis": {
+      "presetReadings":["没有对照","难度未匹配","通过总数净增 6"],
+      "setup":[{"click":"[data-case='1']"},{"select":"#lab-design","value":"2"}],"expectedReadings":["图片压缩","同一批 24 张","关闭：13/24；开启：19/24","不能说每个样本都受益"],"correctAnswer":"[data-answer='2']","further":[{"select":"#lab-design","value":"0"},{"readingsContain":"开启：19/24 张达到预设画质门槛"}]
+    },
+    "microcomputer-interface": {
+      "presetReadings":["12340H + 0010H = 12350H","12350H + 0000H = 12350H","20000H + 0002H = 20002H"],
+      "setup":[{"click":"[data-case='0']"},{"select":"#lab-offset","value":"3"}],"expectedReadings":["1234:0120","12340H + 0120H = 12460H"],"correctAnswer":"[data-answer='1']","further":[{"select":"#lab-segment","value":"1"},{"readingsContain":"10010H + 0120H = 10130H"}]
+    },
+    "web-development": {
+      "presetReadings":["140 px","132 px","248 px"],
+      "setup":[{"click":"[data-case='2']"},{"select":"#lab-box-sizing","value":"1"}],"expectedReadings":["border-box；width: 200px","2 × (20 + 4) = 48 px","152 px","200 px"],"correctAnswer":"[data-answer='0']","further":[{"select":"#lab-padding","value":"0"},{"readingsContain":"2 × (8 + 4) = 24 px"},{"readingsContain":"176 px"}]
+    }
+  }
+}

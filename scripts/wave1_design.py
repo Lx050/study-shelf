@@ -15,7 +15,8 @@ from wave9_art import ART as ART9
 from wave10_art import ART as ART10
 from wave11_art import ART as ART11
 from wave12_art import ART as ART12
-ART={**ART1,**ART2,**ART3,**ART4,**ART5,**ART6,**ART7,**ART8,**ART9,**ART10,**ART11,**ART12}
+from wave13_art import ART as ART13
+ART={**ART1,**ART2,**ART3,**ART4,**ART5,**ART6,**ART7,**ART8,**ART9,**ART10,**ART11,**ART12,**ART13}
 
 SLUGS=tuple(ART)
 
@@ -31,6 +32,10 @@ class CourseDesign:
             historical=('卷','历年卷待整理','目录有条目，未核读卷面','#resources','amber')
         elif cfg['resources']['exams']['ids']:
             historical=('卷','历年题型依据','已核对旧卷，未复原原题','#resources','amber')
+        elif self.slug=='graduation-thesis':
+            historical=('研','历史规范与表格','练习不是考试，执行要求以当年文件为准','#resources','amber')
+        elif self.slug=='web-development':
+            historical=('源','工程，不是原卷','旧教学项目可核验；历年卷待补','#resources','amber')
         else:
             historical=('卷','历年卷待补','练习汇编不冒充历年卷','#resources','amber')
         reference=('ƒx','公式与术语',f'{len(s.get("formulas",[]))} 组公式 · {len(s.get("glossary",[]))} 个术语','guide.html#formulas','blue') if s.get('formulas') else ('Aa','术语速查',f'{len(s.get("glossary",[]))} 个术语 · 按定义辨析','guide.html#glossary','blue')
@@ -40,7 +45,7 @@ class CourseDesign:
             ('动手演算与资料',[('演','互动工作台',lab['title'].split('：')[0],lab['href'],'green'),('6h','系统计划','6 小时与 10 小时路线','guide.html#six_hour','blue'),(str(len(s["source_review"])),'资料与出处','六类覆盖与缺项登记','#resources','neutral')])]
         hero,icon,_=ART[self.slug]
         markup=make_portal(course,cfg,hero,icon,groups)
-        if self.slug in ART3 or self.slug in ART4 or self.slug in ART5 or self.slug in ART6 or self.slug in ART7 or self.slug in ART8 or self.slug in ART9 or self.slug in ART10 or self.slug in ART11 or self.slug in ART12:
+        if self.slug in ART3 or self.slug in ART4 or self.slug in ART5 or self.slug in ART6 or self.slug in ART7 or self.slug in ART8 or self.slug in ART9 or self.slug in ART10 or self.slug in ART11 or self.slug in ART12 or self.slug in ART13:
             # Give diagrams their own reading space on small screens.
             markup=markup.replace('class="mc-hero"','class="mc-hero mc-illustrated"',1).replace('</head>','<link rel="stylesheet" href="../../assets/course-illustrated.css?v=1"></head>',1)
         return markup
@@ -65,4 +70,7 @@ class CourseDesign:
         else: note+='尚无可标为历年卷面改编的题；所有题目仍可正常学习，历史资料范围见来源说明。'
         if not nh:
             content=content.replace('<option value="history">历年题型改编</option>','')
+        if self.slug in ART13:
+            # Keep long, unspaced formulas or code intact and legible at 320 px.
+            content=content.replace('<section class="practice-list">','<section class="practice-list" style="overflow-wrap:anywhere">',1)
         return question_layout(content,note)

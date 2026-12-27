@@ -3307,5 +3307,257 @@
         "note": "期中要点与复习提纲；有机化学资料属于补充边界，不等于普通化学全部考试内容。"
       }
     }
+  },
+  "advanced-operating-systems": {
+    "title": "高级操作系统",
+    "subject_label": "计算机与软件",
+    "visual_theme": "mature",
+    "hero_label": "PAGE REPLACEMENT / 计算机与软件",
+    "hero_subtitle": "从空页框逐次读页号，分清缺页、命中和淘汰，再对照同一次访问下的 FIFO 与 LRU。",
+    "subtitle": "从空页框逐次读页号，分清缺页、命中和淘汰，再对照同一次访问下的 FIFO 与 LRU。",
+    "learning_hint": "先预测一次，再改变一个条件，用图和读数检查自己的判断。",
+    "resources": {
+      "slides": {
+        "ids": [],
+        "status": "待补",
+        "note": "无可核实的任课教师 PPT。"
+      },
+      "homework": {
+        "ids": [],
+        "status": "待补",
+        "note": "未见可核实的独立作业或课后习题原件。"
+      },
+      "textbook": {
+        "ids": [],
+        "status": "待补",
+        "note": "未见可核实的教材或配套教材。"
+      },
+      "exams": {
+        "ids": [
+          "28be723f165ddb21"
+        ],
+        "status": "部分覆盖",
+        "note": "一张扫描卷面，含简答和综合题；未标年份，也没有官方标准答案。适合练题型，不据此推断本期范围。"
+      },
+      "labs": {
+        "ids": [],
+        "status": "待补",
+        "note": "无可核实的课程实验手册。站内互动是原创教学示例。"
+      },
+      "notes": {
+        "ids": [],
+        "status": "待补",
+        "note": "未见可核实的独立讲义或复习提纲。"
+      }
+    }
+  },
+  "computer-basics": {
+    "title": "计算机基础",
+    "subject_label": "计算机与软件",
+    "visual_theme": "mature",
+    "hero_label": "UNSIGNED BYTE / 计算机与软件",
+    "hero_subtitle": "每个开关对应一个二进制位。先找右端的个位，再把值为 1 的位权相加。这里只按无符号数解释。",
+    "subtitle": "每个开关对应一个二进制位。先找右端的个位，再把值为 1 的位权相加。这里只按无符号数解释。",
+    "learning_hint": "先预测一次，再改变一个条件，用图和读数检查自己的判断。",
+    "resources": {
+      "slides": {
+        "ids": [],
+        "status": "待补",
+        "note": "无可核实的任课教师 PPT。"
+      },
+      "homework": {
+        "ids": [
+          "9935a60e7f4e7f4c",
+          "c8ad1e13073fb886",
+          "4ce892658b0a6ead",
+          "7ae48f88bcb5dd0d"
+        ],
+        "status": "部分覆盖",
+        "note": "C 语言第二至四章练习及 VB 习题答案支持局部题型；非本学期教师布置的作业单。"
+      },
+      "textbook": {
+        "ids": [],
+        "status": "待补",
+        "note": "未见可核实的教材或配套教材。"
+      },
+      "exams": {
+        "ids": [
+          "05042ef1c4b712ee"
+        ],
+        "status": "部分覆盖",
+        "note": "仅有 2013 级 C 语言旧卷可作程序题参考，不能把它当作整门计算机基础的期末卷。"
+      },
+      "labs": {
+        "ids": [],
+        "status": "待补",
+        "note": "无可核实的课程实验手册。站内互动是原创教学示例。"
+      },
+      "notes": {
+        "ids": [
+          "b6c56062909553a4",
+          "1dbbc4051a9687f9",
+          "9672c0d4b215e531",
+          "293fcfe071517d7b",
+          "eac172159f87a315"
+        ],
+        "status": "部分覆盖",
+        "note": "复习提纲、数据库讲课记录和 C 语言环境入门；第一章名为课后习题，实际讲创建工程。"
+      }
+    },
+    "display_names": {
+      "05042ef1c4b712ee": "2013 级 C 语言期末试题（旧卷）"
+    }
+  },
+  "graduation-thesis": {
+    "title": "毕业论文（设计）",
+    "subject_label": "通识与写作",
+    "visual_theme": "mature",
+    "hero_label": "EVIDENCE AND CLAIM / 通识与写作",
+    "hero_subtitle": "用一项虚构的任务完成记录练习区分描述、比较与因果。历史文件不是本届规定；本届具体要求尚未核实。",
+    "subtitle": "用一项虚构的任务完成记录练习区分描述、比较与因果。历史文件不是本届规定；本届具体要求尚未核实。",
+    "learning_hint": "先预测一次，再改变一个条件，用图和读数检查自己的判断。",
+    "resources": {
+      "slides": {
+        "ids": [],
+        "status": "待补",
+        "note": "无可核实的任课教师 PPT。"
+      },
+      "homework": {
+        "ids": [],
+        "status": "待补",
+        "note": "未见可核实的独立作业或课后习题原件。"
+      },
+      "textbook": {
+        "ids": [],
+        "status": "待补",
+        "note": "未见可核实的教材或配套教材。"
+      },
+      "exams": {
+        "ids": [],
+        "status": "待补",
+        "note": "这是论文实践环节，没有可核实的课程试卷；站内自测用于练判断，不是毕业要求。"
+      },
+      "labs": {
+        "ids": [
+          "9fb9302f7144ca48",
+          "a243791934649071"
+        ],
+        "status": "部分覆盖",
+        "note": "历史封面及开题、答辩等表格，是论文实践用模板，不是科学实验手册，也不代表今年仍在使用。"
+      },
+      "notes": {
+        "ids": [
+          "500b8510750dc437",
+          "efcc7f9a4b018bcb"
+        ],
+        "status": "部分覆盖",
+        "note": "旧管理与写作规范及学院历史检测文件。管理办法已于 2023 年 1 月 5 日到期，办理事务应核对本年度正式文件。"
+      }
+    }
+  },
+  "microcomputer-interface": {
+    "title": "微机原理与接口技术",
+    "subject_label": "电子信息",
+    "visual_theme": "mature",
+    "hero_label": "SEGMENT AND OFFSET / 电子信息",
+    "hero_subtitle": "把 8086 的段值左移 4 位得到段基址，再加段内偏移。对照两种写法访问的物理位置。",
+    "subtitle": "把 8086 的段值左移 4 位得到段基址，再加段内偏移。对照两种写法访问的物理位置。",
+    "learning_hint": "先预测一次，再改变一个条件，用图和读数检查自己的判断。",
+    "resources": {
+      "slides": {
+        "ids": [
+          "84e81ec94768d740"
+        ],
+        "status": "部分覆盖",
+        "note": "课件包覆盖处理器、指令及多种接口芯片，未确认本学期任课教师或完整授课范围。"
+      },
+      "homework": {
+        "ids": [
+          "2049c2c26066cb28",
+          "8e834c6062e9d6fd"
+        ],
+        "status": "部分覆盖",
+        "note": "两份配套习题解答；未取得本学期作业清单。答案 PPT 是教辅，不冒充授课幻灯片。"
+      },
+      "textbook": {
+        "ids": [
+          "00faebcedcae9290"
+        ],
+        "status": "部分覆盖",
+        "note": "第四版教材为存储器、指令和接口章节提供依据，不代表本期指定版次。"
+      },
+      "exams": {
+        "ids": [
+          "d61ccaa622eb44fd",
+          "578942831e120833",
+          "61a291a23488e743",
+          "3c7e1b47bcd87334",
+          "7e777d4cbd0adb48",
+          "e84d45aa6b9261fb"
+        ],
+        "status": "部分覆盖",
+        "note": "可读旧卷支持寻址、指令和接口题型。部分照片模糊或与扫描版重合，不能逐份当作独立完整新卷。"
+      },
+      "labs": {
+        "ids": [],
+        "status": "待补",
+        "note": "无可核实的课程实验手册。站内互动是原创教学示例。"
+      },
+      "notes": {
+        "ids": [
+          "aae12f293c3a912c",
+          "dc4630a00b57950e",
+          "5f1cdde1413a7462"
+        ],
+        "status": "部分覆盖",
+        "note": "指令汇编、复习题和重点归纳；复习题中的 A/B/C/D 套题不直接认作已施考原卷。"
+      }
+    }
+  },
+  "web-development": {
+    "title": "Web",
+    "subject_label": "计算机与软件",
+    "visual_theme": "mature",
+    "hero_label": "CSS BOX SIZING / 计算机与软件",
+    "hero_subtitle": "固定 CSS 宽度，改变内边距、边框与盒模型，比较内容宽和边框外沿宽。本课的旧 WebForms 工程是练习材料，不是已核实的历年试卷。",
+    "subtitle": "固定 CSS 宽度，改变内边距、边框与盒模型，比较内容宽和边框外沿宽。本课的旧 WebForms 工程是练习材料，不是已核实的历年试卷。",
+    "learning_hint": "先预测一次，再改变一个条件，用图和读数检查自己的判断。",
+    "resources": {
+      "slides": {
+        "ids": [],
+        "status": "待补",
+        "note": "无可核实的任课教师 PPT。"
+      },
+      "homework": {
+        "ids": [],
+        "status": "待补",
+        "note": "未见可核实的独立作业或课后习题原件。"
+      },
+      "textbook": {
+        "ids": [],
+        "status": "待补",
+        "note": "未见可核实的教材或配套教材。"
+      },
+      "exams": {
+        "ids": [],
+        "status": "待补",
+        "note": "无可核实的历年试卷；站内练习不冒充真题。"
+      },
+      "labs": {
+        "ids": [
+          "265af70fcc8a6622"
+        ],
+        "status": "部分覆盖",
+        "note": "存档内可核实的是旧版 ASP.NET WebForms 三层教学工程；不是可确定年份和题干的历年试卷，亦不代表本站在线运行过旧工程。"
+      },
+      "notes": {
+        "ids": [],
+        "status": "待补",
+        "note": "未见可核实的独立讲义或复习提纲。"
+      }
+    },
+    "display_names": {
+      "265af70fcc8a6622": "旧版 WebForms 三层教学工程（压缩包）"
+    }
   }
 }

@@ -1,6 +1,6 @@
 {
   "slug": "web-development",
-  "overview": "本科目为 Web 开发（ASP.NET WebForms 方向），资料基础是本轮从 NWU.icu 下载并解包处理的一份工程压缩包《web何路考题.rar》：内含一个登录/注册/用户列表管理的 ASP.NET WebForms 三层示例工程，分为表示层 WebApplication1、业务层 BusinessLibrary、数据层 DataLibrary，使用 C#、.NET Framework 4.5 与 ADO.NET 访问 SQL Server localdb。讲义围绕工程实际代码梳理 B/S 与页面模型、HTML 表单与 CSS 布局、JavaScript 表单校验、XMLHttpRequest 异步交互、服务器控件与回发、三层架构、ADO.NET 参数化存取、Cookie 状态管理与 GridView 数据绑定事件，共十个模块；压缩包未附标准答案，相关题目解析依据稳定 Web 开发知识补写，旧版 WebForms 与现行前端技术的差异以当学期课程要求为准。",
+  "overview": "本科目为 Web 开发（ASP.NET WebForms 方向），资料基础是本轮从 NWU.icu 下载并解包处理的一份工程压缩包《旧版 WebForms 三层教学工程压缩包》：内含一个登录/注册/用户列表管理的 ASP.NET WebForms 三层示例工程，分为表示层 WebApplication1、业务层 BusinessLibrary、数据层 DataLibrary，使用 C#、.NET Framework 4.5 与 ADO.NET 访问 SQL Server localdb。讲义围绕工程实际代码梳理 B/S 与页面模型、HTML 表单与 CSS 布局、JavaScript 表单校验、XMLHttpRequest 异步交互、服务器控件与回发、三层架构、ADO.NET 参数化存取、Cookie 状态管理与 GridView 数据绑定事件，共十个模块；压缩包未附标准答案，相关题目解析依据稳定 Web 开发知识补写，旧版 WebForms 与现行前端技术的差异以当学期课程要求为准。",
   "modules": [
     {
       "id": "m01",
@@ -1530,7 +1530,14 @@
   "source_review": [
     {
       "id": "265af70fcc8a6622",
-      "note": "web何路考题.rar 为 ASP.NET WebForms 三层工程（WebApplication1/BusinessLibrary/DataLibrary，.NET 4.5、C#、SQL Server localdb），共解出 117 个条目；流水线仅对其中两个静态 HTML 与文本条目抽取正文，.aspx/.cs/.config 条目按文件类型记录大小，已直接读取解包后的源码核对。材料用于 m01 工程结构、m02 表单元素、m03 CSS 定位、m04 前端校验、m05 Ajax、m06 服务器控件与回发、m07 三层调用链、m08 ADO.NET 与参数化、m09 Cookie 鉴权导航、m10 GridView 事件；压缩包未附标准答案，题目解析为依据稳定学科知识补写，工程属旧版 WebForms 框架，与现代前端技术的差异需以当学期课程要求为准。"
+      "note": "旧版 WebForms 三层教学工程压缩包 为 ASP.NET WebForms 三层工程（WebApplication1/BusinessLibrary/DataLibrary，.NET 4.5、C#、SQL Server localdb），共解出 117 个条目；流水线仅对其中两个静态 HTML 与文本条目抽取正文，.aspx/.cs/.config 条目按文件类型记录大小，已直接读取解包后的源码核对。材料用于 m01 工程结构、m02 表单元素、m03 CSS 定位、m04 前端校验、m05 Ajax、m06 服务器控件与回发、m07 三层调用链、m08 ADO.NET 与参数化、m09 Cookie 鉴权导航、m10 GridView 事件；压缩包未附标准答案，题目解析为依据稳定学科知识补写，工程属旧版 WebForms 框架，与现代前端技术的差异需以当学期课程要求为准。"
+    }
+  ],
+  "local_tools": [
+    {
+      "title": "声明同样的宽，两个盒子能差多少？",
+      "description": "固定 CSS 宽度，改变内边距、边框与盒模型，比较内容宽和边框外沿宽。本课的旧 WebForms 工程是练习材料，不是已核实的历年试卷。",
+      "href": "lab.html"
     }
   ]
 }
