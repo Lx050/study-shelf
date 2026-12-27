@@ -1812,5 +1812,238 @@
     "display_names": {
       "bfa66511376b7999": "2023 年第一学期经济学原理期末回忆稿（非正式卷）"
     }
+  },
+  "public-administration": {
+    "title": "公共管理",
+    "subject_label": "管理学",
+    "hero_label": "PUBLIC ADMINISTRATION / 管理学",
+    "hero_subtitle": "多服务六个人，一定比两区各覆盖一半更好吗？",
+    "subtitle": "从班次、人数走到公平与效率，把决策要满足的条件写出来。",
+    "learning_hint": "从班次、人数走到公平与效率，把决策要满足的条件写出来。",
+    "visual_theme": "mature",
+    "resources": {
+      "slides": {
+        "ids": [],
+        "status": "待补",
+        "note": "没有可核验的本期授课 PPT。"
+      },
+      "homework": {
+        "ids": [],
+        "status": "待补",
+        "note": "暂无可核实的当期作业或课后练习原件。"
+      },
+      "textbook": {
+        "ids": [],
+        "status": "待补",
+        "note": "未取得可核对版次的教材原件。"
+      },
+      "exams": {
+        "ids": [],
+        "status": "待补",
+        "note": "没有可核实的历年卷面。"
+      },
+      "labs": {
+        "ids": [],
+        "status": "待补",
+        "note": "站内为原创模拟，不冒充课程实验手册。"
+      },
+      "notes": {
+        "ids": [
+          "c1e88fdea9add9ed",
+          "5d54d0479f038cb7"
+        ],
+        "status": "部分覆盖",
+        "note": "已核对两份提纲和总结的可读正文，不等于教师课件、指定教材或历年卷。"
+      }
+    }
+  },
+  "archaeology": {
+    "title": "考古学通论",
+    "subject_label": "考古学",
+    "hero_label": "ARCHAEOLOGY / 考古学",
+    "hero_subtitle": "坑底发现的陶片，一定比旁边土层更早吗？",
+    "subtitle": "沿剖面寻找被打破的边界，分开说埋藏、制作和样品的时间。",
+    "learning_hint": "沿剖面寻找被打破的边界，分开说埋藏、制作和样品的时间。",
+    "visual_theme": "mature",
+    "resources": {
+      "slides": {
+        "ids": [],
+        "status": "待补",
+        "note": "没有可核验的本期授课 PPT。"
+      },
+      "homework": {
+        "ids": [],
+        "status": "待补",
+        "note": "暂无可核实的当期作业或课后练习原件。"
+      },
+      "textbook": {
+        "ids": [],
+        "status": "待补",
+        "note": "未取得可核对版次的教材原件。"
+      },
+      "exams": {
+        "ids": [],
+        "status": "待补",
+        "note": "没有可核实的历年卷面。"
+      },
+      "labs": {
+        "ids": [],
+        "status": "待补",
+        "note": "站内为原创模拟，不冒充课程实验手册。"
+      },
+      "notes": {
+        "ids": [
+          "72851a31543c1bce",
+          "1c88ddf5f189f792",
+          "8e16393dbe136d69",
+          "ff276d409a18cefd",
+          "2e0f6c5d3f9b0c75",
+          "1137755a02539145"
+        ],
+        "status": "部分覆盖",
+        "note": "六个目录入口只对应四个独立文件。含重复笔记、备忘录与两张复习线索截图；截图不是正式试卷。"
+      }
+    }
+  },
+  "biochemistry": {
+    "title": "生物化学",
+    "subject_label": "生命科学",
+    "hero_label": "BIOCHEMISTRY / 生命科学",
+    "hero_subtitle": "同是 2 mM 的底物，为什么一次读 30，一次读 15？",
+    "subtitle": "在初速曲线上分开看极限平台与半高点，再把碳、能量和电子分别记账。",
+    "learning_hint": "在初速曲线上分开看极限平台与半高点，再把碳、能量和电子分别记账。",
+    "visual_theme": "mature",
+    "resources": {
+      "slides": {
+        "ids": [],
+        "status": "待补",
+        "note": "没有可核验的本期授课 PPT。"
+      },
+      "homework": {
+        "ids": [
+          "4e5d6bdf0b5f47e7"
+        ],
+        "status": "部分覆盖",
+        "note": "章节习题包内19张题图均作文字识别，按主题抽核，不重发题图、不认作标准答案。"
+      },
+      "textbook": {
+        "ids": [],
+        "status": "待补",
+        "note": "未取得可核对版次的教材原件。"
+      },
+      "exams": {
+        "ids": [
+          "bcbdb71797ff054a"
+        ],
+        "status": "部分覆盖",
+        "note": "49页扫描卷只抽核9页；仅据考查方式设计练习，不预测本期考试。"
+      },
+      "labs": {
+        "ids": [],
+        "status": "待补",
+        "note": "站内为原创模拟，不冒充课程实验手册。"
+      },
+      "notes": {
+        "ids": [
+          "2a9203622b6c9bb4",
+          "7ad3440a8cc5eba2",
+          "dea732597981d961"
+        ],
+        "status": "部分覆盖",
+        "note": "抽核重点问答、简答和速成笔记的可读部分，讲解和算例另拟。"
+      }
+    }
+  },
+  "mineralogy": {
+    "title": "矿物学",
+    "subject_label": "地球科学",
+    "hero_label": "MINERALOGY / 地球科学",
+    "hero_subtitle": "同样透明的三块石头，哪条记录能排除一个候选？",
+    "subtitle": "读解理的组数、夹角和硬度，把“没观察到”与“确实没有”分开。",
+    "learning_hint": "读解理的组数、夹角和硬度，把“没观察到”与“确实没有”分开。",
+    "visual_theme": "mature",
+    "resources": {
+      "slides": {
+        "ids": [
+          "20d4b70a123200e7",
+          "71f836e9b9442efb",
+          "433f9b6275e5b494"
+        ],
+        "status": "部分覆盖",
+        "note": "三份PPT共85页，按文字页段核对自然元素、卤化物和矿物形成；照片未作独立认定。"
+      },
+      "homework": {
+        "ids": [
+          "0867c4805e488e8e"
+        ],
+        "status": "部分覆盖",
+        "note": "通论思考题覆盖九组主题，已按主题核读；没有认定随附标准答案或本期布置。"
+      },
+      "textbook": {
+        "ids": [],
+        "status": "待补",
+        "note": "未取得可核对版次的教材原件。"
+      },
+      "exams": {
+        "ids": [],
+        "status": "待补",
+        "note": "没有可核实的历年卷面。"
+      },
+      "labs": {
+        "ids": [],
+        "status": "待补",
+        "note": "站内为原创模拟，不冒充课程实验手册。"
+      },
+      "notes": {
+        "ids": [],
+        "status": "待补",
+        "note": "暂缺可核验的导读笔记或复习提纲。"
+      }
+    }
+  },
+  "heritage-environment": {
+    "title": "文物保存环境概论",
+    "subject_label": "文物保护",
+    "hero_label": "COLLECTIONS ENVIRONMENT / 文物保护",
+    "hero_subtitle": "展厅已经回到起点，柜内湿度为什么还在变？",
+    "subtitle": "先看温湿度在哪里测、什么时候测，再读展柜的迟滞和照明的累计暴露。",
+    "learning_hint": "先看温湿度在哪里测、什么时候测，再读展柜的迟滞和照明的累计暴露。",
+    "visual_theme": "mature",
+    "resources": {
+      "slides": {
+        "ids": [],
+        "status": "待补",
+        "note": "没有可核验的本期授课 PPT。"
+      },
+      "homework": {
+        "ids": [],
+        "status": "待补",
+        "note": "暂无可核实的当期作业或课后练习原件。"
+      },
+      "textbook": {
+        "ids": [
+          "5cd605ddeffbd805"
+        ],
+        "status": "部分覆盖",
+        "note": "2015年扫描教材213页，核对书前和绪论8页及分章12页，并非通读全书。"
+      },
+      "exams": {
+        "ids": [],
+        "status": "待补",
+        "note": "没有可核实的历年卷面。"
+      },
+      "labs": {
+        "ids": [],
+        "status": "待补",
+        "note": "站内为原创模拟，不冒充课程实验手册。"
+      },
+      "notes": {
+        "ids": [
+          "bca8000a74bd2d5d"
+        ],
+        "status": "部分覆盖",
+        "note": "个人复习关键词截图只用作主题线索，不能据以认定年份、分值或正式试卷。"
+      }
+    }
   }
 }
