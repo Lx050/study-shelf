@@ -2297,5 +2297,255 @@
     "display_names": {
       "d5adaf13e58cd3ee": "2018 年课程复习要点（学生回忆，非教师范围）"
     }
+  },
+  "immovable-heritage-conservation": {
+    "title": "不可移动文物保护",
+    "subject_label": "保护记录",
+    "hero_label": "FIELD RECORD / 保护记录",
+    "hero_subtitle": "同一条裂缝，24 像素必然比 20 像素宽吗？",
+    "subtitle": "同一条裂缝，24 像素必然比 20 像素宽吗？",
+    "learning_hint": "同一条裂缝，24 像素必然比 20 像素宽吗？",
+    "visual_theme": "mature",
+    "resources": {
+      "slides": {
+        "ids": [],
+        "status": "待补",
+        "note": "未见可核验的授课 PPT。"
+      },
+      "homework": {
+        "ids": [],
+        "status": "待补",
+        "note": "未见可核验的课程作业或题册。"
+      },
+      "textbook": {
+        "ids": [
+          "e2c5d2ee27eb8286",
+          "ae6ed854c2876f24",
+          "9b8a9cc433cd196f",
+          "173fa04459e82e25",
+          "c99ac98e0c60151e",
+          "9f894fc737bbfd66"
+        ],
+        "status": "部分覆盖",
+        "note": "六部图书按既有页码抽看，并非通读全部 1538 页，也不是本期指定教材单。"
+      },
+      "exams": {
+        "ids": [],
+        "status": "待补",
+        "note": "未见足以归为正式试卷的原件。"
+      },
+      "labs": {
+        "ids": [],
+        "status": "待补",
+        "note": "未见可核验的实验手册；下方互动为本站原创。"
+      },
+      "notes": {
+        "ids": [
+          "179ef3a16df9afd7",
+          "1b77c088fbfab742",
+          "8beb52f7ce314e60"
+        ],
+        "status": "部分覆盖",
+        "note": "三张复习备忘截图只作选题线索，不是可证实的历年试卷。"
+      }
+    }
+  },
+  "economics": {
+    "title": "微观与宏观经济学",
+    "subject_label": "总量经济",
+    "hero_label": "INCOME ROUNDS / 总量经济",
+    "hero_subtitle": "一笔订单，能带来几轮新增支出？",
+    "subtitle": "一笔订单，能带来几轮新增支出？",
+    "learning_hint": "一笔订单，能带来几轮新增支出？",
+    "visual_theme": "mature",
+    "resources": {
+      "slides": {
+        "ids": [],
+        "status": "待补",
+        "note": "未见可核验的授课 PPT。"
+      },
+      "homework": {
+        "ids": [
+          "b8a15c222b109057",
+          "0565cbe8c6df67b3",
+          "94bd49badb94da7f"
+        ],
+        "status": "部分覆盖",
+        "note": "课后题解和练习摘读；其中宏观资料含知识要点。不是出版社核定答案。"
+      },
+      "textbook": {
+        "ids": [],
+        "status": "待补",
+        "note": "未见教材正本；复习笔记与课后题解不算教材本身。"
+      },
+      "exams": {
+        "ids": [
+          "17ddba8c1494fae0"
+        ],
+        "status": "部分覆盖",
+        "note": "旧微观卷可提取段落只作辨析题型依据；不代表宏观考试范围。"
+      },
+      "labs": {
+        "ids": [],
+        "status": "待补",
+        "note": "未见可核验的实验手册；下方互动为本站原创。"
+      },
+      "notes": {
+        "ids": [
+          "6ccaabdda585eb0d",
+          "9af0e441cbae0070",
+          "0f25c56a428d8029"
+        ],
+        "status": "部分覆盖",
+        "note": "抽读术语与复习提纲，不提供个人原件。"
+      }
+    }
+  },
+  "data-structures": {
+    "title": "数据结构",
+    "subject_label": "数据结构",
+    "hero_label": "STACK / QUEUE / 数据结构",
+    "hero_subtitle": "同样两个字母，为什么下一次取出的不同？",
+    "subtitle": "同样两个字母，为什么下一次取出的不同？",
+    "learning_hint": "同样两个字母，为什么下一次取出的不同？",
+    "visual_theme": "mature",
+    "resources": {
+      "slides": {
+        "ids": [],
+        "status": "待补",
+        "note": "未见可核验的授课 PPT。"
+      },
+      "homework": {
+        "ids": [
+          "0cc660aa53979279",
+          "a56057c1056e55b6",
+          "7ec5f491ecb04e8a",
+          "892f776e2ab7dba2",
+          "78b1e3e4a422c059",
+          "6fd18cdaee7247b8"
+        ],
+        "status": "部分覆盖",
+        "note": "依现有核验记录整理五类上机作业；其中约瑟夫环有一份重复副本。"
+      },
+      "textbook": {
+        "ids": [
+          "ff6be44097649fd9"
+        ],
+        "status": "部分覆盖",
+        "note": "扫描教材 OCR 质量不稳，只核对框架与术语。"
+      },
+      "exams": {
+        "ids": [
+          "3f6732082020411a"
+        ],
+        "status": "部分覆盖",
+        "note": "进阶包内四张旧卷照片仅能支持题型方向；具体数值重算，不补写缺失题干。"
+      },
+      "labs": {
+        "ids": [
+          "f36f1cbebb77807f"
+        ],
+        "status": "部分覆盖",
+        "note": "2015 上机合集中有十套源码，部分注释乱码，不宣称运行过原程序。"
+      },
+      "notes": {
+        "ids": [],
+        "status": "待补",
+        "note": "未见可核验的讲义笔记。"
+      }
+    }
+  },
+  "discrete-mathematics": {
+    "title": "离散数学",
+    "subject_label": "离散数学",
+    "hero_label": "TRUTH VALUES / 离散数学",
+    "hero_subtitle": "哪一行，能推翻一个「如果」？",
+    "subtitle": "哪一行，能推翻一个「如果」？",
+    "learning_hint": "哪一行，能推翻一个「如果」？",
+    "visual_theme": "mature",
+    "resources": {
+      "slides": {
+        "ids": [],
+        "status": "待补",
+        "note": "未见可核验的授课 PPT。"
+      },
+      "homework": {
+        "ids": [
+          "845aead8c2b56a98"
+        ],
+        "status": "部分覆盖",
+        "note": "章节练习和错题统计中部分题无答案或缺图，不作标准答案。"
+      },
+      "textbook": {
+        "ids": [],
+        "status": "待补",
+        "note": "未见教材正本；复习笔记与课后题解不算教材本身。"
+      },
+      "exams": {
+        "ids": [
+          "8437e58b92483ae1"
+        ],
+        "status": "部分覆盖",
+        "note": "两张旧卷照片 OCR 有缺字；不按压缩包名称推定覆盖五年。"
+      },
+      "labs": {
+        "ids": [],
+        "status": "待补",
+        "note": "未见可核验的实验手册；下方互动为本站原创。"
+      },
+      "notes": {
+        "ids": [
+          "3f770f60f9b176fd"
+        ],
+        "status": "部分覆盖",
+        "note": "复习提纲覆盖八章，只作范围线索。"
+      }
+    }
+  },
+  "accounting": {
+    "title": "会计学",
+    "subject_label": "基础会计",
+    "hero_label": "DOUBLE ENTRY / 基础会计",
+    "hero_subtitle": "现金多了，为什么不一定赚了钱？",
+    "subtitle": "现金多了，为什么不一定赚了钱？",
+    "learning_hint": "现金多了，为什么不一定赚了钱？",
+    "visual_theme": "mature",
+    "resources": {
+      "slides": {
+        "ids": [],
+        "status": "待补",
+        "note": "未见可核验的授课 PPT。"
+      },
+      "homework": {
+        "ids": [
+          "442178c5261487c8"
+        ],
+        "status": "部分覆盖",
+        "note": "复习题库不等于当学期布置的作业；以此核对题型。"
+      },
+      "textbook": {
+        "ids": [],
+        "status": "待补",
+        "note": "未见教材正本；复习笔记与课后题解不算教材本身。"
+      },
+      "exams": {
+        "ids": [],
+        "status": "待补",
+        "note": "未见足以归为正式试卷的原件。"
+      },
+      "labs": {
+        "ids": [],
+        "status": "待补",
+        "note": "未见可核验的实验手册；下方互动为本站原创。"
+      },
+      "notes": {
+        "ids": [
+          "c126345373ade9a4",
+          "aab8a6838153225c"
+        ],
+        "status": "部分覆盖",
+        "note": "问答式笔记和十一章提纲，不冒充教材、教师 PPT 或某一年的试卷。"
+      }
+    }
   }
 }
