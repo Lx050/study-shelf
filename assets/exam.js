@@ -19,6 +19,15 @@
   const title = $('.cn-brand strong').textContent;
   const all = tests.map((t,i)=>i+1);
   const scores=read('scores',{});
+  // The old six classroom examples are still available under the book questions.
+  // Keep their drafts and old marks, without pre-answering six different questions.
+  if (document.querySelector('.paper[data-edition]') && !read('bookV3',false)) {
+    const previous={};
+    for(let i=19;i<=24;i++)if(scores[i]){previous[i]=scores[i];delete scores[i];}
+    write('exampleMarks',previous);
+    write('scores',scores);
+    write('bookV3',true);
+  }
   const correct = i=>scores[i]===+tests[i-1][5];
   const done = ()=>all.filter(correct).length;
   const wrong = ()=>all.filter(i=>scores[i] && !correct(i));
@@ -68,7 +77,7 @@
   function initWork(el){
     if(!el.hasChildNodes()) window.examLab(el);
   }
-  const listPages=['rush','past','cards','quiz','wrong','tasks','sources','labs','start','class','homework','audit','plan',
+  const listPages=['rush','past','cards','quiz','wrong','tasks','sources','labs','start','class','homework','audit','plan','book','sample-a','sample-b',
     ...Array.from(pages.keys()).filter(key=>key.startsWith('chapter-'))];
   function route(first=false) {
     const id=pages.has(location.hash.slice(1))?location.hash.slice(1):'overview';
@@ -96,7 +105,7 @@
     }
     if(id==='wrong' && (!/^q\d+$/.test(old) || !order.length)) {order=wrong();currentNum.wrong=order[0];}
     if(id==='quiz'||id==='wrong') practice(view,currentNum[id]||read('quizNum',1));
-    if(q||id.startsWith('lab-')||id==='start'||id==='rush'||id==='past'||id==='homework'||id==='class'||id.startsWith('chapter-')) write('last',id);
+    if(q||id.startsWith('lab-')||id==='start'||id==='rush'||id==='past'||id==='homework'||id==='class'||id.startsWith('sample-')||id.startsWith('chapter-')) write('last',id);
     $$('[data-lab]',view).filter(x=>!x.closest('details:not([open])')).forEach(initWork);
     repaint();
     if(!first) view.focus({preventScroll:true});

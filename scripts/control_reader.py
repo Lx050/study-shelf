@@ -5,6 +5,9 @@ from html import escape as e
 def figure(name):
     if not name:
         return ''
+    if name not in ('nested','separate','inj','order','rc','path','routh3','routh4'):
+        from control_figures import drawing
+        return drawing(name)
     if name in ('routh3', 'routh4'):
         rows = ([['s³','0.02','1'],['s²','0.3','20'],['s¹','−1/3','0'],['s⁰','20','—']]
                 if name == 'routh3' else
@@ -76,9 +79,9 @@ def figure(name):
             y=(i//2)*90+46
             line(f'M{x+20} {y}h177m-16 24v-52')
             label(x,y+5,str(i+1))
-            for k,mark in enumerate(row): label(x+46+k*37,y+5,mark)
+            for k,mark in enumerate(row): label(x+161-(len(row)-1-k)*36,y+5,mark)
             if i==3:
-                for delta in [-26,26]:label(x+126,y+delta+5,'○')
+                for delta in [-26,26]:label(x+94,y+delta+5,'○')
         h,desc=181,'四幅排列示意。× 为开环极点，○ 为开环零点，横向位置只表示次序。'
     else:
         raise ValueError(name)
@@ -92,15 +95,17 @@ def menus(d,groups,door):
     return [
         ('跟着课堂学', [door('#class','6','课件精读','六章讲解与例题'),
                        door('#homework',n,'作业逐题练','按题号找步骤和图','blue'),
-                       door('#audit','校','参考答案核算','对照数据与适用条件','amber')]),
+                       door('#book','卷','教材样卷','A、B 卷共 88 题','amber'),
+                       door('#audit','校','参考答案核算','计算与条件对照','neutral')]),
         ('做题与自测', [door('#tasks',total,'全部精讲','基础、作业与校正'),
                          door('#quiz',total,'闭卷小测','自动判分与解析'),
                          groups[2][1][1]]),
         ('按卷补强与演算',[groups[1][1][1],groups[2][1][0],groups[2][1][2]]),
-        ('完整讲义与资料',[groups[1][1][0],groups[1][1][2],door('#sources','源','资料与出处','13 项课堂材料与旧卷','neutral')])]
+        ('完整讲义与资料',[groups[1][1][0],groups[1][1][2],door('#sources','源','资料与出处','课件、教材与旧卷','neutral')])]
 
 
 def build(d,panel,card,go,qlink):
+    book_pages(panel,card,go)
     lessons=d['lessons']
     def row(i,t):
         return f'<a class="row cw-row" data-row="{i}" href="#q{i}"><span>{e(t["code"])}</span><div><b>{e(t["title"].split("　",1)[1])}</b><small>{e(t["kind"])}</small></div><em>›</em></a>'
@@ -115,7 +120,7 @@ def build(d,panel,card,go,qlink):
         sections=''.join(card(h, f'<small>课件 {src} 页</small><p>{e(text)}</p>') for src,h,text in ch['rows'])
         sections+=card('基础与旧卷练习',''.join(qlink(i) for i in ch['links']))
         if n>1:
-            sections+='<h2 class="divider">'+('本章作业与方法练习' if n!=6 else '校正与 PID 例题')+'</h2>'+hwlist(n)
+            sections+='<h2 class="divider">'+('本章作业' if n!=6 else '校正与 PID 例题')+'</h2>'+hwlist(n)
         sections+='<div class="pair">'+go('#class','六章目录','')+(go(f'#chapter-{n+1}','下一章 →') if n<6 else go('#quiz','开始小测 →'))+'</div>'
         panel('chapter-'+str(n),f'第 {n} 章',ch['title'],ch['pages']+'。'+ch['summary'],sections,'class','六章目录')
     panel('class','课件精读','六章从哪里开始学','页码以各文件的可见页顺序计，从 1 开始。时域和频域分册各自重新计页。每章末尾可直接去做对应练习。',toc+'</div>'+go('#plan','6 小时与 10 小时计划','')+go('#sources','对照资料',''))
@@ -124,7 +129,7 @@ def build(d,panel,card,go,qlink):
         body+=f'<section data-group="{n}"><h2>{e(title)}</h2><p>{e(note)}</p>'+hwlist(n)+go(f'#chapter-{n}','读这一章课件','')+'</section>'
     panel('homework','本课作业','按题号练习','按指定小题分组。对照参考解答重算的题会写清采用的条件。✓ 和 × 表示题末小测结果。',body+go('#audit','核对参考解答 →'))
     audits=''.join(card(t['title'],f'<p>{e(t["check"])}</p>'+qlink(i)) for i,t in enumerate(lessons,1) if t.get('check'))
-    panel('audit','核算说明','这些答案要带着条件看','有的是手绘精度差异，有的是直接代回方程仍不成立。原书题干或图不完整时，以这里明示的模型为限。',audits+go('#homework','回到作业目录',''))
+    panel('audit','核算说明','这些答案要带着条件看','按教材核对题设，再把参考值代入方程。手绘近似、印刷差异与判据约定分开看。',audits+go('#book','教材样卷核对说明','')+go('#homework','回到作业目录',''))
     plans=''
     for name,rows in d['routes']:
         elapsed=0
@@ -134,6 +139,29 @@ def build(d,panel,card,go,qlink):
             elapsed+=duration
         assert elapsed in (360,600)
     panel('plan','系统复习','6 小时与 10 小时','只选一条路线。每段留出最后五分钟，合上解析写一遍首式和结果。',plans+go('#wrong','回看错题'))
-    notes=card('教材与页码','<p>按作业通知的第三版题号与绪论书目整理。频域分两份，时域分三份。课件按可见页面计数，Word 按本次导出页计，可能与阅读器页码有差异。</p><a class="outside" href="https://www.xduph.com/pages/BookDetail.aspx?doi=5ddb879f-7922-4900-a858-f91d6b097446&amp;type=1" target="_blank" rel="noopener noreferrer">千博《自动控制原理》第三版 · 出版社书目 ↗</a>')
+    notes=card('教材与页码','<p>千博、过润秋、屈胜利、段学超主编，西安电子科技大学出版社，2018 年 6 月第三版。ISBN 978-7-5606-4925-2。习题标书内印刷页，本次扫描件的 PDF 页序为书内页码加 9。课件与作业解答按各自文件独立计页。</p><a class="outside" href="https://www.xduph.com/pages/BookDetail.aspx?doi=09d94472-16a4-425d-ae5f-3f8f88ce653f&amp;type=1" target="_blank" rel="noopener noreferrer">千博《自动控制原理》第三版 · 出版社书目 ↗</a>')
     notes+=''.join(card(h,'<p>'+e(note)+'</p>'+go(href,'看对应内容','')) for h,note,href in d['coursesources'])
     return notes+'<h2 class="divider">西北大学往年卷</h2>'
+def book_pages(panel,card,go):
+    from pathlib import Path
+    import json
+    from control_figures import drawing
+    path=Path(__file__).resolve().parents[1]/'courses'/'automatic-control'/'samples.json'
+    papers=json.loads(path.read_text(encoding='utf-8'))
+    sections=''
+    for key,questions in papers.items():
+        v=key.lower()
+        start=36 if key=='A' else 43
+        source='309–315' if key=='A' else '316–323'
+        hint=('16 单选、7 双选、10 填空、2 简答、5 计算' if key=='A' else '20 单选、5 双选、5 多选、10 填空、2 简答、6 计算')
+        sections+=card(f'{key} 卷 · {len(questions)} 题',f'<small>教材第 {source} 页 · 100 分</small><p>{hint}</p><p data-total="{v}"></p><div class="paper-go">'+go('#sample-'+v,'进入 '+key+' 卷 →')+f'<a class="act" href="#sample-{v}" data-pick="{start}">从计算题开始</a></div>')
+        assert len(questions)==(40 if v=='a' else 48)
+        assert sum(q['points'] for q in questions)==100
+        figures={q['fig']:drawing(q['fig']) for q in questions if q['fig']}
+        figures['nl'+v]=drawing('nl'+v)
+        contents=json.dumps(dict(questions=questions,figures=figures),ensure_ascii=False).replace('<','\\u003c')
+        body=f'<div class="paper" data-edition="{v}"><div class="paper-state"></div><div class="paper-spot"></div><div class="paper-index"></div><script type="application/json">{contents}</script></div>'
+        panel('sample-'+v,'教材 '+key+' 卷','样卷 '+key+' · 分题练习','题号对应教材第 '+source+' 页。选项已重编，按本站题意作答。进度只保存在本机。',body,'book','教材样卷')
+    sections+=card('如何用这两套卷','<p>先用作业练过框图、时域、根轨迹和频域。想查大题可以直接从 A36 或 B43 开始。答题卡能跳到任意一题，也能回到未完成或失分的题。</p><p>选择题自动判分，多选和双选要全部选对。填空、简答和计算题可先写草稿，再按推导自评。分值沿用书末分配，自评仅供复盘。</p><p>非线性、采样部分超出已收到的六章课件，标成“拓展”。可开启“只练课件六章”，切回全卷会保留原有成绩。</p>')
+    sections+=card('核对书末答案时留意','<p>A38 的分离点可由二次方程精算。A39 的图与所列传函末段阶次不一致，可对照两条曲线。B22、B24、B25 请按条件和计算核对，不要背选项字母。</p>'+''.join(f'<a class="act" href="#sample-{k.lower()}" data-pick="{n}">{k}{n}</a>' for k,n in [('A',38),('A',39),('B',22),('B',24),('B',25)]))
+    panel('book','教材样卷','教材 A、B 卷','根据千博等《自动控制原理》第三版书末样题改编。与西大往年卷分列，题量和分值不能用来推断本次考试。',sections+go('#past','去看校内旧卷',''))

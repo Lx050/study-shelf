@@ -28,3 +28,30 @@
 #overview .portal-foot{line-height:1.7}
 @media(max-width:740px){.cw-row{grid-template-columns:64px minmax(0,1fr) 15px;padding:15px 9px;gap:7px}.cw-row span{font-size:13px}.cw-route{padding:14px}.work .graphkey{font-size:13px}}
 @media(max-width:380px){.cw-row{grid-template-columns:57px minmax(0,1fr) 13px}.cw-row b{font-size:15px}.cw-row span{font-size:12px}}
+#overview #resume-card + .door-group .doors{grid-template-columns:repeat(2,minmax(0,1fr))}
+#overview #resume-card + .door-group .door:nth-child(3){grid-column:auto}
+@media(min-width:981px){
+ #overview #resume-card + .door-group .doors{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #overview .door-group:last-of-type .doors{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:690px){#overview .door-group:last-of-type .door:nth-child(3){grid-column:1/-1}}
+.reader .sheet,.paper{overflow-wrap:anywhere}
+.paper-bar,.paper-info,.rating,.paper-go,.rating label{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px}
+.paper-go{margin-top:12px;gap:6px}
+.paper-go .act{margin:0}
+.paper-bar,.paper-info{justify-content:space-between;color:#165b4d;font-size:15px}
+.paper-bar label{display:flex;align-items:center;gap:6px;cursor:pointer;min-height:44px}
+.paper-bar input{height:18px;width:18px;accent-color:var(--green)}
+.paper-state{margin-bottom:17px}
+.paper-info{margin-bottom:13px}
+.paper-out{font-size:14px;color:#944819;background:#fff4df;padding:3px 10px;display:inline-block;border-radius:9px;margin-bottom:9px}
+.paper-spot .options button[aria-pressed=true]:not(:disabled){border-color:#125b4b;background:#e8f5ef;box-shadow:inset 3px 0 #147458}
+.paper-spot button[aria-pressed=true]:not(:disabled) b:after,.paper-spot button.good b:after{content:" ✓"}
+.paper-spot button.bad b:after{content:" ×"}
+.paper .rating{border-top:1px solid #d1e5dc;margin:14px 0;padding:14px 0 0;color:#1c6154;font-size:15px}
+.rating select{min-height:44px;border:1px solid #96b8ac;background:white;padding:8px;border-radius:9px}
+.paper-index{scroll-margin-top:125px}
+.paper .paper-note{color:#97501c;font-size:15px}
+.paper .palette button{font-size:14px}
+.paper-index .sheet{margin-top:16px}
+@media(max-width:460px){.paper .act{font-size:14px;padding:8px 10px}.paper-bar,.paper-info{gap:3px 10px}.paper-spot .options button{font-size:15px}.lesson-pic{margin-left:-6px;margin-right:-6px;padding:8px 2px}}

@@ -45,7 +45,7 @@ def run(page, base, width):
         click(link)
         view('overview')
         classroom = slug == 'automatic-control'
-        assert page.locator('.door:visible').count() == (12 if classroom else 10)
+        assert page.locator('.door:visible').count() == (13 if classroom else 10)
         assert page.locator('#tasks .row').count() == len(data['lessons']) == (64 if classroom else 18)
         click('#learn-start')
         view('start')
@@ -72,10 +72,8 @@ def run(page, base, width):
         page.reload()
         view(q)
         assert page.locator('#'+q+' textarea').input_value() == '本机草稿' + slug
-        url = page.url.split('#')[0] + '#'
-
         def go(key):
-            page.goto(url + key)
+            page.evaluate('(k)=>{location.hash=k}',key)
             view(key)
 
         if classroom:
@@ -98,9 +96,50 @@ def run(page, base, width):
             view('homework')
             assert page.locator('#hwfind').input_value() == '4-3（3）'
             page.fill('#hwfind','')
+            for k in range(19,25):
+                go(f'q{k}')
+                assert page.locator(f'#q{k} .task svg, #q{k} .proof svg').count()==1
+            go('book')
+            click('#book a[href="#sample-a"]:not([data-pick])')
+            view('sample-a')
+            assert page.locator('#sample-a [data-jump]').count()==40
+            click('#sample-a [data-letter="A"]')
+            click('#sample-a [data-action="check"]')
+            assert '1/100 分' in page.locator('#sample-a .paper-bar').inner_text()
+            click('#sample-a [data-core]')
+            assert page.locator('#sample-a [data-jump]').count()==32
+            go('book')
+            click('#book [data-pick="39"]')
+            view('sample-a')
+            page.fill('#sample-a textarea','验算 A39')
+            click('#sample-a [data-action="check"]')
+            page.select_option('#sample-a .rating select','8')
+            click('#sample-a .book-demo summary')
+            page.locator('#sample-a .readout svg').wait_for()
+            assert '68.4°' in page.locator('#sample-a .readout').inner_text()
+            page.select_option('#sample-a .work select','14')
+            assert '74.18°' in page.locator('#sample-a .readout').inner_text()
+            fit()
+            click('#sample-a .paper-spot a[href="#q49"]')
+            view('q49')
+            click('#q49 .return')
+            view('sample-a')
+            page.reload()
+            view('sample-a')
+            assert page.input_value('#sample-a textarea')=='验算 A39'
+            assert page.input_value('#sample-a .rating select')=='8'
+            go('sample-b')
+            assert page.locator('#sample-b [data-jump]').count()==48
+            click('#sample-b [data-jump="22"]')
+            click('#sample-b [data-letter="C"]')
+            click('#sample-b [data-action="check"]')
+            assert '请选两项' in page.locator('#sample-b .paper-note').inner_text()
+            click('#sample-b [data-letter="E"]')
+            click('#sample-b [data-action="check"]')
+            assert page.locator('#sample-b [data-jump="22"].good').count()==1
         for i, t in enumerate(data['lessons'], 1):
             go('q'+str(i))
-            assert page.locator('main:visible .steps li').count() == len(t['steps'])
+            assert page.locator('main:visible .proof .steps li').count() == len(t['steps'])
             page.locator('main:visible details').evaluate_all('els=>els.forEach(el=>el.open=true)')
             if t['lab']:
                 page.locator('main:visible .work > *').first.wait_for()

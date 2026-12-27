@@ -15,7 +15,7 @@ NAV_STYLE = '<link rel="stylesheet" href="../computer-networks/course-nav.css?v=
 
 
 def version(slug):
-    return 'control-2' if slug == 'automatic-control' else VERSION
+    return 'control-3' if slug == 'automatic-control' else VERSION
 
 
 def path_for(slug, anchor):
@@ -33,7 +33,7 @@ def search_topics(slug):
     items += [['零基础入门', '#start'], ['历年考点与题型', '#past'], ['逐题精讲', '#tasks'],
               ['自测与错题重练', '#quiz'], ['资料覆盖', '#sources']]
     if d.get('chapters'):
-        items.extend([[title, '#'+key] for title,key in [('六章课件精读','class'),('本课作业','homework'),('核算说明','audit'),('系统复习计划','plan')]])
+        items.extend([[title, '#'+key] for title,key in [('教材样卷 A B','book'),('教材样卷 A','sample-a'),('教材样卷 B','sample-b'),('六章课件精读','class'),('本课作业','homework'),('核算说明','audit'),('系统复习计划','plan')]])
         items.extend([ch['title'],f'#chapter-{n}'] for n,ch in enumerate(d['chapters'],1))
     return [[label, path_for(slug,path[1:])] for label,path in items]
 
@@ -89,7 +89,7 @@ def portal(c):
     if classroom:
         import control_reader as control
         extra_style = f'<link rel="stylesheet" href="class.css?v={rev}">'
-        extra_code = f'<script src="class.js?v={rev}"></script>'
+        extra_code = f'<script src="class.js?v={rev}"></script><script src="sample.js?v={rev}"></script>'
     records = json.loads((BASE.parent / 'data/course-materials' / (slug + '.json')).read_text())['records']
     assert [r[0] for r in d['sources']] == list(range(1, len(records)+1))
     assert sum(row[0] for row in d['rush']) == 30 and len(labs) == len(set(x[0] for x in labs))
@@ -157,16 +157,28 @@ def portal(c):
         fig = t.get('fig','')
         after = ''
         if fig:
-            if fig.startswith('routh'):
+            if fig.startswith('routh') or fig=='fromeq':
                 after = control.figure(fig)
             else:
                 diagram += control.figure(fig)
+        if fig=='ny14':
+            after += control.figure('arcs')
         if t.get('check'):
             after += '<p class="hint"><b>参考值核算</b>　'+e(t['check'])+'</p>'
-        work = block('改参数，动手验算',lab(t['lab'],t.get('preset'))) if t['lab'] and not diagram else ''
-        content = f'''<article class="sheet task"><h2>先自己做</h2><p>{e(t["ask"])}</p>{diagram}<details class="scratch"><summary>写下自己的思路</summary><textarea data-note="{i}" aria-label="第 {i} 题草稿" placeholder="草稿只保存在本机"></textarea></details></article>
+        work = block('改参数，动手验算',lab(t['lab'],t.get('preset'))) if t['lab'] and t['lab']!='disturb' else ''
+        extra = ''
+        draft = i
+        if t.get('bonus'):
+            b=t['bonus']
+            draft=f'book{i}'
+            original = '<p>'+e(b['ask'])+'</p>'+control.figure(b['fig'])
+            original += f'<details class="scratch"><summary>方法题草稿</summary><textarea data-note="{i}" aria-label="方法题 {i} 草稿"></textarea></details>'
+            original += '<details><summary>展开方法题推导</summary><ol class="steps">'+''.join('<li>'+e(x)+'</li>' for x in b['steps'])+'</ol></details>'
+            extra=block('再练一道 · 课件同类例题',original)
+        content = f'''<article class="sheet task"><h2>先自己做</h2><p>{e(t["ask"])}</p>{diagram}<details class="scratch"><summary>写下自己的思路</summary><textarea data-note="{draft}" aria-label="第 {i} 题草稿" placeholder="草稿只保存在本机"></textarea></details></article>
 <details class="sheet proof"><summary>看逐步解析</summary><p class="hint">{e(t["key"])}</p><ol class="steps">{steps}</ol>{after}<p class="warn"><b>易错点</b>　{e(t["tip"])}</p></details>'''
         content += work+block('回看知识点 · '+module['title'],theory)+f'<article class="sheet"><h2>换个条件再试</h2><div data-test="{i}"></div></article>'
+        content+=extra
         chapter=t.get('chapter')
         dest,caption=('homework','作业目录') if chapter and chapter<6 else ('tasks','题目目录')
         content += '<div class="pair">'+go('#q'+str(i-1) if i>1 else '#start','‹ 上一题' if i>1 else '‹ 入门','')+go('#'+dest,caption,'')+go('#q'+str(i+1) if i<total else '#quiz','下一题 ›' if i<total else '去小测 ›')+'</div>'
@@ -180,6 +192,8 @@ def portal(c):
     for name,desc,lines in d['papers']:
         sections=''.join(f'<div class="portion"><h3>{e(label)}</h3><p>{e(note)}</p><div class="jumps">{"".join(qlink(i) for i in ids)}</div></div>' for label,ids,note in lines)
         papers+=card(name, f'<p>{e(desc)}</p>'+sections)
+    if classroom:
+        papers=go('#book','教材 A、B 卷 · 分题练习','')+'<h2 class="divider">校内旧卷</h2>'+papers
     panel('past','按卷复习','历年考点与题型',d['overview'],papers+go('#sources','查阅资料出处',''))
     lablist=''
     for i,(key,h,note) in enumerate(labs,1):
