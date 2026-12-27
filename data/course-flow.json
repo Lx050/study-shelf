@@ -2814,5 +2814,245 @@
         "note": "未见可核验的独立讲义或复习提纲。"
       }
     }
+  },
+  "college-chinese": {
+    "title": "大学语文",
+    "subject_label": "语言与文学",
+    "visual_theme": "mature",
+    "hero_label": "IMAGE TO IDEA / 语言与文学",
+    "hero_subtitle": "把同一个送别场景写三次，看“直陈、打比、起兴”分别做了什么。",
+    "subtitle": "把同一个送别场景写三次，看“直陈、打比、起兴”分别做了什么。",
+    "learning_hint": "先指出题干对应的线索，再给判断和理由。",
+    "resources": {
+      "slides": {
+        "ids": [
+          "d73f48e04ecf0ef7"
+        ],
+        "status": "部分覆盖",
+        "note": "2018 年复习课件，不能当作本期教师完整 PPT。"
+      },
+      "homework": {
+        "ids": [],
+        "status": "待补",
+        "note": "尚无可核实的本期教师作业。"
+      },
+      "textbook": {
+        "ids": [
+          "f437be46a44a9763",
+          "4a5e5e4958aed69d",
+          "a839a5b01f5d1043",
+          "d1c9a4180763a455"
+        ],
+        "status": "部分覆盖",
+        "note": "教材抽核、课文汇编；两条刘卫平版记录是相同文件，不作为两份独立证据。"
+      },
+      "exams": {
+        "ids": [
+          "d70b93703965456f",
+          "fdd1127c61545888",
+          "df15cd16005a9b90",
+          "801a251fe0096156",
+          "c7ba54fad4e262dc",
+          "b1f3819ded83e437",
+          "8de45d372a25525a",
+          "995ee90924e9addb",
+          "b6fbf30b10fb3c8e",
+          "8f2f667badcf4601",
+          "c765e106432ffab4"
+        ],
+        "status": "部分覆盖",
+        "note": "收录历年分卷与一张 2019 年局部照片；该照片识别质量有限，未将它当完整卷。"
+      },
+      "labs": {
+        "ids": [],
+        "status": "待补",
+        "note": "尚无可核实的课程实验手册；本站练习不冒充原件。"
+      },
+      "notes": {
+        "ids": [
+          "c9c4ad892305edc7"
+        ],
+        "status": "部分覆盖",
+        "note": "文学常识与复习提纲，原资料的参考范围见逐份核验。"
+      }
+    }
+  },
+  "college-english": {
+    "title": "大学英语",
+    "subject_label": "语言与文学",
+    "visual_theme": "mature",
+    "hero_label": "CLAUSE LAB / 语言与文学",
+    "hero_subtitle": "比较 because、although 和 if：动作相似，两个分句的逻辑会变。",
+    "subtitle": "比较 because、although 和 if：动作相似，两个分句的逻辑会变。",
+    "learning_hint": "先指出题干对应的线索，再给判断和理由。",
+    "resources": {
+      "slides": {
+        "ids": [],
+        "status": "待补",
+        "note": "尚无可核实的教师 PPT。"
+      },
+      "homework": {
+        "ids": [
+          "b0287485c4c7f6c5"
+        ],
+        "status": "部分覆盖",
+        "note": "综合教程第 2 册配套课后练习解答，非本期任课教师布置的作业清单。"
+      },
+      "textbook": {
+        "ids": [
+          "d2b0151d54e831d6",
+          "93998617af89392c"
+        ],
+        "status": "部分覆盖",
+        "note": "两套教材配套视听材料。不同压缩包的重复音频不另计证据；不是完整纸质教材。"
+      },
+      "exams": {
+        "ids": [],
+        "status": "待补",
+        "note": "尚无可核实的往年卷面。"
+      },
+      "labs": {
+        "ids": [],
+        "status": "待补",
+        "note": "尚无可核实的课程实验手册；本站练习不冒充原件。"
+      },
+      "notes": {
+        "ids": [],
+        "status": "待补",
+        "note": "尚无可核实的独立复习提纲。"
+      }
+    }
+  },
+  "foreign-literature": {
+    "title": "外国文学作品赏析",
+    "subject_label": "语言与文学",
+    "visual_theme": "mature",
+    "hero_label": "NARRATIVE ARC / 语言与文学",
+    "hero_subtitle": "切换叙事节点，看冲突对象、人物行动和证据边界如何变化。",
+    "subtitle": "切换叙事节点，看冲突对象、人物行动和证据边界如何变化。",
+    "learning_hint": "先指出题干对应的线索，再给判断和理由。",
+    "resources": {
+      "slides": {
+        "ids": [],
+        "status": "待补",
+        "note": "尚无可核实的教师 PPT。"
+      },
+      "homework": {
+        "ids": [],
+        "status": "待补",
+        "note": "尚无可核实的本期教师作业。"
+      },
+      "textbook": {
+        "ids": [],
+        "status": "待补",
+        "note": "尚无可核实的指定教材。"
+      },
+      "exams": {
+        "ids": [],
+        "status": "待补",
+        "note": "尚无可核实的往年卷面。"
+      },
+      "labs": {
+        "ids": [],
+        "status": "待补",
+        "note": "尚无可核实的课程实验手册；本站练习不冒充原件。"
+      },
+      "notes": {
+        "ids": [
+          "9e65b157acaa6d58"
+        ],
+        "status": "部分覆盖",
+        "note": "一份 11 页复习资料；已核对可辨人物与情节，非原著全文或试卷。"
+      }
+    }
+  },
+  "management": {
+    "title": "管理学",
+    "subject_label": "经济与管理",
+    "visual_theme": "mature",
+    "hero_label": "PROCESS CONTROL / 经济与管理",
+    "hero_subtitle": "分别在开工前、生产中与交付后介入，再判断哪一批物料还来得及改变。",
+    "subtitle": "分别在开工前、生产中与交付后介入，再判断哪一批物料还来得及改变。",
+    "learning_hint": "先指出题干对应的线索，再给判断和理由。",
+    "resources": {
+      "slides": {
+        "ids": [],
+        "status": "待补",
+        "note": "尚无可核实的教师 PPT。"
+      },
+      "homework": {
+        "ids": [],
+        "status": "待补",
+        "note": "尚无可核实的本期教师作业。"
+      },
+      "textbook": {
+        "ids": [],
+        "status": "待补",
+        "note": "尚无可核实的指定教材。"
+      },
+      "exams": {
+        "ids": [],
+        "status": "待补",
+        "note": "尚无可核实的往年卷面。"
+      },
+      "labs": {
+        "ids": [],
+        "status": "待补",
+        "note": "尚无可核实的课程实验手册；本站练习不冒充原件。"
+      },
+      "notes": {
+        "ids": [
+          "b59661bfa1525686",
+          "3ab8e8537896f323"
+        ],
+        "status": "部分覆盖",
+        "note": "两份复习提纲与问答材料；用于对应知识点，不当作期末卷。"
+      }
+    }
+  },
+  "organizational-behavior": {
+    "title": "组织行为学",
+    "subject_label": "经济与管理",
+    "visual_theme": "mature",
+    "hero_label": "EXPECTANCY MODEL / 经济与管理",
+    "hero_subtitle": "假设只有一个结果，分别改变胜任预期、绩效与奖励的联系、奖励吸引力。",
+    "subtitle": "假设只有一个结果，分别改变胜任预期、绩效与奖励的联系、奖励吸引力。",
+    "learning_hint": "先指出题干对应的线索，再给判断和理由。",
+    "resources": {
+      "slides": {
+        "ids": [],
+        "status": "待补",
+        "note": "尚无可核实的教师 PPT。"
+      },
+      "homework": {
+        "ids": [],
+        "status": "待补",
+        "note": "尚无可核实的本期教师作业。"
+      },
+      "textbook": {
+        "ids": [],
+        "status": "待补",
+        "note": "尚无可核实的指定教材。"
+      },
+      "exams": {
+        "ids": [],
+        "status": "待补",
+        "note": "尚无可核实的往年卷面。"
+      },
+      "labs": {
+        "ids": [],
+        "status": "待补",
+        "note": "尚无可核实的课程实验手册；本站练习不冒充原件。"
+      },
+      "notes": {
+        "ids": [
+          "7b7cb4f02665ddd4",
+          "50c698143b779453",
+          "386d0f5a7f112579"
+        ],
+        "status": "部分覆盖",
+        "note": "三份复习资料；其中“期末重点”是提纲，不是往年卷面。"
+      }
+    }
   }
 }
