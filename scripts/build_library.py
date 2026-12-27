@@ -260,8 +260,8 @@ def shell(*, title: str, description: str, content: str, course_slug: str = '', 
     network_js = '<script src="course-context.js?v=network-flow-3" defer></script>' if course_slug == 'computer-networks' else ''
     from course_flow import enabled, nav_assets, js_asset
     if enabled(course_slug):
-        network_css = nav_assets()
-        network_js = js_asset()
+        network_css = nav_assets(course_slug)
+        network_js = js_asset(course_slug)
     data = f' data-course="{e(course_slug)}"' if course_slug else ''
     return f'''<!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">

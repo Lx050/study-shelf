@@ -1,6 +1,9 @@
 {
   "linear-algebra": {
     "title": "线性代数",
+    "visual_theme": "mature",
+    "hero_label": "LINEAR ALGEBRA / 数学与统计",
+    "hero_subtitle": "从矩阵变换走到空间判断，先看懂，再动手算。",
     "subtitle": "从矩阵计算到空间判断：每学一节，先看一道例题，再自己算一遍。",
     "subject_label": "数学与统计",
     "learning_hint": "计算题先列式、写明每一次变换，再核对结果；概念题必须给出适用条件。",

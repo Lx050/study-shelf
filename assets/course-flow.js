@@ -19,7 +19,7 @@
    if(!nav)return;
    const n=currentName(),h=location.hash;
    for(const a of qsa('.sf-tabs a',nav)){const u=new URL(a.href);let active=false;
-      if(n==='guide.html')active=h==='#rush'?u.hash==='#rush':u.pathname.endsWith('/guide.html')&&u.hash==='#framework';
+      if(n==='guide.html'){if(nav.classList.contains('mc-nav')&&h==='#foundation')active=u.pathname.endsWith('/guide.html')&&u.hash==='#foundation';else active=h==='#rush'?u.hash==='#rush':u.pathname.endsWith('/guide.html')&&u.hash==='#framework';}
       else if(n==='practice.html')active=u.pathname.endsWith('/practice.html');
       else if(n==='index.html')active=h==='#resources'?u.hash==='#resources':u.hash==='#overview';
       a.toggleAttribute('aria-current',active);if(active)a.setAttribute('aria-current','page');

@@ -14,6 +14,15 @@ def e(value): return html.escape(str(value),quote=True)
 def configurations():
     return json.loads((ROOT/'data/course-flow.json').read_text())
 def enabled(slug): return slug in configurations()
+
+def mature_design(slug):
+    if configurations().get(slug,{}).get('visual_theme')!='mature': return None
+    # Each course must provide subject-specific portal groups, artwork and primer.
+    if slug=='linear-algebra':
+        import linear_algebra_design
+        return linear_algebra_design
+    raise ValueError(f'No mature visual content registered for {slug}')
+
 def checked(course):
     cfg=configurations()[course['slug']]
     data=json.loads((ROOT/'data/course-materials'/f'{course["slug"]}.json').read_text())
@@ -33,12 +42,19 @@ def checked(course):
 
 def nav(slug):
     title=configurations()[slug]['title']
+    design=mature_design(slug)
+    if design:
+        return design.navigation(configurations()[slug])
     return f'<a class="skip-link" href="#main">跳到正文</a><nav class="sf-nav" aria-label="课程导航"><div><a class="sf-brand" href="{OVERVIEW}"><span>复习书架 /</span> {e(title)}</a><a class="sf-back-shelf" href="../../">全部学科</a></div><div class="sf-tabs"><a href="{OVERVIEW}">总目录</a><a href="guide.html#framework">学习</a><a href="practice.html">练习</a><a href="{SPRINT}">30 分钟</a><a href="index.html#resources">资料</a></div></nav>'
 
-def nav_assets():
-    return '<link rel="stylesheet" href="../../assets/course-flow.css?v=1">'
-def js_asset():
-    return '<script defer src="../../assets/course-flow.js?v=1"></script>'
+def nav_assets(slug=''):
+    common='<link rel="stylesheet" href="../../assets/course-flow.css?v=1">'
+    if slug and mature_design(slug):
+        return common+'<link rel="stylesheet" href="../../assets/course-mature.css?v=1">'
+    return common
+def js_asset(slug=''):
+    ver='mature-1' if slug and mature_design(slug) else '1'
+    return f'<script defer src="../../assets/course-flow.js?v={ver}"></script>'
 
 def helpers(study):
     blocks=[]
@@ -70,6 +86,9 @@ def contribution_text(slug,key=None):
 
 def portal(course):
     cfg,_=checked(course);s=course['study'];ms=s['modules'];qs=s['questions']
+    design=mature_design(course['slug'])
+    if design:
+        return design.portal(course,cfg)
     rows=[]
     for i,m in enumerate(ms,1):
         n=sum(q['module_id']==m['id'] for q in qs)
@@ -100,6 +119,8 @@ def guide_enhance(course,content):
     content=content.replace('网页保留 NWU.icu 原始入口。','网页保留站内逐份来源说明与目录出处。')
     content=content.replace('<strong>资料处理：</strong>','<strong>过往资料台账：</strong>').replace('原文件保留在本地课程资料区；','本轮沿用已核验台账，不重发原件；')
     content=content.replace('<strong>资料核验：</strong>','<strong>过往资料核验：</strong>')
+    design=mature_design(course['slug'])
+    if design: content=design.guide_layout(content,s)
     return content+helpers(s)
 
 def practice(course,shell):
@@ -110,6 +131,8 @@ def practice(course,shell):
         rows.append(f'''<article class="practice-item study-question sf-question" id="{e(q["id"])}" data-question-type="{e(q.get("type","综合"))}" data-module="{e(mid)}" data-origin="{e(q["origin"])}" data-historical="{str(history).lower()}"><div class="sf-check"><input type="checkbox" id="check-{index}" data-check aria-label="标记第 {index} 题完成"><label for="check-{index}">完成</label></div><div><p class="sf-q-kicker">第 {index:02d} 题 / {len(s["questions"])} · {e(q.get("type","综合"))} · {e(q.get("difficulty","基础"))}</p><h3>{e(q["prompt"])}</h3><p class="sf-q-source">{origin} · {citations(q.get("source_ids",[]),records,"guide.html")}</p><label class="sf-draft-label" for="draft-{e(q["id"])}">先写自己的思路（可选）</label><textarea class="sf-draft" id="draft-{e(q["id"])}" rows="2" placeholder="写关键步骤或判断理由"></textarea><div class="sf-actions"><button class="sf-primary" type="button" data-sf-answer>展开答案与解析</button><button class="sf-secondary" type="button" data-sf-help="{e(mid)}">不会？原位补知识</button></div><details class="sf-answer"><summary>答案与解析</summary><p><strong>答案：</strong>{e(q["answer"])}</p><p><strong>解析：</strong>{e(q["explanation"])}</p></details><div class="sf-q-bottom"><button class="sf-quiet" type="button" data-sf-review aria-pressed="false">标记待复盘</button><button class="sf-quiet" type="button" data-sf-prev>上一题</button><button class="sf-secondary" type="button" data-sf-next>下一题 →</button></div></div></article>''')
     opts=''.join(f'<option value="{e(m["id"])}">{e(m["title"])}</option>' for m in s['modules'])
     content=f'''<section class="sf-hero sf-reader-hero"><p class="sf-kicker">练习 / 题内作答</p><h1>{e(cfg["title"])} · 自测</h1><p>先写思路，答案默认折叠，补知识不会离开本题。历史改编和原创练习保留来源区分。</p><div class="sf-actions"><a class="sf-secondary" href="index.html#overview">课程总目录</a><a class="sf-quiet" href="guide.html#framework">完整讲义</a></div></section><div class="practice-progress"><strong id="practice-complete">0 / {len(rows)} 题完成</strong><div class="progress-track"><div class="progress-fill"></div></div></div><section class="sf-filter" aria-label="练习筛选"><label>题目范围<select id="sf-mode"><option value="all">全部自测</option><option value="history">历年题型改编</option><option value="review">待复盘</option></select></label><label>章节<select id="sf-module"><option value="">全部章节</option>{opts}</select></label><p id="sf-filter-count" aria-live="polite"></p></section><div class="sf-empty" id="sf-quiz-empty" hidden>当前筛选没有题；可返回全部自测，或做题后标记待复盘。</div><section class="practice-list">{"".join(rows)}</section><details class="sf-practice-utility"><summary>打印 / 清空勾选</summary><button type="button" data-print class="btn ghost">打印题目</button><button type="button" id="practice-reset" class="btn ghost">清空完成勾选（不删除草稿）</button></details>{helpers(s)}'''
+    design=mature_design(course['slug'])
+    if design: content=design.practice_layout(content,s)
     return shell(title=f'{cfg["title"]} · 闭卷自测与解析',description=f'{len(rows)} 道题，题内解析，原位补知识',content=content,course_slug=course['slug'],practice=True)
 
 def resource_row(course,path,featured=False,withheld_id=None):
