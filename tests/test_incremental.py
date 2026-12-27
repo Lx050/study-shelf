@@ -17,7 +17,7 @@ class IncrementalBuild(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.work = Path(temp.name)
         for item in ('index.html', 'catalog.js', 'library-sources.html', 'scripts', 'data/manual',
-                     'data/nwu-sitemap.xml', 'data/subjects.json', 'data/library-manifest.json',
+                     'data/nwu-sitemap.xml', 'data/subjects.json', 'data/library-manifest.json', 'data/course-flow.json',
                      'data/course-materials/management.json', 'courses/management',
                      'assets/search/business.js', 'assets/library.js', 'assets/library.css',
                      'assets/shelf.js', 'assets/shelf.css', 'assets/course-art.js', 'assets/favicon.svg'):

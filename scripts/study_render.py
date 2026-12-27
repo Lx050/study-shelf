@@ -140,22 +140,25 @@ def render_guide(course, shell, resource_row, score_resource):
     featured = sorted((p for p in files if p not in withheld), key=score_resource)[:8]
     aliases = legacy_anchors(study)
     jump_modules = {m["id"]: m["title"] for m in study["modules"]} if aliases else None
-    local = "" if aliases else None
+    from course_flow import enabled, module_controls, guide_enhance
+    flow = enabled(slug)
+    if flow: jump_modules = {m['id']:m['title'] for m in study['modules']}
+    local = "" if aliases or flow else None
     tool_button, tool_section = render_local_tools(study, ROOT / 'courses' / slug)
     modules = []
     for index, module in enumerate(study['modules'], 1):
         points = ''.join(f'<li><strong>{e(point["title"])}</strong>：{e(point["detail"])} {citations(point.get("source_ids", []), records, local)}</li>' for point in module['points'])
         pitfalls = ''.join(f'<li>{e(item)}</li>' for item in module['pitfalls'])
         example = module['worked_example']
-        modules.append(f'''<article class="note-card study-module" id="{e(module['id'])}"><div class="note-title"><span>{index:02d}</span><h3>{e(module['title'])}</h3></div><div class="note-body"><p>{e(module['summary'])}</p><ul>{points}</ul><details><summary>易错点与完整例题</summary><h4>易错点</h4><ul>{pitfalls}</ul><h4>例题</h4><p>{e(example['prompt'])}</p><p><strong>解法：</strong>{e(example['solution'])}</p><p><strong>答案：</strong>{e(example['answer'])}</p><p>{citations(example.get('source_ids', []), records, local)}</p></details></div></article>''')
+        modules.append(f'''<article class="note-card study-module" id="{e(module['id'])}"><div class="note-title"><span>{index:02d}</span><h3>{e(module['title'])}</h3></div><div class="note-body"><p>{e(module['summary'])}</p><ul>{points}</ul><details{f' id="example-{e(module["id"])}"' if flow else ''}><summary>易错点与完整例题</summary><h4>易错点</h4><ul>{pitfalls}</ul><h4>例题</h4><p>{e(example['prompt'])}</p><p><strong>解法：</strong>{e(example['solution'])}</p><p><strong>答案：</strong>{e(example['answer'])}</p><p>{citations(example.get('source_ids', []), records, local)}</p></details>{module_controls(study,index-1) if flow else ''}</div></article>''')
     formulas = ''
     if study.get('formulas'):
         rows = ''.join(f'<tr><td>{e(item["name"])}</td><td><code>{e(item["expression"])}</code></td><td>{e(item["meaning"])}</td><td>{e(item["conditions"])}</td></tr>' for item in study['formulas'])
         formulas = f'<section class="section" id="formulas"><div class="step-label">02 · 公式与关系</div><h2>先写条件，再代公式</h2><div class="table-wrap"><table class="sources-table"><thead><tr><th>名称</th><th>表达</th><th>含义</th><th>适用条件</th></tr></thead><tbody>{rows}</tbody></table></div></section>'
     glossary = ''.join(f'<article class="topic-card"><h3>{e(item["term"])}</h3><p>{e(item["definition"])}</p></article>' for item in study['glossary'])
     def review_id(item):
-        return f' id="src-{e(item["id"])}"' if aliases or item["id"] in withheld.values() else ''
-    review_rows = ''.join(f'<tr{review_id(item)}><td>{review_label(records[item["id"]], withheld)}</td><td>{e(item["note"])}</td></tr>' for item in study['source_review'] if item['id'] in records)
+        return f' id="src-{e(item["id"])}"' if aliases or flow or item["id"] in withheld.values() else ''
+    review_rows = ''.join(f'<tr{review_id(item)}><td>{e(records[item["id"]]["name"]) + "（站内核验）" if flow else review_label(records[item["id"]], withheld)}</td><td>{e(item["note"])}</td></tr>' for item in study['source_review'] if item['id'] in records)
     featured_rows = ''.join(resource_row(course, path, featured=True) for path in featured)
     all_rows = ''.join(resource_row(course, path, withheld_id=withheld.get(path)) for path in files)
     description = f'{course["title"]}：{len(study["modules"])} 个精编模块、{sum(len(m["points"]) for m in study["modules"])} 个核心要点、{len(study["questions"])} 道带解析自测题；{len(files)} 份原资料已全部下载并处理。'
@@ -188,6 +191,11 @@ def render_guide(course, shell, resource_row, score_resource):
         content = content.replace('<details class="source-review">', '<details open class="source-review">')
         content = content.replace('每个要点后的编号可回到实际使用的原资料。', '每个要点后的编号跳到本站的来源说明；原文件仅供选读。')
         content = insert_legacy_anchors(content, aliases) + external_supplement(course)
+    if flow:
+        content = content.replace('下列链接回到原站；', '以下提供本站核验说明；').replace('可公开的资料链接回到原站；', '以下提供本站核验说明；').replace('每个要点后的编号可回到实际使用的原资料。','每个要点后的编号直达本站来源说明。')
+        content = content.replace('<details class="source-review">','<details open class="source-review">')
+        content = content.replace('30 分钟冲刺</h2>', '30 分钟冲刺</h2><p>按阶段完成；点击每个知识点后，可以返回本阶段并继续下一项。</p>')
+        content = guide_enhance(course,content)
     if slug == 'computer-networks':
         from computer_networks_portal import HOME, SPRINT
         content = content.replace('开始精编讲义</a>', '开始精编讲义</a><a class="btn secondary" href="' + HOME + '">课程总目录</a>', 1)
@@ -231,7 +239,8 @@ def render_practice(course, shell):
         content = content.replace('· 闭卷自测</div>', '· 全课程综合自测</div>', 1)
         content = content.replace(' 道精编自测题</h1>', ' 道综合自测题</h1>', 1)
         content = content.replace('href="./guide.html">返回精编讲义</a>', 'href="./guide.html#framework">返回完整讲义</a><a class="btn secondary" href="' + HOME + '">课程总目录</a><a class="btn secondary" href="homework.html#quiz">本期 50 题</a>', 1)
-    document = shell(title=f'{course["title"]} · 闭卷自测与解析', description=description, content=content, course_slug=slug, practice=True)
+    from course_flow import enabled, practice as flow_practice
+    document = (flow_practice(course,shell) if enabled(slug) else shell(title=f'{course["title"]} · 闭卷自测与解析', description=description, content=content, course_slug=slug, practice=True))
     # A former reading checklist and a new, unrelated question bank must not share checkmarks.
     # Unversioned courses keep their existing key and byte-for-byte HTML.
     version = study.get('practice_revision')

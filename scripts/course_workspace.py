@@ -34,7 +34,7 @@ def main():
         if value != expected:
             cli.error('Use a dedicated non-cone sparse clone as described in README.md')
     add({'/catalog.js', '/index.html', '/library-sources.html', '/scripts/', '/assets/*.css', '/assets/*.js', '/assets/*.svg',
-         '/data/manual/', '/data/subjects.json', '/data/library-manifest.json', '/data/nwu-sitemap.xml'})
+         '/data/manual/', '/data/course-flow.json', '/data/subjects.json', '/data/library-manifest.json', '/data/nwu-sitemap.xml'})
     catalog = load_catalog()
     cards = {c['id']: c for c in catalog['courses']}
     groups = json.loads((ROOT / 'data/subjects.json').read_text(encoding='utf-8'))['groups']

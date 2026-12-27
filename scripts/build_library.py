@@ -212,6 +212,9 @@ def e(value) -> str:
 
 
 def resource_row(course: dict, path: str, featured: bool = False, withheld_id: str | None = None) -> str:
+    from course_flow import enabled, resource_row as flow_row
+    if enabled(course['slug']):
+        return flow_row(course, path, featured, withheld_id)
     name = resource_name(path)
     ext = PurePosixPath(path).suffix.lstrip('.').upper() or '文件'
     folder = relative_folder(course, path)
@@ -233,6 +236,9 @@ def nav(course_slug: str = '') -> str:
     if course_slug == 'computer-networks':
         from computer_networks_portal import nav as network_nav
         return network_nav()
+    from course_flow import enabled, nav as flow_nav
+    if enabled(course_slug):
+        return flow_nav(course_slug)
     prefix = '../../' if course_slug else './'
     return f'''<a class="skip-link" href="#main">跳到正文</a><nav class="site-nav" aria-label="主导航"><div class="nav-inner">
       <a class="brand" href="{prefix}">study<span>shelf</span></a>
@@ -252,6 +258,10 @@ def shell(*, title: str, description: str, content: str, course_slug: str = '', 
     if course_slug in exam_portal.SLUGS:
         network_css = exam_portal.NAV_STYLE
     network_js = '<script src="course-context.js?v=network-flow-3" defer></script>' if course_slug == 'computer-networks' else ''
+    from course_flow import enabled, nav_assets, js_asset
+    if enabled(course_slug):
+        network_css = nav_assets()
+        network_js = js_asset()
     data = f' data-course="{e(course_slug)}"' if course_slug else ''
     return f'''<!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
@@ -374,6 +384,9 @@ def practice(course: dict) -> str:
 def index_redirect(course: dict) -> str:
     if course['slug'] in exam_portal.SLUGS:
         return exam_portal.portal(course)
+    from course_flow import enabled, portal as flow_portal
+    if enabled(course['slug']):
+        return flow_portal(course)
     if course['slug'] == 'computer-networks':
         from computer_networks_portal import portal
         return portal()

@@ -89,6 +89,10 @@ def generated_record(c, relative_folder):
         from computer_networks_portal import OVERVIEW, SPRINT, search_topics
         card.update(overview=OVERVIEW, sprint=SPRINT)
         topics.extend(search_topics())
+    from course_flow import enabled, OVERVIEW, SPRINT
+    if enabled(c['slug']):
+        card.update(overview=OVERVIEW, sprint=SPRINT)
+        topics.extend([['六类资料与补充登记','index.html#resources'], ['全部题目','practice.html'], ['错题复盘','practice.html?mode=review']])
     files = [[PurePosixPath(p).name, relative_folder(c, p)] for p in c['files']]
     return card, aliases, {'topics': topics, 'files': files}
 
