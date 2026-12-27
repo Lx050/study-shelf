@@ -1573,5 +1573,244 @@
       "894cd11cc65023a7": "演算表格照片",
       "73ccea89403afb6c": "平均、方差与相关辨析题照片"
     }
+  },
+  "electromagnetic-fields-waves": {
+    "title": "电磁场与电磁波",
+    "subject_label": "工程物理",
+    "hero_label": "FIELDS & WAVES / 工程物理",
+    "hero_subtitle": "翻过一个面，哪一个符号变了？",
+    "subtitle": "沿法向、波形、界面读图，把每次改变的量写清。",
+    "learning_hint": "沿法向、波形、界面读图，把每次改变的量写清。",
+    "visual_theme": "mature",
+    "resources": {
+      "slides": {
+        "ids": [],
+        "status": "待补",
+        "note": "没有可核验的本期教师课件。"
+      },
+      "homework": {
+        "ids": [
+          "a85a8c3383923bf7"
+        ],
+        "status": "部分覆盖",
+        "note": "17 页慕课问答集合已核对主题；不把学生手写回答当标准解，也不等同于本期布置。"
+      },
+      "textbook": {
+        "ids": [],
+        "status": "待补",
+        "note": "暂无可核验的完整教材及当前版次。"
+      },
+      "exams": {
+        "ids": [
+          "2b44e3571be6d953"
+        ],
+        "status": "部分覆盖",
+        "note": "两页旧卷扫描只取可辨题型，模糊处、手写答案和现行范围均未推断。"
+      },
+      "labs": {
+        "ids": [],
+        "status": "待补",
+        "note": "站内实验为原创模拟，不等于有授课实验手册。"
+      },
+      "notes": {
+        "ids": [],
+        "status": "待补",
+        "note": "未见可确认的课程提纲或复习笔记原件。"
+      }
+    }
+  },
+  "mathematical-methods-physics": {
+    "title": "数学物理方法",
+    "subject_label": "数学物理",
+    "hero_label": "MATHEMATICAL PHYSICS / 数学物理",
+    "hero_subtitle": "同一条曲线，为什么有时变淡、有时反向？",
+    "subtitle": "比较热杆与弦，先辨方程和边界，再沿时间观察同一模式。",
+    "learning_hint": "比较热杆与弦，先辨方程和边界，再沿时间观察同一模式。",
+    "visual_theme": "mature",
+    "resources": {
+      "slides": {
+        "ids": [],
+        "status": "待补",
+        "note": "没有可核验的本期教师课件。"
+      },
+      "homework": {
+        "ids": [
+          "12de6bbebec7287a"
+        ],
+        "status": "部分覆盖",
+        "note": "杨孔庆习题答案为 205 页，从目录及选页核对方法；不是全书通读，也不是本期作业表。"
+      },
+      "textbook": {
+        "ids": [],
+        "status": "待补",
+        "note": "暂无可核验的完整教材及当前版次。"
+      },
+      "exams": {
+        "ids": [
+          "aa8dd41b3481eadb",
+          "c2bc1929bd8261c1",
+          "dcc06373b1c3e914"
+        ],
+        "status": "部分覆盖",
+        "note": "两套期末卷照片与一期期中题型汇编只作题型依据；期中汇编同题所列初值不同，站内例题另给条件。"
+      },
+      "labs": {
+        "ids": [],
+        "status": "待补",
+        "note": "站内实验为原创模拟，不等于有授课实验手册。"
+      },
+      "notes": {
+        "ids": [],
+        "status": "待补",
+        "note": "未见可确认的课程提纲或复习笔记原件。"
+      }
+    }
+  },
+  "optics": {
+    "title": "光学",
+    "subject_label": "基础物理",
+    "hero_label": "OPTICS / 基础物理",
+    "hero_subtitle": "第三条亮纹，为什么可能根本不亮？",
+    "subtitle": "从成像转向相位，读出双缝细纹与单缝包络共同决定的暗处。",
+    "learning_hint": "从成像转向相位，读出双缝细纹与单缝包络共同决定的暗处。",
+    "visual_theme": "mature",
+    "resources": {
+      "slides": {
+        "ids": [],
+        "status": "待补",
+        "note": "没有可核验的本期教师课件。"
+      },
+      "homework": {
+        "ids": [
+          "90f708ba34f94b11",
+          "d0902f768b048253"
+        ],
+        "status": "部分覆盖",
+        "note": "两份教材配套题解抽查可辨页，按主题转化为站内新例；并非本学期作业清单。"
+      },
+      "textbook": {
+        "ids": [],
+        "status": "待补",
+        "note": "暂无可核验的完整教材及当前版次。"
+      },
+      "exams": {
+        "ids": [
+          "6714438bdca33671"
+        ],
+        "status": "部分覆盖",
+        "note": "2022–2023 资料包的两张卷照有裁切，只核辨题型，未据此补齐原题或分值。"
+      },
+      "labs": {
+        "ids": [],
+        "status": "待补",
+        "note": "站内实验为原创模拟，不等于有授课实验手册。"
+      },
+      "notes": {
+        "ids": [],
+        "status": "待补",
+        "note": "未见可确认的课程提纲或复习笔记原件。"
+      }
+    }
+  },
+  "microeconomics": {
+    "title": "微观经济学",
+    "subject_label": "经济学",
+    "hero_label": "MICROECONOMICS / 经济学",
+    "hero_subtitle": "给早餐加四元税，买卖双方还看同一个价吗？",
+    "subtitle": "在同一张图上读买价、卖价、成交量，再区分转移的税收与消失的交易。",
+    "learning_hint": "在同一张图上读买价、卖价、成交量，再区分转移的税收与消失的交易。",
+    "visual_theme": "mature",
+    "resources": {
+      "slides": {
+        "ids": [],
+        "status": "待补",
+        "note": "没有可核验的本期教师课件。"
+      },
+      "homework": {
+        "ids": [
+          "9a9724d1624f2329"
+        ],
+        "status": "部分覆盖",
+        "note": "练习文档核读第 1 至 37 题，只按相关原型另拟练习，不冒称往年卷。"
+      },
+      "textbook": {
+        "ids": [],
+        "status": "待补",
+        "note": "暂无可核验的完整教材及当前版次。"
+      },
+      "exams": {
+        "ids": [],
+        "status": "待补",
+        "note": "暂无可核验的历年试卷。"
+      },
+      "labs": {
+        "ids": [],
+        "status": "待补",
+        "note": "站内实验为原创模拟，不等于有授课实验手册。"
+      },
+      "notes": {
+        "ids": [
+          "0d5b46f6a405a028",
+          "0bd16c7d16f3a2ce",
+          "30311c7fbca54558"
+        ],
+        "status": "部分覆盖",
+        "note": "名词汇编、注意点与复习资料仅在核对章节范围内使用；混合资料中的宏观部分未纳入。"
+      }
+    }
+  },
+  "economics-principles": {
+    "title": "经济学原理",
+    "subject_label": "经济学",
+    "hero_label": "ECONOMIC PRINCIPLES / 经济学",
+    "hero_subtitle": "同一张订单，交给两家印坊会更便宜吗？",
+    "subtitle": "先分清总量与增量，再研究交易为何能让两方都受益。",
+    "learning_hint": "先分清总量与增量，再研究交易为何能让两方都受益。",
+    "visual_theme": "mature",
+    "resources": {
+      "slides": {
+        "ids": [
+          "ce2ea86d46ca6745",
+          "2ea363e89328aaa0",
+          "328e955c3eb825d7",
+          "a4d45ec0fa2cd51c"
+        ],
+        "status": "部分覆盖",
+        "note": "四章课件的可辨文字按选页核对，分别涉及供需、消费者、生产者与竞争市场；不代表已取得全部课件或本期授课范围。"
+      },
+      "homework": {
+        "ids": [],
+        "status": "待补",
+        "note": "未见可核验的练习原件或本期作业清单。"
+      },
+      "textbook": {
+        "ids": [],
+        "status": "待补",
+        "note": "暂无可核验的完整教材及当前版次。"
+      },
+      "exams": {
+        "ids": [
+          "bfa66511376b7999",
+          "adcdad0c6c0f97aa"
+        ],
+        "status": "部分覆盖",
+        "note": "4 页期中卷和学生整理的期末回忆稿区分使用。回忆稿不是正式卷，站内不沿用其可疑公式。"
+      },
+      "labs": {
+        "ids": [],
+        "status": "待补",
+        "note": "站内实验为原创模拟，不等于有授课实验手册。"
+      },
+      "notes": {
+        "ids": [
+          "77e564965e1a0911"
+        ],
+        "status": "部分覆盖",
+        "note": "212 段复习笔记抽读预算、竞争均衡与比较优势等，本科没有据此扩展宏观考点。"
+      }
+    },
+    "display_names": {
+      "bfa66511376b7999": "2023 年第一学期经济学原理期末回忆稿（非正式卷）"
+    }
   }
 }
