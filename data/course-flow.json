@@ -1058,5 +1058,258 @@
         "note": "2018 复习包三篇旧 Word 已转为文字并抽读主题，未逐式校订，不误作当年原卷。"
       }
     }
+  },
+  "advanced-algebra": {
+    "title": "高等代数",
+    "subject_label": "数学与统计",
+    "hero_label": "ALGEBRA / 数学与统计",
+    "hero_subtitle": "两条直线相交、平行或重合，为什么一行消元就能区分？",
+    "subtitle": "从多项式写法与行变换出发，判定解的个数，再解释矩阵的作用。",
+    "learning_hint": "从多项式写法与行变换出发，判定解的个数，再解释矩阵的作用。",
+    "visual_theme": "mature",
+    "resources": {
+      "slides": {
+        "status": "待补",
+        "ids": [],
+        "note": "尚无可确认的本课教学课件；不把本站图解算作教师 PPT。"
+      },
+      "homework": {
+        "status": "待补",
+        "ids": [],
+        "note": "未收到可核验的本期作业清单或配套课后题；独立自测另列。"
+      },
+      "textbook": {
+        "status": "待补",
+        "ids": [],
+        "note": "未确认课程教材原件及本期采用版次。"
+      },
+      "exams": {
+        "status": "部分覆盖",
+        "ids": [
+          "06998097f19e8004",
+          "60a949c3c6be9bc4",
+          "b4c53203e2b49a51"
+        ],
+        "note": "两份单页 PDF 与一张低清高代卷照用于确认题型。低清系数不猜，错归本目录的数学分析 II 卷已单列排除；不提供原卷。"
+      },
+      "labs": {
+        "status": "待补",
+        "ids": [],
+        "note": "尚无可核验的原始实训资料；站内交互演示为原创。"
+      },
+      "notes": {
+        "status": "待补",
+        "ids": [],
+        "note": "暂无可核验的课程讲义、笔记或复习提纲。"
+      }
+    },
+    "excluded_sources": {
+      "4c35efbc369ab20d": "卷头为数学分析 II，属于目录误收，仅登记，不参与本课程归类或题型依据。"
+    },
+    "display_names": {
+      "4c35efbc369ab20d": "误收的数学分析 II 卷照（排除）",
+      "b4c53203e2b49a51": "低清高代卷照（仅核题型）"
+    }
+  },
+  "mathematical-analysis": {
+    "title": "数学分析",
+    "subject_label": "数学与统计",
+    "hero_label": "REAL ANALYSIS / 数学与统计",
+    "hero_subtitle": "在误差带边缘站了一下，为什么还不能说“入带”？",
+    "subtitle": "先标量词次序，再证明同一门槛能管住以后所有项；图例只用于猜测。",
+    "learning_hint": "先标量词次序，再证明同一门槛能管住以后所有项；图例只用于猜测。",
+    "visual_theme": "mature",
+    "resources": {
+      "slides": {
+        "status": "待补",
+        "ids": [],
+        "note": "尚无可确认的本课教学课件；不把本站图解算作教师 PPT。"
+      },
+      "homework": {
+        "status": "待补",
+        "ids": [],
+        "note": "未收到可核验的本期作业清单或配套课后题；独立自测另列。"
+      },
+      "textbook": {
+        "status": "待补",
+        "ids": [],
+        "note": "未确认课程教材原件及本期采用版次。"
+      },
+      "exams": {
+        "status": "部分覆盖",
+        "ids": [
+          "f76eaba18a89a31d",
+          "197d1ec38d1cae1f",
+          "f387d69ed4d0e2e9"
+        ],
+        "note": "三份半期材料核对定义、递推、尾和及路径反例等题型。手写推导不是权威答案；40 道自测均原创。"
+      },
+      "labs": {
+        "status": "待补",
+        "ids": [],
+        "note": "尚无可核验的原始实训资料；站内交互演示为原创。"
+      },
+      "notes": {
+        "status": "部分覆盖",
+        "ids": [
+          "6db82c0d6c82ae49"
+        ],
+        "note": "旧 Word 转为 70 页，抽核标题与转换版第 10、31、66、70 页。部分公式对象缺失，未逐页核对。"
+      }
+    }
+  },
+  "artificial-intelligence": {
+    "title": "人工智能",
+    "subject_label": "计算机与软件",
+    "hero_label": "SEARCH & DECISION / 计算机与软件",
+    "hero_subtitle": "从门厅到展厅：少过一道门，会不会反而晚三分钟？",
+    "subtitle": "用同一地图比较搜索，再分别处理规则、不确定状态和有标记数据。",
+    "learning_hint": "用同一地图比较搜索，再分别处理规则、不确定状态和有标记数据。",
+    "visual_theme": "mature",
+    "resources": {
+      "slides": {
+        "status": "待补",
+        "ids": [],
+        "note": "尚无可确认的本课教学课件；不把本站图解算作教师 PPT。"
+      },
+      "homework": {
+        "status": "部分覆盖",
+        "ids": [
+          "9ea971ab2e31c5e9"
+        ],
+        "note": "历史复习包里抽看 Lisp/C++ 作业的可辨部分，未运行、未穷尽内嵌包；不能代表本期作业。"
+      },
+      "textbook": {
+        "status": "待补",
+        "ids": [],
+        "note": "未确认课程教材原件及本期采用版次。"
+      },
+      "exams": {
+        "status": "部分覆盖",
+        "ids": [
+          "73aa1d14528cbb4f",
+          "8e9e577b3de46d3a"
+        ],
+        "note": "两包共六张照片，其中有接页和重叠，不等于六份卷；仅核题型，不公布照片或复原原题。"
+      },
+      "labs": {
+        "status": "部分覆盖",
+        "ids": [
+          "c79fb632f61f7938"
+        ],
+        "note": "静态核读三份 Lisp：两份按广度优先，一份按 g+h 排序。未执行旧程序；站内路线实验另写。"
+      },
+      "notes": {
+        "status": "待补",
+        "ids": [],
+        "note": "暂无可核验的课程讲义、笔记或复习提纲。"
+      }
+    }
+  },
+  "software-testing": {
+    "title": "软件测试",
+    "subject_label": "计算机与软件",
+    "hero_label": "SOFTWARE TESTING / 计算机与软件",
+    "hero_subtitle": "三个状态都点亮了，为什么还有一条迁移没测到？",
+    "subtitle": "先写规则和预期，再手选边界与迁移；只在证据支持的范围内下结论。",
+    "learning_hint": "先写规则和预期，再手选边界与迁移；只在证据支持的范围内下结论。",
+    "visual_theme": "mature",
+    "resources": {
+      "slides": {
+        "status": "部分覆盖",
+        "ids": [
+          "1d6c4677d2b4b7ab"
+        ],
+        "note": "课件包内 22 PDF、1 PPT。抽读 11 份 PDF 的页段，不声称核过其余成员或本期教师范围。"
+      },
+      "homework": {
+        "status": "待补",
+        "ids": [],
+        "note": "未收到可核验的本期作业清单或配套课后题；独立自测另列。"
+      },
+      "textbook": {
+        "status": "待补",
+        "ids": [],
+        "note": "未确认课程教材原件及本期采用版次。"
+      },
+      "exams": {
+        "status": "待整理",
+        "ids": [
+          "858b2c69a648a80e"
+        ],
+        "note": "复习包中有试卷条目，未采用其正文，未确认学年、题型和答案。不能将原创练习当作历史卷面改编。"
+      },
+      "labs": {
+        "status": "待补",
+        "ids": [],
+        "note": "尚无可核验的原始实训资料；站内交互演示为原创。"
+      },
+      "notes": {
+        "status": "部分覆盖",
+        "ids": [
+          "858b2c69a648a80e"
+        ],
+        "note": "综合包 10 件，仅术语文档有正文抽核；不把其余手写资料或考题算作已整理。"
+      }
+    },
+    "multi_category_sources": [
+      "858b2c69a648a80e"
+    ]
+  },
+  "compiler-principles": {
+    "title": "编译原理",
+    "subject_label": "计算机与软件",
+    "hero_label": "COMPILERS / 计算机与软件",
+    "hero_subtitle": "只挪一对括号，同样的两个运算为什么换了先后？",
+    "subtitle": "从字符流读出单词、栈和语法树，亲手把树改写成中间代码。",
+    "learning_hint": "从字符流读出单词、栈和语法树，亲手把树改写成中间代码。",
+    "visual_theme": "mature",
+    "resources": {
+      "slides": {
+        "status": "部分覆盖",
+        "ids": [
+          "f323efb946da6e2a"
+        ],
+        "note": "引论课件 82 张，抽核第 17–46、68–80 张。仅反映此份历史课件，不断言本期范围。"
+      },
+      "homework": {
+        "status": "部分覆盖",
+        "ids": [
+          "7f2a4f0cb8aa0444"
+        ],
+        "note": "RAR 里分章解答及附表等按样页抽核，未验证全部作答。它也含下列教材，是同一个包，不是双份独立来源。"
+      },
+      "textbook": {
+        "status": "部分覆盖",
+        "ids": [
+          "7f2a4f0cb8aa0444"
+        ],
+        "note": "同一课后习题包中 648 页扫描教材仅抽查 12 页。未通读；本期采用版次未确认。"
+      },
+      "exams": {
+        "status": "部分覆盖",
+        "ids": [
+          "47cbc939aaca0a8c",
+          "ae3072f52e452247",
+          "f3c449719fd422c8"
+        ],
+        "note": "一期中照片和两包不同学期期末图像核对题型；无原件直连，不转录个人姓名或手写答案。"
+      },
+      "labs": {
+        "status": "待补",
+        "ids": [],
+        "note": "尚无可核验的原始实训资料；站内交互演示为原创。"
+      },
+      "notes": {
+        "status": "部分覆盖",
+        "ids": [
+          "7f9a1025396f5a87"
+        ],
+        "note": "22 页摘要重点核自动机、LL/LR、属性、存储与优化；丢字符号用本站例子重演。"
+      }
+    },
+    "multi_category_sources": [
+      "7f2a4f0cb8aa0444"
+    ]
   }
 }

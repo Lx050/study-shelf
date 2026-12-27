@@ -38,7 +38,10 @@ def checked(course):
         if item['status']=='待补' and item['ids']: raise ValueError('Missing category has evidence')
         if item['status']!='待补' and not item['ids']: raise ValueError('Evidence expected')
         used+=item['ids']
-    if len(set(used))!=len(used) or set(used)!=set(records): raise ValueError('Coverage must account for each source once')
+    # Some mixed archives genuinely support several categories; opt in by exact ID.
+    shared=set(cfg.get('multi_category_sources',[]))
+    omitted=cfg.get('excluded_sources',{})
+    if {i for i in used if used.count(i)>1}!=shared or set(used)&set(omitted) or set(used)|set(omitted)!=set(records) or not all(omitted.values()): raise ValueError('Source ledger and explicit category exceptions disagree')
     if cfg['title'] != course['title']: raise ValueError('Course coverage title must match catalog')
     if any(not (r.get('sha256') and len(r['sha256'])==64) for k,_ in CATEGORIES if cfg['resources'][k]['status'] in {'部分覆盖','已整理'} for r in (records[i] for i in cfg['resources'][k]['ids'])): raise ValueError('Reviewed categories require recorded content hash')
     aliases=cfg.get('display_names',{})
@@ -80,7 +83,9 @@ def resource_section(course):
         proof=f'<details><summary>查看 {len(item["ids"])} 条站内来源记录</summary><ul>{links}</ul></details>' if links else '<p class="sf-empty">暂无可核实的原件</p>'
         fill=f'<button type="button" class="sf-secondary" data-sf-contribute="{key}">复制缺项登记</button>' if st!='ready' else ''
         cards.append(f'<article class="sf-resource" data-source-category="{key}"><div class="sf-resource-head"><h3>{e(label)}</h3><span class="sf-status {st}">{e(item["status"])}</span></div><p>{e(item["note"])}</p>{proof}{fill}</article>')
-    return f'''<section class="sf-section" id="resources"><p class="sf-kicker">03 / 资料与边界</p><h2>六类资料，一眼知道缺什么</h2><p>已整理是已核证范围的内容转化，不表示全书通读或确认本期考试；部分覆盖、待整理、待补不计为已具备。待整理指已知存在、尚未核读；待补指无可核验原件。</p><div class="sf-resource-grid">{"".join(cards)}</div>
+    excl=cfg.get('excluded_sources',{})
+    excluded=('<details><summary>目录误收：已排除 '+str(len(excl))+' 条</summary><ul>'+''.join(f'<li><a href="guide.html#src-{e(i)}">{e(records[i]["name"])}</a>：{e(n)}</li>' for i,n in excl.items())+'</ul></details>') if excl else ''
+    return f'''<section class="sf-section" id="resources"><p class="sf-kicker">03 / 资料与边界</p><h2>六类资料，一眼知道缺什么</h2><p>已整理是已核证范围的内容转化，不表示全书通读或确认本期考试；部分覆盖、待整理、待补不计为已具备。待整理指已知存在、尚未核读；待补指无可核验原件。</p><div class="sf-resource-grid">{"".join(cards)}</div>{excluded}
 <details class="sf-contribute" id="contribute"><summary>补资料：复制或下载空白登记模板</summary><p>仅记录课程、资料类别、学期、版次、覆盖范围、授权来源；勿填姓名、学号、联系方式，也不要附含个人信息的答卷。本站尚无在线收件端，复制或下载仅是准备材料，不代表已提交。</p>
 <label for="sf-contrib">匿名登记模板</label><textarea id="sf-contrib" rows="9" readonly>{e(contribution_text(course['slug']))}</textarea><div class="sf-actions"><button type="button" class="sf-secondary" id="sf-correction">单独登记勘误</button><button type="button" class="sf-secondary" id="sf-copy">复制模板</button><button type="button" class="sf-secondary" id="sf-download">下载 TXT</button></div><p class="sf-feedback" id="sf-contrib-feedback" aria-live="polite"></p></details>
 <a class="sf-quiet" href="guide.html#resources">完整逐份核验清单与既有搜索入口 →</a></section>'''
