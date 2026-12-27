@@ -5,7 +5,8 @@ from course_flow import e, configurations
 from mature_course_design import navigation as make_nav, portal as make_portal, reader_layout, question_layout
 from wave1_art import ART as ART1
 from wave2_art import ART as ART2
-ART={**ART1,**ART2}
+from wave3_art import ART as ART3
+ART={**ART1,**ART2,**ART3}
 
 SLUGS=tuple(ART)
 
@@ -21,12 +22,17 @@ class CourseDesign:
             historical=('卷','历年题型依据','已核对旧卷，未复原原题','#resources','amber')
         else:
             historical=('卷','历年卷待补','练习汇编不冒充历年卷','#resources','amber')
+        reference=('ƒx','公式与术语',f'{len(s.get("formulas",[]))} 组公式 · {len(s.get("glossary",[]))} 个术语','guide.html#formulas','blue') if s.get('formulas') else ('Aa','术语速查',f'{len(s.get("glossary",[]))} 个术语 · 按定义辨析','guide.html#glossary','blue')
         groups=[
             ('按顺序学',[('入门','零基础入门','先认基本对象，再理解关系','guide.html#foundation','green'),(str(len(ms)),'逐章精讲',f'{len(ms)} 章知识 · 逐步例题','guide.html#framework','blue'),(str(len(qs)),'闭卷练习','按章节练习 · 题内解析','practice.html','amber')]),
-            ('系统复习与历年题',[historical,('ƒx','公式与术语',f'{len(s.get("formulas",[]))} 组公式 · {len(s.get("glossary",[]))} 个术语','guide.html#formulas','blue'),('错','错题复盘','保留草稿与复盘标记','practice.html?mode=review','green')]),
+            ('系统复习与历年题',[historical,reference,('错','错题复盘','保留草稿与复盘标记','practice.html?mode=review','green')]),
             ('动手演算与资料',[('演','互动工作台',lab['title'].split('：')[0],lab['href'],'green'),('6h','系统计划','6 小时与 10 小时路线','guide.html#six_hour','blue'),(str(len(s["source_review"])),'资料与出处','六类覆盖与缺项登记','#resources','neutral')])]
         hero,icon,_=ART[self.slug]
-        return make_portal(course,cfg,hero,icon,groups)
+        markup=make_portal(course,cfg,hero,icon,groups)
+        if self.slug in ART3:
+            # Give diagrams their own reading space on small screens.
+            markup=markup.replace('class="mc-hero"','class="mc-hero mc-illustrated"',1).replace('</head>','<link rel="stylesheet" href="../../assets/course-illustrated.css?v=1"></head>',1)
+        return markup
     def guide_layout(self,content,s):
         import re
         # Preserve full original overview and evidence notice, but put them with

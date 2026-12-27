@@ -1,0 +1,37 @@
+/* Shared opt-in lab chrome. Course diagrams retain their original scales, colors
+   and keyboard controls. Only lab pages import this sheet. */
+.mc-nav.sf-nav{display:block;max-width:none;width:100%;margin:0;padding:0;min-height:0}
+.mc-nav .mc-nav-inner{width:100%}
+.mc-nav .sf-brand,.mc-nav .sf-back-shelf{margin:0;background:transparent;border:0;padding:0;text-decoration:none}
+.mc-nav .sf-brand svg{width:36px;height:36px;max-width:none;flex:0 0 auto;border:0;background:none;border-radius:0}
+.mc-nav .sf-tabs a{margin:0;box-shadow:none;border:0}
+.mc-portal.sf-portal{width:100%}
+.mc-portal.sf-portal .sf-reader-hero{border:0;max-width:none;width:100%}
+.mc-portal .sf-reader-hero h1{line-height:1.28}
+.mc-portal .sf-reader-hero .sf-kicker{display:block;color:#b5daca;font:600 12px/1.5 var(--mc-font);letter-spacing:.1em}
+.mc-portal .sf-reader-hero p{max-width:60em}
+.mc-portal .lab-jumps{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 0;padding:0;max-width:none}
+.mc-portal .lab-jumps a{display:inline-flex;align-items:center;min-height:42px;padding:5px 11px;color:#effbf3;border:1px solid #73a58f;border-radius:8px;font-size:14px;font-weight:600;text-decoration:none}
+.mc-portal .lab-jumps a:hover,.mc-portal .lab-jumps a:focus-visible{background:#29674f}
+.mc-portal .lab-credit{max-width:none;margin:0 0 18px;padding:10px 13px;border-left:3px solid #89b29b;background:#eaf1eb;color:#344f45;font-size:14px}
+.mc-portal .lab-panel{min-width:0;margin:18px 0;border:1px solid #d1dfd6;border-radius:14px;background:white;padding:clamp(14px,2.8vw,26px)}
+.mc-portal .lab-panel h2{font-size:clamp(19px,3vw,25px)}
+.mc-portal [id]{scroll-margin-top:116px}
+.mc-portal .sf-return{top:74px}
+.mc-portal .sf-return a,.mc-portal .lab-panel a,.mc-portal .lab-credit a,.mc-portal footer a,.mc-portal .toclinks a{color:#116856;text-decoration:underline;text-underline-offset:.2em}
+.mc-portal .lab-xref{margin:12px 0 0;font-weight:620}
+.mc-portal footer{padding:14px 0;margin:16px 0 0;width:100%;max-width:none}
+.mc-portal select,.mc-portal input,.mc-portal button:not(.pixel){min-height:44px;max-width:100%}
+.mc-portal :is(a,button,input,select,summary):focus-visible,.mc-nav a:focus-visible{outline:3px solid #c85516;outline-offset:2px}
+.mc-portal :is(p,li,small,output,td,th){overflow-wrap:anywhere}
+.mc-portal .data>div,.mc-portal .row>div,.mc-portal .row label,.mc-portal .settings label{min-width:0}
+.mc-portal .toclinks{width:100%;max-width:none;padding-inline:0;min-width:0}
+.mc-portal .settings,.mc-portal .chips,.mc-portal .controls,.mc-portal .boards{min-width:0}
+.mc-portal .chip{overflow-wrap:anywhere}
+body[data-course="digital-image-processing"] .mc-portal .boards .grid{margin:0;padding:0}
+body[data-course="cpp"] .mc-portal .toclinks a{padding:4px 2px}
+@media(max-width:690px){
+  .mc-portal.sf-portal{padding-inline:12px}.mc-nav .sf-brand svg{width:30px;height:30px}.mc-nav .sf-brand strong{font-size:16px}
+  .mc-portal .sf-return{top:104px}.mc-portal [id]{scroll-margin-top:130px}
+  .mc-portal .sf-reader-hero{padding:20px 16px}
+}

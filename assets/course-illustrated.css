@@ -1,0 +1,10 @@
+/* Keep chapter diagrams clear of the heading and controls on phones.
+   Only used on the five illustrated Wave 3 course portals. */
+@media (max-width:600px) {
+ .mc-hero.mc-illustrated { display:flex; flex-direction:column; align-items:stretch; padding-bottom:3px; }
+ .mc-illustrated .mc-hero-copy { order:0; max-width:none; }
+ .mc-illustrated .mc-hero-copy p { max-width:32ch; }
+ .mc-illustrated .course-hero-art { order:1; position:relative; z-index:0; width:144%; height:auto; max-width:none;
+  right:auto; top:auto; margin:-1px 0 -10px -36%; mask-image:none; opacity:1; }
+ .mc-illustrated .mc-hero-actions { margin-top:12px; }
+}
