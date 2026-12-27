@@ -14,6 +14,14 @@ SPRINT = f'index.html?v={VERSION}#rush'
 NAV_STYLE = '<link rel="stylesheet" href="../computer-networks/course-nav.css?v=network-flow-3">'
 
 
+def version(slug):
+    return 'control-2' if slug == 'automatic-control' else VERSION
+
+
+def path_for(slug, anchor):
+    return f'index.html?v={version(slug)}#{anchor}'
+
+
 def data(slug):
     return json.loads((BASE / slug / 'review.json').read_text(encoding='utf-8'))
 
@@ -24,7 +32,10 @@ def search_topics(slug):
     items += [[name, '#lab-' + key] for key, name, _ in d['labs']]
     items += [['零基础入门', '#start'], ['历年考点与题型', '#past'], ['逐题精讲', '#tasks'],
               ['自测与错题重练', '#quiz'], ['资料覆盖', '#sources']]
-    return [[label, HOME.split('#')[0] + path] for label, path in items]
+    if d.get('chapters'):
+        items.extend([[title, '#'+key] for title,key in [('六章课件精读','class'),('本课作业','homework'),('核算说明','audit'),('系统复习计划','plan')]])
+        items.extend([ch['title'],f'#chapter-{n}'] for n,ch in enumerate(d['chapters'],1))
+    return [[label, path_for(slug,path[1:])] for label,path in items]
 
 
 def icon(slug):
@@ -38,6 +49,7 @@ def icon(slug):
 
 
 def nav(slug):
+    HOME, SPRINT = path_for(slug, 'overview'), path_for(slug, 'rush')
     return f'''<a class="skip-link" href="#main">跳到正文</a><nav class="site-nav cn-nav" aria-label="课程导航"><div class="nav-inner"><a class="brand cn-brand" href="{HOME}" aria-label="返回{SLUGS[slug]}课程总目录">{icon(slug)}<strong>{SLUGS[slug]}</strong></a><div class="nav-links"><a href="{HOME}">课程总目录</a><a href="{SPRINT}">30 分钟急救</a><a href="../../">复习书架</a></div></div></nav>'''
 
 
@@ -71,6 +83,13 @@ def portal(c):
     d, s = data(slug), c['study']
     title, lessons, labs = d['title'], d['lessons'], d['labs']
     total = len(lessons)
+    classroom = bool(d.get('chapters'))
+    rev = version(slug)
+    extra_style = extra_code = ''
+    if classroom:
+        import control_reader as control
+        extra_style = f'<link rel="stylesheet" href="class.css?v={rev}">'
+        extra_code = f'<script src="class.js?v={rev}"></script>'
     records = json.loads((BASE.parent / 'data/course-materials' / (slug + '.json')).read_text())['records']
     assert [r[0] for r in d['sources']] == list(range(1, len(records)+1))
     assert sum(row[0] for row in d['rush']) == 30 and len(labs) == len(set(x[0] for x in labs))
@@ -87,6 +106,8 @@ def portal(c):
                        door('practice.html',len(s['questions']),'全课程综合自测',f"{len(s['questions'])} 道 · 自评与解析",'blue')]),
         ('动手演算与查漏补缺', [door('#labs',len(labs),'动手演算','改参数，读图核对'),door('#wrong','错','错题重练','只练尚未做对的题','amber'),
                        door('#cards','记','公式与术语','先看条件，再套公式','blue'),door('#sources',len(records),'资料与出处',f'{len(records)} 项校内资料 · {len(d["extra"])} 项补充','neutral')])]
+    if classroom:
+        groups = control.menus(d, groups, door)
     menu = ''.join(f'<section class="door-group"><h2><span>{i:02d}</span>{h}</h2><div class="doors">{"".join(items)}</div></section>' for i,(h,items) in enumerate(groups,1))
     shortcuts = ''.join(f'<a href="{href}">{name}</a>' for href,name in [('guide.html#six_hour','6 小时计划'),('guide.html#ten_hour','10 小时计划'),('guide.html#formulas','公式速查'),('guide.html#glossary','术语速查'),('guide.html#resources','原资料索引')])
     home = f'''<main id="overview" data-page="课程总目录" tabindex="-1"><div class="portal-note"><span>电子信息 / 课程总目录</span><div><a href="guide.html#six_hour">6 小时</a> · <a href="guide.html#ten_hour">10 小时计划</a></div></div>
@@ -94,6 +115,11 @@ def portal(c):
 <section class="path-intro"><div><strong>建议顺序</strong><small>也可以直接挑一道题练。</small></div><ol><li>先懂概念</li><li>逐题推导</li><li>闭卷小测</li><li>按卷补强</li></ol></section>
 <div class="resume-card" id="resume-card" hidden><div><b>继续上次学习</b><small id="resume-title"></small></div><a href="#start" id="resume-link">继续 →</a></div>{menu}
 <div class="portal-utils">{shortcuts}</div><p class="portal-foot">{d['scope']} 题目为自编或按旧卷改写，未核实本学期考试范围。学习记录仅保存在当前浏览器。</p></main>'''
+    if classroom:
+        home = home.replace('先懂概念','课件精读').replace('逐题推导','按题号练')
+        home = home.replace('题目为自编或按旧卷改写，未核实本学期考试范围。','题目按所列条件改写或自编，考试范围以课堂通知为准。')
+        home = home.replace('guide.html#six_hour','#plan').replace('guide.html#ten_hour','#plan')
+        home = home.replace('原资料索引','旧卷索引')
     views = []
     def panel(key, label, h, desc, body, dest='overview', back='课程总目录'):
         views.append(f'''<main hidden id="{key}" tabindex="-1" data-page="{e(label)}" class="reader">
@@ -107,25 +133,44 @@ def portal(c):
         return f'<article class="sheet"><h2>{e(h)}</h2>{body}</article>'
     def block(h,body):
         return f'<details class="sheet"><summary>{e(h)}</summary>{body}</details>'
-    def lab(key):
-        return f'<div data-lab="{key}" class="work"></div>'
+    def lab(key,preset=None):
+        attr=f' data-preset="{preset}"' if preset is not None else ''
+        return f'<div data-lab="{key}"{attr} class="work"></div>'
+    extra_sources = control.build(d,panel,card,go,qlink) if classroom else ''
     first = ''.join(card(f'{i:02d}  {h}',f'<p>{e(p)}</p>') for i,(h,p) in enumerate(d['start'],1))
-    panel('start','零基础入门',d['intro'],'先把符号读成一句话，再写等式。',first+go('#q1','从第 1 题开始 →')+go('#tasks','挑选题目',''))
+    panel('start','零基础入门',d['intro'],'先把符号读成一句话，再写等式。',first+(go('#chapter-1','进入第 1 章 →') if classroom else '')+go('#q1','从第 1 题开始 →')+go('#tasks','挑选题目',''))
     table = ''
     for i,t in enumerate(lessons,1):
         table += f'<a class="row" data-row="{i}" href="#q{i}"><span>{i:02d}</span><div><b>{e(t["title"])}</b><small>{e(t["source"])}</small></div><em>›</em></a>'
+    if classroom:
+        table = '</div>'+go('#homework','按作业题号练')+go('#class','回到课件','')+'<h2 class="divider">基础与旧卷</h2><div class="list">'+table
+        for n in range(2,7):
+            i = next(i for i,x in enumerate(lessons,1) if x.get('chapter')==n)
+            marker = f'<a class="row" data-row="{i}"'
+            table=table.replace(marker,'</div><h2 class="divider">'+e(d['chapters'][n-1]['title'])+'</h2><div class="list">'+marker)
     panel('tasks','逐题精讲','从题干到最后一步','例题按知识先后排列。先自己算，再展开推导、验算和同类小测。', '<div class="progress"></div><div class="list">'+table+'</div>'+go('#quiz','进入闭卷小测 →'))
     for i,t in enumerate(lessons,1):
         module = s['modules'][t['module']-1]
         theory = ''.join(f'<p><b>{e(p["title"])}</b>　{e(p["detail"])}</p>' for p in module['points'])
         steps = ''.join(f'<li>{e(p)}</li>' for p in t['steps'])
         diagram = lab('disturb') if t['lab']=='disturb' else ''
-        work = block('改参数，动手验算',lab(t['lab'])) if t['lab'] and not diagram else ''
+        fig = t.get('fig','')
+        after = ''
+        if fig:
+            if fig.startswith('routh'):
+                after = control.figure(fig)
+            else:
+                diagram += control.figure(fig)
+        if t.get('check'):
+            after += '<p class="hint"><b>参考值核算</b>　'+e(t['check'])+'</p>'
+        work = block('改参数，动手验算',lab(t['lab'],t.get('preset'))) if t['lab'] and not diagram else ''
         content = f'''<article class="sheet task"><h2>先自己做</h2><p>{e(t["ask"])}</p>{diagram}<details class="scratch"><summary>写下自己的思路</summary><textarea data-note="{i}" aria-label="第 {i} 题草稿" placeholder="草稿只保存在本机"></textarea></details></article>
-<details class="sheet proof"><summary>看逐步解析</summary><p class="hint">{e(t["key"])}</p><ol class="steps">{steps}</ol><p class="warn"><b>易错点</b>　{e(t["tip"])}</p></details>'''
+<details class="sheet proof"><summary>看逐步解析</summary><p class="hint">{e(t["key"])}</p><ol class="steps">{steps}</ol>{after}<p class="warn"><b>易错点</b>　{e(t["tip"])}</p></details>'''
         content += work+block('回看知识点 · '+module['title'],theory)+f'<article class="sheet"><h2>换个条件再试</h2><div data-test="{i}"></div></article>'
-        content += '<div class="pair">'+go('#q'+str(i-1) if i>1 else '#start','‹ 上一题' if i>1 else '‹ 入门','')+go('#tasks','题目目录','')+go('#q'+str(i+1) if i<total else '#quiz','下一题 ›' if i<total else '去小测 ›')+'</div>'
-        panel(f'q{i}',f'精讲 {i:02d} / {total}',t['title'],t['source']+' · '+('自编练习' if '补充' in t['source'] else '考点改写'),content,'tasks','题目目录')
+        chapter=t.get('chapter')
+        dest,caption=('homework','作业目录') if chapter and chapter<6 else ('tasks','题目目录')
+        content += '<div class="pair">'+go('#q'+str(i-1) if i>1 else '#start','‹ 上一题' if i>1 else '‹ 入门','')+go('#'+dest,caption,'')+go('#q'+str(i+1) if i<total else '#quiz','下一题 ›' if i<total else '去小测 ›')+'</div>'
+        panel(f'q{i}',f'精讲 {i:02d} / {total}',t['title'],t['source']+' · '+t.get('kind','自编练习' if '补充' in t['source'] else '考点改写'),content,dest,caption)
     rush,minute='',0
     for duration,i,h,recap,test,answer in d['rush']:
         rush+=card(f'{minute:02d}–{minute+duration:02d} 分钟　{h}',f'<p>{e(recap)}</p><details class="check"><summary>自问　{e(test)}</summary><p>{e(answer)}</p></details>'+qlink(i))
@@ -144,7 +189,7 @@ def portal(c):
     if slug=='communication-principles':
         lablist+=door('lab.html','+3','波形工作台','采样混叠、脉冲叠加和接收判决','blue')
     panel('labs','动手演算','改一个数，观察结果','每个实验都配有数值与对应例题。','<div class="doors">'+lablist+'</div>')
-    sources=''
+    sources=extra_sources
     for i,name,detail,q in d['sources']:
         url=records[i-1]['source_page']
         sources+=card(f'{i:02d}  {name}',f'<p>{e(detail)}</p>'+qlink(q)+f'<a class="outside" target="_blank" rel="noopener noreferrer" href="{e(url)}">NWU.icu 资料页 ↗</a>')
@@ -162,11 +207,11 @@ def portal(c):
     tests=json.dumps([[t['title'],*t['test']] for t in lessons],ensure_ascii=False).replace('<','\\u003c')
     return f'''<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>{title} · 课程总目录</title><meta name="description" content="{d['lead']}{d['scope']}">
-<meta name="theme-color" content="#f6f7f3"><link rel="canonical" href="https://maniforld.com/study-shelf/courses/{slug}/index.html"><link rel="icon" href="../../assets/favicon.svg">{NAV_STYLE}<link rel="stylesheet" href="../computer-networks/portal.css?v=network-flow-3"><link rel="stylesheet" href="../../assets/exam.css?v={VERSION}"></head>
+<meta name="theme-color" content="#f6f7f3"><link rel="canonical" href="https://maniforld.com/study-shelf/courses/{slug}/index.html"><link rel="icon" href="../../assets/favicon.svg">{NAV_STYLE}<link rel="stylesheet" href="../computer-networks/portal.css?v=network-flow-3"><link rel="stylesheet" href="../../assets/exam.css?v={rev}">{extra_style}</head>
 <body class="course-portal" data-course="{slug}"><a class="skip-link" href="#overview">课程总目录</a>
 <header class="portal-header"><div><a class="cn-brand" href="#overview" aria-label="{title}课程总目录">{icon(slug)}<strong>{title}</strong></a><span class="portal-current">课程总目录</span><a class="shelf-link" href="../../">‹ 复习书架</a></div></header>
 <noscript>浏览器未启用脚本，可直接读<a href="guide.html">完整讲义</a>和<a href="practice.html">综合自测</a>。</noscript>
 {home}
 {chr(10).join(views)}
-<script id="testdata" type="application/json">{tests}</script><script src="../../assets/exam-labs.js?v={VERSION}"></script><script src="../../assets/exam.js?v={VERSION}"></script></body></html>
+<script id="testdata" type="application/json">{tests}</script><script src="../../assets/exam-labs.js?v={rev}"></script>{extra_code}<script src="../../assets/exam.js?v={rev}"></script></body></html>
 '''

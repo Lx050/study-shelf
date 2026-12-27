@@ -207,9 +207,15 @@ def render_guide(course, shell, resource_row, score_resource):
         # Keep the detailed audit but stop presenting a long file-processing report as the lesson's first paragraph.
         content = content.replace(f'<p>{e(study["overview"])}</p>', '<p>十个知识模块，按概念、例题、常见错误顺序学习。学习后进入45道综合自测；本期课后作业与50道配套练习另有更贴近当前授课顺序的学习路线。</p>', 1)
         content = content.replace('<h2>概念、条件、例题与易错点</h2>', '<h2>完整讲义 · 概念、例题与易错点</h2>', 1)
-    from exam_portal import SLUGS, HOME, SPRINT
+    from exam_portal import SLUGS, path_for
     if slug in SLUGS:
-        base = HOME.split('#')[0]
+        SPRINT = path_for(slug, 'rush')
+        base = path_for(slug, '')[:-1]
+        if slug=='automatic-control':
+            content = content.replace('<div class="toc">',f'<div class="toc"><a href="{base}#class">本课六章</a><a href="{base}#homework">作业题号</a>', 1)
+            content = content.replace('>原资料书架</a>', '>往年资料</a>', 1)
+            content = content.replace('全量资料精编课程','专题讲义与往年卷')
+            content = content.replace('原文件保留在本地课程资料区；网页保留 NWU.icu 原始入口。','这里统计的是往年卷，另有六章课件与作业可在课程目录学习。')
         content = content.replace('href="#rush">30 分钟</a>', f'href="{SPRINT}">30 分钟急救</a>', 1)
         content = content.replace('<div class="toc">', f'<div class="toc"><a href="{base}#tasks">逐题精讲</a><a href="{base}#past">历年题型</a><a href="{base}#labs">动手演算</a>', 1)
         content = content.replace('>闭卷自测</a>', '>综合自测</a>', 1)

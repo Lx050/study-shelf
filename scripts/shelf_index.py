@@ -81,9 +81,9 @@ def generated_record(c, relative_folder):
         topics.extend([f['name'], 'guide.html#formulas'] for f in study.get('formulas', []))
     else:
         topics.extend([n['title'], f'guide.html#note-{i}'] for i, n in enumerate(c['deep_notes'], 1))
-    from exam_portal import SLUGS, HOME, SPRINT as EXAM_SPRINT, search_topics as exam_topics
+    from exam_portal import SLUGS, path_for, search_topics as exam_topics
     if c['slug'] in SLUGS:
-        card.update(title=SLUGS[c['slug']], overview=HOME, sprint=EXAM_SPRINT)
+        card.update(title=SLUGS[c['slug']], overview=path_for(c['slug'],'overview'), sprint=path_for(c['slug'],'rush'))
         topics.extend(exam_topics(c['slug']))
     if c['slug'] == 'computer-networks':
         from computer_networks_portal import OVERVIEW, SPRINT, search_topics

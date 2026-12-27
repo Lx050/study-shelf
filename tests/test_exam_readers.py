@@ -44,8 +44,9 @@ def run(page, base, width):
         page.locator(link).first.wait_for()
         click(link)
         view('overview')
-        assert page.locator('.door:visible').count() == 10
-        assert page.locator('#tasks .row').count() == len(data['lessons']) == 18
+        classroom = slug == 'automatic-control'
+        assert page.locator('.door:visible').count() == (12 if classroom else 10)
+        assert page.locator('#tasks .row').count() == len(data['lessons']) == (64 if classroom else 18)
         click('#learn-start')
         view('start')
         click('#start a[href="#q1"]')
@@ -77,6 +78,26 @@ def run(page, base, width):
             page.goto(url + key)
             view(key)
 
+        if classroom:
+            go('class')
+            click('#class a[href="#chapter-5"]')
+            view('chapter-5')
+            click('#chapter-5 .row[href="#q53"]')
+            view('q53')
+            click('main:visible .return')
+            view('chapter-5')
+            for name in ['plan', 'sources', 'audit'] + ['chapter-'+str(n) for n in range(1,7)]:
+                go(name)
+            go('homework')
+            assert page.locator('#homework .row:visible').count() == 43
+            page.fill('#hwfind','4-3（3）')
+            assert page.locator('#homework .row:visible').count() == 1
+            click('#homework .row:visible')
+            view('q33')
+            click('main:visible .return')
+            view('homework')
+            assert page.locator('#hwfind').input_value() == '4-3（3）'
+            page.fill('#hwfind','')
         for i, t in enumerate(data['lessons'], 1):
             go('q'+str(i))
             assert page.locator('main:visible .steps li').count() == len(t['steps'])
@@ -87,6 +108,14 @@ def run(page, base, width):
         for key, *_ in data['labs']:
             go('lab-'+key)
             readout = page.locator('main:visible .readout')
+            if key in ('time','roots','freq'):
+                model = page.locator('main:visible .choice select')
+                initial = model.input_value()
+                for i in range(model.locator('option').count()):
+                    model.select_option(str(i))
+                    assert all(s not in readout.inner_html() for s in ['NaN', 'Infinity', 'undefined'])
+                    fit()
+                model.select_option(initial)
             for preset in page.locator('main:visible [data-set]').all():
                 preset.evaluate('el=>el.click()')
                 assert all(s not in readout.inner_html() for s in ['NaN', 'Infinity', 'undefined'])
@@ -98,7 +127,9 @@ def run(page, base, width):
                 'wave': [(1,'100110')], 'loop': [(0,'0.299573')],
                 'response': [(0,'16.303')], 'locus': [(1,'4/9'),(3,'+3j'),(4,'两个根')],
                 'routh': [(1,'61 < K < 912'), (2,'未达到严格要求'), (3,'全零行')],
-                'bode': [(0,'45°'), (1,'−80')], 'nyquist': [(1,'-0.5 + j0.5')]
+                'bode': [(0,'45°'), (1,'−80')], 'nyquist': [(1,'-0.5 + j0.5')],
+                'time': [(0,'72.92%')], 'roots': [(2,'有虚轴根'), (1,'24.057279')],
+                'freq': [(0,'3.94°'), (1,'1.584 dB')]
             }
             for idx, text in checks[key]:
                 click(f'main:visible [data-set="{idx}"]')
