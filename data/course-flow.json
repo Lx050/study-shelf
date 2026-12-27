@@ -3054,5 +3054,258 @@
         "note": "三份复习资料；其中“期末重点”是提纲，不是往年卷面。"
       }
     }
+  },
+  "physics-experiment": {
+    "title": "普通物理实验",
+    "subject_label": "物理与光学",
+    "visual_theme": "mature",
+    "hero_label": "TIMING WINDOW / 物理与光学",
+    "hero_subtitle": "改动计时周期数和整段计时偏差，比较单周期估计值与偏差。",
+    "subtitle": "改动计时周期数和整段计时偏差，比较单周期估计值与偏差。",
+    "learning_hint": "先观察图示，写下判断，再用一条证据解释。",
+    "resources": {
+      "slides": {
+        "ids": [],
+        "status": "待补",
+        "note": "未见可核验的任课教师 PPT。"
+      },
+      "homework": {
+        "ids": [],
+        "status": "待补",
+        "note": "未见可核验的课程作业单。"
+      },
+      "textbook": {
+        "ids": [],
+        "status": "待补",
+        "note": "尚无可核实的教材原件。"
+      },
+      "exams": {
+        "ids": [
+          "f1a3bea354cd9f6e",
+          "632f75253f80aaa1",
+          "161f5e21e913b84f",
+          "18b02a0121c33153",
+          "7fb59f0fb536cf78",
+          "d361bfb2e592adaa",
+          "d2bd52543eb59e2f",
+          "bc1995346c294086"
+        ],
+        "status": "部分覆盖",
+        "note": "同套 18–19 卷有多种载体，不重复当作独立试卷。早期低清扫描只登记，不凭乱码补题。"
+      },
+      "labs": {
+        "ids": [
+          "515e21334e8f02d5",
+          "f201f5fa6d94df86",
+          "4744c57f1e265860",
+          "9cc95665c5ccf443",
+          "3a880b1ecc76f5d2",
+          "10e8fac9ba9297dd"
+        ],
+        "status": "部分覆盖",
+        "note": "依据讲义及弹簧、居里温度、比热容实验说明；报告模板仅支持实验清单，手写参考数据不作本站实测。"
+      },
+      "notes": {
+        "ids": [
+          "bc1995346c294086"
+        ],
+        "status": "部分覆盖",
+        "note": "旧卷复习包另含两份问答，与试卷共用一条来源。"
+      }
+    },
+    "multi_category_sources": [
+      "bc1995346c294086"
+    ]
+  },
+  "paleontology": {
+    "title": "古生物",
+    "subject_label": "地球科学",
+    "visual_theme": "mature",
+    "hero_label": "FOSSIL TRACE / 地球科学",
+    "hero_subtitle": "翻看三种保存情境，先判断保存对象，再区分外模、内核与遗迹。图为示意，不作实物鉴定。",
+    "subtitle": "翻看三种保存情境，先判断保存对象，再区分外模、内核与遗迹。图为示意，不作实物鉴定。",
+    "learning_hint": "先观察图示，写下判断，再用一条证据解释。",
+    "resources": {
+      "slides": {
+        "ids": [],
+        "status": "待补",
+        "note": "未见可核验的任课教师 PPT。"
+      },
+      "homework": {
+        "ids": [],
+        "status": "待补",
+        "note": "未见可核验的课程作业单。"
+      },
+      "textbook": {
+        "ids": [],
+        "status": "待补",
+        "note": "尚无可核实的教材原件。"
+      },
+      "exams": {
+        "ids": [],
+        "status": "待补",
+        "note": "仅有学生回忆记录，列入复习笔记；原卷待补。"
+      },
+      "labs": {
+        "ids": [],
+        "status": "待补",
+        "note": "未见可核实的实验手册；本站工作台是原创示例。"
+      },
+      "notes": {
+        "ids": [
+          "648495900e02fed7"
+        ],
+        "status": "部分覆盖",
+        "note": "仅有一份 2018 年学生回忆整理，两页；用于核对考点和题型线索，不作官方原卷或答案。"
+      }
+    }
+  },
+  "software-engineering": {
+    "title": "软件工程",
+    "subject_label": "计算机与软件",
+    "visual_theme": "mature",
+    "hero_label": "STATE MACHINE / 计算机与软件",
+    "hero_subtitle": "对照状态图操作同一张模拟工单。观察守卫、合法转移和被拒绝的操作。",
+    "subtitle": "对照状态图操作同一张模拟工单。观察守卫、合法转移和被拒绝的操作。",
+    "learning_hint": "先观察图示，写下判断，再用一条证据解释。",
+    "resources": {
+      "slides": {
+        "ids": [],
+        "status": "待补",
+        "note": "未见可核验的任课教师 PPT。"
+      },
+      "homework": {
+        "ids": [],
+        "status": "待补",
+        "note": "未见可核验的课程作业单。"
+      },
+      "textbook": {
+        "ids": [],
+        "status": "待补",
+        "note": "尚无可核实的教材原件。"
+      },
+      "exams": {
+        "ids": [
+          "6d744ecd892745ca",
+          "6e0863362120079a",
+          "1abb29077e4455e3",
+          "cce584220cddfd4e"
+        ],
+        "status": "部分覆盖",
+        "note": "涉及多届试卷、扫描与英文卷；站内解析不冒充卷附标准答案。"
+      },
+      "labs": {
+        "ids": [],
+        "status": "待补",
+        "note": "未见可核实的实验手册；本站工作台是原创示例。"
+      },
+      "notes": {
+        "ids": [
+          "dc5196f1b96994ce"
+        ],
+        "status": "部分覆盖",
+        "note": "一份期末复习提纲，用于核对主题分布。"
+      }
+    }
+  },
+  "college-chemistry": {
+    "title": "大学化学",
+    "subject_label": "化学与化工",
+    "visual_theme": "mature",
+    "hero_label": "BURETTE READING / 化学与化工",
+    "hero_subtitle": "调初、末读数，在一元强酸与强碱的理想等量点模型中，由体积差求浓度。",
+    "subtitle": "调初、末读数，在一元强酸与强碱的理想等量点模型中，由体积差求浓度。",
+    "learning_hint": "先观察图示，写下判断，再用一条证据解释。",
+    "resources": {
+      "slides": {
+        "ids": [],
+        "status": "待补",
+        "note": "未见可核验的任课教师 PPT。"
+      },
+      "homework": {
+        "ids": [],
+        "status": "待补",
+        "note": "未见可核验的课程作业单。"
+      },
+      "textbook": {
+        "ids": [],
+        "status": "待补",
+        "note": "尚无可核实的教材原件。"
+      },
+      "exams": {
+        "ids": [],
+        "status": "待补",
+        "note": "未见可核实的历年卷面。"
+      },
+      "labs": {
+        "ids": [],
+        "status": "待补",
+        "note": "未见可核实的实验手册；本站工作台是原创示例。"
+      },
+      "notes": {
+        "ids": [
+          "d598c49958e4066b",
+          "6ae30dda00ced8af",
+          "2255637a96f3082c"
+        ],
+        "status": "部分覆盖",
+        "note": "三份分析、有机与普通化学复习材料支持部分考点，不是任课教师本期课件。"
+      }
+    }
+  },
+  "general-chemistry": {
+    "title": "普通化学",
+    "subject_label": "化学与化工",
+    "visual_theme": "mature",
+    "hero_label": "EQUILIBRIUM / 化学与化工",
+    "hero_subtitle": "在定温的理想稀溶液 A ⇌ B 中调初始组成，比较 Q 与 K，读出净反应方向。",
+    "subtitle": "在定温的理想稀溶液 A ⇌ B 中调初始组成，比较 Q 与 K，读出净反应方向。",
+    "learning_hint": "先观察图示，写下判断，再用一条证据解释。",
+    "resources": {
+      "slides": {
+        "ids": [],
+        "status": "待补",
+        "note": "未见可核验的任课教师 PPT。"
+      },
+      "homework": {
+        "ids": [],
+        "status": "待补",
+        "note": "未见可核验的课程作业单。"
+      },
+      "textbook": {
+        "ids": [
+          "28f0d6d0e0436197",
+          "a7f44c0a46749d10"
+        ],
+        "status": "部分覆盖",
+        "note": "一套 408 页扫描教材的两个相同副本。仅核对绪论与开篇，未逐页识读。"
+      },
+      "exams": {
+        "ids": [
+          "30df01baec6c81e8",
+          "be27cd401d475690",
+          "e741e4aeb72c5c7d",
+          "007cd3fd737f357a"
+        ],
+        "status": "部分覆盖",
+        "note": "A、B 两套卷及各自重复副本；对应大学化学卷面，不视为今年普通化学出题承诺。"
+      },
+      "labs": {
+        "ids": [],
+        "status": "待补",
+        "note": "未见可核实的实验手册；本站工作台是原创示例。"
+      },
+      "notes": {
+        "ids": [
+          "a75ca03a4d016ccb",
+          "37eb24e8e5a5720e",
+          "2c867d7f325edce6",
+          "94eb4637d82ee4ff",
+          "157435e4dc524b68"
+        ],
+        "status": "部分覆盖",
+        "note": "期中要点与复习提纲；有机化学资料属于补充边界，不等于普通化学全部考试内容。"
+      }
+    }
   }
 }
