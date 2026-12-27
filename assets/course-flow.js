@@ -12,7 +12,7 @@
  const main=qs('main');if(!main)return;
  const by=id=>document.getElementById(id), questions=qsa('.sf-question'), dialog=by('sf-help'), nav=qs('.sf-nav');
  const currentName=()=>location.pathname.split('/').pop()||'index.html';
- const permitted=u=>scope(u)&&['index.html','guide.html','practice.html','lab.html'].includes(u.pathname.split('/').pop());
+ const permitted=u=>scope(u)&&['index.html','guide.html','practice.html','lab.html','logic-lab.html'].includes(u.pathname.split('/').pop());
  const scrollToY=y=>{requestAnimationFrame(()=>requestAnimationFrame(()=>window.scrollTo({top:y,behavior:'instant'})))};
  const pos=(id)=>{if(!id)return;const u=new URL(location.href);u.hash=id;u.searchParams.delete('sfreturn');u.searchParams.delete('sfticket');state.pos={href:u.href,title:id};save()};
  function markActive(){
@@ -30,7 +30,7 @@
  if(resume&&state.pos){try{const u=new URL(state.pos.href);if(permitted(u)&&!u.pathname.endsWith('/index.html')){resume.href=u.href;resume.hidden=false}}catch(_){}}
  markActive();window.addEventListener('hashchange',()=>{
    markActive();const id=location.hash.slice(1);
-   if(by(id)){anchor(id);if(/^(m\d+|q\d+|example-m\d+)$/.test(id))pos(id)}
+   if(by(id)){anchor(id);if(/^(m\d+|(?:q|co)\d+|example-m\d+)$/.test(id))pos(id)}
  });
  function anchor(id,mode='instant'){let target=by(id);if(!target)return;for(let p=target.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;if(target.tagName==='DETAILS')target.open=true;target.scrollIntoView({block:'start',behavior:mode})}
  function snapshot(title){
@@ -65,7 +65,7 @@
  const allowedModes=['all','history','review'];
  if(mode&&module){
    const initMode=page.searchParams.get('mode')||'all',initModule=page.searchParams.get('module')||'';
-   mode.value=allowedModes.includes(initMode)?initMode:'all';module.value=qsa('option',module).some(o=>o.value===initModule)?initModule:'';
+   mode.value=allowedModes.includes(initMode)&&qsa('option',mode).some(o=>o.value===initMode)?initMode:'all';module.value=qsa('option',module).some(o=>o.value===initModule)?initModule:'';
    const selected=by(location.hash.slice(1))?.closest('.sf-question');
    if(selected&&(!page.searchParams.has('mode')&&!page.searchParams.has('module'))){mode.value='all';module.value=''}
    // Update visible questions and maintain a shareable stable route.
@@ -96,20 +96,20 @@
    qsa('[data-sf-help]').forEach(btn=>btn.addEventListener('click',()=>openHelper(btn)));
    qs('.sf-close',dialog).addEventListener('click',()=>dialog.close());
    dialog.addEventListener('close',()=>{if(activeHelp){activeHelp.focus({preventScroll:true});scrollToY(helpY)}activeHelp=null});
-   qs('.sf-outlink',dialog).addEventListener('click',e=>{if(e.button!==0||e.ctrlKey||e.metaKey)return;const question=activeHelp?.closest('.sf-question');dialog.close();if(contextLink(e.currentTarget.href,question?'第 '+question.id.replace(/^q0*/,'')+' 题':'当前知识点'))e.preventDefault()});
+   qs('.sf-outlink',dialog).addEventListener('click',e=>{if(e.button!==0||e.ctrlKey||e.metaKey)return;const question=activeHelp?.closest('.sf-question');dialog.close();if(contextLink(e.currentTarget.href,question?'第 '+(question.querySelector('.sf-q-kicker')?.textContent.match(/^第 (\d+)/)?.[1]||question.id)+' 题':'当前知识点'))e.preventDefault()});
  }
  document.addEventListener('click',e=>{
    if(e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
    const a=e.target.closest('a[href]');if(!a)return;const u=new URL(a.href,location.href);if(!permitted(u))return;
    if(a.closest('.sf-nav,.sf-return,.sf-help,.footer')||a.classList.contains('sf-primary')||a.classList.contains('sf-secondary'))return;
    const from=a.closest('.study-question,.study-module,.plan-block,.source-review,.resource-item,.sf-resource,.note-body,main[data-sf-page]');
-   if(a.classList.contains('source-cite')||a.classList.contains('resource-link')||a.closest('.sf-resource')||(from&&u.hash&&u.pathname.endsWith('/guide.html'))||(currentName()==='lab.html'&&u.pathname.endsWith('/guide.html')&&u.hash)){
+   if(a.classList.contains('source-cite')||a.classList.contains('resource-link')||a.closest('.sf-resource')||(from&&u.hash&&u.pathname.endsWith('/guide.html'))||(['lab.html','logic-lab.html'].includes(currentName())&&u.pathname.endsWith('/guide.html')&&u.hash)){
       let title=from?.querySelector('h3,h2')?.textContent?.trim().slice(0,50)||'当前学习位置';
-      const question=a.closest('.sf-question');if(question)title='第 '+question.id.replace(/^q0*/,'')+' 题';
+      const question=a.closest('.sf-question');if(question)title='第 '+(question.querySelector('.sf-q-kicker')?.textContent.match(/^第 (\d+)/)?.[1]||question.id)+' 题';
       if(contextLink(u.href,title))e.preventDefault();
    }
  });
- if(location.hash&&!back){const id=location.hash.slice(1);const target=by(id);if(target&&!target.hidden){setTimeout(()=>anchor(id),70);if(/^(m\d+|q\d+|example-m\d+)$/.test(id))pos(id)}}
+ if(location.hash&&!back){const id=location.hash.slice(1);const target=by(id);if(target&&!target.hidden){setTimeout(()=>anchor(id),70);if(/^(m\d+|(?:q|co)\d+|example-m\d+)$/.test(id))pos(id)}}
  // The old lab retains its interactive state while a student visits an explanation.
  if(currentName()==='guide.html')for(const el of qsa('.study-module')){
    const add=()=>pos(el.id);

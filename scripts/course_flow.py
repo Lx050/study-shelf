@@ -21,6 +21,9 @@ def mature_design(slug):
     if slug=='linear-algebra':
         import linear_algebra_design
         return linear_algebra_design
+    from wave1_design import CourseDesign, SLUGS
+    if slug in SLUGS:
+        return CourseDesign(slug)
     raise ValueError(f'No mature visual content registered for {slug}')
 
 def checked(course):
@@ -38,6 +41,9 @@ def checked(course):
     if len(set(used))!=len(used) or set(used)!=set(records): raise ValueError('Coverage must account for each source once')
     if cfg['title'] != course['title']: raise ValueError('Course coverage title must match catalog')
     if any(not (r.get('sha256') and len(r['sha256'])==64) for k,_ in CATEGORIES if cfg['resources'][k]['status'] in {'部分覆盖','已整理'} for r in (records[i] for i in cfg['resources'][k]['ids'])): raise ValueError('Reviewed categories require recorded content hash')
+    aliases=cfg.get('display_names',{})
+    if not set(aliases)<=set(records): raise ValueError('Unknown public display-name alias')
+    for key,label in aliases.items(): records[key]=dict(records[key],name=label)
     return cfg,records
 
 def nav(slug):
@@ -140,6 +146,6 @@ def resource_row(course,path,featured=False,withheld_id=None):
     from build_library import relative_folder
     cfg,records=checked(course)
     r=next(r for r in records.values() if r['source_path']==path)
-    name=PurePosixPath(path).name;folder=relative_folder(course,path)
+    name=r["name"];folder=relative_folder(course,path)
     attr='data-featured-resource' if featured else 'data-resource'
     return f'<div class="resource-item" {attr}="{e(name+" "+folder)}"><span class="file-type">归档</span><div class="resource-name">{e(name)}<small>{e(folder or "课程根目录")} · 仅显示核验范围</small></div><a class="resource-link" href="#src-{e(r["id"])}">本站说明</a></div>'

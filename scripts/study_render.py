@@ -140,8 +140,9 @@ def render_guide(course, shell, resource_row, score_resource):
     featured = sorted((p for p in files if p not in withheld), key=score_resource)[:8]
     aliases = legacy_anchors(study)
     jump_modules = {m["id"]: m["title"] for m in study["modules"]} if aliases else None
-    from course_flow import enabled, module_controls, guide_enhance
+    from course_flow import enabled, module_controls, guide_enhance, checked
     flow = enabled(slug)
+    if flow: _,records=checked(course)
     if flow: jump_modules = {m['id']:m['title'] for m in study['modules']}
     local = "" if aliases or flow else None
     tool_button, tool_section = render_local_tools(study, ROOT / 'courses' / slug)

@@ -93,7 +93,13 @@ def generated_record(c, relative_folder):
     if enabled(c['slug']):
         card.update(overview=OVERVIEW, sprint=SPRINT)
         topics.extend([['六类资料与补充登记','index.html#resources'], ['全部题目','practice.html'], ['错题复盘','practice.html?mode=review']])
-    files = [[PurePosixPath(p).name, relative_folder(c, p)] for p in c['files']]
+    names={}
+    if enabled(c['slug']):
+        from course_flow import configurations, checked
+        if configurations()[c['slug']].get('display_names'):
+            _,records=checked(c)
+            names={r['source_path']:r['name'] for r in records.values()}
+    files = [[names.get(p,PurePosixPath(p).name), relative_folder(c, p)] for p in c['files']]
     return card, aliases, {'topics': topics, 'files': files}
 
 

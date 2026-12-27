@@ -1,0 +1,49 @@
+"""Five course adapters to the already approved mature visual components.
+Subject-specific content and SVGs are in wave1_art; category evidence is in course-flow.json.
+"""
+from course_flow import e, configurations
+from mature_course_design import navigation as make_nav, portal as make_portal, reader_layout, question_layout
+from wave1_art import ART
+
+SLUGS=tuple(ART)
+
+class CourseDesign:
+    def __init__(self,slug): self.slug=slug
+    def navigation(self,cfg): return make_nav(cfg,ART[self.slug][1])
+    def portal(self,course,cfg):
+        s=course['study'];ms=s['modules'];qs=s['questions'];lab=s['local_tools'][0]
+        nh=sum(q['origin']=='adapted' and bool(set(q['source_ids'])&set(cfg['resources']['exams']['ids'])) for q in qs)
+        if nh:
+            historical=('卷','历年题型',f'{nh} 道有卷面依据的改编题','practice.html?mode=history','amber')
+        elif cfg['resources']['exams']['ids']:
+            historical=('卷','历年题型依据','已核对旧卷，未复原原题','#resources','amber')
+        else:
+            historical=('卷','历年卷待补','练习汇编不冒充历年卷','#resources','amber')
+        groups=[
+            ('按顺序学',[('入门','零基础入门','先认基本对象，再理解关系','guide.html#foundation','green'),(str(len(ms)),'逐章精讲',f'{len(ms)} 章知识 · 逐步例题','guide.html#framework','blue'),(str(len(qs)),'闭卷练习','按章节练习 · 题内解析','practice.html','amber')]),
+            ('系统复习与历年题',[historical,('ƒx','公式与术语',f'{len(s.get("formulas",[]))} 组公式 · {len(s.get("glossary",[]))} 个术语','guide.html#formulas','blue'),('错','错题复盘','保留草稿与复盘标记','practice.html?mode=review','green')]),
+            ('动手演算与资料',[('演','互动工作台',lab['title'].split('：')[0],lab['href'],'green'),('6h','系统计划','6 小时与 10 小时路线','guide.html#six_hour','blue'),(str(len(s["source_review"])),'资料与出处','六类覆盖与缺项登记','#resources','neutral')])]
+        hero,icon,_=ART[self.slug]
+        return make_portal(course,cfg,hero,icon,groups)
+    def guide_layout(self,content,s):
+        import re
+        # Preserve full original overview and evidence notice, but put them with
+        # the source audit so the top of the reader starts with learning.
+        overview=e(s['overview'])
+        detail=f'<details class="mc-coverage-detail"><summary>原有课程概览与证据边界</summary><p>{overview}</p></details>'
+        content=content.replace(f'<p>{overview}</p>',f'<p>{len(s["modules"])} 章 · {len(s["questions"])} 道详解题。先学概念，再跟例题，最后自行练习。</p>',1)
+        note=re.search(r'<div class="notice"><strong>过往资料(?:台账|核验)：</strong>.*?</div>',content)
+        if note:
+            detail+=note[0];content=content[:note.start()]+content[note.end():]
+        content,n=re.subn(r'(<section[^>]* id="resources"[^>]*>)',lambda m:m[0]+detail,content,count=1)
+        assert n==1
+        return reader_layout(content,s,ART[self.slug][2])
+    def practice_layout(self,content,s):
+        cfg=configurations()[self.slug]
+        nh=sum(q['origin']=='adapted' and bool(set(q['source_ids'])&set(cfg['resources']['exams']['ids'])) for q in s['questions'])
+        note='作答、补知识、回原位，再继续下一题。'
+        if nh: note+=f'历年题型共 {nh} 道明确标注卷面来源的改编题，不是原卷。'
+        else: note+='尚无可标为历年卷面改编的题；所有题目仍可正常学习，历史资料范围见来源说明。'
+        if not nh:
+            content=content.replace('<option value="history">历年题型改编</option>','')
+        return question_layout(content,note)
