@@ -2045,5 +2045,257 @@
         "note": "个人复习关键词截图只用作主题线索，不能据以认定年份、分值或正式试卷。"
       }
     }
+  },
+  "moral-cultivation": {
+    "title": "思想道德与法治",
+    "subject_label": "思政基础",
+    "hero_label": "EVIDENCE DESK / 思政基础",
+    "hero_subtitle": "同一份照片索引，对谁有用？",
+    "subtitle": "看谁做了什么、谁因此受益，再用事实说明结论。",
+    "learning_hint": "看谁做了什么、谁因此受益，再用事实说明结论。",
+    "visual_theme": "mature",
+    "resources": {
+      "slides": {
+        "ids": [],
+        "status": "待补",
+        "note": "未见可核验的教师课件。"
+      },
+      "homework": {
+        "ids": [
+          "219064a010f96086"
+        ],
+        "status": "部分覆盖",
+        "note": "综合复习文档含课后题与案例，只作练习原型，不是本学期作业清单。"
+      },
+      "textbook": {
+        "ids": [],
+        "status": "待补",
+        "note": "未见可核验的教材与版本。"
+      },
+      "exams": {
+        "ids": [
+          "be94f351ff9ffaaa",
+          "11f28dc6896008b4",
+          "7e109738520edb95"
+        ],
+        "status": "部分覆盖",
+        "note": "旧试题仅按可辨材料核读，标题标识的年份未经独立确认。旧法表述不能直接用于今天。"
+      },
+      "labs": {
+        "ids": [],
+        "status": "待补",
+        "note": "下方站内实验为原创练习，不是老师布置的实验手册。"
+      },
+      "notes": {
+        "ids": [
+          "89ed043ad29263e2",
+          "6fe0f4b3b3e484a0",
+          "a2bfd462801a2ad4",
+          "b5a895ca2b6d76b3",
+          "12ca7f3e7d48cc76"
+        ],
+        "status": "部分覆盖",
+        "note": "复习要点、学生回忆与综合包只在已核内容内作参考；回忆不是正式试卷。"
+      }
+    },
+    "excluded_sources": {
+      "e98887f196b440cc": "署名论文不是课程练习或考核依据，不展示原件。"
+    },
+    "exclusion_label": "不作为课程依据：已排除"
+  },
+  "marxism": {
+    "title": "马克思主义基本原理",
+    "subject_label": "哲学与经济",
+    "hero_label": "WORKING DAY / 哲学与经济",
+    "hero_subtitle": "同一天，分母换了，结论还成立吗？",
+    "subtitle": "必要劳动与剩余劳动用同一根尺，再比较两种生产方式。",
+    "learning_hint": "必要劳动与剩余劳动用同一根尺，再比较两种生产方式。",
+    "visual_theme": "mature",
+    "resources": {
+      "slides": {
+        "ids": [
+          "244ccda9445c1ac2"
+        ],
+        "status": "部分覆盖",
+        "note": "七份课件按文件及选页核对，不代表完整授课录音、动画或本年考试范围。"
+      },
+      "homework": {
+        "ids": [],
+        "status": "待补",
+        "note": "未见可核验的作业清单或题集。"
+      },
+      "textbook": {
+        "ids": [
+          "d0ab18d75c1f003d"
+        ],
+        "status": "部分覆盖",
+        "note": "2023 年版教材共 366 页，按相关章节抽读，未逐页核毕。"
+      },
+      "exams": {
+        "ids": [
+          "33e21372cbd4ba44",
+          "d62636ad1fea5a78"
+        ],
+        "status": "部分覆盖",
+        "note": "旧卷照片和旧题文档用于辨识题型；照片 OCR 有重字，不将重复识别当两道题。"
+      },
+      "labs": {
+        "ids": [],
+        "status": "待补",
+        "note": "下方站内实验为原创练习，不是老师布置的实验手册。"
+      },
+      "notes": {
+        "ids": [
+          "e3e6727ae8d274ab",
+          "7fb1d421ec38ed78"
+        ],
+        "status": "部分覆盖",
+        "note": "复习考点和课堂整理作为学习线索，不是授课大纲或本期划题。"
+      }
+    }
+  },
+  "modern-chinese-history": {
+    "title": "中国近现代史纲要",
+    "subject_label": "中国近现代史",
+    "hero_label": "CHRONOLOGY / 中国近现代史",
+    "hero_subtitle": "按时间排好，为什么还不能证明因果？",
+    "subtitle": "先定位事件，再分清材料证到的是提出、通过还是实际发生。",
+    "learning_hint": "先定位事件，再分清材料证到的是提出、通过还是实际发生。",
+    "visual_theme": "mature",
+    "resources": {
+      "slides": {
+        "ids": [],
+        "status": "待补",
+        "note": "未见可核验的教师课件。"
+      },
+      "homework": {
+        "ids": [
+          "0d6f371ae181996b"
+        ],
+        "status": "部分覆盖",
+        "note": "课后题文档核得十四组问题，不据此声称为本期作业或真题。"
+      },
+      "textbook": {
+        "ids": [],
+        "status": "待补",
+        "note": "未见可核验的教材与版本。"
+      },
+      "exams": {
+        "ids": [],
+        "status": "待补",
+        "note": "未见可核验的独立历年试卷。"
+      },
+      "labs": {
+        "ids": [],
+        "status": "待补",
+        "note": "下方站内实验为原创练习，不是老师布置的实验手册。"
+      },
+      "notes": {
+        "ids": [
+          "3e36023386e45570"
+        ],
+        "status": "部分覆盖",
+        "note": "名词解释资料用于核对可辨概念，并非正式范围。1949 年后的编年补读另据所列公开来源。"
+      }
+    }
+  },
+  "project-management": {
+    "title": "项目管理",
+    "subject_label": "管理与决策",
+    "hero_label": "CHOICE STUDIO / 管理与决策",
+    "hero_subtitle": "做多少件，自制才比外包划算？",
+    "subtitle": "先守住决策门槛，再把固定和变动成本放在同一张图上。",
+    "learning_hint": "先守住决策门槛，再把固定和变动成本放在同一张图上。",
+    "visual_theme": "mature",
+    "resources": {
+      "slides": {
+        "ids": [
+          "bf5af0979253cc7e"
+        ],
+        "status": "待整理",
+        "note": "待核读：资料包中有不可读课件；不推断页内内容。"
+      },
+      "homework": {
+        "ids": [],
+        "status": "待补",
+        "note": "未见可核验的作业清单或题集。"
+      },
+      "textbook": {
+        "ids": [],
+        "status": "待补",
+        "note": "未见可核验的教材与版本。"
+      },
+      "exams": {
+        "ids": [],
+        "status": "待补",
+        "note": "未见可核验的独立历年试卷。"
+      },
+      "labs": {
+        "ids": [],
+        "status": "待补",
+        "note": "下方站内实验为原创练习，不是老师布置的实验手册。"
+      },
+      "notes": {
+        "ids": [
+          "affa6e229c2a40b4",
+          "bf5af0979253cc7e"
+        ],
+        "status": "部分覆盖",
+        "note": "两份混合包与 IT 项目管理存在交叉；按可读提纲与文字核对主题。照片只核尺寸，未认定为本课程正式卷。"
+      }
+    },
+    "multi_category_sources": [
+      "bf5af0979253cc7e"
+    ]
+  },
+  "crowds-and-networks": {
+    "title": "人群与网络",
+    "subject_label": "网络科学",
+    "hero_label": "CASCADE LAB / 网络科学",
+    "hero_subtitle": "五盏灯，为什么一轮只多亮一盏？",
+    "subtitle": "沿相邻展柜观察同步更新：各点只看上一轮，门槛按邻居数计算。",
+    "learning_hint": "沿相邻展柜观察同步更新：各点只看上一轮，门槛按邻居数计算。",
+    "visual_theme": "mature",
+    "resources": {
+      "slides": {
+        "ids": [
+          "23d7e827a8c07248"
+        ],
+        "status": "部分覆盖",
+        "note": "188 页总复习课件按可读文字与选页核读，不等于逐页或教师本期划定范围。"
+      },
+      "homework": {
+        "ids": [],
+        "status": "待补",
+        "note": "未见可核验的作业清单或题集。"
+      },
+      "textbook": {
+        "ids": [],
+        "status": "待补",
+        "note": "未见可核验的教材与版本。"
+      },
+      "exams": {
+        "ids": [
+          "2a53466da239b150"
+        ],
+        "status": "待整理",
+        "note": "待核读：名为期末试卷的包内四张 PNG 已核文件结构，未核清每题，不生成历年原题入口。"
+      },
+      "labs": {
+        "ids": [],
+        "status": "待补",
+        "note": "下方站内实验为原创练习，不是老师布置的实验手册。"
+      },
+      "notes": {
+        "ids": [
+          "d5adaf13e58cd3ee"
+        ],
+        "status": "部分覆盖",
+        "note": "学生整理的考试要点是回忆资料，非教师划定范围，也不是正式卷。"
+      }
+    },
+    "display_names": {
+      "d5adaf13e58cd3ee": "2018 年课程复习要点（学生回忆，非教师范围）"
+    }
   }
 }
