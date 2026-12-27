@@ -89,6 +89,8 @@ def generated_record(c, relative_folder):
         from computer_networks_portal import OVERVIEW, SPRINT, search_topics
         card.update(overview=OVERVIEW, sprint=SPRINT)
         topics.extend(search_topics())
+    if c['slug'] == 'human-computer-interaction' and study and study.get('source_mode') == 'primary-web-original':
+        card.update(overview='index.html#overview')
     from course_flow import enabled, OVERVIEW, SPRINT
     if enabled(c['slug']):
         card.update(overview=OVERVIEW, sprint=SPRINT)

@@ -18,6 +18,9 @@ def enabled(slug): return slug in configurations()
 def mature_design(slug):
     if configurations().get(slug,{}).get('visual_theme')!='mature': return None
     # Each course must provide subject-specific portal groups, artwork and primer.
+    if slug=='mao-gai':
+        from final_course_design import Mao
+        return Mao()
     if slug=='linear-algebra':
         import linear_algebra_design
         return linear_algebra_design

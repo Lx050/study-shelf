@@ -86,7 +86,7 @@ window.shelfCatalog = {"subjects":{"electronics":"电子信息","computing":"计
 {"id":"heritage-environment","title":"文物保存环境概论","kind":"course","count":2,"overview":"index.html#overview","sprint":"guide.html#rush","groups":["heritage"],"aliases":["学院专业课","文化遗产学院"]},
 {"id":"heritage-materials","title":"文物保护材料学","kind":"reading","count":2,"overview":"guide.html","sprint":"guide.html#sprint","groups":["heritage"],"aliases":["学院专业课","文化遗产学院"]},
 {"id":"high-frequency-circuits","title":"高频电子线路","kind":"reading","count":7,"overview":"guide.html","sprint":"guide.html#sprint","groups":["electronics"],"aliases":["学院专业课","信息科学技术学院(软件学院)"]},
-{"id":"human-computer-interaction","title":"人机交互","kind":"course","count":4,"overview":"guide.html","sprint":"guide.html#rush","groups":["computing"],"aliases":["学院专业课","信息科学技术学院(软件学院)"]},
+{"id":"human-computer-interaction","title":"人机交互","kind":"course","count":4,"overview":"index.html#overview","sprint":"guide.html#rush","groups":["computing"],"aliases":["学院专业课","信息科学技术学院(软件学院)"]},
 {"id":"immovable-heritage-conservation","title":"不可移动文物保护","kind":"course","count":9,"overview":"index.html#overview","sprint":"guide.html#rush","groups":["heritage"],"aliases":["学院专业课","文化遗产学院"]},
 {"id":"information-optics","title":"信息光学","kind":"reading","count":4,"overview":"guide.html","sprint":"guide.html#sprint","groups":["physics"],"aliases":["学院专业课","物理学院"]},
 {"id":"information-theory","title":"信息论","kind":"course","count":13,"overview":"index.html#overview","sprint":"guide.html#rush","groups":["electronics"],"aliases":["学院专业课","信息科学技术学院(软件学院)"]},

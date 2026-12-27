@@ -382,6 +382,9 @@ def practice(course: dict) -> str:
 
 
 def index_redirect(course: dict) -> str:
+    if course["slug"] == "human-computer-interaction" and (course.get("study") or {}).get("source_mode") == "primary-web-original":
+        from final_course_design import hci_portal
+        return hci_portal(course)
     if course['slug'] in exam_portal.SLUGS:
         return exam_portal.portal(course)
     from course_flow import enabled, portal as flow_portal
