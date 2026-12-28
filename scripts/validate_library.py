@@ -7,6 +7,7 @@ import argparse
 from collections import Counter
 
 from shelf_index import load_catalog, read_shard, local_route, digest, SEARCH, IDENTIFIER
+from html import escape
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -51,6 +52,15 @@ def inspect(path: Path) -> Inspector:
     parser = Inspector()
     parser.feed(path.read_text())
     return parser
+
+
+def contains_local_path(text: str, reviewed_hrefs: tuple[str, ...]) -> bool:
+    """Only exempt exact reviewed public link attributes, never visible prose or local hrefs."""
+    if '/home/' not in text and '/tmp/' not in text:
+        return False
+    for href in reviewed_hrefs:
+        text = text.replace('href="' + escape(href, quote=True) + '"', 'href="reviewed-public-link"')
+    return '/home/' in text or '/tmp/' in text
 
 
 def main() -> int:
@@ -193,11 +203,14 @@ def main() -> int:
                 target_ids = pages[target].ids
                 if parsed.fragment not in target_ids:
                     errors.append(f'{relative}: missing target anchor {link}')
+    from public_learning import ledger as public_ledger
+    reviewed_hrefs = tuple(row['url'] for row in public_ledger()[0]['sources']
+                           if '/home/' in row['url'] or '/tmp/' in row['url'])
     for path in (ROOT / 'courses').glob('*/guide.html'):
         if path.resolve() not in pages:
             continue
         text = path.read_text()
-        if '/home/' in text or '/tmp/' in text:
+        if contains_local_path(text, reviewed_hrefs):
             errors.append(f'{path.relative_to(ROOT)}: leaked local path')
         if 'https://nwu.icu/disk' not in text:
             errors.append(f'{path.relative_to(ROOT)}: no NWU.icu source links')

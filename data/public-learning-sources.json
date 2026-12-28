@@ -872,6 +872,150 @@
       "title": "《中国文物古迹保护准则》2015 修订本",
       "url": "https://www.getty.edu/conservation/publications_resources/pdf_publications/pdf/china_prin_heritage_sites_2015.pdf#page=78",
       "evidence": "真实性、最低限度干预与调查评估程序为比较方案提供依据。情境题只训练如何整理证据、提出待查问题，不替代现场专业评估与审批。"
+    },
+    {
+      "id": "nwu-database-plan",
+      "scope": "西大院系 · 培养方案",
+      "kind": "课程及实验安排",
+      "title": "西北大学：软件工程专业本科人才培养方案",
+      "url": "https://ist.nwu.edu.cn/__local/F/48/7E/44E34780370A0A8B6CA2995B311_7E8A0C97_4C254.pdf#page=8",
+      "evidence": "核对必修数据库系统（双语）U18M1013、软件测试（双语）U18M1015，以及 1 学分、36 学时的数据库独立课程实验 U18M2009。只证明培养方案安排，不能代替老师的 PPT、作业或实验任务书。"
+    },
+    {
+      "id": "hep-db5-support",
+      "scope": "出版社 · 中文参考教材",
+      "kind": "教材目录与配套课件条目",
+      "title": "高等教育出版社：《数据库系统概论》第 5 版（精装版）",
+      "url": "https://xuanshu.hep.com.cn/front/book/findBookDetails?bookId=5ad8da07f18f967ee7f36d46",
+      "evidence": "核对出版社目录 §6.2 范式、§6.4.2 无损连接与依赖保持，以及配套 PPT 的资源条目。未核读 PPT 文件，不据此认定西大班级教材版本。"
+    },
+    {
+      "id": "berkeley-db-design",
+      "scope": "外校 · 伯克利课程团队",
+      "kind": "讲义、练习与解析",
+      "title": "UC Berkeley CS 186：数据库设计与无损连接",
+      "url": "https://cs186berkeley.net/notes/note13/",
+      "evidence": "核读属性闭包、候选码、BCNF、无损分解与练习解析。错误的分解可能产生原表不存在的组合，不仅仅是漏掉记录。"
+    },
+    {
+      "id": "berkeley-db-concurrency",
+      "scope": "外校 · 伯克利课程团队",
+      "kind": "讲义与演算示例",
+      "title": "UC Berkeley CS 186：事务与并发控制（一）",
+      "url": "https://cs186berkeley.net/notes/note11/",
+      "evidence": "核对不同事务操作冲突的条件、冲突图的边方向和无环判据；站内调度另行设计。"
+    },
+    {
+      "id": "nwu-java-course",
+      "scope": "西大教师主页 · 历史课程",
+      "kind": "开课记录",
+      "title": "西北大学：Java 程序设计（含上机）",
+      "url": "https://faculty.nwu.edu.cn/ZhouWei/zh_CN/skxx/99262/content/87214.htm",
+      "evidence": "教师主页记录 2025–2026 学年秋的本科课，3 学分、36 课时；不含班级作业正文、上机任务或教材版本。"
+    },
+    {
+      "id": "helsinki-java-inheritance",
+      "scope": "外校 · 赫尔辛基大学",
+      "kind": "课程讲义与代码示例",
+      "title": "Java Programming 第 9 部分：类继承",
+      "url": "https://java-programming.mooc.fi/part-9/1-inheritance/",
+      "evidence": "核读实例方法重写、变量声明类型与实际对象类型的区别，并核对多态实例的执行顺序。正文公开可读，部分测验需登录。"
+    },
+    {
+      "id": "oracle-java-exception-practice",
+      "scope": "Oracle · Java 官方教程",
+      "kind": "练习与文件处理题",
+      "title": "Java Tutorials：异常处理习题",
+      "url": "https://docs.oracle.com/javase/tutorial/essential/exceptions/QandE/questions.html",
+      "evidence": "核对 try/finally、异常类型和 catch 顺序的辨析题与文件处理练习。该教程基于 JDK 8，本页只用同样适用于 Java 17 的基本控制流规则。"
+    },
+    {
+      "id": "cornell-ncm-ties",
+      "scope": "外校 · 康奈尔作者开放稿",
+      "kind": "教材正文",
+      "title": "Easley 与 Kleinberg：Networks, Crowds, and Markets 第 3 章",
+      "url": "https://www.cs.cornell.edu/home/kleinber/networks-book/networks-book-ch03.pdf",
+      "evidence": "§3.1–3.2 讲桥、局部桥与三元闭合：删去一条桥，它的两端不再连通。图中位置不能直接证明真实关系强弱。"
+    },
+    {
+      "id": "cornell-ncm-cascade",
+      "scope": "外校 · 康奈尔作者开放稿",
+      "kind": "教材正文与习题",
+      "title": "Networks, Crowds, and Markets 第 19 章：网络级联",
+      "url": "https://www.cs.cornell.edu/home/kleinber/networks-book/networks-book-ch19.pdf",
+      "evidence": "§19.2–19.4 以邻居采用比例描述门槛，讨论群体内部连接如何阻断扩散。站内另用一张六点图，按同步规则逐轮复核。"
+    },
+    {
+      "id": "cornell-ncm-pagerank",
+      "scope": "外校 · 康奈尔作者开放稿",
+      "kind": "教材正文与习题",
+      "title": "Networks, Crowds, and Markets 第 14 章：链接分析",
+      "url": "https://www.cs.cornell.edu/home/kleinber/networks-book/networks-book-ch14.pdf",
+      "evidence": "§14.3、14.6 解释沿出链分配权重与缩放更新：只把一部分权重沿链接传播，其余均摊。站内手算不代表真实搜索引擎排名。"
+    },
+    {
+      "id": "mit-software-test-partitions",
+      "scope": "外校 · MIT 6.031",
+      "kind": "讲义与课堂练习",
+      "title": "Software Construction：Reading 3, Testing（2022 春）",
+      "url": "https://web.mit.edu/6.031/www/sp22/classes/03-testing/",
+      "evidence": "核对输入域划分、边界与多参数组合：分别覆盖每个参数并不保证覆盖它们的交互，预期结果要由规格给出。"
+    },
+    {
+      "id": "junit-parameterized-cases",
+      "scope": "工具作者 · JUnit",
+      "kind": "官方手册与代码示例",
+      "title": "JUnit 5.14.4：参数化测试",
+      "url": "https://docs.junit.org/5.14.4/writing-tests/parameterized-classes-and-tests.html",
+      "evidence": "@CsvSource 的每条记录可给同一测试提供一次运行所需的参数；适合把两项输入与预先写好的期望值放在同一行。这不是西大实验手册。"
+    },
+    {
+      "id": "jacoco-coverage-counters",
+      "scope": "工具作者 · JaCoCo",
+      "kind": "覆盖率计数手册",
+      "title": "JaCoCo：Coverage Counters",
+      "url": "https://www.jacoco.org/jacoco/trunk/doc/counters.html",
+      "evidence": "核对字节码指令、源码行、分支计数的区别，含 if、switch 及异常处理的口径。课堂按题设计数不是工具实测报告。"
+    },
+    {
+      "id": "nwu-ai-2019",
+      "scope": "西大教师主页 · 同名历史课程",
+      "kind": "授课记录",
+      "title": "西北大学：2019—2020 学年秋《人工智能》",
+      "url": "https://faculty.nwu.edu.cn/ZhouWei/zh_CN/skxx/99262/content/15135.htm",
+      "evidence": "该期本科课为 36 学时、2 学分。授课记录未附课件，不能用它推定档案旧卷的命题人或本学期考核方式。"
+    },
+    {
+      "id": "nwu-ai-general26",
+      "scope": "西大团队 · 相邻通识课程",
+      "kind": "课程说明与教材线索",
+      "title": "西北大学：人工智能通识（2026 秋 SPOC）",
+      "url": "https://www.icourse163.org/spoc/course/NWU-1462640166",
+      "evidence": "公开说明列出王万良编著的《人工智能通识教程》及平时学习、期中报告和期末答辩。它是通识课，不是本站同名专业课；未使用受限课件或作业。"
+    },
+    {
+      "id": "cs188-minimax",
+      "scope": "外校 · 伯克利课程团队",
+      "kind": "开放教材与算法图解",
+      "title": "UC Berkeley CS 188 §3.2：Minimax 与 α–β 剪枝",
+      "url": "https://inst.eecs.berkeley.edu/~cs188/textbook/games/minimax.html",
+      "evidence": "核读求值、剪枝图及伪代码；停止计算某分支时，判断需要的是足够排除它的界，不一定已有精确值。"
+    },
+    {
+      "id": "cs188-hmm",
+      "scope": "外校 · 伯克利课程团队",
+      "kind": "开放教材",
+      "title": "UC Berkeley CS 188 §8.2：隐状态与前向算法",
+      "url": "https://inst.eecs.berkeley.edu/~cs188/textbook/hmms/hmm.html",
+      "evidence": "核对前向更新的两步：按转移概率合计各条来路，再按已见观测加权并归一化。"
+    },
+    {
+      "id": "cs188-viterbi",
+      "scope": "外校 · 伯克利课程团队",
+      "kind": "动态规划讲义",
+      "title": "UC Berkeley CS 188 §8.3：Viterbi 与最可能路径",
+      "url": "https://inst.eecs.berkeley.edu/~cs188/textbook/hmms/viterbi.html",
+      "evidence": "求最可能的整条隐状态序列，要保留每个终点的最佳来路并回溯，而不是逐时取最可能的位置。这是第六讲的延伸，非原卷范围说明。"
     }
   ],
   "courses": {
@@ -2814,6 +2958,520 @@
             "icomos-recording",
             "china-principles"
           ]
+        }
+      ]
+    },
+    "database-systems": {
+      "checked": "2026-12-29",
+      "refs": [
+        "nwu-database-plan",
+        "hep-db5-support",
+        "berkeley-db-design",
+        "berkeley-db-concurrency"
+      ],
+      "gap": "本站档案中的习题、旧卷、实验和复习笔记只有部分覆盖，教师 PPT 与指定教材待补。西大培养方案能证明课程实验安排，不能代替项目任务书；出版社配套资源也不是老师的 PPT。",
+      "units": [
+        {
+          "module": "m07",
+          "title": "拆成两张表，再连回来，怎么多出两条报名？",
+          "why": "只有能准确恢复原来事实的分解，才能放心地用来减少重复。",
+          "question": "报名表 R(P,S,T) 中，P 是报名者，S 是场次，T 是导师。每个场次只有一位导师，导师可以指导多场，报名者可报多场。仅给定非平凡依赖 S→T。现在只有（甲，01，林）、（乙，02，林）两行。找出候选码，判断原表是否达到第二范式。如果只保留 (P,T) 与 (S,T)，再按导师连接会怎样？怎样拆才无损？",
+          "steps": [
+            "候选码是能唯一确定整行、又不能再少一个属性的属性组。P 和 S 都不能由其他属性推出，所以必须同时保留 P、S；由 S→T 又可找回 T。因此候选码恰是 (P,S)。",
+            "导师 T 不在候选码内，却只靠候选码的一部分 S 就能确定。这种部分依赖违反第二范式，不能因为当前恰好两行不同就忽略它。",
+            "按导师拆开后，一张表只有甲、乙都跟林，另一张表只有 01、02 都由林带。再连接时林能同时匹配两边的两行，于是 2×2=4 行，凭空添了两次报名。",
+            "改为报名 (P,S) 与场次 (S,T)。共有列 S 能确定场次表的全部属性；每条报名只能配回这一场的导师。这个结论依赖 S→T，对所有满足约束的表都成立，不仅仅是这个小样本碰巧对上。"
+          ],
+          "answer": "候选码为 (P,S)，不满足第二范式。按导师连会虚增（甲，02，林）和（乙，01，林）；按场次拆成 (P,S) 与 (S,T) 才能无损连回。",
+          "refs": [
+            "berkeley-db-design",
+            "hep-db5-support"
+          ],
+          "trace": {
+            "title": "逐一核对按导师连出的四条报名",
+            "cols": [
+              "报名者 / 导师",
+              "场次",
+              "原表中有吗？"
+            ],
+            "rows": [
+              [
+                "甲 / 林",
+                "01",
+                "有"
+              ],
+              [
+                "甲 / 林",
+                "02",
+                "没有"
+              ],
+              [
+                "乙 / 林",
+                "01",
+                "没有"
+              ],
+              [
+                "乙 / 林",
+                "02",
+                "有"
+              ]
+            ]
+          }
+        },
+        {
+          "module": "m08",
+          "title": "只交换最后两步，事务还能排成一条队吗？",
+          "why": "交错执行不一定出错；要看相互冲突的先后要求能否同时满足。",
+          "question": "A、B、C 是三个不同数据项。r1(A) 表示事务 T1 读 A，w2(A) 表示 T2 写 A。按 r1(A)、w2(A)、r3(B)、w1(B)、w3(C)、r2(C) 的顺序执行。只根据上述读写操作，判断调度是否冲突可串行化，给出等价串行次序。只交换末两步，判断会改变吗？",
+          "steps": [
+            "只比较不同事务对同一项的操作，且其中至少有一次写。向后发生的事务画箭头，意思是这一对冲突操作的先后不可颠倒。",
+            "A 上先读后写，得到 T1→T2；B 上先读后写，得到 T3→T1；C 上先写后读，得到 T3→T2。不同数据项间不额外画边。",
+            "T3 没有前驱，可最先执行；T1 又必须排在 T2 前。因而原调度有唯一的等价串行次序 T3、T1、T2。",
+            "交换最后两步，C 的边变成 T2→T3，其余不变。现在必须 T3 在 T1 前、T1 在 T2 前、T2 又在 T3 前。三个要求首尾成环，没有串行次序能同时满足它们。此题不由此推断具体产品的隔离级别、可恢复性或提交结果。"
+          ],
+          "answer": "原调度可按 T3→T1→T2 串行；交换后出现 T3→T1→T2→T3 的环，不再冲突可串行化。",
+          "refs": [
+            "berkeley-db-concurrency"
+          ],
+          "trace": {
+            "title": "哪一个数据项的约束变了？",
+            "cols": [
+              "数据项",
+              "原调度",
+              "交换末两步后"
+            ],
+            "rows": [
+              [
+                "A",
+                "T1→T2",
+                "T1→T2"
+              ],
+              [
+                "B",
+                "T3→T1",
+                "T3→T1"
+              ],
+              [
+                "C",
+                "T3→T2",
+                "T2→T3"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "java": {
+      "checked": "2026-12-29",
+      "refs": [
+        "nwu-java-course",
+        "helsinki-java-inheritance",
+        "oracle-java-exception-practice"
+      ],
+      "gap": "已有历史作业、旧卷及上机合集均为部分覆盖；本课教师 PPT、指定教材及讲义笔记仍待补。教师主页的开课记录和外部官方教程都不能替代这些原件。",
+      "units": [
+        {
+          "module": "m05",
+          "title": "调用父类方法，为什么印出的是子类文字？",
+          "why": "先看变量的声明类型允许调用什么，再看它指向哪个对象，决定执行哪一个重写实现。",
+          "question": "读下面的 Java 程序。两次 println 各输出什么？若在 main 末再加一行 System.out.println(a.level());，程序还能通过编译吗？",
+          "code": "class TagDemo {\n  static class Tag {\n    String text() { return \"普通\"; }\n    String show() { return \"[\" + text() + \"]\"; }\n  }\n  static class LightTag extends Tag {\n    @Override String text() { return \"发光\"; }\n    int level() { return 3; }\n  }\n  public static void main(String[] args) {\n    Tag a = new LightTag();\n    Tag b = new Tag();\n    System.out.println(a.show());\n    System.out.println(b.show());\n  }\n}",
+          "steps": [
+            "a 与 b 的声明类型都是 Tag，Tag 声明了 show()，因此两个调用都能通过编译。a 指向 LightTag 实例，b 指向 Tag 实例。",
+            "子类没有重写 show()，a.show() 用的是父类的方法体，但里面的 text() 仍然是在当前对象上调用，相当于 this.text()。",
+            "a 的实际对象为 LightTag，所以 text() 返回“发光”；b 的实际对象为 Tag，所以返回“普通”。方括号则由同一个 show() 加上。",
+            "额外的一行在编译时就被拒绝：a 的声明类型 Tag 中没有 level()。这不是运行到这里才出错。若单独测试这个改动，整段不能编译，也就没有前两行运行输出。"
+          ],
+          "answer": "原程序依次打印 [发光]、[普通]。加上 a.level() 后不能编译，因为声明类型 Tag 没有这个方法。",
+          "refs": [
+            "helsinki-java-inheritance"
+          ],
+          "trace": {
+            "title": "先过编译检查，再选实现",
+            "cols": [
+              "表达式",
+              "编译时可调用？",
+              "实际结果"
+            ],
+            "rows": [
+              [
+                "a.show()",
+                "Tag 有 show",
+                "[发光]"
+              ],
+              [
+                "b.show()",
+                "Tag 有 show",
+                "[普通]"
+              ],
+              [
+                "a.level()",
+                "Tag 无 level",
+                "不能运行"
+              ]
+            ]
+          }
+        },
+        {
+          "module": "m07",
+          "title": "已经准备 return，为什么还能印出一个 D？",
+          "why": "先标出异常出现的具体行，再跟踪 catch、finally 和外层 println 的先后。",
+          "question": "下面程序连续读入三个字符串。写出原程序每一行的输出。如果把 catch (Exception e) { return -9; } 放在两个具体 catch 之前，程序是输出 −9，还是不能编译？",
+          "code": "class ReadDemo {\n  static int read(String s) {\n    try {\n      int p = Integer.parseInt(s);\n      System.out.print(\"A\");\n      return 12 / p;\n    } catch (NumberFormatException e) {\n      System.out.print(\"B\"); return -1;\n    } catch (ArithmeticException e) {\n      System.out.print(\"C\"); return -2;\n    } finally {\n      System.out.print(\"D\");\n    }\n  }\n  public static void main(String[] args) {\n    System.out.println(read(\"3\"));\n    System.out.println(read(\"0\"));\n    System.out.println(read(\"x\"));\n  }\n}",
+          "steps": [
+            "parseInt 把数字文本变成整数。print 只追加字符、不换行；外层 println 要等 read 返回后，才会印出结果并换行。",
+            "输入 3：先印 A，算出 12/3=4，返回前执行 finally 印 D，外层最后印 4。因此第一行是 AD4。",
+            "输入 0：转换已成功且已印 A，到 12/0 才有算术异常。对应 catch 印 C 并准备返回 -2，finally 印 D，外层印 -2，得到 ACD-2。",
+            "输入 x：还在转换时就抛出 NumberFormatException，所以没有 A。匹配的 catch 印 B，finally 印 D，外层印 -1，得到 BD-1。",
+            "若把 Exception 的 catch 放在两段具体处理前，父类型已能捕获这两种异常，后面两段不可达。这是编译错误，并非成功执行后返回 -9。"
+          ],
+          "answer": "原程序打印三行：AD4、ACD-2、BD-1。把父类型 catch 放在前面会导致编译错误。",
+          "refs": [
+            "oracle-java-exception-practice"
+          ],
+          "trace": {
+            "title": "只在真正经过的路径上记字母",
+            "cols": [
+              "输入",
+              "read 内打印",
+              "返回及换行前的整行"
+            ],
+            "rows": [
+              [
+                "3",
+                "A、D",
+                "AD4"
+              ],
+              [
+                "0",
+                "A、C、D",
+                "ACD-2"
+              ],
+              [
+                "x",
+                "B、D",
+                "BD-1"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "crowds-and-networks": {
+      "checked": "2026-12-29",
+      "refs": [
+        "cornell-ncm-ties",
+        "cornell-ncm-cascade",
+        "cornell-ncm-pagerank"
+      ],
+      "gap": "这次未取得能公开核读的西大新增原件。档案课件及学生复习笔记为部分覆盖，历年卷包待整理，作业、教材和实验三类待补。康奈尔两位作者的开放教材不能算作西大指定教材。",
+      "units": [
+        {
+          "module": "m09",
+          "title": "同样两颗种子，为什么只能点亮半间展厅？",
+          "why": "一条跨群连接能传递消息，但未必够让另一边达到采用门槛。",
+          "question": "六个展柜 A 至 F 的连接见图。每一轮只看上一轮：未换新灯的展柜若至少一半邻居已换新，便在本轮换新；新灯不退回。比较两套初始种子 A、B 和 A、E，列出每轮变化和最终覆盖面。",
+          "figure": "two-triangles",
+          "steps": [
+            "先数度数，即每点连了多少邻居。A、B、E、F 各有两位邻居，需要其中一位已换新。C、D 各有三位，至少要两位已换新；一位只占 1/3。",
+            "初始 A、B：第一轮 C 的两位邻居 A、B 已换新，因此新增 C。第二轮 D 虽看到 C，只有 1/3；E、F 也达不到门槛。没有新增，停在左侧三点。",
+            "初始 A、E：第一轮 B 看见 A、F 看见 E，各达 1/2，均换新；C 和 D 此时只能按初始状态计算，各只有 1/3，不能提前换新。",
+            "第二轮 C 看见 A、B；D 看见 E、F，均达 2/3。此时六点全亮。C—D 是删掉就断开两群的桥，但在第一种摆法中，桥只送来一位已换新的邻居，过不了门槛。"
+          ],
+          "answer": "从 A、B 开始最终为 3/6；从 A、E 开始第二轮达到 6/6。门槛和种子总数没有变，改变的是种子位置。",
+          "refs": [
+            "cornell-ncm-ties",
+            "cornell-ncm-cascade"
+          ],
+          "trace": {
+            "title": "表中列出每轮结束时所有已换新灯的点",
+            "cols": [
+              "轮次",
+              "初始 A、B",
+              "初始 A、E"
+            ],
+            "rows": [
+              [
+                "0",
+                "A、B",
+                "A、E"
+              ],
+              [
+                "1",
+                "A、B、C",
+                "A、B、E、F"
+              ],
+              [
+                "2",
+                "A、B、C（稳定）",
+                "A、B、C、D、E、F"
+              ]
+            ]
+          }
+        },
+        {
+          "module": "m10",
+          "title": "都只有一条入链，收到的权重为什么不同？",
+          "why": "收到多少不仅看有几个人投票，还要看谁在投票、它的票又分给了几个人。",
+          "question": "四张引用卡的箭头为 A→B，B→A、C，C→B、D，D→B。起初每张权重为 0.25。每轮各卡将自己权重的 80% 平均分给出链终点，再把全图剩余的 20% 均摊给四点。求前两轮结果。均只有一条入链的 C 与 D，第 2 轮相等吗？",
+          "steps": [
+            "四点初值总和为 1，每点每轮都先有 0.2÷4=0.05 的基础份额。余下部分按箭头传播。计算本轮时只用上一轮的数字。",
+            "暂不乘 0.8，首轮 A 收 B 的一半 0.125；B 收 A 全部、C 一半及 D 全部，为 0.625；C 与 D 各收一半 0.125。将每项乘 0.8 再加 0.05，得 0.15、0.55、0.15、0.15。",
+            "第二轮 A、C 各收 B 的一半 0.275，B 收 0.15+0.075+0.15=0.375，D 收 C 的一半 0.075。乘 0.8 再加 0.05 后得到 0.27、0.35、0.27、0.11。",
+            "两轮各自的四项之和都为 1。C 的唯一入链来自上轮权重较高的 B，D 的来自 C，两者出链数同为 2 也不会收到相同权重。两轮结果不一定是稳态。"
+          ],
+          "answer": "按 A、B、C、D 排列，第一轮是（0.15，0.55，0.15，0.15），第二轮是（0.27，0.35，0.27，0.11）。入度相同的 C、D 并不同分。",
+          "refs": [
+            "cornell-ncm-pagerank"
+          ],
+          "trace": {
+            "title": "按卡片检查第二轮分票",
+            "cols": [
+              "卡",
+              "上一轮传入（缩放前）",
+              "乘 0.8 后加 0.05"
+            ],
+            "rows": [
+              [
+                "A",
+                "0.55/2",
+                "0.27"
+              ],
+              [
+                "B",
+                "0.15+0.15/2+0.15",
+                "0.35"
+              ],
+              [
+                "C",
+                "0.55/2",
+                "0.27"
+              ],
+              [
+                "D",
+                "0.15/2",
+                "0.11"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "software-testing": {
+      "checked": "2026-12-29",
+      "refs": [
+        "nwu-database-plan",
+        "mit-software-test-partitions",
+        "junit-parameterized-cases",
+        "jacoco-coverage-counters"
+      ],
+      "gap": "西大培养方案列有《软件测试（双语）》，但未附该班作业或实验指导书。本站档案中的课件及术语笔记仅部分覆盖，复习包内试卷待整理；作业、指定教材及实验三类仍待补。",
+      "units": [
+        {
+          "module": "m02",
+          "title": "每种张数都试过，为什么还会漏掉上限错误？",
+          "why": "数量和订单类型是两项输入。覆盖每一个值，并不等于覆盖值与类型的关键组合。",
+          "question": "工坊校验领纸张数：普通 N 可领 1–5 张，试印 S 只可领 1–3 张，张数取整数且端点均可。已有七条用例：(N,0)、(S,1)、(N,2)、(N,3)、(N,4)、(N,5)、(S,6)。某错误程序不分类型，一律允许 1–5 张。七条能发现它吗？应增加哪两条试印上边界用例？",
+          "steps": [
+            "先独立写出规格：普通的合法区间为 [1,5]，试印则是 [1,3]。每条用例都得同时写出类型、张数、据规格得出的期望，不能只列张数。",
+            "现有普通订单的所有结果在正确版和错误版都相同；现有试印的 1 两版均接受，6 两版均拒绝。七条都能通过，仍不能区分两版。",
+            "试印的合法上端点选 (S,3)，应接受；紧挨着的越界值选 (S,4)，应拒绝。错误版却接受后一条。此前通过的 (N,4) 不能代替 (S,4)。",
+            "把这两条写为 S,3,true 与 S,4,false，可以在 JUnit 的参数化测试中将每行作为一次独立调用。第三列来自规格而非程序现有输出。"
+          ],
+          "answer": "原七条都发现不了。应补 (S,3) 接受与 (S,4) 拒绝；其中后者会使错误版测试失败。",
+          "refs": [
+            "mit-software-test-partitions",
+            "junit-parameterized-cases"
+          ],
+          "trace": {
+            "title": "只换一个输入，预期就不同",
+            "cols": [
+              "类型、张数",
+              "规格预期",
+              "错误程序"
+            ],
+            "rows": [
+              [
+                "N,4（已有）",
+                "接受",
+                "接受"
+              ],
+              [
+                "S,3（新增）",
+                "接受",
+                "接受"
+              ],
+              [
+                "S,4（新增）",
+                "拒绝",
+                "接受"
+              ]
+            ]
+          }
+        },
+        {
+          "module": "m05",
+          "title": "每个判定出口都走过，怎么仍会多收两元？",
+          "why": "覆盖率记录经过了哪些动作或出口，不能充当金额计算正确的证明。",
+          "question": "起步价 10 元，学生减 2 元，快递加 3 元，两者可叠加。实际程序：先令 fee=10；若为学生则 fee=fee−2；若快递则直接令 fee=13；最后返回 fee。只测「学生、不快递」和「非学生、快递」。按题设四个动作（赋初值、减费、设快递费、返回）和两个 if 的四个真假出口，算出两类覆盖率，再给一个能揭错的用例。",
+          "steps": [
+            "学生不快递：执行赋初值、减费、返回，得到 8，符合规格。学生 if 走真，快递 if 走假。",
+            "非学生快递：执行赋初值、设快递费、返回，得到 13，也符合规格。第一个 if 走假，第二个走真。",
+            "两例合看，四个动作都执行过，两个 if 的四个出口都经过，所以题设的两类覆盖率都是 4/4。这里没有运行覆盖率工具，不能把这个课堂分母当作 JaCoCo 的字节码指令计数。",
+            "现在把条件同时置真：学生快递应为 10−2+3=11。程序先把 10 减成 8，再直接覆盖为 13，漏掉了折扣。快递分支应改为在现有费用上加 3；修复后复测这个失败用例，并回归其余三种组合。"
+          ],
+          "answer": "动作覆盖和判定出口覆盖均为 100%；但学生且快递应收 11 元，程序实收 13 元。走过一条分支，不等于验证了条件叠加时的结果。",
+          "refs": [
+            "mit-software-test-partitions",
+            "jacoco-coverage-counters"
+          ],
+          "trace": {
+            "title": "分支覆盖与四种业务组合不是同一个分母",
+            "cols": [
+              "学生 / 快递",
+              "规格",
+              "原程序"
+            ],
+            "rows": [
+              [
+                "是 / 否",
+                "8",
+                "8"
+              ],
+              [
+                "否 / 是",
+                "13",
+                "13"
+              ],
+              [
+                "是 / 是",
+                "11",
+                "13（错误）"
+              ],
+              [
+                "否 / 否",
+                "10",
+                "10"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "artificial-intelligence": {
+      "checked": "2026-12-29",
+      "refs": [
+        "nwu-ai-2019",
+        "nwu-ai-general26",
+        "cs188-minimax",
+        "cs188-hmm",
+        "cs188-viterbi"
+      ],
+      "gap": "原有四份历史资料对作业、旧卷、实验仅部分覆盖；本课教师 PPT、指定教材和讲义笔记仍待补。西大的同名历史开课记录不附课件；通识 SPOC 的书目、考核也不能移给这门专业课。",
+      "units": [
+        {
+          "module": "m05",
+          "title": "同一棵树，换个顺序为什么少看三片叶？",
+          "why": "MAX 想提高得分，MIN 想压低得分。先知道一条保底路线后，有些分支即使没算完，也已经不可能更好。",
+          "question": "根为 MAX，其三个 MIN 子节点 A、B、C 的叶值从左到右分别为 (7,10,9)、(4,9,1)、(8,3,6)，都按 MAX 的得分记。组内始终从左到右查看。比较两种查组顺序 A→B→C 和 C→B→A：最终选哪组？各实际看了几片叶，哪几片可以跳过？",
+          "figure": "minimax-order",
+          "steps": [
+            "先查 A：MIN 会取三个值中最小的 7。因此 MAX 已有得到 7 的选择，用 α=7 表示这条保底线。",
+            "B 的第一片叶为 4。即使剩余叶值很高，MIN 仍可选 4；B 的最终分数至多为 4，不能超过 7，故跳过 9 和 1。注意：观察到的是上界 4，不是精确分数；若看完全组，最小值其实是 1。",
+            "C 的首叶为 8，还不能排除；下一片为 3，此时 C 至多得 3，可以跳过最后的 6。首种顺序实际查看 3+1+2=6 片。",
+            "换为 C→B→A。C 全查后保底线是 3；B 先读 4、9，最小仍为 4，不能排除，直到最后的 1 才能停，但已没有可跳过的叶。A 的 7、10、9 均须查看，故总数 3+3+3=9。"
+          ],
+          "answer": "两次都选 A，根值是 7。A→B→C 看 6 片，跳过 B 的 9、1 和 C 的 6；C→B→A 看全 9 片。",
+          "refs": [
+            "cs188-minimax"
+          ],
+          "trace": {
+            "title": "先后读到的叶与当时的保底线",
+            "cols": [
+              "顺序与节点",
+              "实际读叶",
+              "处理后根 α"
+            ],
+            "rows": [
+              [
+                "第一种 · A",
+                "7、10、9",
+                "7"
+              ],
+              [
+                "第一种 · B",
+                "4",
+                "7"
+              ],
+              [
+                "第一种 · C",
+                "8、3",
+                "7"
+              ],
+              [
+                "第二种 · C",
+                "8、3、6",
+                "3"
+              ],
+              [
+                "第二种 · B",
+                "4、9、1",
+                "3"
+              ],
+              [
+                "第二种 · A",
+                "7、10、9",
+                "7"
+              ]
+            ]
+          }
+        },
+        {
+          "module": "m06",
+          "title": "最可能在哪一层，等于最可能怎样走来吗？",
+          "why": "看某个位置，要把到它的来路合在一起；看某一条路线，则不能把不同路线的概率加到它头上。",
+          "question": "书车第 0 天在 A、B 层的概率为 0.6、0.4。转移概率 A→A、A→B、B→A、B→B 依次为 0.4、0.6、0.8、0.2。第 1 天看到绿灯；车在 A 时亮绿灯的概率为 0.7，在 B 时为 0.8，只取决于第 1 天的位置。第 0 天没有观测。第 1 天最可能在哪层？从第 0 天到第 1 天最可能是哪条完整路径？",
+          "steps": [
+            "先列出两天间四条可能的路径。每条路径与绿灯同时出现的概率是起点概率×转移概率×终点处亮绿灯的概率，详见表。AA 与 BA 都走到 A，却不是同一条路径。",
+            "按终点合计：到 A 的是 0.168+0.224=0.392；到 B 的是 0.288+0.064=0.352。绿灯出现的总概率为 0.744。",
+            "已知绿灯真的亮了，因此把两栏都除以 0.744，得到 A 为 49/93≈52.7%，B 约 47.3%。若只猜位置，选 A。",
+            "改猜完整路径时，在四行里找最大一行即可：A→B 的 0.288 最大，绿灯条件下的概率为 0.288/0.744=12/31≈38.7%。较长序列可用 Viterbi 算法逐步保留到达每个状态的最佳路径，再回溯。"
+          ],
+          "answer": "最可能的终点是 A（约 52.7%），但胜出的单条路径是 A→B（约 38.7%），以 B 结束。",
+          "refs": [
+            "cs188-hmm",
+            "cs188-viterbi"
+          ],
+          "trace": {
+            "title": "同见绿灯，先算每条路径自己的权重",
+            "cols": [
+              "路径",
+              "起点×转移×观测",
+              "联合概率"
+            ],
+            "rows": [
+              [
+                "A→A",
+                "0.6×0.4×0.7",
+                "0.168"
+              ],
+              [
+                "A→B",
+                "0.6×0.6×0.8",
+                "0.288"
+              ],
+              [
+                "B→A",
+                "0.4×0.8×0.7",
+                "0.224"
+              ],
+              [
+                "B→B",
+                "0.4×0.2×0.8",
+                "0.064"
+              ]
+            ]
+          }
         }
       ]
     }

@@ -116,6 +116,32 @@ def illustration(name):
             x,y=scale(n/400,90)
             art+=f'<circle cx="{x:.2f}" cy="{y:.2f}" r="3.5" fill="#142e25"/>'
         art+='<g font-family="sans-serif" font-size="11" fill="#17372e"><text x="10" y="148">0 ms</text><text x="152" y="148">5 ms</text><text x="286" y="148">10 ms</text></g>'
+    elif name == 'minimax-order':
+        title = '先选方案，再由对手在那一组里选结果'
+        desc = '根节点选 A、B 或 C，要让最终分数尽量大。下一层在各自连着的三个叶子中取小；最下层的数字是给根玩家的分数，每组从左到右评估。'
+        box='0 0 344 158'
+        art='<g stroke="#66847a" stroke-width="1.7" fill="none">'
+        for center in (55,172,289):
+            art+=f'<path d="M172 30L{center} 65"/>'
+            for offset in (-33,0,33):
+                art+=f'<path d="M{center} 81L{center+offset} 115"/>'
+        art+='</g><g font-family="sans-serif" text-anchor="middle" font-size="13">'
+        art+='<rect x="139" y="6" width="66" height="28" rx="10" fill="#195b49"/><text x="172" y="25" fill="white">MAX</text>'
+        for center,group,values in [(55,'A',(7,10,9)),(172,'B',(4,9,1)),(289,'C',(8,3,6))]:
+            art+=f'<rect x="{center-34}" y="61" width="68" height="25" rx="7" fill="#f8ead5" stroke="#8c5a23"/><text x="{center}" y="78" fill="#603d18">MIN · {group}</text>'
+            for offset,value in zip((-33,0,33),values):
+                x=center+offset
+                art+=f'<circle cx="{x}" cy="125" r="13" fill="#f8faf5" stroke="#456c5b"/><text x="{x}" y="130" fill="#183b2f">{value}</text>'
+        art+='</g>'
+    elif name == 'two-triangles':
+        title='同一条跨圈连线，先从哪里亮起？'
+        desc='六个节点组成两个三角形。左边 A、B、C 两两相邻；右边 D、E、F 两两相邻。两组之间只有 C 和 D 相连。这是一张无向图，虚线同样算一位邻居。'
+        box='0 0 344 142'
+        art=('<g fill="none" stroke="#3f6857" stroke-width="2.4"><path d="M38 27V113L118 70Z M306 27V113L226 70Z"/>'
+             '<path d="M118 70H226" stroke="#956020" stroke-dasharray="6 3"/></g>')
+        for label,x,y in [('A',38,27),('B',38,113),('C',118,70),('D',226,70),('E',306,27),('F',306,113)]:
+            art+=(f'<circle cx="{x}" cy="{y}" r="15" fill="#f7faf5" stroke="#286650" stroke-width="2"/>'
+                  f'<text x="{x}" y="{y+5}" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#163e30">{label}</text>')
     elif name == 'meter-branch':
         title='表笔也接出了一条并联支路'
         desc='上臂从电源正端接到测点，下臂和电压表分别从测点回到同一零伏端。拿走电表等于让右边支路断开，而不是拿走下臂。'
@@ -167,8 +193,10 @@ def unit_section(slug, module):
     if not u:
         return ''
     steps = ''.join(f'<li>{e(p)}</li>' for p in u['steps'])
+    code = (f'<pre aria-label="Java 示例程序" style="white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;padding:.7em;background:#eef3ef;color:#16352b"><code>{e(u["code"])}</code></pre>'
+            if u.get('code') else '')
     citations = '；'.join(f'<a href="{e(sources[k]["url"])}" target="_blank" rel="noopener noreferrer">{e(sources[k]["title"])} ↗</a>' for k in u['refs'])
-    return f'<section class="open-study-unit" id="open-unit-{e(module)}" style="scroll-margin-block-start:7rem"><p class="step-label">公开资料延伸 · 本站自编</p><h4>{e(u["title"])}</h4><p>{e(u["why"])}</p><p><b>试一试：</b>{e(u["question"])}</p>{illustration(u.get("figure"))}<details><summary>核对步骤与答案</summary><ol>{steps}</ol>{worked_trace(u.get("trace"))}<p><b>结论：</b>{e(u["answer"])}</p></details><details><summary>这道题参考了什么？</summary><p>{citations}</p><p>以上只作概念或方法参考；本题不是来源中的原题，也不是西大历年卷。</p></details></section>'
+    return f'<section class="open-study-unit" id="open-unit-{e(module)}" style="scroll-margin-block-start:7rem"><p class="step-label">公开资料延伸 · 本站自编</p><h4>{e(u["title"])}</h4><p>{e(u["why"])}</p><p><b>试一试：</b>{e(u["question"])}</p>{code}{illustration(u.get("figure"))}<details><summary>核对步骤与答案</summary><ol>{steps}</ol>{worked_trace(u.get("trace"))}<p><b>结论：</b>{e(u["answer"])}</p></details><details><summary>这道题参考了什么？</summary><p>{citations}</p><p>以上只作概念或方法参考；本题不是来源中的原题，也不是西大历年卷。</p></details></section>'
 
 def shelf_section(courses):
     data,_ = ledger()
