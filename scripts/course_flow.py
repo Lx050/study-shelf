@@ -77,7 +77,9 @@ def helpers(study):
     return ''.join(blocks)+'''<dialog class="sf-help" id="sf-help" aria-labelledby="sf-help-title"><div class="sf-help-head"><p id="sf-help-title">原位补知识</p><button type="button" class="sf-close">返回原题 / 原位置 ×</button></div><div class="sf-help-body"></div><div class="sf-help-foot"><a class="sf-outlink" href="guide.html">打开完整讲义（可返回）</a></div></dialog>'''
 
 def resource_section(course):
+    from public_learning import index_section, ledger as public_ledger
     cfg,records=checked(course)
+    jump = '<p><a class="sf-quiet" href="#open-sources">新增：公开资料与两道站内自测 →</a></p>' if course["slug"] in public_ledger()[0]["courses"] else ""
     cards=[]
     for key,label in CATEGORIES:
         item=cfg['resources'][key]
@@ -88,7 +90,7 @@ def resource_section(course):
         cards.append(f'<article class="sf-resource" data-source-category="{key}"><div class="sf-resource-head"><h3>{e(label)}</h3><span class="sf-status {st}">{e(item["status"])}</span></div><p>{e(item["note"])}</p>{proof}{fill}</article>')
     excl=cfg.get('excluded_sources',{})
     excluded=('<details><summary>'+e(cfg.get('exclusion_label','目录误收：已排除'))+' '+str(len(excl))+' 条</summary><ul>'+''.join(f'<li><a href="guide.html#src-{e(i)}">{e(records[i]["name"])}</a>：{e(n)}</li>' for i,n in excl.items())+'</ul></details>') if excl else ''
-    return f'''<section class="sf-section" id="resources"><p class="sf-kicker">03 / 资料与边界</p><h2>六类资料，一眼知道缺什么</h2><p>已整理是已核证范围的内容转化，不表示全书通读或确认本期考试；部分覆盖、待整理、待补不计为已具备。待整理指已知存在、尚未核读；待补指无可核验原件。</p><div class="sf-resource-grid">{"".join(cards)}</div>{excluded}
+    return f'''<section class="sf-section" id="resources"><p class="sf-kicker">03 / 资料与边界</p><h2>六类资料，一眼知道缺什么</h2><p>已整理是已核证范围的内容转化，不表示全书通读或确认本期考试；部分覆盖、待整理、待补不计为已具备。待整理指已知存在、尚未核读；待补指无可核验原件。</p>{jump}<div class="sf-resource-grid">{"".join(cards)}</div>{excluded}{index_section(course)}
 <details class="sf-contribute" id="contribute"><summary>补资料：复制或下载空白登记模板</summary><p>仅记录课程、资料类别、学期、版次、覆盖范围、授权来源；勿填姓名、学号、联系方式，也不要附含个人信息的答卷。本站尚无在线收件端，复制或下载仅是准备材料，不代表已提交。</p>
 <label for="sf-contrib">匿名登记模板</label><textarea id="sf-contrib" rows="9" readonly>{e(contribution_text(course['slug']))}</textarea><div class="sf-actions"><button type="button" class="sf-secondary" id="sf-correction">单独登记勘误</button><button type="button" class="sf-secondary" id="sf-copy">复制模板</button><button type="button" class="sf-secondary" id="sf-download">下载 TXT</button></div><p class="sf-feedback" id="sf-contrib-feedback" aria-live="polite"></p></details>
 <a class="sf-quiet" href="guide.html#resources">完整逐份核验清单与既有搜索入口 →</a></section>'''

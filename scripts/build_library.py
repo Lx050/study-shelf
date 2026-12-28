@@ -413,9 +413,11 @@ def sources_page(courses: list[dict], manual_count: int, entries: int, source_fi
             unique_external[url] = (title, note)
     external_rows = ''.join(f'<tr><td><a href="{e(url)}" target="_blank" rel="noopener noreferrer">{e(title)} ↗</a></td><td>{e(note)}</td></tr>' for url, (title, note) in sorted(unique_external.items()))
     categories = ''.join(f'<article class="topic-card"><span class="num">{count:02d}</span><h3>{e(name)}</h3><p>本轮新增学科数</p></article>' for name, count in sorted(by_category.items()))
+    from public_learning import shelf_section
     description = 'Study Shelf 全学科资料来源、正文提取记录、开放教材和整理边界。'
     content = f'''<section class="hero"><div><div class="eyebrow">SOURCE LEDGER · 来源台账</div><h1>全站资料来源</h1><p>{e(description)}</p><div class="actions"><a class="btn secondary" href="./">返回复习书架</a><a class="btn ghost" href="https://nwu.icu/disk" target="_blank" rel="noopener noreferrer">访问 NWU.icu ↗</a></div></div><aside class="hero-meta"><div class="metric"><strong>{len(courses) + manual_count}</strong><span>全站学科</span></div><div class="metric"><strong>{total_files}</strong><span>新增资料链接</span></div><div class="metric"><strong>{len(unique_external)}</strong><span>开放补充来源</span></div></aside></section>
     <div class="notice"><strong>整理原则：</strong>原文件保留在 NWU.icu，本站不将其重新打包入库；精编内容只来自实际可读正文或稳定的课程知识框架。公式类 PDF 如出现字体编码问题，仅保留原文件链接，不复制乱码。</div>
+    {shelf_section(courses)}
     <section class="section"><div class="step-label">覆盖范围</div><h2>公共课、学院课与通识课</h2><div class="topic-grid">{categories}</div></section>
     <section class="sources-section"><div class="step-label">正文依据</div><h2>已读取并用于精编的 NWU.icu 资料</h2><p class="section-intro">检索日期：2026-12-24。以下记录描述实际读取范围，不代表对所有原文件全文校对。</p><table class="sources-table"><thead><tr><th>学科</th><th>原文件</th><th>实际使用方式</th></tr></thead><tbody>{extraction_rows}</tbody></table></section>
     <section class="sources-section"><div class="step-label">网络补充</div><h2>开放教材、课程与官方文档</h2><p class="section-intro">链接在本轮整理时已验证可访问；个别网站后续可能调整目录。</p><table class="sources-table"><thead><tr><th>来源</th><th>用途</th></tr></thead><tbody>{external_rows}</tbody></table></section>

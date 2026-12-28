@@ -131,6 +131,7 @@ def plan_section(title, label, steps, modules=None):
 
 
 def render_guide(course, shell, resource_row, score_resource):
+    from public_learning import unit_section
     study = course['study']
     slug = course['slug']
     ledger = ledger_for(slug)
@@ -151,7 +152,7 @@ def render_guide(course, shell, resource_row, score_resource):
         points = ''.join(f'<li><strong>{e(point["title"])}</strong>：{e(point["detail"])} {citations(point.get("source_ids", []), records, local)}</li>' for point in module['points'])
         pitfalls = ''.join(f'<li>{e(item)}</li>' for item in module['pitfalls'])
         example = module['worked_example']
-        modules.append(f'''<article class="note-card study-module" id="{e(module['id'])}"><div class="note-title"><span>{index:02d}</span><h3>{e(module['title'])}</h3></div><div class="note-body"><p>{e(module['summary'])}</p><ul>{points}</ul><details{f' id="example-{e(module["id"])}"' if flow else ''}><summary>易错点与完整例题</summary><h4>易错点</h4><ul>{pitfalls}</ul><h4>例题</h4><p>{e(example['prompt'])}</p><p><strong>解法：</strong>{e(example['solution'])}</p><p><strong>答案：</strong>{e(example['answer'])}</p><p>{citations(example.get('source_ids', []), records, local)}</p></details>{module_controls(study,index-1) if flow else ''}</div></article>''')
+        modules.append(f'''<article class="note-card study-module" id="{e(module['id'])}"><div class="note-title"><span>{index:02d}</span><h3>{e(module['title'])}</h3></div><div class="note-body"><p>{e(module['summary'])}</p><ul>{points}</ul><details{f' id="example-{e(module["id"])}"' if flow else ''}><summary>易错点与完整例题</summary><h4>易错点</h4><ul>{pitfalls}</ul><h4>例题</h4><p>{e(example['prompt'])}</p><p><strong>解法：</strong>{e(example['solution'])}</p><p><strong>答案：</strong>{e(example['answer'])}</p><p>{citations(example.get('source_ids', []), records, local)}</p></details>{unit_section(slug,module['id'])}{module_controls(study,index-1) if flow else ''}</div></article>''')
     formulas = ''
     if study.get('formulas'):
         rows = ''.join(f'<tr><td>{e(item["name"])}</td><td><code>{e(item["expression"])}</code></td><td>{e(item["meaning"])}</td><td>{e(item["conditions"])}</td></tr>' for item in study['formulas'])
