@@ -18,9 +18,10 @@ class IncrementalBuild(unittest.TestCase):
         self.work = Path(temp.name)
         for item in ('index.html', 'catalog.js', 'library-sources.html', 'scripts', 'data/manual',
                      'data/nwu-sitemap.xml', 'data/subjects.json', 'data/library-manifest.json', 'data/course-flow.json',
-                     'data/course-materials/management.json', 'courses/management',
+                     'data/course-materials/management.json', 'data/public-learning-sources.json', 'courses/management',
                      'assets/course-chrome.js', 'assets/search/business.js', 'assets/library.js', 'assets/library.css',
-                     'assets/shelf.js', 'assets/shelf.css', 'assets/course-art.js', 'assets/favicon.svg'):
+                     'assets/shelf.js', 'assets/shelf.css', 'assets/course-flow.js', 'assets/course-flow.css',
+                     'assets/course-illustrated.css', 'assets/course-mature.css', 'assets/course-art.js', 'assets/favicon.svg'):
             src, dst = ROOT / item, self.work / item
             dst.parent.mkdir(parents=True, exist_ok=True)
             if src.is_dir():
@@ -46,12 +47,13 @@ class IncrementalBuild(unittest.TestCase):
         before = (self.work / 'courses/management/guide.html').read_bytes()
         dry = self.call('--slug', 'management', '--dry-run')
         self.assertEqual((self.work / 'courses/management/guide.html').read_bytes(), before)
-        self.assertEqual(dry.splitlines()[:-1], ['courses/management/guide.html'])
+        # Practice renders the same knowledge point in its in-place help panel.
+        self.assertEqual(set(dry.splitlines()[:-1]), {'courses/management/guide.html', 'courses/management/practice.html'})
         self.call('--slug', 'management', '--check', ok=False)
         self.assertEqual(dry, self.call('--slug', 'management'))
         self.modify('title')
         changes = self.call('--slug', 'management').splitlines()[:-1]
-        self.assertEqual(set(changes), {'courses/management/guide.html', 'assets/search/business.js', 'catalog.js', 'index.html'})
+        self.assertEqual(set(changes), {'courses/management/guide.html', 'courses/management/practice.html', 'assets/search/business.js', 'catalog.js', 'index.html'})
         version = hashlib.sha256((self.work / 'catalog.js').read_bytes()).hexdigest()[:16]
         self.assertIn(f'src="catalog.js?v={version}"', (self.work / 'index.html').read_text())
         self.call('--slug', 'management', '--check')
