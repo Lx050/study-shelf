@@ -38,7 +38,7 @@ def index_section(course):
 
 
 def illustration(name):
-    """Two original, compact, fully labelled diagrams. No downloaded art or scripts."""
+    """Original, compact, fully labelled diagrams. No downloaded art or scripts."""
     if not name:
         return ''
     if name == 'shear':
@@ -61,6 +61,34 @@ def illustration(name):
                   f'<path d="M{max(l,86)} {y}H{min(r,266)}" stroke="#08786c" stroke-width="7"/>')
         art+='<path d="M86 17V125 M266 17V125" stroke="#819398" stroke-width="1" stroke-dasharray="2 4"/><text x="82" y="143">0</text><text x="262" y="143">3</text></g>'
         box='0 0 322 151'
+    elif name == 'pixel-coverage':
+        title='把同一个像素分成四格'
+        desc='淡绿三角形是几何覆盖区。绿色实心点在三角形内，三个空心点在外；橙色叉是一次取样时的像素中心。坐标原点在左下角。'
+        box='0 0 280 175'
+        art=('<g stroke-width="1.5" font-family="sans-serif" font-size="12" fill="#17372e">'
+             '<path d="M35 145L161 145L35 19Z" fill="#7dd6ba" stroke="#177256"/>'
+             '<rect x="35" y="5" width="140" height="140" fill="none" stroke="#384c44"/>'
+             '<path d="M105 5V145 M35 75H175" stroke="#798e86" stroke-dasharray="4 3"/>'
+             '<g stroke="#17372e"><circle cx="70" cy="110" r="4" fill="#12624a"/><circle cx="140" cy="110" r="4" fill="white"/>'
+             '<circle cx="70" cy="40" r="4" fill="white"/><circle cx="140" cy="40" r="4" fill="white"/></g>'
+             '<path d="M100 70l10 10 M110 70l-10 10" stroke="#9b4614" stroke-width="3"/>'
+             '<text x="11" y="159">(0,0)</text><text x="162" y="159">(1,0)</text>'
+             '<text x="184" y="41">○ 未覆盖</text><text x="184" y="74">× 像素中心</text><text x="184" y="108">● 已覆盖</text></g>')
+    elif name == 'slit-ruler':
+        title='先找两道暗纹，不要先找尺子零点'
+        desc='横轴是屏上刻尺。两条第一暗纹相距 12 毫米，对称中心在 −1.1 毫米；尺子的零点另外标出。横向位置按比例绘制。'
+        box='0 0 320 134'
+        art=('<g font-family="sans-serif" font-size="12" fill="#17372e">'
+             '<path d="M15 66H305" stroke="#334e43" stroke-width="2"/>'
+             '<path d="M36 49V80 M276 49V80" stroke="#17372e" stroke-width="3"/>'
+             '<path d="M156 41V80" stroke="#16705c" stroke-width="3"/>'
+             '<path d="M178 56V91" stroke="#9b4614" stroke-width="2" stroke-dasharray="4 2"/>'
+             '<path d="M36 26H276 M36 21V31 M276 21V31" stroke="#365c4c" stroke-width="1.5"/>'
+             '<text x="156" y="17" text-anchor="middle">中央亮纹全宽 12 mm</text>'
+             '<text x="36" y="99" text-anchor="middle">−7.1</text><text x="149" y="99" text-anchor="end">−1.1</text>'
+             '<text x="180" y="105">0</text><text x="276" y="99" text-anchor="middle">＋4.9</text>'
+             '<text x="36" y="122" text-anchor="middle">第一暗纹</text><text x="145" y="122" text-anchor="end">中心</text>'
+             '<text x="176" y="126">刻尺零点</text><text x="277" y="122" text-anchor="middle">第一暗纹</text></g>')
     else:
         raise ValueError('Unknown public-learning diagram: '+name)
     return (f'<figure style="margin:1rem 0;padding:.65rem;background:#f5f8f4;border-radius:.5rem;color:#172f34">'
