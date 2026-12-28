@@ -34,7 +34,7 @@ def index_section(course):
         s = sources[ident]
         refs.append(f'<li id="open-ref-{e(ident)}"><b>{e(s["scope"])} · {e(s["kind"])}</b><br><a href="{e(s["url"])}" target="_blank" rel="noopener noreferrer">{e(s["title"])} ↗</a><p>{e(s["evidence"])}</p></li>')
     units = ''.join(f'<li><a href="guide.html#open-unit-{e(u["module"])}">{e(u["title"])} →</a></li>' for u in c['units'])
-    return f'<section id="open-sources" class="sf-section"><p class="sf-kicker">公开资料 · {e(data["checked"])}</p><h2>用公开资料再练两题</h2><p>下面是本站另编的练习，在讲义原位展开解析，不需要下载原文。</p><ul>{units}</ul><p>{e(c["gap"])}</p><h3>可以核查的出处</h3><ul>{"".join(refs)}</ul></section>'
+    return f'<section id="open-sources" class="sf-section"><p class="sf-kicker">公开资料 · {e(c.get("checked", data["checked"]))}</p><h2>用公开资料再练两题</h2><p>下面是本站另编的练习，在讲义原位展开解析，不需要下载原文。</p><ul>{units}</ul><p>{e(c["gap"])}</p><h3>可以核查的出处</h3><ul>{"".join(refs)}</ul></section>'
 
 
 def illustration(name):
@@ -116,6 +116,26 @@ def illustration(name):
             x,y=scale(n/400,90)
             art+=f'<circle cx="{x:.2f}" cy="{y:.2f}" r="3.5" fill="#142e25"/>'
         art+='<g font-family="sans-serif" font-size="11" fill="#17372e"><text x="10" y="148">0 ms</text><text x="152" y="148">5 ms</text><text x="286" y="148">10 ms</text></g>'
+    elif name == 'meter-branch':
+        title='表笔也接出了一条并联支路'
+        desc='上臂从电源正端接到测点，下臂和电压表分别从测点回到同一零伏端。拿走电表等于让右边支路断开，而不是拿走下臂。'
+        box='0 0 340 174'
+        art=('<g stroke="#25695b" fill="none" stroke-width="2.3"><path d="M24 52H55 M108 52H268V75 M166 52V75 M166 126V149H268V125"/>'
+             '<rect x="55" y="43" width="53" height="18" rx="2"/><rect x="156" y="75" width="20" height="51" rx="2"/>'
+             '<circle cx="268" cy="100" r="25" stroke="#955126"/><circle cx="166" cy="52" r="3.8" fill="#154e42"/>'
+             '<path d="M166 149v7 m-12 0h24 m-19 5h14 m-10 5h6"/></g>'
+             '<g fill="#153b32" font-family="sans-serif" font-size="13"><text x="7" y="40">＋电源</text><text x="60" y="32">上臂</text>'
+             '<text x="154" y="37">测点</text><text x="117" y="105">下臂</text><text x="263" y="105">V</text>'
+             '<text x="248" y="38">＋表笔</text><text x="277" y="143">－表笔</text><text x="186" y="166">0 V</text></g>')
+    elif name == 'standing-wave-gaps':
+        title='数峰与数间隔是两回事'
+        desc='示意图只画出接收器平移时依次出现的五个振幅极大位置。五个位置之间有四段相邻间隔；纵线不代表声波本身的起伏。'
+        box='0 0 338 106'
+        art='<g stroke="#52766a" stroke-width="2" fill="none"><path d="M27 60H311"/><path d="M27 66V77H311V66" stroke="#a35b20"/></g>'
+        for i in range(5):
+            x=27+71*i
+            art+=(f'<circle cx="{x}" cy="60" r="5" fill="#155c48"/><text x="{x}" y="37" text-anchor="middle" fill="#153b32" font-family="sans-serif" font-size="12">峰 {i+1}</text>')
+        art+='<text x="168" y="98" text-anchor="middle" fill="#153b32" font-family="sans-serif" font-size="12">从第一峰走到第五峰的距离</text>'
     else:
         raise ValueError('Unknown public-learning diagram: '+name)
     return (f'<figure style="margin:1rem 0;padding:.65rem;background:#f5f8f4;border-radius:.5rem;color:#172f34">'
@@ -154,4 +174,4 @@ def shelf_section(courses):
     data,_ = ledger()
     names = {c['slug']: c['title'] for c in courses}
     links = ''.join(f'<li><a href="./courses/{e(slug)}/index.html#open-sources">{e(names[slug])}</a>：{e(c["units"][0]["title"])}</li>' for slug,c in data['courses'].items())
-    return f'<section class="sources-section" id="public-learning"><div class="step-label">可在站内完成 · {e(data["checked"])}</div><h2>用公开课、作业与实训补充现有讲义</h2><p>以下 {len(data["courses"])} 门课程对应 {len(data["sources"])} 个不同公开页面。同一份历史教学安排可对应多门课程，只计一次。各科分别标明西大团队、西大曾选用的外校课程及通用参考；不改变原档案六类资料的覆盖状态。</p><ul>{links}</ul></section>'
+    return f'<section class="sources-section" id="public-learning"><div class="step-label">可在站内完成 · {e(max([data["checked"]] + [v.get("checked", data["checked"]) for v in data["courses"].values()]))}</div><h2>用公开课、作业与实训补充现有讲义</h2><p>以下 {len(data["courses"])} 门课程对应 {len(data["sources"])} 个不同公开页面。同一份历史教学安排可对应多门课程，只计一次。各科分别标明西大团队、西大曾选用的外校课程及通用参考；不改变原档案六类资料的覆盖状态。</p><ul>{links}</ul></section>'
