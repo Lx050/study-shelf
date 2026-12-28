@@ -67,6 +67,22 @@ def illustration(name):
             f'<svg role="img" aria-label="{e(title)}" viewBox="{box}" style="display:block;width:100%;max-width:25rem;height:auto"><title>{e(title)}</title><desc>{e(desc)}</desc>{art}</svg>'
             f'<figcaption style="margin-top:.35rem;font-size:.9em"><b>{e(title)}。</b>{e(desc)}</figcaption></figure>')
 
+def worked_trace(data):
+    """A compact comparison of states; keep the answer behind its disclosure."""
+    if not data:
+        return ''
+    cols, rows = data['cols'], data['rows']
+    if len(cols) != 3 or not rows or any(len(r) != 3 for r in rows):
+        raise ValueError('Expected three columns in worked comparison')
+    headers = ''.join(f'<th scope="col" style="padding:.4em;text-align:left;border-bottom:1px solid #78938a">{e(c)}</th>' for c in cols)
+    def cell(i,v):
+        tag = 'th scope="row"' if not i else 'td'
+        return f'<{tag} style="padding:.4em;text-align:left;vertical-align:top;border-bottom:1px solid #cfdbd6">{e(v)}</{tag.split()[0]}>'
+    body = ''.join('<tr>'+''.join(cell(i,v) for i,v in enumerate(row))+'</tr>' for row in rows)
+    return (f'<table style="margin:.8rem 0;width:100%;max-width:33rem;table-layout:fixed;overflow-wrap:anywhere;'
+            f'border-collapse:collapse;background:#f5f8f4;color:#17372e"><caption style="text-align:left;padding:.4em;font-weight:700">'
+            f'{e(data["title"])}</caption><thead><tr>{headers}</tr></thead><tbody>{body}</tbody></table>')
+
 def unit_section(slug, module):
     data,sources = ledger()
     c = data['courses'].get(slug)
@@ -77,7 +93,7 @@ def unit_section(slug, module):
         return ''
     steps = ''.join(f'<li>{e(p)}</li>' for p in u['steps'])
     citations = '；'.join(f'<a href="{e(sources[k]["url"])}" target="_blank" rel="noopener noreferrer">{e(sources[k]["title"])} ↗</a>' for k in u['refs'])
-    return f'<section class="open-study-unit" id="open-unit-{e(module)}" style="scroll-margin-block-start:7rem"><p class="step-label">公开资料延伸 · 本站自编</p><h4>{e(u["title"])}</h4><p>{e(u["why"])}</p><p><b>试一试：</b>{e(u["question"])}</p>{illustration(u.get("figure"))}<details><summary>核对步骤与答案</summary><ol>{steps}</ol><p><b>结论：</b>{e(u["answer"])}</p></details><details><summary>这道题参考了什么？</summary><p>{citations}</p><p>以上只作概念或方法参考；本题不是来源中的原题，也不是西大历年卷。</p></details></section>'
+    return f'<section class="open-study-unit" id="open-unit-{e(module)}" style="scroll-margin-block-start:7rem"><p class="step-label">公开资料延伸 · 本站自编</p><h4>{e(u["title"])}</h4><p>{e(u["why"])}</p><p><b>试一试：</b>{e(u["question"])}</p>{illustration(u.get("figure"))}<details><summary>核对步骤与答案</summary><ol>{steps}</ol>{worked_trace(u.get("trace"))}<p><b>结论：</b>{e(u["answer"])}</p></details><details><summary>这道题参考了什么？</summary><p>{citations}</p><p>以上只作概念或方法参考；本题不是来源中的原题，也不是西大历年卷。</p></details></section>'
 
 def shelf_section(courses):
     data,_ = ledger()
