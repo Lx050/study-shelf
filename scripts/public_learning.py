@@ -36,6 +36,37 @@ def index_section(course):
     units = ''.join(f'<li><a href="guide.html#open-unit-{e(u["module"])}">{e(u["title"])} →</a></li>' for u in c['units'])
     return f'<section id="open-sources" class="sf-section"><p class="sf-kicker">公开资料 · {e(data["checked"])}</p><h2>用公开资料再练两题</h2><p>下面是本站另编的练习，在讲义原位展开解析，不需要下载原文。</p><ul>{units}</ul><p>{e(c["gap"])}</p><h3>可以核查的出处</h3><ul>{"".join(refs)}</ul></section>'
 
+
+def illustration(name):
+    """Two original, compact, fully labelled diagrams. No downloaded art or scripts."""
+    if not name:
+        return ''
+    if name == 'shear':
+        title = '先画边，再看高'
+        desc = '同底等高的两个平行四边形。虚线是原边围出的图形，实线是把另一边沿底边方向平移两次后的图形。'
+        # Scale maps (x,y) to (30+39x, 112-39y). Polygons share u=(2,1).
+        art = ('<path d="M15 112H315 M30 158V15" stroke="#819398" stroke-width="1"/>'
+               '<polygon points="30,112 108,73 147,112 69,151" fill="#f7ba6436" stroke="#815719" stroke-width="2.5" stroke-dasharray="5 3"/>'
+               '<polygon points="30,112 108,73 303,34 225,73" fill="#38a89429" stroke="#116d62" stroke-width="2.5"/>'
+               '<path d="M30 112L108 73" stroke="#162f34" stroke-width="3"/>'
+               '<g fill="#172f34" font-family="sans-serif" font-size="11"><text x="15" y="129">O</text><text x="82" y="64">u (2,1)</text><text x="57" y="168">v (1,−1)</text><text x="211" y="89">v＋2u (5,1)</text></g>')
+        box='0 0 322 178'
+    elif name == 'window':
+        title='固定长窗不动，只移动短窗'
+        desc='三行分别对应 t＝0.5、2、3.5。灰色线为长窗 [0,3]，虚线为短窗 [t−1,t]，粗绿线为两者真正重叠的部分。'
+        art='<g stroke-linecap="butt" font-family="sans-serif" font-size="12" fill="#172f34">'
+        for y,t,l,r in [(30,'0.5',56,116),(70,'2',146,206),(110,'3.5',236,296)]:
+            art+=(f'<text x="3" y="{y+4}">t={t}</text><path d="M86 {y}H266" stroke="#a5b2b4" stroke-width="5"/>'
+                  f'<path d="M{l} {y-7}H{r}" stroke="#815719" stroke-width="2" stroke-dasharray="4 2"/>'
+                  f'<path d="M{max(l,86)} {y}H{min(r,266)}" stroke="#08786c" stroke-width="7"/>')
+        art+='<path d="M86 17V125 M266 17V125" stroke="#819398" stroke-width="1" stroke-dasharray="2 4"/><text x="82" y="143">0</text><text x="262" y="143">3</text></g>'
+        box='0 0 322 151'
+    else:
+        raise ValueError('Unknown public-learning diagram: '+name)
+    return (f'<figure style="margin:1rem 0;padding:.65rem;background:#f5f8f4;border-radius:.5rem;color:#172f34">'
+            f'<svg role="img" aria-label="{e(title)}" viewBox="{box}" style="display:block;width:100%;max-width:25rem;height:auto"><title>{e(title)}</title><desc>{e(desc)}</desc>{art}</svg>'
+            f'<figcaption style="margin-top:.35rem;font-size:.9em"><b>{e(title)}。</b>{e(desc)}</figcaption></figure>')
+
 def unit_section(slug, module):
     data,sources = ledger()
     c = data['courses'].get(slug)
@@ -46,7 +77,7 @@ def unit_section(slug, module):
         return ''
     steps = ''.join(f'<li>{e(p)}</li>' for p in u['steps'])
     citations = '；'.join(f'<a href="{e(sources[k]["url"])}" target="_blank" rel="noopener noreferrer">{e(sources[k]["title"])} ↗</a>' for k in u['refs'])
-    return f'<section class="open-study-unit" id="open-unit-{e(module)}" style="scroll-margin-block-start:7rem"><p class="step-label">公开资料延伸 · 本站自编</p><h4>{e(u["title"])}</h4><p>{e(u["why"])}</p><p><b>试一试：</b>{e(u["question"])}</p><details><summary>核对步骤与答案</summary><ol>{steps}</ol><p><b>结论：</b>{e(u["answer"])}</p></details><details><summary>这道题参考了什么？</summary><p>{citations}</p><p>以上只作概念或方法参考；本题不是来源中的原题，也不是西大历年卷。</p></details></section>'
+    return f'<section class="open-study-unit" id="open-unit-{e(module)}" style="scroll-margin-block-start:7rem"><p class="step-label">公开资料延伸 · 本站自编</p><h4>{e(u["title"])}</h4><p>{e(u["why"])}</p><p><b>试一试：</b>{e(u["question"])}</p>{illustration(u.get("figure"))}<details><summary>核对步骤与答案</summary><ol>{steps}</ol><p><b>结论：</b>{e(u["answer"])}</p></details><details><summary>这道题参考了什么？</summary><p>{citations}</p><p>以上只作概念或方法参考；本题不是来源中的原题，也不是西大历年卷。</p></details></section>'
 
 def shelf_section(courses):
     data,_ = ledger()
