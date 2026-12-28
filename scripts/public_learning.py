@@ -89,6 +89,33 @@ def illustration(name):
              '<text x="180" y="105">0</text><text x="276" y="99" text-anchor="middle">＋4.9</text>'
              '<text x="36" y="122" text-anchor="middle">第一暗纹</text><text x="145" y="122" text-anchor="end">中心</text>'
              '<text x="176" y="126">刻尺零点</text><text x="277" y="122" text-anchor="middle">第一暗纹</text></g>')
+    elif name == 'museum-trail':
+        title='一张图，七条通道'
+        desc='五个展室用圆圈标出，线是可双向通行的通道。只有 E 与 C 之间的虚线在第二问中封闭，A 与 C 的水平实线仍然可走。'
+        box='0 0 310 186'
+        art=('<g stroke-width="2.6" fill="none" stroke="#39685b"><path d="M34 87L147 18L270 87L147 161Z M34 87H270 M34 87L144 55"/>'
+             '<path d="M144 55L270 87" stroke="#a34f1c" stroke-dasharray="6 4"/></g>')
+        for label,x,y in [('A',34,87),('B',147,18),('C',270,87),('D',147,161),('E',144,55)]:
+            art+=(f'<circle cx="{x}" cy="{y}" r="13" fill="#f4f7ef" stroke="#175948" stroke-width="2"/>'
+                  f'<text x="{x}" y="{y+5}" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#17372e">{label}</text>')
+    elif name == 'sample-clock':
+        title='采样钟只在黑点处读数'
+        desc='横轴是 0 至 10 毫秒。实线 90 Hz 与虚线 310 Hz 在很多时刻并不相等，但每隔 2.5 毫秒的黑点都重合。图只示前五个样本，不代替对所有整数下标的证明。'
+        box='0 0 336 165'
+        from math import cos, tau
+        scale=lambda t,f: (25+286*t/.01, 77-46*cos(tau*f*t))
+        art='<g fill="none" stroke="#9eafa4" stroke-width="1"><path d="M25 14V130H316 M25 77H315"/>'
+        for n in range(5):
+            x,y=scale(n/400,90)
+            art+=f'<path d="M{x:.2f} 25V130" stroke-dasharray="2 4"/>'
+        art+='</g>'
+        for f,color,dash in [(90,'#155e4b',''),(310,'#984d21',' stroke-dasharray="4 3"')]:
+            points=' '.join(f'{x:.2f},{y:.2f}' for x,y in [scale(k/20000,f) for k in range(201)])
+            art+=f'<polyline points="{points}" fill="none" stroke="{color}" stroke-width="2"{dash}/>'
+        for n in range(5):
+            x,y=scale(n/400,90)
+            art+=f'<circle cx="{x:.2f}" cy="{y:.2f}" r="3.5" fill="#142e25"/>'
+        art+='<g font-family="sans-serif" font-size="11" fill="#17372e"><text x="10" y="148">0 ms</text><text x="152" y="148">5 ms</text><text x="286" y="148">10 ms</text></g>'
     else:
         raise ValueError('Unknown public-learning diagram: '+name)
     return (f'<figure style="margin:1rem 0;padding:.65rem;background:#f5f8f4;border-radius:.5rem;color:#172f34">'
