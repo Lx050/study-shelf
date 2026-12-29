@@ -162,6 +162,37 @@ def illustration(name):
             x=27+71*i
             art+=(f'<circle cx="{x}" cy="60" r="5" fill="#155c48"/><text x="{x}" y="37" text-anchor="middle" fill="#153b32" font-family="sans-serif" font-size="12">峰 {i+1}</text>')
         art+='<text x="168" y="98" text-anchor="middle" fill="#153b32" font-family="sans-serif" font-size="12">从第一峰走到第五峰的距离</text>'
+    elif name == 's9-pv':
+        title='从 A 到 B，比较压强与体积的两条路线'
+        desc='横轴是体积 V，纵轴是压强 p。实线甲先竖直升压再向右膨胀；虚线乙先向右膨胀再竖直升压。两条路径共用端点。'
+        box='0 0 340 180'
+        art=('<g font-family="sans-serif" font-size="12" fill="#203d32">'
+             '<path d="M57 15V141H296" fill="none" stroke="#435b50" stroke-width="1.7"/>'
+             '<path d="M58 45H256 M58 111H256 M111 140V45 M256 140V45" fill="none" stroke="#c9d5cd" stroke-dasharray="3 3"/>'
+             '<path d="M111 111V45H256" fill="none" stroke="#216854" stroke-width="3"/>'
+             '<path d="M111 111H256V45" fill="none" stroke="#9b521b" stroke-width="3" stroke-dasharray="6 3"/>'
+             '<g fill="#216854"><path d="M106 80l5 -8 5 8z M182 40l8 5 -8 5z"/></g>'
+             '<g fill="#9b521b"><path d="M182 106l8 5 -8 5z M251 80l5 -8 5 8z"/></g>'
+             '<circle cx="111" cy="111" r="4" fill="#183b2d"/><circle cx="256" cy="45" r="4" fill="#183b2d"/>'
+             '<text x="4" y="17">p / kPa</text><text x="26" y="49">200</text><text x="26" y="115">100</text>'
+             '<text x="108" y="160">2</text><text x="253" y="160">3</text><text x="286" y="158">V / L</text>'
+             '<text x="95" y="129">A</text><text x="263" y="48">B</text><text x="145" y="34">甲：先升压</text>'
+             '<text x="143" y="132">乙：先膨胀</text></g>')
+    elif name == 's9-projection':
+        title='同一条 AB，在三个坐标平面上各看一次'
+        desc='三框采用同样的毫米比例。V 留下横向和高度，H 留下横向和深度，W 留下深度和高度。每条斜线都是一个投影；浅色虚线标出两条坐标差。'
+        box='0 0 348 136'
+        art='<g font-family="sans-serif" fill="#233b32" font-size="11">'
+        for i,(label,h,v,xn,yn) in enumerate([('正面 V','x','z',24,18),('水平 H','x','y',24,18),('侧面 W','y','z',18,18)]):
+            x=17+i*116; y=90; end=x+3*xn; top=y-3*yn
+            art+=(f'<text x="{x+42}" y="17" text-anchor="middle" font-size="13">{label}</text>'
+                  f'<path d="M{x} 28V{y}H{x+91}" stroke="#6d8175" fill="none"/>'
+                  f'<path d="M{x} {top}H{end}V{y}" stroke="#879a8b" fill="none" stroke-dasharray="3 3"/>'
+                  f'<path d="M{x} {y}L{end} {top}" stroke="#18664e" fill="none" stroke-width="2.5"/>'
+                  f'<circle cx="{x}" cy="{y}" r="2.8" fill="#173a2d"/><circle cx="{end}" cy="{top}" r="2.8" fill="#173a2d"/>'
+                  f'<text x="{x-11}" y="32">{v}</text><text x="{x+93}" y="{y+4}">{h}</text>'
+                  f'<text x="{x+30}" y="114" text-anchor="middle">{h}: {xn}</text><text x="{x+78}" y="114" text-anchor="middle">{v}: {yn}</text>')
+        art+='</g>'
     else:
         raise ValueError('Unknown public-learning diagram: '+name)
     return (f'<figure style="margin:1rem 0;padding:.65rem;background:#f5f8f4;border-radius:.5rem;color:#172f34">'
