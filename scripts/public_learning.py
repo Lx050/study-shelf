@@ -193,6 +193,28 @@ def illustration(name):
                   f'<text x="{x-11}" y="32">{v}</text><text x="{x+93}" y="{y+4}">{h}</text>'
                   f'<text x="{x+30}" y="114" text-anchor="middle">{h}: {xn}</text><text x="{x+78}" y="114" text-anchor="middle">{v}: {yn}</text>')
         art+='</g>'
+    elif name == 's10-boundary':
+        title='从界面法线量角，而不是从界面量角'
+        desc='左侧场矢量以箭头尖端接到界面，右侧从同一点出发。两支矢量用同一比例，向上的分量相同，向右的分量不同；虚线是正 x 法线。'
+        box='0 0 310 170'
+        art=('<rect x="24" y="20" width="140" height="125" fill="#eaf3ee"/><rect x="164" y="20" width="120" height="125" fill="#f6eddd"/>'
+             '<path d="M164 18V146" stroke="#526a60" stroke-width="2"/><path d="M33 86H288" stroke="#586d62" stroke-dasharray="4 3"/>'
+             '<g fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"><path d="M92 140L164 86l-9 1m9-1-4 9" stroke="#186953"/>'
+             '<path d="M164 86L188 32l-7 5m7-5 1 9" stroke="#8a5319"/></g>'
+             '<g font-family="sans-serif" font-size="12" fill="#18392f"><text x="30" y="36">介质 1 · εᵣ＝2</text><text x="207" y="36">介质 2 · εᵣ＝6</text>'
+             '<text x="71" y="119">E₁</text><text x="193" y="60">E₂</text><text x="238" y="102">法线 +x</text>'
+             '<text x="131" y="161">界面 x＝0</text></g>')
+    elif name == 's10-heat':
+        title='同一时刻，细温度纹比粗温度纹衰减得更快'
+        desc='横轴以第一模态的半衰时间为单位，从 0 到 1。纵轴是各自幅度除以各自初始幅度。实线是第一模态，虚线是第三模态；比较的是比例，不是棒中心温度。'
+        box='0 0 320 162'
+        art=('<path d="M42 20V122H257" stroke="#526a60" fill="none"/><path d="M42 72H238M238 22V122" fill="none" stroke="#93a59a" stroke-dasharray="3 3"/>')
+        for n, color, pattern in [(1,'#186953',''),(3,'#92551d',' stroke-dasharray="5 3"')]:
+            xy=' '.join(f'{42+196*i/64:.2f},{122-100*(2**(-n*n*i/64)):.2f}' for i in range(65))
+            art+=f'<polyline points="{xy}" fill="none" stroke="{color}" stroke-width="2.5"{pattern}/>'
+        art+=('<g font-family="sans-serif" font-size="11" fill="#18392f"><text x="11" y="26">1</text><text x="9" y="76">1/2</text><text x="21" y="125">0</text>'
+              '<text x="48" y="19">各自保留比例</text><text x="245" y="73">n＝1</text><text x="245" y="118">n＝3</text>'
+              '<text x="40" y="140">0</text><text x="170" y="141">1 个一阶半衰期</text></g>')
     else:
         raise ValueError('Unknown public-learning diagram: '+name)
     return (f'<figure style="margin:1rem 0;padding:.65rem;background:#f5f8f4;border-radius:.5rem;color:#172f34">'
