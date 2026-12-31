@@ -118,7 +118,7 @@
         if (!rows) return reject(new Error(key));
         for (const [id,row] of Object.entries(rows)) {
           const files=row.files.map(([name,folder])=>({name,folder,term:normal(name),parent:normal(folder)}));
-          const topics=row.topics.map(t=>{
+          const topics=(byId.get(id)?.searchTopics ?? row.topics).map(t=>{
             const [name,route]=Array.isArray(t)?t:[t,null];
             return {name,route,term:normal(name)};
           });

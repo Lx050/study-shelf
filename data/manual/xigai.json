@@ -5,8 +5,8 @@
     "习近平新时代中国特色社会主义思想概论",
     "习思想"
   ],
-  "overview": "guide.html?v=read-1224#overview",
-  "sprint": "guide.html?v=read-1224#rush",
+  "overview": "guide.html?v=xg-1231#overview",
+  "sprint": "guide.html?v=xg-1231#rush",
   "cover": "cover.webp",
   "keywords": [
     "习概",
@@ -60,76 +60,105 @@
     "AI",
     "短剧",
     "长征精神",
-    "30 分钟冲刺 · 18 个单元 · 101 张考点卡 · 144 道练习题",
+    "30 分钟冲刺 · 18 个单元 · 105 张考点卡 · 160 道练习题",
     "习概重点与六类题型自测",
-    "101 个考点 · 144 道练习题",
+    "105 个考点 · 160 道练习题",
     "零基础入门",
     "看懂题干，跟着例题学作答",
     "完整讲义",
-    "18 个单元 · 101 张考点卡",
+    "18 个单元 · 105 张考点卡",
     "考前自测",
-    "6 种题型 · 144 道练习题"
+    "6 种题型 · 160 道练习题",
+    "最后一课",
+    "期末复习指导",
+    "五大关系",
+    "五对关系",
+    "中华民族共同体",
+    "全人类共同价值",
+    "四个与共",
+    "教材原图",
+    "模拟考场"
   ],
   "shortcuts": [
     [
       "习概课程首页",
-      "guide.html?v=read-1224#overview"
+      "guide.html?v=xg-1231#overview"
     ],
     [
-      "教材原文",
-      "guide.html?v=read-1224#book"
+      "最后一课",
+      "guide.html?v=xg-1231#final"
+    ],
+    [
+      "关系辨析 · 五大关系",
+      "guide.html?v=xg-1231#relations"
+    ],
+    [
+      "五对关系 · 国家安全",
+      "guide.html?v=xg-1231#unit/13/639"
+    ],
+    [
+      "全人类共同价值",
+      "guide.html?v=xg-1231#unit/16/638"
+    ],
+    [
+      "四套模拟卷",
+      "guide.html?v=xg-1231#papers"
+    ],
+    [
+      "教材查读",
+      "guide.html?v=xg-1231#book"
     ],
     [
       "易混概念",
-      "guide.html?v=read-1224#compare"
+      "guide.html?v=xg-1231#compare"
     ],
     [
       "背诵卡",
-      "guide.html?v=read-1224#memory"
+      "guide.html?v=xg-1231#memory"
     ],
     [
       "大题专项",
-      "guide.html?v=read-1224#test/hot"
+      "guide.html?v=xg-1231#test/hot"
     ],
     [
       "以人民为中心",
-      "guide.html?v=read-1224#unit/4"
+      "guide.html?v=xg-1231#unit/4"
     ],
     [
       "生态文明",
-      "guide.html?v=read-1224#unit/12"
+      "guide.html?v=xg-1231#unit/12"
     ],
     [
       "全面从严治党",
-      "guide.html?v=read-1224#unit/17"
+      "guide.html?v=xg-1231#unit/17"
     ],
     [
       "错题本",
-      "guide.html?v=read-1224#wrong"
+      "guide.html?v=xg-1231#wrong"
     ],
     [
       "课堂重点",
-      "guide.html?v=read-1224#class"
+      "guide.html?v=xg-1231#class"
     ],
     [
       "简答重点",
-      "guide.html?v=read-1224#short"
+      "guide.html?v=xg-1231#short"
     ],
     [
       "论述示范",
-      "guide.html?v=read-1224#essays"
+      "guide.html?v=xg-1231#essays"
     ],
     [
       "新时代强军目标",
-      "guide.html?v=read-1224#unit/14"
+      "guide.html?v=xg-1231#unit/14"
     ],
     [
       "一国两制",
-      "guide.html?v=read-1224#unit/15"
+      "guide.html?v=xg-1231#unit/15"
     ],
     [
       "25 分钟小卷",
-      "guide.html?v=read-1224#test/mock"
+      "guide.html?v=xg-1231#test/mock"
     ]
   ]
 }
