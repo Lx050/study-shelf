@@ -77,7 +77,7 @@
   function initWork(el){
     if(!el.hasChildNodes()) window.examLab(el);
   }
-  const listPages=['rush','past','cards','quiz','wrong','tasks','sources','labs','start','class','homework','audit','plan','book','sample-a','sample-b',
+  const listPages=['rush','past','cards','quiz','wrong','tasks','sources','labs','start','class','homework','oral','mock','audit','plan','book','sample-a','sample-b',
     ...Array.from(pages.keys()).filter(key=>key.startsWith('chapter-'))];
   function route(first=false) {
     const id=pages.has(location.hash.slice(1))?location.hash.slice(1):'overview';
@@ -105,7 +105,7 @@
     }
     if(id==='wrong' && (!/^q\d+$/.test(old) || !order.length)) {order=wrong();currentNum.wrong=order[0];}
     if(id==='quiz'||id==='wrong') practice(view,currentNum[id]||read('quizNum',1));
-    if(q||id.startsWith('lab-')||id==='start'||id==='rush'||id==='past'||id==='homework'||id==='class'||id.startsWith('sample-')||id.startsWith('chapter-')) write('last',id);
+    if(q||id.startsWith('lab-')||id==='start'||id==='rush'||id==='past'||['oral','mock','plan','homework'].includes(id)||id==='class'||id.startsWith('sample-')||id.startsWith('chapter-')) write('last',id);
     $$('[data-lab]',view).filter(x=>!x.closest('details:not([open])')).forEach(initWork);
     repaint();
     if(!first) view.focus({preventScroll:true});

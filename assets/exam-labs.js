@@ -35,20 +35,62 @@ window.examLab = function(root){
     root.querySelectorAll('button').forEach(b=>b.onclick=()=>{
       presets[b.dataset.set].slice(1).forEach((x,i)=>{inputs[i].value=x;});paint();
     });paint();
+    if(root.dataset.preset!=null && document.body.dataset.course==='communication-principles'){
+      root.querySelectorAll('button[data-set]')[Number(root.dataset.preset)]?.click();
+    }
   }
   function axes(label='时间 / s') {
     return ln(42,24,42,219)+ln(42,219,480,219)+txt(38,238,'0')+txt(480,241,label,'end');
   }
   const labs={
+    ber(){
+      // Complementary error function for nonnegative arguments, evaluated in Horner form.
+      function erfc(x){
+        const t=1/(1+.5*x);
+        const coefficients=[1.00002368,.37409196,.09678418,-.18628806,.27886807,-1.13520398,1.48851587,-.82215223,.17087277];
+        return t*exp(-x*x-1.26551223+t*coefficients.reduceRight((s,c)=>c+t*s,0));
+      }
+      form([['输入信噪比 r（线性值）',10,.01,120]],
+        [['10 dB',10],['7-9 · r=20',20],['7-10 · 相干 2DPSK',7.568352619],['7-10 · 差分相干',Math.log(5000)]],r=>{
+          const prob=k=>.5*erfc(sqrt(r/k)), show=x=>x.toExponential(4);
+          const q=prob(1);
+          const rows=[['调制','相干','非相干或差分相干'],
+            ...['2ASK','2FSK','2PSK','2DPSK'].map((name,j)=>{
+              const k=[4,2,1,1][j];
+              return [name,show(j===3?2*q*(1-q):prob(k)),j===2?'—':show(.5*exp(-r/k))];
+            })];
+          return out(`r = ${f(r,6)}　·　${f(10*log10(r),3)} dB`)+table(rows)+
+            p('按表 7-1 的等概模型。相干前三行算 ½erfc(√(r/k))，k 依次为 4、2、1。相干 2DPSK 按独立判错算 2p(1−p)，p 为相干 2PSK 的误码率。')+
+            p('右列按 ½exp(−r/k) 计算，2ASK、2FSK、2DPSK 的 k 依次为 4、2、1。包络检波 2ASK 用高信噪比近似。数值中的 e−n 代表乘以 10 的负 n 次方。')+
+            p(`按 7-10 的噪声功率 0.8 nW，当前信号功率为 ${f(.8*r,5)} nW。相干 2DPSK 在小误码率下可近似取 2p=${show(2*q)}。`);
+        });
+    },
+    fold(){
+      form([['码元率 / Bd',1200,1,1e6],['滚降 α',.4,0,1,'slider']],
+        [['α=0.4',1200,.4],['全滚降',1200,1],['理想矩形',1200,0]],(r,a)=>{
+          function gain(x){
+            if(!a)return x===.5?.5:x<.5?1:0;
+            return (1+cos(PI*min(1,max(0,(x-(1-a)/2)/a))))/2;
+          }
+          const draw=(flip,c)=>a?curve(x=>[42+416*x,181-124*gain(flip?1-x:x)],c,400):
+            path([[42,flip?181:57],[250,flip?181:57],[250,flip?57:181],[458,flip?57:181]],c);
+          const chart=ln(42,33,42,181)+ln(42,181,458,181)+ln(250,56,250,184)+
+            txt(24,62,1)+txt(42,205,0)+txt(250,205,'Rₛ/2')+txt(458,205,'Rₛ')+
+            txt(250,25,'两路相加 = 1')+draw(false,green)+draw(true,orange)+ln(42,57,458,57,blue,'4 3')+dot(250,119,blue);
+          return out(`α = ${a}　·　单边带宽 ${f(r*(1+a)/2)} Hz`)+svg(218,chart,'归一化基带频率响应和相邻频谱的互补关系')+
+            p(`绿色为原响应，橙色为右移一个码元率的副本。半高点 ${f(r/2)} Hz，蓝虚线为叠加值。带宽越大，过渡越平缓。矩形边缘取半高。`)+
+            p(`这里用升余弦演示互补。6-13 的直线过渡也有同一性质。频带利用率为 2/(1+α)≈${f(2/(1+a))} Bd/Hz。`);
+        });
+    },
     rate(){
       form([['码元率 / Bd',2400,1,1e8],['进制 M',8,2,1024,1],['滚降 α',0.25,0,1]],
-        [['八进制',2400,8,0],['升余弦',4800,2,.25],['32 路 PCM',2048000,2,0]],(r,m,a)=>{
+        [['八进制',2400,8,0],['升余弦',4800,2,.25],['32 路 PCM',2048000,2,0],['6-14',1200,4,.4],['7-16',2400,2,.4],['7-17',1600,8,1]],(r,m,a)=>{
         const b=log2(m);if(!Number.isInteger(b))return out('固定整数位映射请用 2、4、8、16 等 2 的整数次幂。');
         return out(`每格 ${b} bit　·　每秒 ${f(b*r)} bit`)+p(`M=2 的 ${b} 次方。等概独立且无冗余时，Rᵦ=${r}×${b}=${f(b*r)} bit/s。码元间隔为 ${f(1e6/r,6)} μs。`)+table([['问的是哪种带宽','怎么算','Hz'],['理想基带最低单边','Rₛ/2',f(r/2)],['升余弦基带单边','(1+α)Rₛ/2',f((1+a)*r/2)],['矩形 ASK/PSK 主瓣','2Rₛ',f(2*r)]])+p('最后一行单独按每个码元占满一格的矩形脉冲算两个第一零点之间的宽度。');
       });
     },
     pcm(){
-      form([['样值 / 最小单位',635,-2048,2048]], [['+635',635],['−10.55 V 换算后',-1688],['试试边界',640]],x=>{
+      form([['样值 / 最小单位',635,-2048,2048]], [['+635',635],['−10.55 V 换算后',-1688],['试试边界',640],['课堂 +1270',1270],['10-11',-312],['10-18',112]],x=>{
         const edges=[0,16,32,64,128,256,512,1024,2048],s=x<0?-1:1;
         const j=min(7,edges.findLastIndex(v=>v<=abs(x))),step=(edges[j+1]-edges[j])/16;
         const k=min(15,floor((abs(x)-edges[j])/step)),lo=edges[j]+step*k,mid=s*(lo+step/2);
@@ -59,11 +101,12 @@ window.examLab = function(root){
           svg(107,txt(250,25,`当前段的 16 格 · 选中格号 ${k}`)+range(16,i=>`<rect x="${40+420*i/16}" y="40" width="25" height="28" fill="${i===k?orange:'#badccf'}"/>`).join('')+txt(40,91,edges[j])+txt(460,91,edges[j+1])+dot(left+13,54,'white',3),'段内量化格')+
           p(`幅值格 [${lo}, ${lo+step})，靠零边界带符号为 ${s*lo}，输入减该边界为 ${f(x-s*lo)}。码组为 ${code[0]} / ${bin(j,3)} / ${bin(k,4)}。`)+
           table([['段号','范围','步长','段码'],...range(8,i=>[i,`[${edges[i]}, ${edges[i+1]})`,(edges[i+1]-edges[i])/16,bin(i,3)])],j+1)+
-          p(`若电压范围为 ±12.8 V，每单位为 6.25 mV，当前译码电压 ${f(mid*.00625,7)} V。端点幅度 2048 按末格限幅。`);
+          p(`靠零边界幅值的 11 位码为 ${bin(lo,11)}。中点幅值按半单位写 12 位码为 ${bin(abs(mid)*2,12)}。`)+
+          p(`满量程若为 ±12.8 V，当前译码电压 ${f(mid*.00625,7)} V。若按 10-18 假设的 ±10 V，则为 ${f(mid*10/2048,9)} V。端点幅度 2048 按末格限幅。`);
       });
     },
     line(){
-      form([['输入 1～32 位二进制数','10000110000'],['参考非零极性',['负（首个 1 为正）','正（首个 1 为负）']]], [['奇偶各一次','10000110000',0],['八连零','00000000',0],['自测','11000010110000000011',0]],(bits,pre)=>{
+      form([['输入 1～32 位二进制数','10000110000'],['参考非零极性',['负（首个 1 为正）','正（首个 1 为负）']]], [['奇偶各一次','10000110000',0],['八连零','00000000',0],['自测','11000010110000000011',0],['6-7','1011000000000101',0],['6-8','101100101',0]],(bits,pre)=>{
         if(!/^[01]{1,32}$/.test(bits))return out('只能填写 0 或 1，最多 32 位。');
         let sign=pre?1:-1,ones=0,am=sign,cm=false;
         const symbol=v=>v>0?'+':'−',h=[],notes=[],b=[...bits];

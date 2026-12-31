@@ -8,7 +8,7 @@
 
 ## 按卷复习
 
-[现代通信原理](courses/communication-principles/index.html?v=exam-1#overview) 和 [自动控制原理](courses/automatic-control/index.html?v=control-3#overview) 分别收录 18 道和 64 道分步练习，各题配一道小测。小测与例题末尾的变式共用答题记录。课程总目录可直达历年题型、30 分钟急救、互动图和原有综合自测。自动控制原理新增[六章课件精读](courses/automatic-control/index.html?v=control-3#class)、[作业目录](courses/automatic-control/index.html?v=control-3#homework)和[核算说明](courses/automatic-control/index.html?v=control-3#audit)。[教材样卷](courses/automatic-control/index.html?v=control-3#book) 另有两套共 88 题。作业按题号核对教材，题图由构建脚本重绘。只发布改写后的内容和教学图，课件与作业原件留在私有区。
+[现代通信原理](courses/communication-principles/index.html?v=comm-2#overview) 和 [自动控制原理](courses/automatic-control/index.html?v=control-3#overview) 分别收录 47 道和 64 道分步练习，各题配一道小测。小测与例题末尾的变式共用答题记录。课程总目录可直达历年题型、30 分钟急救、互动图和原有综合自测。现代通信原理按第七版整理了[作业](courses/communication-principles/index.html?v=comm-2#homework)、[简答练习](courses/communication-principles/index.html?v=comm-2#oral)和[模拟卷](courses/communication-principles/index.html?v=comm-2#mock)，本期串讲与题库见课程的 `final.json`。自动控制原理新增[六章课件精读](courses/automatic-control/index.html?v=control-3#class)、[作业目录](courses/automatic-control/index.html?v=control-3#homework)和[核算说明](courses/automatic-control/index.html?v=control-3#audit)。[教材样卷](courses/automatic-control/index.html?v=control-3#book) 另有两套共 88 题。作业按题号核对教材，题图由构建脚本重绘。只发布改写后的内容和教学图，课件与作业原件留在私有区。
 
 维护时编辑相应课程的 `review.json` 和 `study.json`。自控的教材 A、B 卷单独维护在 `samples.json` 中，运行 `python scripts/build_library.py --slug communication-principles --slug automatic-control`。安装 Playwright 后可用 `python tests/test_exam_readers.py --chromium /path/to/chromium` 检查书架入口、移动端学习流程、答题与互动图。
 

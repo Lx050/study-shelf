@@ -45,13 +45,13 @@ def run(page, base, width):
         click(link)
         view('overview')
         classroom = slug == 'automatic-control'
-        assert page.locator('.door:visible').count() == (13 if classroom else 10)
-        assert page.locator('#tasks .row').count() == len(data['lessons']) == (64 if classroom else 18)
-        click('#learn-start')
+        assert page.locator('.door:visible').count() == (13 if classroom else 14)
+        assert page.locator('#tasks .row').count() == len(data['lessons']) == (64 if classroom else 47)
+        click('#ss-hero-actions a[data-ss-hero="learn"]')
         view('start')
         click('#start a[href="#q1"]')
         view('q1')
-        click('.cn-brand')
+        click('#shelf-course-bar .ss-brand')
         view('overview')
         click('#overview a[href="#past"]')
         view('past')
@@ -137,6 +137,51 @@ def run(page, base, width):
             click('#sample-b [data-letter="E"]')
             click('#sample-b [data-action="check"]')
             assert page.locator('#sample-b [data-jump="22"].good').count()==1
+        if not classroom:
+            go('class')
+            assert page.locator('.comm-score b').count() == 4
+            click('#class [data-card="24"]')
+            view('oral')
+            assert '24 / 28' in page.locator('#oral .deck-nav summary').inner_text()
+            page.fill('#oral textarea', '复述草稿')
+            click('#oral [data-do="show"]')
+            page.locator('#oral [data-tick]').evaluate_all('xs=>xs.forEach(x=>x.click())')
+            assert '掌握 1 / 28' in page.locator('#oral .deck-summary').inner_text()
+            click('#oral .deck-tools a')
+            view('q47')
+            click('#q47 .return')
+            view('oral')
+            page.reload()
+            view('oral')
+            assert page.locator('#oral textarea').input_value() == '复述草稿'
+            click('#oral [data-do="next"]')
+            assert '25 / 28' in page.locator('#oral .deck-nav summary').inner_text()
+            go('homework')
+            assert page.locator('.hw-group .row').count() == 29
+            page.fill('#hwfind','6-1')
+            assert page.locator('.hw-group .row:visible').count() == 1
+            page.fill('#hwfind','10-10')
+            click('.hw-group .row:visible')
+            view('q42')
+            click('#q42 .return')
+            view('homework')
+            go('mock')
+            click('#mock [data-pick="B"]')
+            click('#mock [data-do="show"]')
+            assert '已得 2 / 100' in page.locator('#mock .deck-summary').inner_text()
+            click('#mock [data-do="next"]')
+            click('#mock [data-pick="A"]')
+            click('#mock [data-do="show"]')
+            click('#mock [data-do="next"]')
+            click('#mock [data-do="miss"]')
+            assert '第 2 / 21' in page.locator('#mock .deck-nav summary').inner_text()
+            click('#mock [data-do="retry"]')
+            click('#mock .deck-nav summary')
+            click('#mock [data-jump-to="20"]')
+            click('#mock [data-do="show"]')
+            page.locator('#mock [data-tick]').evaluate_all('xs=>xs.forEach(x=>x.click())')
+            assert '已得 17 / 100' in page.locator('#mock .deck-summary').inner_text()
+            fit()
         for i, t in enumerate(data['lessons'], 1):
             go('q'+str(i))
             assert page.locator('main:visible .proof .steps li').count() == len(t['steps'])
@@ -160,7 +205,8 @@ def run(page, base, width):
                 assert all(s not in readout.inner_html() for s in ['NaN', 'Infinity', 'undefined'])
                 fit()
             checks = {
-                'pcm': [(0,'11100011'), (1,'01111010'), (2,'11100100')],
+                'pcm': [(0,'11100011'), (1,'01111010'), (2,'11100100'), (3,'11110011'), (4,'01010011'), (5,'10111100')],
+                'ber': [(1,'1.2698e-10'), (3,'1.0000e-4')], 'fold': [(0,'840 Hz'), (1,'1200 Hz')],
                 'line': [(1,'B+'), (1,'V−')],
                 'capacity': [(0, '13.0196')], 'rate': [(1,'3000')],
                 'wave': [(1,'100110')], 'loop': [(0,'0.299573')],
@@ -178,7 +224,7 @@ def run(page, base, width):
             click('#labs a[href="lab.html"]')
             page.locator('#splot').wait_for()
             fit()
-            click('nav a[href$="#labs"]')
+            click('.jump a[href$="#labs"]')
             view('labs')
         go('cards')
         if slug == 'communication-principles':
@@ -220,14 +266,14 @@ def run(page, base, width):
         assert page.locator('.recap').count() == total
         click('.recap summary')
         fit()
-        click('.cn-brand')
+        click('#shelf-course-bar .ss-brand')
         view('overview')
         click('#overview a[href="guide.html#framework"]')
         page.locator('#framework').wait_for()
         fit()
-        click('.cn-brand')
+        click('#shelf-course-bar .ss-brand')
         view('overview')
-        click('.shelf-link')
+        click('#shelf-course-bar .ss-tools a')
         click(f'a.rush[href*="{slug}"]')
         view('rush')
         assert page.locator('#rush .check').count() == 6
